@@ -1,4 +1,4 @@
-export const EXPLAINER_TOTAL_DURATION = 94.75;
+export const EXPLAINER_TOTAL_DURATION = 97.59;
 
 export const VO_BEATS = [
   {
@@ -11,36 +11,36 @@ export const VO_BEATS = [
   {
     id: "prd-skills",
     start: 7.76,
-    end: 22.643,
-    label: "02 // Deterministic PRDs · BuildFlow · 21 Skills",
-    text: "Every system starts with Deterministic PRDs — locking relational ERDs, OpenAPI contracts, and RBAC rules like BuildFlow ERP's twelve domain modules — steered by twenty-one Agent Skills built through disciplined prompt engineering.",
+    end: 23.672,
+    label: "02 // Blueprint PRDs · BuildFlow · 21 Skills",
+    text: "Every system starts with Blueprint Architect PRDs — scanning repository context, linting contradictions, and locking relational ERDs, OpenAPI contracts, and BuildFlow ERP's twelve domain modules — routed across twenty-one portable Agent Skills.",
   },
   {
     id: "agents-mcp",
-    start: 22.643,
-    end: 39.875,
-    label: "03 // Claude Code · Antigravity · Craftrig MCP",
-    text: "Claude Code and Google Antigravity execute in parallel, governed by custom TypeScript MCP servers I built — led by Craftrig MCP and Three.js Visual QA — enforcing topological task DAGs, exclusive file locks, and verified evidence gates.",
+    start: 23.672,
+    end: 40.12,
+    label: "03 // 5 MCP Hosts · Craftrig Control Layer",
+    text: "Google Antigravity, Claude Code, Cursor, VS Code Copilot, and Windsurf execute in parallel through Craftrig MCP — a deterministic TypeScript control layer with forty tools, zero hidden LLMs, and Kahn critical-path DAG autopilot.",
   },
   {
-    id: "hybrid-rag",
-    start: 39.875,
-    end: 57.924,
-    label: "04 // Hybrid & Agentic RAG",
-    text: "Hybrid and Agentic RAG fuses Supabase pgvector semantic search with BM25 lexical reranking through Weighted Reciprocal Rank Fusion — hitting ninety-one point six seven percent recall, one point zero MRR, six hundred ninety-four millisecond Redis speed, and a self-critic grounding loop.",
+    id: "file-sync",
+    start: 40.12,
+    end: 55.856,
+    label: "04 // Zero-Conflict File I/O & Sync",
+    text: "Before any subagent edits disk, Craftrig enforces zero-conflict file I/O: case-insensitive ownership locks, SHA-256 baseline fingerprints, serialized atomic writes, and stale-tab sync audits — verified by eighty-eight passing tests.",
   },
   {
     id: "fullstack-matrix",
-    start: 57.924,
-    end: 80.961,
+    start: 55.856,
+    end: 78.893,
     label: "05 // Full-Stack Production Matrix",
     text: "Production layers span React nineteen, Next.js sixteen, Vue, Tailwind four, and Framer Motion — powered by Node, NestJS, Express, Hono, and Laravel on PostgreSQL, Prisma, Neon, Redis BullMQ outbox queues, and offline Dexie — across TypeScript, Python, PHP, Kotlin, and MQL5.",
   },
   {
     id: "qa-ship",
-    start: 80.961,
-    end: 94.75,
-    label: "06 // Craftrig 13-VP QA & Edge Ship",
-    text: "Every release is verified by Jest, Supertest, and Craftrig's thirteen-viewport Playwright audits, then shipped via GitHub Actions to Vercel and Cloudflare Workers. Engineered to ship — verified to last.",
+    start: 78.893,
+    end: 97.59,
+    label: "06 // Zero-Token 13-VP QA & Gate",
+    text: "Autopilot runs zero-token Playwright QA across thirteen viewports in light and dark themes with axe-core and WebGL audits, enforces anti-gaming quality gates, and prepares local Conventional Commits before shipping to Vercel and Cloudflare Workers. Engineered to ship — verified to last.",
   },
 ] as const;

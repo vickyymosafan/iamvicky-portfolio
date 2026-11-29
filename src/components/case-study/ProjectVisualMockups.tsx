@@ -1520,32 +1520,31 @@ function NexaPipMayarCircuitScreen() {
 
 const CRAFTRIG_WAVES = [
   {
-    id: "planning",
-    label: "Planning Wave",
-    criticalDepth: "Depth 4",
+    id: "verify",
+    label: "state: verify (Zero-Token)",
+    criticalDepth: "Run First · 0 LLM Tokens",
     tasks: [
-      { role: "governance-lead", lock: "docs/security/*", status: "COMPLETED", skill: "security-review" },
-      { role: "architecture-lead", lock: "docs/architecture/*", status: "COMPLETED", skill: "clean-architecture" },
-      { role: "design-lead", lock: "src/tokens/*", status: "COMPLETED", skill: "design-systems-governance" },
+      { role: "localhost_inspect_responsive", lock: "SharedBrowserPool [13 viewports · 320px–1920px]", status: "13/13 PASS · 0 OVERFLOW", skill: "responsive-first-browser-qa" },
+      { role: "localhost_audit_visual_a11y", lock: "Dark + Light · @axe-core/playwright + WebGL guard", status: "0 AXE · 0 CONTRAST", skill: "accessibility-qa" },
+      { role: "localhost_run_interaction_scenario", lock: "Bounded non-destructive E2E flow assertions", status: "SCENARIO PASS", skill: "interaction-functional-qa" },
     ],
   },
   {
-    id: "implementation",
-    label: "Implementation Wave",
-    criticalDepth: "Depth 3",
+    id: "dispatch",
+    label: "state: dispatch (Locks)",
+    criticalDepth: "Kahn DP · <= 2500-tok Packet",
     tasks: [
-      { role: "frontend-developer", lock: "src/app/projects/[slug]/* + src/data/caseStudies.ts", status: "LOCKED · 15m TTL", skill: "frontend-implementation" },
-      { role: "motion-developer", lock: "src/app/globals.css", status: "LOCKED · 15m TTL", skill: "motion-animation" },
+      { role: "frontend-developer", lock: "src/data/caseStudies.ts + src/app/projects/[slug]/* (SHA-256 baseline)", status: "CASE-INSENSITIVE LOCK", skill: "frontend-implementation" },
+      { role: "motion-developer", lock: "src/components/sections/BangMotionStackExplainer.tsx (AsyncMutex)", status: "PRE-EDIT SYNC CLEAN", skill: "motion-animation" },
     ],
   },
   {
-    id: "qa",
-    label: "Parallel QA Wave",
-    criticalDepth: "Depth 2",
+    id: "repair-done",
+    label: "state: repair -> done",
+    criticalDepth: "Budget 5 · Anti-Gaming Gate",
     tasks: [
-      { role: "responsive-qa", lock: "SharedBrowserPool [ctx 1/4]", status: "13 VPs · 0 OVERFLOW", skill: "responsive-first-browser-qa" },
-      { role: "a11y-qa", lock: "SharedBrowserPool [ctx 2/4]", status: "DARK+LIGHT · 0 AXE", skill: "accessibility-qa" },
-      { role: "functional-qa", lock: "SharedBrowserPool [ctx 3/4]", status: "E2E · 100% PASS", skill: "interaction-functional-qa" },
+      { role: "state: repair", lock: "1 single-skill fix task carrying only failed evidence IDs", status: "REPAIR BUDGET 0/5", skill: "ui-layout-repair" },
+      { role: "craftrig_evaluate_quality_gate", lock: "fileSyncAudit (live disk SHA-256) + stale-tab guard", status: "GATE PASS · noPush: true", skill: "evidence-and-release-governance" },
     ],
   },
 ];
@@ -1565,7 +1564,7 @@ function CraftrigDagLocksScreen() {
       >
         <div className="flex items-center gap-2 font-mono text-xs font-bold">
           <GitBranch className="h-4 w-4" style={{ color: "#F5A623" }} aria-hidden="true" />
-          <span>KAHN TOPOLOGICAL DAG · EXCLUSIVE FILE-LOCK STUDIO</span>
+          <span>AUTOPILOT CONTROL LOOP · KAHN DAG &amp; ZERO-CONFLICT FILE I/O</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {CRAFTRIG_WAVES.map((w) => {
@@ -1592,7 +1591,7 @@ function CraftrigDagLocksScreen() {
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
           <Image
             src="/images/case-studies/craftrig-dag-studio.png"
-            alt="Craftrig MCP Studio visual showing Kahn Critical-Path DAG across 6 dependency waves, connected Claude Code and Google Antigravity hosts, and Exclusive Write Locks panel with 0 collisions"
+            alt="Craftrig MCP Studio visual showing the deterministic Autopilot Control Loop (verify, dispatch, repair, needs_human, done), 40 MCP tools, 88/88 tests PASS, 5 connected MCP hosts, and case-insensitive SHA-256 file locks"
             width={1280}
             height={760}
             className="h-auto w-full object-contain"
@@ -1602,9 +1601,9 @@ function CraftrigDagLocksScreen() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
           <span style={{ color: "#38BDF8" }}>
-            Inspecting Live Wave: {activeWave.label} ({activeWave.criticalDepth})
+            Autopilot State: {activeWave.label} ({activeWave.criticalDepth})
           </span>
-          <span style={{ color: "#34D399" }}>0 Path Overlap Collisions · Lease Heartbeat ON</span>
+          <span style={{ color: "#34D399" }}>Zero Hidden LLMs · Zero Vector/RRF RAG · AsyncMutex I/O</span>
         </div>
 
         <div className="grid grid-cols-1 gap-2.5">
@@ -1616,15 +1615,15 @@ function CraftrigDagLocksScreen() {
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-bold" style={{ color: "#F5A623" }}>
-                    @{t.role}
+                  <span className="font-bold [overflow-wrap:anywhere]" style={{ color: "#F5A623" }}>
+                    {t.role}
                   </span>
                   <span className="rounded px-2 py-0.5 text-[11px]" style={{ backgroundColor: "#0B0E15", color: "#38BDF8" }}>
-                    skill: {t.skill}
+                    primarySkill: {t.skill}
                   </span>
                 </div>
-                <p className="text-[11px]" style={{ color: "#CBD5E1" }}>
-                  ownedPaths lock: {t.lock}
+                <p className="text-[11px] [overflow-wrap:anywhere]" style={{ color: "#CBD5E1" }}>
+                  {t.lock}
                 </p>
               </div>
               <span
@@ -1670,7 +1669,7 @@ function CraftrigPlaywrightQaScreen() {
       >
         <div className="flex items-center gap-2 font-mono text-xs font-bold">
           <Monitor className="h-4 w-4" style={{ color: "#38BDF8" }} aria-hidden="true" />
-          <span>SharedBrowserPool (MAX 4 CTX) · 13-VP DUAL-THEME QA</span>
+          <span>ZERO-TOKEN QA · SharedBrowserPool (4 CTX) · 13-VP + AXE + WEBGL</span>
         </div>
         <div className="flex gap-1.5">
           {(["dark", "light"] as const).map((mode) => (
@@ -1694,7 +1693,7 @@ function CraftrigPlaywrightQaScreen() {
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
           <Image
             src="/images/case-studies/craftrig-playwright-qa.png"
-            alt="Craftrig MCP 13-Viewport Dual-Theme Playwright Visual and Accessibility QA Console showing side-by-side Dark 1440px, Light 1440px, and Mobile 390px audit frames with 0 Axe Violations and 0px overflow"
+            alt="Craftrig MCP Zero-Token Deterministic 13-Viewport Dual-Theme Playwright, Axe WCAG 2.2 AA, and WebGL QA Console showing Dark 1440px, Light 1440px, and Mobile 390px frames with 0 violations"
             width={1280}
             height={760}
             className="h-auto w-full object-contain"
@@ -1706,7 +1705,7 @@ function CraftrigPlaywrightQaScreen() {
           style={{ backgroundColor: "#151B27", borderColor: "#243045" }}
         >
           <p className="font-mono text-xs font-bold" style={{ color: "#F5F6F8" }}>
-            Verified 13-Viewport Sweep ({themeAudit === "dark" ? "Obsidian Dark Polarity" : "Warm Ivory Light Polarity"})
+            state: verify Sweep ({themeAudit === "dark" ? "Obsidian Dark Polarity" : "Warm Ivory Light Polarity"} · Axe + Contrast + WebGL + ariaSnapshot)
           </p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {viewports.map((vp) => (
@@ -1738,7 +1737,7 @@ function CraftrigBlueprintSqliteScreen() {
       <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
         <Image
           src="/images/case-studies/craftrig-blueprint-sqlite.png"
-          alt="Craftrig MCP Blueprint Architect Spec-First Compiler and Lean node:sqlite WAL 50 MB Evidence Diet visual dashboard"
+          alt="Craftrig MCP Blueprint Architect Interview, deterministic rule/regex SkillRouter, <= 2500-token task packets, and Lean node:sqlite WAL 50 MB Evidence Diet visual dashboard"
           width={1280}
           height={760}
           className="h-auto w-full object-contain"
@@ -1752,10 +1751,10 @@ function CraftrigBlueprintSqliteScreen() {
         >
           <div className="flex items-center gap-2 font-mono text-xs font-bold" style={{ color: "#F5A623" }}>
             <Sparkles className="h-4 w-4" aria-hidden="true" />
-            <span>Spec-First REQ-ID Compilation</span>
+            <span>Deterministic SkillRouter &amp; REQ-001..N</span>
           </div>
           <p className="text-xs leading-relaxed" style={{ color: "#CBD5E1" }}>
-            WorkspaceRepoScanner + Contradiction Linter + SkillRouter prevent scope drift before a single code line is edited.
+            WorkspaceRepoScanner + Blueprint Linter + rule/regex SkillRouter assign 1 Tier-1 primarySkill and log telemetry.skillsSkipped—zero hidden LLM calls.
           </p>
         </div>
 
@@ -1765,10 +1764,10 @@ function CraftrigBlueprintSqliteScreen() {
         >
           <div className="flex items-center gap-2 font-mono text-xs font-bold" style={{ color: "#38BDF8" }}>
             <Database className="h-4 w-4" aria-hidden="true" />
-            <span>Zero-Bloat Native node:sqlite WAL</span>
+            <span>Lean node:sqlite WAL &amp; 50 MB Diet</span>
           </div>
           <p className="text-xs leading-relaxed" style={{ color: "#CBD5E1" }}>
-            512 KB page cache cap, 1 MB WAL bound, 30s idle auto-close, SHA-256 JPEG dedup, and Brotli .json.br archives.
+            512 KB cache cap, bounded WAL, 30s idle auto-close to 0 RAM, &lt;= 2500-token packets, SHA-256 JPEG dedup, and Brotli .json.br plan archives.
           </p>
         </div>
       </div>
@@ -1785,7 +1784,7 @@ function CraftrigQualityGateScreen() {
       <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
         <Image
           src="/images/case-studies/craftrig-architecture-gate.png"
-          alt="Craftrig MCP Clean Architecture 4-layer diagram and Zero-Trust Evidence Quality Gate showing 9/9 PASS checkpoints and noPush local commit safety"
+          alt="Craftrig MCP 5-layer Clean Architecture (Domain, Application, Infrastructure, Interfaces Zod v4 40 tools, Skills and Catalogs) and Anti-Gaming Quality Gate with fileSyncAudit and noPush Conventional Commits 1.0.0"
           width={1280}
           height={760}
           className="h-auto w-full object-contain"
@@ -1796,15 +1795,15 @@ function CraftrigQualityGateScreen() {
         className="flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3.5 font-mono text-xs"
         style={{ backgroundColor: "#111723", borderColor: "#243045" }}
       >
-        <div className="flex items-center gap-2 font-bold" style={{ color: "#34D399" }}>
-          <Terminal className="h-4 w-4" aria-hidden="true" />
-          <span>craftrig_evaluate_quality_gate -&gt; PASS (9/9 evidence-backed checkpoints)</span>
+        <div className="flex items-center gap-2 font-bold [overflow-wrap:anywhere]" style={{ color: "#34D399" }}>
+          <Terminal className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>state: done -&gt; fileSyncAudit SHA-256 PASS (Never Overwrite Stale Tabs)</span>
         </div>
         <span
           className="rounded-full px-3 py-1 text-[11px] font-bold"
           style={{ backgroundColor: "#3D2B0D", color: "#F5A623" }}
         >
-          noPush: true · LOCAL COMMIT ONLY
+          noPush: true · COMMIT 1.0.0
         </span>
       </div>
     </div>

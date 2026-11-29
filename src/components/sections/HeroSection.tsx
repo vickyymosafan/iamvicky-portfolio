@@ -46,8 +46,8 @@ const METRIC_ICONS = [Briefcase, FolderKanban, Award] as const;
 const HERO_TYPEWRITER_PHRASES = [
   "12-Module BuildFlow Construction ERP",
   "NexaPip MT5 Expert Advisor Marketplace",
-  "Craftrig Multi-Agent Governance MCP",
-  "91.67% Recall Hybrid RAG Search Engine",
+  "Arven Luxury 3D Fashion E-Commerce",
+  "Craftrig 40-Tool Multi-Agent Governance MCP",
 ] as const;
 
 const HERO_MARQUEE_ITEMS: readonly MarqueeItem[] = [
@@ -55,11 +55,11 @@ const HERO_MARQUEE_ITEMS: readonly MarqueeItem[] = [
   { label: "NestJS & Express", meta: "Modular APIs", icon: Server },
   { label: "TypeScript", meta: "Strict End-to-End", icon: Code2 },
   { label: "PostgreSQL & Prisma", meta: "Relational ERD", icon: Database },
-  { label: "Craftrig MCP", meta: "50/50 Tests · DAG Locks", icon: Cpu },
-  { label: "Hybrid RAG", meta: "91.67% Recall · 26× Cache", icon: Sparkles },
+  { label: "Craftrig MCP", meta: "40 Tools · 88/88 Tests", icon: Cpu },
+  { label: "Arven Luxury", meta: "3D Studio · Atomic Stock", icon: Sparkles },
   { label: "BuildFlow ERP", meta: "12 Vertical Slices", icon: Rocket },
   { label: "NexaPip Marketplace", meta: "SHA-256 .ex5 Vault", icon: ShieldCheck },
-  { label: "Playwright QA", meta: "13-VP Dual-Theme", icon: Terminal },
+  { label: "Playwright QA", meta: "Zero-Token 13-VP", icon: Terminal },
   { label: "Redis & BullMQ", meta: "Outbox Queues", icon: Zap },
 ];
 
@@ -342,7 +342,7 @@ export function HeroSection() {
                     Craftrig MCP
                   </span>
                   <span className="block truncate font-mono text-[11px] text-muted">
-                    Task DAG · 50/50 tests
+                    40 Tools · 88/88 tests
                     <ArrowRight
                       className="ml-1 inline h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"

@@ -580,15 +580,15 @@ export function StackAndCredentialsSection() {
                 </div>
                 <div className="flex min-w-0 flex-col items-start gap-0.5 border-l border-border pl-3 sm:flex-row sm:items-center sm:gap-2.5 sm:pl-8">
                   <span className="font-heading text-lg font-bold text-foreground tabular-nums sm:text-xl">
-                    91.67%
+                    40
                   </span>
                   <span className="font-mono text-[11px] leading-tight text-muted">
-                    RAG Recall
+                    Craftrig MCP Tools
                   </span>
                 </div>
                 <div className="flex min-w-0 flex-col items-start gap-0.5 border-l border-border pl-3 sm:flex-row sm:items-center sm:gap-2.5 sm:pl-8">
                   <span className="font-heading text-lg font-bold text-accent tabular-nums sm:text-xl">
-                    50/50
+                    88/88
                   </span>
                   <span className="font-mono text-[11px] leading-tight text-muted">
                     Craftrig Tests

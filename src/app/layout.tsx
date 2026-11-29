@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://vickylabs.vercel.app"),
   title: "M. Vicky Mosafan | Full-Stack Web Developer & AI-Augmented Engineer",
   description:
-    "Full-Stack Web Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL) pairing classic software fundamentals with AI-augmented workflows via Craftrig MCP across BuildFlow ERP, NexaPip Marketplace, and Hybrid RAG systems.",
+    "Full-Stack Web Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL) pairing classic software fundamentals with AI-augmented workflows via Craftrig MCP (40 tools, 88/88 tests) across BuildFlow ERP, Arven Luxury E-Commerce, and NexaPip Marketplace.",
   keywords: [
     "M. Vicky Mosafan",
     "Full-Stack Web Developer",
@@ -44,12 +44,12 @@ export const metadata: Metadata = {
     "Prisma",
     "BuildFlow ERP",
     "NexaPip Marketplace",
-    "Hybrid RAG",
+    "Arven Luxury E-Commerce",
   ],
   openGraph: {
     title: "M. Vicky Mosafan | Full-Stack Web Developer & AI-Augmented Engineer",
     description:
-      "Classic software fundamentals paired with Craftrig MCP: BuildFlow ERP (12 modules), NexaPip Marketplace, Hybrid RAG (91.67% Recall), and Playwright-verified full-stack web apps.",
+      "Classic software fundamentals paired with Craftrig MCP (40 tools, 88/88 tests): BuildFlow ERP (12 modules), Arven Luxury E-Commerce, NexaPip Marketplace, and Playwright-verified full-stack web apps.",
     type: "website",
   },
 };

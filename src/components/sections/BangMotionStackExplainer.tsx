@@ -158,8 +158,8 @@ export function BangMotionStackExplainer() {
 
     const orbitRingEl = q("#bm-bg-orbit");
     const mcpNumEl = q("#bm-mcp-count");
-    const recallEl = q("#bm-recall-val");
-    const redisEl = q("#bm-redis-val");
+    const testsEl = q("#bm-tests-val");
+    const packetEl = q("#bm-packet-val");
 
     const CAM = { s: 1, fx: STAGE_W / 2, fy: STAGE_H / 2 };
 
@@ -313,40 +313,40 @@ export function BangMotionStackExplainer() {
     );
     shot(20.6, 1.25, 1.0, 480, 270, "power2.inOut");
 
-    // Push-Through into Multi-Agent Orchestration (22.18s -> 22.64s)
-    shot(22.18, 0.46, 2.0, 480, 270, "power2.in");
-    tl.to("#bm-v2", { autoAlpha: 0, duration: 0.2 }, 22.44);
-    tl.set("#bm-v2", { display: "none" }, 22.64);
-    tl.set("#bm-v3", { display: "block", autoAlpha: 1 }, 22.63);
-    tl.set(CAM, { s: 1.38, fx: 480, fy: 270 }, 22.63);
-    shot(22.64, 0.92, 1.0, 480, 270, "power3.out");
+    // Push-Through into Multi-Agent Orchestration (23.2s -> 23.67s)
+    shot(23.2, 0.46, 2.0, 480, 270, "power2.in");
+    tl.to("#bm-v2", { autoAlpha: 0, duration: 0.2 }, 23.46);
+    tl.set("#bm-v2", { display: "none" }, 23.67);
+    tl.set("#bm-v3", { display: "block", autoAlpha: 1 }, 23.66);
+    tl.set(CAM, { s: 1.38, fx: 480, fy: 270 }, 23.66);
+    shot(23.67, 0.92, 1.0, 480, 270, "power3.out");
 
-    // VIEW 3 (22.64s – 39.88s): CLAUDE CODE · ANTIGRAVITY · CRAFTRIG MCP
+    // VIEW 3 (23.67s – 40.12s): 5 MCP HOSTS · CRAFTRIG DETERMINISTIC CONTROL LAYER
     tl.fromTo(
       "#bm-v3-claude",
       { opacity: 0, x: -100, rotateY: -20 },
       { opacity: 1, x: 0, rotateY: 0, duration: 0.78, ease: "power4.out" },
-      22.64
+      23.67
     );
     tl.fromTo(
       "#bm-v3-antigravity",
       { opacity: 0, x: 100, rotateY: 20 },
       { opacity: 1, x: 0, rotateY: 0, duration: 0.78, ease: "power4.out" },
-      23.95
+      24.95
     );
     tl.fromTo(
       qa("#bm-v3-conduits path"),
       { strokeDashoffset: 680 },
       { strokeDashoffset: 0, duration: 1.15, stagger: 0.2, ease: "power2.out" },
-      26.2
+      26.8
     );
 
-    shot(29.2, 1.15, 1.12, 480, 340, "power2.inOut");
+    shot(29.8, 1.15, 1.12, 480, 340, "power2.inOut");
     tl.fromTo(
       "#bm-v3-mcp-core",
       { opacity: 0, y: 72, scale: 0.9 },
       { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: "power4.out" },
-      29.65
+      30.15
     );
 
     const mcpCounter = { v: 0 };
@@ -354,186 +354,186 @@ export function BangMotionStackExplainer() {
     tl.to(
       mcpCounter,
       {
-        v: 45,
+        v: 40,
         duration: 1.35,
         ease: "power2.out",
         onUpdate: () => {
           const val = Math.round(mcpCounter.v);
           if (val !== lastMcpInt && mcpNumEl) {
             lastMcpInt = val;
-            mcpNumEl.textContent = `${val}+`;
+            mcpNumEl.textContent = `${val}`;
           }
         },
       },
-      30.4
+      30.9
     );
 
     tl.fromTo(
       qa("#bm-v3-gates .bm-gate"),
       { opacity: 0, y: 34 },
       { opacity: 1, y: 0, duration: 0.52, stagger: 0.52, ease: "power3.out" },
-      34.6
+      34.9
     );
-    shot(37.6, 1.4, 1.0, 480, 270, "power2.inOut");
+    shot(37.9, 1.4, 1.0, 480, 270, "power2.inOut");
 
     // Directional Whip-Pan (View 3 -> View 4)
-    tl.to("#bm-v3", { x: -160, skewX: -6, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 39.56);
-    tl.set("#bm-v3", { display: "none" }, 39.87);
-    tl.set("#bm-v4", { display: "block", autoAlpha: 1, x: 160, skewX: 6 }, 39.87);
-    tl.to("#bm-v4", { x: 0, skewX: 0, duration: 0.48, ease: "power3.out" }, 39.87);
+    tl.to("#bm-v3", { x: -160, skewX: -6, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 39.8);
+    tl.set("#bm-v3", { display: "none" }, 40.11);
+    tl.set("#bm-v4", { display: "block", autoAlpha: 1, x: 160, skewX: 6 }, 40.11);
+    tl.to("#bm-v4", { x: 0, skewX: 0, duration: 0.48, ease: "power3.out" }, 40.11);
 
-    // VIEW 4 (39.88s – 57.92s): HYBRID & AGENTIC RAG TELEMETRY ENGINE
+    // VIEW 4 (40.12s – 55.86s): ZERO-CONFLICT FILE I/O & SHA-256 SYNC GUARD
     tl.fromTo(
       "#bm-v4-head",
       { opacity: 0, y: 38 },
       { opacity: 1, y: 0, duration: 0.65, ease: "power4.out" },
-      40.0
+      40.25
     );
     tl.fromTo(
-      "#bm-v4-pgvector",
+      "#bm-v4-ownership",
       { opacity: 0, x: -84 },
       { opacity: 1, x: 0, duration: 0.68, ease: "power4.out" },
-      42.45
+      42.4
     );
     tl.fromTo(
-      "#bm-v4-bm25",
+      "#bm-v4-atomic",
       { opacity: 0, x: -84 },
       { opacity: 1, x: 0, duration: 0.68, ease: "power4.out" },
-      43.85
+      43.8
     );
     tl.fromTo(
-      qa("#bm-v4-fusion-paths path"),
+      qa("#bm-v4-sync-paths path"),
       { strokeDashoffset: 600 },
       { strokeDashoffset: 0, duration: 0.95, stagger: 0.14, ease: "power2.out" },
-      45.8
+      45.4
     );
     tl.fromTo(
-      "#bm-v4-wrrf",
+      "#bm-v4-sha",
       { opacity: 0, scale: 0.78 },
       { opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.6)" },
-      46.4
+      46.0
     );
 
-    shot(47.9, 1.05, 1.15, 670, 240, "power2.inOut");
+    shot(47.4, 1.05, 1.15, 670, 240, "power2.inOut");
     tl.fromTo(
       "#bm-v4-metrics",
       { opacity: 0, y: 38 },
       { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
-      48.2
+      47.7
     );
-    const recallObj = { v: 75.0 };
+    const testsObj = { v: 0 };
     tl.to(
-      recallObj,
+      testsObj,
       {
-        v: 91.67,
-        duration: 1.55,
+        v: 88,
+        duration: 1.45,
         ease: "power2.out",
         onUpdate: () => {
-          if (recallEl) recallEl.textContent = `${recallObj.v.toFixed(2)}%`;
+          if (testsEl) testsEl.textContent = `${Math.round(testsObj.v)}/88`;
         },
       },
-      48.6
+      48.1
     );
 
-    const redisObj = { v: 18300 };
+    const packetObj = { v: 18000 };
     tl.to(
-      redisObj,
+      packetObj,
       {
-        v: 694,
+        v: 2500,
         duration: 1.35,
         ease: "power3.out",
         onUpdate: () => {
-          if (redisEl) redisEl.textContent = `${Math.round(redisObj.v)}ms`;
+          if (packetEl) packetEl.textContent = `≤${Math.round(packetObj.v)}t`;
         },
       },
-      53.6
+      51.4
     );
     tl.fromTo(
-      "#bm-redis-bar",
+      "#bm-packet-bar",
       { scaleX: 1, transformOrigin: "0% 50%" },
-      { scaleX: 0.08, duration: 1.35, ease: "power3.out" },
-      53.6
+      { scaleX: 0.18, duration: 1.35, ease: "power3.out" },
+      51.4
     );
 
-    shot(55.4, 0.95, 1.0, 480, 270, "power2.inOut");
+    shot(53.4, 0.95, 1.0, 480, 270, "power2.inOut");
     tl.fromTo(
-      "#bm-v4-critic",
+      "#bm-v4-audit",
       { opacity: 0, y: 34 },
       { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
-      55.9
+      53.8
     );
 
     // Shutter Wipe (View 4 -> View 5 Full-Stack Matrix)
-    tl.set("#bm-wipe", { transformOrigin: "0% 50%", scaleX: 0, backgroundColor: "#38bdf8" }, 57.58);
-    tl.to("#bm-wipe", { scaleX: 1, duration: 0.3, ease: "power3.in" }, 57.58);
-    tl.set("#bm-v4", { autoAlpha: 0, display: "none" }, 57.9);
-    tl.set("#bm-v5", { display: "block", autoAlpha: 1 }, 57.9);
-    tl.set(CAM, { s: 1.14, fx: 270, fy: 210 }, 57.9);
-    tl.set("#bm-wipe", { transformOrigin: "100% 50%" }, 57.92);
-    tl.to("#bm-wipe", { scaleX: 0, duration: 0.36, ease: "power3.out" }, 57.92);
+    tl.set("#bm-wipe", { transformOrigin: "0% 50%", scaleX: 0, backgroundColor: "#38bdf8" }, 55.52);
+    tl.to("#bm-wipe", { scaleX: 1, duration: 0.3, ease: "power3.in" }, 55.52);
+    tl.set("#bm-v4", { autoAlpha: 0, display: "none" }, 55.84);
+    tl.set("#bm-v5", { display: "block", autoAlpha: 1 }, 55.84);
+    tl.set(CAM, { s: 1.14, fx: 270, fy: 210 }, 55.84);
+    tl.set("#bm-wipe", { transformOrigin: "100% 50%" }, 55.86);
+    tl.to("#bm-wipe", { scaleX: 0, duration: 0.36, ease: "power3.out" }, 55.86);
 
-    // VIEW 5 (57.92s – 80.96s): FULL-STACK PRODUCTION MATRIX
+    // VIEW 5 (55.86s – 78.89s): FULL-STACK PRODUCTION MATRIX
     tl.fromTo(
       "#bm-stack-fe",
       { opacity: 0, y: 46 },
       { opacity: 1, y: 0, duration: 0.68, ease: "power4.out" },
-      58.7
+      56.7
     );
-    shot(64.6, 1.15, 1.14, 690, 210, "power2.inOut");
+    shot(63.2, 1.15, 1.14, 690, 210, "power2.inOut");
     tl.fromTo(
       "#bm-stack-be",
       { opacity: 0, y: 46 },
       { opacity: 1, y: 0, duration: 0.68, ease: "power4.out" },
-      65.2
+      63.8
     );
-    shot(68.4, 1.15, 1.14, 270, 380, "power2.inOut");
+    shot(66.8, 1.15, 1.14, 270, 380, "power2.inOut");
     tl.fromTo(
       "#bm-stack-db",
       { opacity: 0, y: 46 },
       { opacity: 1, y: 0, duration: 0.68, ease: "power4.out" },
-      68.9
+      67.3
     );
-    shot(75.0, 1.15, 1.14, 690, 380, "power2.inOut");
+    shot(73.2, 1.15, 1.14, 690, 380, "power2.inOut");
     tl.fromTo(
       "#bm-stack-lang",
       { opacity: 0, y: 46 },
       { opacity: 1, y: 0, duration: 0.68, ease: "power4.out" },
-      75.6
+      73.7
     );
-    shot(78.6, 1.35, 1.0, 480, 270, "power2.inOut");
+    shot(76.8, 1.35, 1.0, 480, 270, "power2.inOut");
 
     // Push-Through into Verification & Global Edge Ship
-    tl.to("#bm-v5", { scale: 0.92, autoAlpha: 0, duration: 0.32, ease: "power2.in" }, 80.62);
-    tl.set("#bm-v5", { display: "none" }, 80.95);
-    tl.set("#bm-v6", { display: "block", autoAlpha: 1, scale: 1.08 }, 80.95);
-    tl.to("#bm-v6", { scale: 1, duration: 0.6, ease: "power3.out" }, 80.95);
+    tl.to("#bm-v5", { scale: 0.92, autoAlpha: 0, duration: 0.32, ease: "power2.in" }, 78.55);
+    tl.set("#bm-v5", { display: "none" }, 78.88);
+    tl.set("#bm-v6", { display: "block", autoAlpha: 1, scale: 1.08 }, 78.88);
+    tl.to("#bm-v6", { scale: 1, duration: 0.6, ease: "power3.out" }, 78.88);
 
-    // VIEW 6 (80.96s – 94.75s): CRAFTRIG 13-VP PLAYWRIGHT QA & GRAND FINALE
+    // VIEW 6 (78.89s – 97.59s): ZERO-TOKEN 13-VP PLAYWRIGHT QA & GRAND FINALE
     tl.fromTo(
       "#bm-v6-tests",
       { opacity: 0, y: 38 },
       { opacity: 1, y: 0, duration: 0.65, ease: "power4.out" },
-      81.2
+      79.2
     );
     tl.fromTo(
       qa("#bm-v6-viewports .bm-vp"),
       { opacity: 0.15, scale: 0.82 },
       { opacity: 1, scale: 1, duration: 0.24, stagger: 0.11, ease: "back.out(1.7)" },
-      84.8
+      81.8
     );
     tl.fromTo(
       "#bm-v6-deploy",
       { opacity: 0, y: 34 },
       { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
-      87.8
+      88.0
     );
     tl.fromTo(
       "#bm-v6-finale",
       { opacity: 0, y: 40 },
       { opacity: 1, y: 0, duration: 0.8, ease: "power4.out" },
-      90.6
+      92.2
     );
-    shot(90.8, 3.8, 1.06, 480, 280, "sine.inOut");
+    shot(92.4, 4.6, 1.06, 480, 280, "sine.inOut");
     tl.to({}, { duration: 0.01 }, TOTAL_DURATION);
 
     tlRef.current = tl;
@@ -951,13 +951,13 @@ export function BangMotionStackExplainer() {
                     className="rounded-xl border-2 border-[#f5a623]/75 bg-[#101520]/95 p-4"
                   >
                     <div style={{ fontSize: 14 }} className="font-mono font-bold uppercase text-[#f5a623]">
-                      AGENT ENGINE A
+                      MCP HOSTS · LLM LOOP
                     </div>
-                    <div style={{ fontSize: 32 }} className="mt-1 font-heading font-bold text-white">
-                      Claude Code
+                    <div style={{ fontSize: 29 }} className="mt-1 font-heading font-bold text-white">
+                      Antigravity &amp; Claude Code
                     </div>
-                    <div style={{ fontSize: 15 }} className="mt-2 font-mono text-[#d1d7e0]">
-                      Autonomous Refactor · Backend &amp; Tests
+                    <div style={{ fontSize: 14 }} className="mt-2 font-mono text-[#d1d7e0]">
+                      Parallel Subagents · Native Reasoning
                     </div>
                   </div>
 
@@ -966,13 +966,13 @@ export function BangMotionStackExplainer() {
                     className="rounded-xl border-2 border-[#38bdf8]/75 bg-[#101520]/95 p-4"
                   >
                     <div style={{ fontSize: 14 }} className="font-mono font-bold uppercase text-[#38bdf8]">
-                      AGENT ENGINE B
+                      IDE HOSTS · PORTABLE SKILLS
                     </div>
-                    <div style={{ fontSize: 32 }} className="mt-1 font-heading font-bold text-white">
-                      Google Antigravity
+                    <div style={{ fontSize: 29 }} className="mt-1 font-heading font-bold text-white">
+                      Cursor · Copilot · Windsurf
                     </div>
-                    <div style={{ fontSize: 15 }} className="mt-2 font-mono text-[#d1d7e0]">
-                      Parallel Subagents · UI &amp; Browser QA
+                    <div style={{ fontSize: 14 }} className="mt-2 font-mono text-[#d1d7e0]">
+                      21 Portable Skills · 70 Modules
                     </div>
                   </div>
                 </div>
@@ -1002,20 +1002,20 @@ export function BangMotionStackExplainer() {
                 >
                   <div className="flex items-center justify-between border-b border-white/15 pb-3">
                     <div>
-                      <div style={{ fontSize: 15 }} className="font-mono uppercase tracking-[0.16em] text-[#ffba42]">
-                        CUSTOM TYPESCRIPT MCP SERVER DEVELOPMENT · SDK v2
+                      <div style={{ fontSize: 14 }} className="font-mono uppercase tracking-[0.14em] text-[#ffba42]">
+                        DETERMINISTIC CONTROL LAYER · ZERO HIDDEN LLMS · ZERO RAG
                       </div>
-                      <div style={{ fontSize: 28 }} className="mt-1 font-heading font-bold text-white">
-                        Craftrig MCP &amp; Visual QA Engine
+                      <div style={{ fontSize: 27 }} className="mt-1 font-heading font-bold text-white">
+                        Craftrig MCP Governance Rig · SDK v2
                       </div>
                     </div>
                     <div className="rounded-lg bg-[#f5a623] px-4 py-2 text-center text-[#080a0f]">
                       <div
                         id="bm-mcp-count"
                         style={{ fontSize: 36, lineHeight: 1 }}
-                        className="min-w-[3.2ch] font-heading font-extrabold tabular-nums"
+                        className="min-w-[2.4ch] font-heading font-extrabold tabular-nums"
                       >
-                        45+
+                        40
                       </div>
                       <div style={{ fontSize: 12 }} className="font-mono font-bold uppercase">
                         MCP TOOLS
@@ -1025,9 +1025,9 @@ export function BangMotionStackExplainer() {
 
                   <div id="bm-v3-gates" className="mt-3.5 grid grid-cols-3 gap-3">
                     {[
-                      { title: "Topological DAG", detail: "Kahn algorithm & critical-path waves", accent: "#f5a623" },
-                      { title: "Exclusive File Locks", detail: "Path write locks + stale recovery", accent: "#38bdf8" },
-                      { title: "Evidence Quality Gates", detail: "SQLite WAL + Playwright proof", accent: "#fb923c" },
+                      { title: "Kahn DAG Autopilot", detail: "Reverse DP + rule/regex SkillRouter", accent: "#f5a623" },
+                      { title: "Zero-Conflict File I/O", detail: "Case-insensitive locks + SHA-256", accent: "#38bdf8" },
+                      { title: "Anti-Gaming Gates", detail: "node:sqlite WAL + Zero-Token QA", accent: "#fb923c" },
                     ].map((g) => (
                       <div
                         key={g.title}
@@ -1046,66 +1046,66 @@ export function BangMotionStackExplainer() {
                 </div>
               </div>
 
-              {/* VIEW 4: HYBRID & AGENTIC RAG TELEMETRY ENGINE */}
+              {/* VIEW 4: ZERO-CONFLICT FILE I/O & SHA-256 SYNC GUARD */}
               <div id="bm-v4" style={{ position: "absolute", inset: 0, padding: "42px 54px", display: "none" }}>
                 <div id="bm-v4-head" className="mb-4 flex items-end justify-between border-b border-white/15 pb-2.5">
                   <div>
                     <div style={{ fontSize: 15, letterSpacing: "0.2em" }} className="font-mono font-bold uppercase text-[#38bdf8]">
-                      PHASE 03 // INTELLIGENT RETRIEVAL ENGINE
+                      PHASE 03 // ZERO-CONFLICT FILE I/O
                     </div>
-                    <div style={{ fontSize: 37, lineHeight: 1.04 }} className="mt-1 font-heading font-bold text-white">
-                      Hybrid &amp; Agentic RAG Pipeline
+                    <div style={{ fontSize: 35, lineHeight: 1.04 }} className="mt-1 font-heading font-bold text-white">
+                      Deterministic File Locks &amp; Sync Guard
                     </div>
                   </div>
-                  <div style={{ fontSize: 15 }} className="rounded-lg border border-[#f5a623]/60 bg-[#f5a623]/12 px-3 py-1 font-mono font-bold text-[#f5a623]">
-                    WEIGHTED RRF · SELF-CRITIC
+                  <div style={{ fontSize: 14 }} className="rounded-lg border border-[#f5a623]/60 bg-[#f5a623]/12 px-3 py-1 font-mono font-bold text-[#f5a623]">
+                    CASE-INSENSITIVE · SHA-256
                   </div>
                 </div>
 
                 <div className="grid grid-cols-12 items-center gap-2">
                   <div className="col-span-4 space-y-3">
-                    <div id="bm-v4-pgvector" className="rounded-xl border-2 border-[#38bdf8]/70 bg-[#101622] p-3.5">
+                    <div id="bm-v4-ownership" className="rounded-xl border-2 border-[#38bdf8]/70 bg-[#101622] p-3.5">
                       <div style={{ fontSize: 13 }} className="font-mono font-bold text-[#38bdf8]">
-                        DENSE SEMANTIC SEARCH
+                        file-ownership.ts
                       </div>
-                      <div style={{ fontSize: 22 }} className="mt-1 font-heading font-bold text-white">
-                        Supabase pgvector
+                      <div style={{ fontSize: 21 }} className="mt-1 font-heading font-bold text-white">
+                        Case-Insensitive Locks
                       </div>
-                      <div style={{ fontSize: 14 }} className="mt-2 font-mono text-[#d1d7e0]">
-                        Gemini Embeddings · Top-50 Chunks
+                      <div style={{ fontSize: 13 }} className="mt-2 font-mono text-[#d1d7e0]">
+                        Blocks NTFS/APFS Navbar.tsx collisions
                       </div>
                     </div>
 
-                    <div id="bm-v4-bm25" className="rounded-xl border-2 border-[#f5a623]/70 bg-[#101622] p-3.5">
+                    <div id="bm-v4-atomic" className="rounded-xl border-2 border-[#f5a623]/70 bg-[#101622] p-3.5">
                       <div style={{ fontSize: 13 }} className="font-mono font-bold text-[#f5a623]">
-                        SPARSE LEXICAL RERANK
+                        atomic-file-writer.ts
                       </div>
-                      <div style={{ fontSize: 22 }} className="mt-1 font-heading font-bold text-white">
-                        BM25 Exact Match
+                      <div style={{ fontSize: 21 }} className="mt-1 font-heading font-bold text-white">
+                        Serialized AsyncMutex
                       </div>
-                      <div style={{ fontSize: 14 }} className="mt-2 font-mono text-[#d1d7e0]">
-                        Course Codes &amp; Policy Clauses
+                      <div style={{ fontSize: 13 }} className="mt-2 font-mono text-[#d1d7e0]">
+                        Node 22 flush:true · Win EPERM Retry
                       </div>
                     </div>
                   </div>
 
                   <div className="col-span-3 flex flex-col items-center">
-                    <svg id="bm-v4-fusion-paths" viewBox="0 0 380 120" className="w-full">
+                    <svg id="bm-v4-sync-paths" viewBox="0 0 380 120" className="w-full">
                       <path d="M 0 20 C 120 20, 140 60, 380 60" fill="none" stroke="#38bdf8" strokeWidth="5" strokeDasharray="600" strokeDashoffset="600" />
                       <path d="M 0 100 C 120 100, 140 60, 380 60" fill="none" stroke="#f5a623" strokeWidth="5" strokeDasharray="600" strokeDashoffset="600" />
                     </svg>
                     <div
-                      id="bm-v4-wrrf"
+                      id="bm-v4-sha"
                       className="my-3 w-full rounded-xl border-2 border-[#f5a623] bg-[#f5a623]/15 px-3 py-2 text-center"
                     >
-                      <div style={{ fontSize: 13 }} className="font-mono font-bold uppercase text-[#f5a623]">
-                        FUSION ENGINE
+                      <div style={{ fontSize: 12 }} className="font-mono font-bold uppercase text-[#f5a623]">
+                        PRE-EDIT GUARD
                       </div>
-                      <div style={{ fontSize: 27 }} className="mt-1 font-heading font-extrabold text-white">
-                        wRRF
+                      <div style={{ fontSize: 25 }} className="mt-1 font-heading font-extrabold text-white">
+                        SHA-256
                       </div>
-                      <div style={{ fontSize: 13 }} className="mt-1 font-mono text-[#d1d7e0]">
-                        Top-5 Grounded Context
+                      <div style={{ fontSize: 12 }} className="mt-1 font-mono text-[#d1d7e0]">
+                        check_file_sync
                       </div>
                     </div>
                   </div>
@@ -1114,69 +1114,69 @@ export function BangMotionStackExplainer() {
                     <div className="grid grid-cols-2 gap-2.5">
                       <div className="rounded-xl border border-white/20 bg-[#0e141f] p-3">
                         <div style={{ fontSize: 12 }} className="font-mono uppercase text-[#9aa5b6]">
-                          RECALL SCORE
+                          TEST SUITE
                         </div>
                         <div
-                          id="bm-recall-val"
-                          style={{ fontSize: 36, lineHeight: 1.05 }}
-                          className="mt-2 min-w-[6ch] font-heading font-extrabold text-[#f5a623] tabular-nums"
+                          id="bm-tests-val"
+                          style={{ fontSize: 34, lineHeight: 1.05 }}
+                          className="mt-2 min-w-[5ch] font-heading font-extrabold text-[#f5a623] tabular-nums"
                         >
-                          91.67%
+                          88/88
                         </div>
                         <div style={{ fontSize: 12 }} className="mt-1 font-mono text-[#38bdf8]">
-                          ▲ up from 75.0%
+                          Strict TypeScript PASS
                         </div>
                       </div>
 
                       <div className="rounded-xl border border-white/20 bg-[#0e141f] p-3">
                         <div style={{ fontSize: 12 }} className="font-mono uppercase text-[#9aa5b6]">
-                          RANK PRECISION
+                          DRIFT GUARD
                         </div>
                         <div
-                          style={{ fontSize: 36, lineHeight: 1.05 }}
+                          style={{ fontSize: 34, lineHeight: 1.05 }}
                           className="mt-2 font-heading font-extrabold text-[#38bdf8] tabular-nums"
                         >
-                          1.00
+                          0
                         </div>
                         <div style={{ fontSize: 12 }} className="mt-1 font-mono text-[#d1d7e0]">
-                          MRR (up from 0.71)
+                          Lock &amp; Disk Conflicts
                         </div>
                       </div>
                     </div>
 
                     <div className="rounded-xl border border-white/20 bg-[#0e141f] p-3">
                       <div className="flex items-baseline justify-between">
-                        <span style={{ fontSize: 13 }} className="font-mono font-bold uppercase text-[#f5a623]">
-                          REDIS CACHE · 26× FASTER
+                        <span style={{ fontSize: 12 }} className="font-mono font-bold uppercase text-[#f5a623]">
+                          COMPACT TASK PACKET BUDGET
                         </span>
                         <span
-                          id="bm-redis-val"
-                          style={{ fontSize: 26 }}
+                          id="bm-packet-val"
+                          style={{ fontSize: 24 }}
                           className="min-w-[5.5ch] text-right font-heading font-extrabold text-white tabular-nums"
                         >
-                          694ms
+                          ≤2500t
                         </span>
                       </div>
                       <div className="mt-4 h-5 w-full overflow-hidden rounded-full bg-white/10">
-                        <div id="bm-redis-bar" className="h-full w-full bg-gradient-to-r from-[#38bdf8] to-[#f5a623]" />
+                        <div id="bm-packet-bar" className="h-full w-full bg-gradient-to-r from-[#38bdf8] to-[#f5a623]" />
                       </div>
                       <div style={{ fontSize: 11 }} className="mt-2 flex justify-between font-mono text-[#9aa5b6]">
-                        <span>694ms Cached Fast Path</span>
-                        <span>vs 18,300ms Uncached</span>
+                        <span>≤2500-tok Packet URI</span>
+                        <span>vs 18,000t Raw Transcript</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div
-                  id="bm-v4-critic"
+                  id="bm-v4-audit"
                   className="mt-4 flex items-center justify-between rounded-xl border-2 border-[#38bdf8]/60 bg-[#0d1420] px-4 py-1.5"
                 >
-                  <div style={{ fontSize: 17 }} className="font-heading font-bold text-[#38bdf8]">
-                    Agentic Multi-Hop Self-Critic Grounding Loop
+                  <div style={{ fontSize: 16 }} className="font-heading font-bold text-[#38bdf8]">
+                    Auto fileSyncAudit &amp; Stale-Tab Protection (Never Overwrite)
                   </div>
-                  <div style={{ fontSize: 14 }} className="font-mono text-white">
-                    Cloudflare Workers · Gemini, Groq, Cohere, OpenRouter
+                  <div style={{ fontSize: 13 }} className="font-mono text-white">
+                    Don&apos;t Save · File: Revert File · noPush: true
                   </div>
                 </div>
               </div>
@@ -1230,10 +1230,10 @@ export function BangMotionStackExplainer() {
 
                   <div id="bm-stack-db" className="rounded-xl border-2 border-[#fb923c]/65 bg-[#0f141e]/95 p-3.5">
                     <div style={{ fontSize: 13 }} className="font-mono font-bold uppercase text-[#fb923c]">
-                      03 // DATABASE, VECTOR &amp; CACHE
+                      03 // DATABASE, STORAGE &amp; CACHE
                     </div>
                     <div className="mt-2.5 flex flex-wrap gap-2">
-                      {["PostgreSQL", "MySQL", "Prisma ORM", "Supabase pgvector", "Neon", "Redis + BullMQ", "Dexie Offline"].map(
+                      {["PostgreSQL", "MySQL", "Prisma ORM", "node:sqlite WAL", "Neon", "Redis + BullMQ", "Dexie Offline"].map(
                         (s) => (
                           <span key={s} style={{ fontSize: 14 }} className="rounded-md border border-white/20 bg-white/[0.06] px-3 py-1.5 font-mono font-semibold text-white">
                             {s}
@@ -1260,19 +1260,19 @@ export function BangMotionStackExplainer() {
                 </div>
               </div>
 
-              {/* VIEW 6: CRAFTRIG 13-VP PLAYWRIGHT QA & GRAND FINALE */}
+              {/* VIEW 6: ZERO-TOKEN 13-VP PLAYWRIGHT QA & GRAND FINALE */}
               <div id="bm-v6" style={{ position: "absolute", inset: 0, padding: "43px 55px", display: "none" }}>
                 <div id="bm-v6-tests" className="flex items-end justify-between border-b border-white/15 pb-3">
                   <div>
                     <div style={{ fontSize: 15, letterSpacing: "0.2em" }} className="font-mono font-bold uppercase text-[#38bdf8]">
-                      PHASE 05 // CRAFTRIG VERIFICATION &amp; EDGE SHIP
+                      PHASE 05 // ZERO-TOKEN QA &amp; ANTI-GAMING GATE
                     </div>
-                    <div style={{ fontSize: 34, lineHeight: 1.05 }} className="mt-1 font-heading font-bold text-white">
-                      Jest · Supertest · Craftrig 13-Viewport QA
+                    <div style={{ fontSize: 32, lineHeight: 1.05 }} className="mt-1 font-heading font-bold text-white">
+                      Playwright 13-VP · Axe · WebGL · Commit 1.0.0
                     </div>
                   </div>
                   <div style={{ fontSize: 16 }} className="rounded-lg bg-[#f5a623] px-3.5 py-1 font-mono font-bold text-[#080a0f]">
-                    50/50 PASS
+                    88/88 PASS
                   </div>
                 </div>
 

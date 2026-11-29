@@ -1,0 +1,69 @@
+{
+  "voice": "en-US-AvaNeural",
+  "accent": "American English (Female)",
+  "rate": "+7%",
+  "audioSrc": "/audio/ai-stack-explainer-vo.mp3",
+  "totalDuration": 97.59,
+  "beats": [
+    {
+      "id": "hook",
+      "title": "AI-Augmented Engineering",
+      "start": 0.1,
+      "text": "Beyond raw chat prompting lies AI-Augmented Engineering: deterministic architecture, accelerated by autonomous coding agents.",
+      "end": 7.76
+    },
+    {
+      "id": "prd-skills",
+      "title": "Blueprint Architect PRDs & 21 Skills",
+      "start": 7.76,
+      "text": "Every system starts with Blueprint Architect PRDs \u2014 scanning repository context, linting contradictions, and locking relational ERDs, OpenAPI contracts, and BuildFlow ERP's twelve domain modules \u2014 routed across twenty-one portable Agent Skills.",
+      "end": 23.672
+    },
+    {
+      "id": "agents-mcp",
+      "title": "5 MCP Hosts & Craftrig Control Layer",
+      "start": 23.672,
+      "text": "Google Antigravity, Claude Code, Cursor, VS Code Copilot, and Windsurf execute in parallel through Craftrig MCP \u2014 a deterministic TypeScript control layer with forty tools, zero hidden LLMs, and Kahn critical-path DAG autopilot.",
+      "end": 40.12
+    },
+    {
+      "id": "file-sync",
+      "title": "Zero-Conflict File I/O & SHA-256 Sync",
+      "start": 40.12,
+      "text": "Before any subagent edits disk, Craftrig enforces zero-conflict file I/O: case-insensitive ownership locks, SHA-256 baseline fingerprints, serialized atomic writes, and stale-tab sync audits \u2014 verified by eighty-eight passing tests.",
+      "end": 55.856
+    },
+    {
+      "id": "fullstack-matrix",
+      "title": "Full-Stack Production Matrix",
+      "start": 55.856,
+      "text": "Production layers span React nineteen, Next.js sixteen, Vue, Tailwind four, and Framer Motion \u2014 powered by Node, NestJS, Express, Hono, and Laravel on PostgreSQL, Prisma, Neon, Redis BullMQ outbox queues, and offline Dexie \u2014 across TypeScript, Python, PHP, Kotlin, and MQL5.",
+      "end": 78.893
+    },
+    {
+      "id": "qa-ship",
+      "title": "Zero-Token 13-VP QA & Anti-Gaming Gate",
+      "start": 78.893,
+      "text": "Autopilot runs zero-token Playwright QA across thirteen viewports in light and dark themes with axe-core and WebGL audits, enforces anti-gaming quality gates, and prepares local Conventional Commits before shipping to Vercel and Cloudflare Workers. Engineered to ship \u2014 verified to last.",
+      "end": 97.59
+    }
+  ],
+  "cues": {
+    "aiAugmented": 1.864,
+    "deterministic": 3.336,
+    "openApi": 16.475,
+    "buildflow": 18.193,
+    "agentSkills": 22.527,
+    "claudeCode": 25.003,
+    "antigravity": 24.045,
+    "craftrig": 30.19,
+    "redis": 69.816,
+    "react": 57.036,
+    "nestjs": 64.045,
+    "postgresql": 67.048,
+    "typescript": 73.858,
+    "playwright": 80.587,
+    "cloudflare": 92.69
+  },
+  "wordCount": 185
+}

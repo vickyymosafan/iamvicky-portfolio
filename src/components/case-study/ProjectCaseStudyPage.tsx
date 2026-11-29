@@ -523,7 +523,7 @@ export function ProjectCaseStudyPage({
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"
                         aria-hidden="true"
                       />
-                      <span>{rule}</span>
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{rule}</span>
                     </li>
                   ))}
                 </ul>
@@ -774,7 +774,7 @@ export function ProjectCaseStudyPage({
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"
                           aria-hidden="true"
                         />
-                        <span>{cap}</span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{cap}</span>
                       </li>
                     ))}
                   </ul>

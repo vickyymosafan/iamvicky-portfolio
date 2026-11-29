@@ -39,9 +39,9 @@ const IDE_TREE = [
   { name: "src/", indent: 0, folder: true },
   { name: "blueprints/", indent: 1, folder: true },
   { name: "mcp-rig/", indent: 1, folder: true },
-  { name: "rag-engine/", indent: 1, folder: true },
+  { name: "file-sync/", indent: 1, folder: true },
   { name: "qa-playwright/", indent: 1, folder: true },
-  { name: "pipeline.ts", indent: 1, folder: false, active: true },
+  { name: "autopilot.ts", indent: 1, folder: false, active: true },
   { name: "package.json", indent: 0, folder: false },
 ] as const;
 
@@ -96,10 +96,11 @@ export function AiWorkflowSection() {
             </h2>
 
             <p className="max-w-xl text-base leading-relaxed text-ink-secondary">
-              Every project starts with structured PRDs, database ERDs, and clear module
-              boundaries, never blind prompting. Craftrig, my open-source TypeScript MCP
-              server, keeps Claude Code and Google Antigravity aligned through task plans,
-              file write locks, and automated Playwright browser audits.
+              Every project starts with linted Blueprint PRDs, relational ERDs, and clear module
+              boundaries, never blind prompting. Craftrig, my open-source deterministic MCP server
+              (40 tools, 88/88 tests — zero hidden LLMs or RAG), keeps Antigravity, Claude Code,
+              Cursor, VS Code Copilot, and Windsurf aligned via Kahn DAG autopilot, SHA-256 file
+              locks, and zero-token Playwright QA.
             </p>
 
             <div className="flex flex-wrap gap-2">
@@ -229,22 +230,22 @@ export function AiWorkflowSection() {
                 </div>
 
                 <div className="overflow-x-auto p-5 font-mono text-xs leading-relaxed sm:col-span-8">
-                  <div className="text-[#93a0b2]">{"// Deterministic delivery loop"}</div>
+                  <div className="text-[#93a0b2]">{"// Deterministic control loop (no hidden LLM, no RAG)"}</div>
                   <div className="mt-1">
                     <span className="text-[#38bdf8]">export async function</span>{" "}
-                    <span className="font-semibold text-[#f5a623]">shipFeature</span>
+                    <span className="font-semibold text-[#f5a623]">runAutopilot</span>
                     <span>(spec: Blueprint) {"{"}</span>
                   </div>
                   <div className="pl-4 text-[#cbd3de]">
-                    <span className="text-[#38bdf8]">const</span> plan ={" "}
-                    <span className="text-[#f5a623]">lockContracts</span>(spec);
+                    <span className="text-[#38bdf8]">const</span> dag ={" "}
+                    <span className="text-[#f5a623]">ingestBlueprint</span>(spec);
                   </div>
                   <div className="pl-4 text-[#cbd3de]">
-                    <span className="text-[#38bdf8]">const</span> build ={" "}
-                    <span className="text-[#38bdf8]">await</span> executeModules(plan);
+                    <span className="text-[#38bdf8]">const</span> wave ={" "}
+                    <span className="text-[#38bdf8]">await</span> claimReadyBatch(dag);
                   </div>
                   <div className="pl-4 text-[#cbd3de]">
-                    <span className="text-[#38bdf8]">return</span> verifyQualityGate(build,{" "}
+                    <span className="text-[#38bdf8]">return</span> evaluateQualityGate(wave,{" "}
                     <span className="text-[#fb923c]">13</span>);
                   </div>
                   <div>{"}"}</div>
@@ -315,11 +316,11 @@ export function AiWorkflowSection() {
             <div className="relative z-10 space-y-2 rounded-xl border border-border bg-surface-elevated/60 p-4 font-mono text-xs">
               <div className="flex items-start gap-2.5">
                 <span className="shrink-0 font-bold text-primary">1. INPUT</span>
-                <span className="text-ink-secondary">{stage.readableFlow.input}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere] text-ink-secondary">{stage.readableFlow.input}</span>
               </div>
               <div className="flex items-start gap-2.5 border-t border-border pt-2">
                 <span className="shrink-0 font-bold text-accent">2. VERIFIED</span>
-                <span className="text-foreground">{stage.readableFlow.verified}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere] text-foreground">{stage.readableFlow.verified}</span>
               </div>
             </div>
           </HoverSpotlightCard>
