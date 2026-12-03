@@ -94,13 +94,13 @@ function FeaturedProjectCard({
   onHighlight,
   onInspect,
 }: FeaturedCardProps) {
-  const { ref, onPointerEnter, onPointerMove } = usePointerSpotlight<HTMLElement>();
+  const { ref, onPointerEnter, onPointerMove } = usePointerSpotlight<HTMLDivElement>();
   const primaryLink = project.links[0];
   const hasFullCaseStudy = hasCaseStudyPage(project.id);
   const caseStudyHref = `/projects/${project.id}`;
 
   return (
-    <m.article
+    <m.div
       ref={ref}
       role="group"
       aria-roledescription="slide"
@@ -131,25 +131,33 @@ function FeaturedProjectCard({
 
       {/* Studio 3D Project Visual */}
       {hasFullCaseStudy ? (
-        <Link
-          href={caseStudyHref}
-          aria-label={`Open full UI/UX and architecture case study for ${project.title}`}
-          className="relative z-10 block aspect-[16/9] w-full overflow-hidden border-b border-border bg-[#0e1117]"
-        >
-          <Image
-            src={project.image}
-            alt={`Visual showcase for ${project.title}`}
-            fill
-            sizes="(max-width: 768px) 86vw, 390px"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-          />
-          <span className="absolute top-2.5 right-3 rounded-full border border-white/20 bg-[#0b0e15]/90 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#f5f6f8]">
+        <div className="relative z-10 aspect-[16/9] w-full overflow-hidden border-b border-border bg-[#0e1117]">
+          <Link
+            href={caseStudyHref}
+            aria-label={`Open full UI/UX and architecture case study for ${project.title}`}
+            className="relative block h-full w-full"
+          >
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 86vw, 390px"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+            />
+          </Link>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-2.5 right-3 rounded-full border border-white/20 bg-[#0b0e15]/90 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#f5f6f8]"
+          >
             Full UI/UX Page
           </span>
-          <span className="absolute bottom-2.5 left-3 rounded-full border border-white/15 bg-[#0b0e15]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#f5a623]">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2.5 left-3 rounded-full border border-white/15 bg-[#0b0e15]/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#f5a623]"
+          >
             {project.featuredTag}
           </span>
-        </Link>
+        </div>
       ) : (
         <div className="relative z-10 aspect-[16/9] w-full overflow-hidden border-b border-border bg-[#0e1117]">
           <Image
@@ -243,7 +251,7 @@ function FeaturedProjectCard({
           ) : null}
         </div>
       </div>
-    </m.article>
+    </m.div>
   );
 }
 

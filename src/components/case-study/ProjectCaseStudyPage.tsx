@@ -158,7 +158,7 @@ export function ProjectCaseStudyPage({
               href={study.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={study.repoLabel}
+              aria-label={`${study.repoLabel} Repository`}
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
             >
               <Github className="h-4 w-4" aria-hidden="true" />

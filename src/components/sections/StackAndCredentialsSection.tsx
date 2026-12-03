@@ -605,9 +605,9 @@ export function StackAndCredentialsSection() {
               >
                 <defs>
                   <linearGradient id="ch-wave-grad" x1="0%" y1="50%" x2="100%" y2="50%">
-                    <stop offset="0%" stopColor="var(--orb-rim)" stopOpacity="0.1" />
-                    <stop offset="50%" stopColor="var(--orb-highlight)" stopOpacity="0.9" />
-                    <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.8" />
+                    <stop offset="0%" stopColor="var(--hud-primary)" stopOpacity="0.1" />
+                    <stop offset="50%" stopColor="var(--hud-highlight)" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="var(--hud-accent)" stopOpacity="0.8" />
                   </linearGradient>
                 </defs>
                 <m.path

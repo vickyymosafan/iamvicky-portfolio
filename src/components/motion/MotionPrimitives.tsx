@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useMemo, useRef, useSyncExternalStore } from "react";
 import {
   m,
+  type MotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -34,6 +35,20 @@ export const VIEWPORT_ONCE = {
   once: true,
   amount: 0.12,
 } as const;
+
+const emptySubscribe = () => () => {};
+const getClientMountedSnapshot = () => true;
+const getServerMountedSnapshot = () => false;
+
+export function useIsReducedMotionHydrated(): boolean {
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    getClientMountedSnapshot,
+    getServerMountedSnapshot
+  );
+  const reducedMotion = useReducedMotion();
+  return isMounted && Boolean(reducedMotion);
+}
 
 interface SectionRevealProps {
   children: React.ReactNode;
@@ -139,7 +154,7 @@ export function ScrollDepthParallax({
   distance = 22,
 }: ScrollDepthParallaxProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
@@ -170,7 +185,7 @@ interface ScrollScaleStageProps {
  */
 export function ScrollScaleStage({ children, className }: ScrollScaleStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const { scrollYProgress } = useScroll({
     target: stageRef,
     offset: ["start end", "center 72%"],
@@ -211,7 +226,7 @@ export function ScrollProgressLine({
   className,
   orientation = "vertical",
 }: ScrollProgressLineProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const { scrollYProgress } = useScroll({
     target: targetRef,
     offset: ["start 78%", "end 62%"],
@@ -293,7 +308,7 @@ export function KineticTextReveal({
   stagger = 0.048,
   trigger = "view",
 }: KineticTextRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const words = text.split(" ");
 
   if (shouldReduceMotion) {
@@ -343,7 +358,7 @@ export function KineticScrollBand({
   className,
 }: KineticScrollBandProps) {
   const bandRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const { scrollYProgress } = useScroll({
     target: bandRef,
     offset: ["start end", "end start"],
@@ -381,5 +396,132 @@ export function KineticScrollBand({
         ))}
       </m.div>
     </div>
+  );
+}
+
+export type ParallaxLayerDepth = "background" | "midground" | "accent";
+export type BackdropParallaxMode = "global" | "section";
+
+export interface UseBackdropParallaxOptions {
+  mode: BackdropParallaxMode;
+  targetRef?: React.RefObject<HTMLElement | null>;
+  ranges?: Partial<Record<ParallaxLayerDepth, readonly [number, number]>>;
+}
+
+export interface BackdropParallaxResult {
+  isActive: boolean;
+  shouldReduceMotion: boolean;
+  layers: Record<ParallaxLayerDepth, MotionValue<number>>;
+}
+
+const DEFAULT_BACKDROP_PARALLAX_RANGES: Record<
+  BackdropParallaxMode,
+  Record<ParallaxLayerDepth, readonly [number, number]>
+> = {
+  section: {
+    background: [18, -18],
+    midground: [44, -44],
+    accent: [-68, 68],
+  },
+  global: {
+    background: [16, -16],
+    midground: [48, -48],
+    accent: [-76, 76],
+  },
+};
+
+/**
+ * Multi-layer staggered scroll parallax hook for global and section backdrops.
+ * Uses a useSyncExternalStore mounted gate so SSR and initial hydration emit
+ * neutral styles without transform mismatch, then activates GPU-composited
+ * transforms post-mount unless prefers-reduced-motion is active.
+ */
+export function useBackdropParallax({
+  mode,
+  targetRef,
+  ranges,
+}: UseBackdropParallaxOptions): BackdropParallaxResult {
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    getClientMountedSnapshot,
+    getServerMountedSnapshot
+  );
+  const reducedMotion = useReducedMotion();
+  const shouldReduceMotion = Boolean(reducedMotion);
+  const isActive = isMounted && !shouldReduceMotion;
+
+  const { scrollYProgress } = useScroll(
+    mode === "section"
+      ? { target: targetRef, offset: ["start end", "end start"] }
+      : undefined
+  );
+
+  const defaultRanges = DEFAULT_BACKDROP_PARALLAX_RANGES[mode];
+  const backgroundRange = ranges?.background ?? defaultRanges.background;
+  const midgroundRange = ranges?.midground ?? defaultRanges.midground;
+  const accentRange = ranges?.accent ?? defaultRanges.accent;
+
+  const rawBackgroundY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isActive ? [backgroundRange[0], backgroundRange[1]] : [0, 0]
+  );
+  const rawMidgroundY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isActive ? [midgroundRange[0], midgroundRange[1]] : [0, 0]
+  );
+  const rawAccentY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isActive ? [accentRange[0], accentRange[1]] : [0, 0]
+  );
+
+  const background = useSpring(rawBackgroundY, SPRING_PARALLAX);
+  const midground = useSpring(rawMidgroundY, SPRING_PARALLAX);
+  const accent = useSpring(rawAccentY, SPRING_PARALLAX);
+
+  const layers = useMemo(
+    () => ({
+      background,
+      midground,
+      accent,
+    }),
+    [background, midground, accent]
+  );
+
+  return {
+    isActive,
+    shouldReduceMotion,
+    layers,
+  };
+}
+
+export interface ParallaxBackdropLayerProps {
+  depth: ParallaxLayerDepth;
+  y: MotionValue<number>;
+  isActive: boolean;
+  className?: string;
+  children: React.ReactNode;
+}
+
+/**
+ * GPU-composited parallax layer wrapper compatible with <LazyMotion strict>.
+ */
+export function ParallaxBackdropLayer({
+  depth,
+  y,
+  isActive,
+  className,
+  children,
+}: ParallaxBackdropLayerProps): React.ReactElement {
+  return (
+    <m.div
+      data-parallax-layer={depth}
+      style={isActive ? { y, willChange: "transform" } : undefined}
+      className={className}
+    >
+      {children}
+    </m.div>
   );
 }

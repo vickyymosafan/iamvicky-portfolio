@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { Pause, Play, type LucideIcon } from "lucide-react";
+import { useIsReducedMotionHydrated } from "./MotionPrimitives";
 
 /* ============================================================================
    1. Pointer-Origin GPU Ripple Effect (Micro-Interaction)
@@ -16,7 +16,7 @@ interface RippleWave {
 }
 
 export function useRipple() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const [ripples, setRipples] = useState<RippleWave[]>([]);
   const nextIdRef = useRef(0);
   const timersRef = useRef<number[]>([]);
@@ -169,7 +169,7 @@ export function RippleLink({
 export function usePointerSpotlight<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
   const rectRef = useRef<DOMRect | null>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
 
   useEffect(() => {
     const el = ref.current;
@@ -271,7 +271,7 @@ export function InfiniteMarquee({
   durationSeconds = 36,
   className,
 }: InfiniteMarqueeProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const [paused, setPaused] = useState(false);
 
   const renderChip = (item: MarqueeItem, key: string) => {
@@ -359,7 +359,7 @@ interface TypewriterTextProps {
 }
 
 export function TypewriterText({ phrases, prefix, className }: TypewriterTextProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const [paused, setPaused] = useState(false);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charCount, setCharCount] = useState(() => phrases[0]?.length ?? 0);
@@ -443,7 +443,7 @@ export function OneShotTypewriter({
   text: string;
   className?: string;
 }) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
   const [state, setState] = useState<{ source: string; count: number }>({
     source: text,
     count: text.length,

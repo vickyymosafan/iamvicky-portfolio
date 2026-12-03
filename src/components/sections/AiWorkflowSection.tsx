@@ -150,10 +150,10 @@ export function AiWorkflowSection() {
             >
               <defs>
                 <linearGradient id="ide-ring-grad" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stopColor="var(--orb-rim)" stopOpacity="0.18" />
-                  <stop offset="48%" stopColor="var(--orb-highlight)" stopOpacity="0.82" />
-                  <stop offset="82%" stopColor="var(--accent)" stopOpacity="0.58" />
-                  <stop offset="100%" stopColor="var(--orb-rim)" stopOpacity="0.16" />
+                  <stop offset="0%" stopColor="var(--hud-primary)" stopOpacity="0.18" />
+                  <stop offset="48%" stopColor="var(--hud-highlight)" stopOpacity="0.82" />
+                  <stop offset="82%" stopColor="var(--hud-accent)" stopOpacity="0.58" />
+                  <stop offset="100%" stopColor="var(--hud-primary)" stopOpacity="0.16" />
                 </linearGradient>
               </defs>
               <ellipse
@@ -394,7 +394,7 @@ export function AiWorkflowSection() {
                   <ol className="space-y-1.5">
                     {stage.artifactLines.map((line, i) => (
                       <li key={`${stage.id}-line-${i}`} className="flex gap-4">
-                        <span className="w-5 shrink-0 select-none text-right text-[#8b98ab]">
+                        <span className="w-5 shrink-0 select-none text-right text-[#96a3b5]">
                           {i + 1}
                         </span>
                         <code
