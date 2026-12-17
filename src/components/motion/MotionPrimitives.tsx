@@ -1,6 +1,14 @@
 "use client";
 
-import React, { useMemo, useRef, useSyncExternalStore } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   m,
   type MotionValue,
@@ -39,6 +47,39 @@ export const VIEWPORT_ONCE = {
 const emptySubscribe = () => () => {};
 const getClientMountedSnapshot = () => true;
 const getServerMountedSnapshot = () => false;
+
+const DESKTOP_FINE_QUERY = "(min-width: 1024px) and (pointer: fine)";
+function subscribeDesktopFine(onChange: () => void) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mq = window.matchMedia(DESKTOP_FINE_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+function getDesktopFineSnapshot(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia(DESKTOP_FINE_QUERY).matches
+  );
+}
+function getDesktopFineServerSnapshot(): boolean {
+  return false;
+}
+
+/**
+ * True only on desktop fine-pointer viewports (>= 1024px, non-touch).
+ * Lets decorative scroll-parallax hooks skip mounting useScroll/useSpring and
+ * GPU compositor layers on mobile/touch devices without hydration mismatch.
+ */
+export function useIsDesktopFinePointer(): boolean {
+  return useSyncExternalStore(
+    subscribeDesktopFine,
+    getDesktopFineSnapshot,
+    getDesktopFineServerSnapshot
+  );
+}
 
 export function useIsReducedMotionHydrated(): boolean {
   const isMounted = useSyncExternalStore(
@@ -144,9 +185,34 @@ interface ScrollDepthParallaxProps {
   distance?: number;
 }
 
+function ScrollDepthDriver({
+  targetRef,
+  distance,
+  onMotionValue,
+}: {
+  targetRef: React.RefObject<HTMLDivElement | null>;
+  distance: number;
+  onMotionValue: (value: MotionValue<number> | null) => void;
+}) {
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["start end", "end start"],
+  });
+  const rawY = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
+  const smoothY = useSpring(rawY, SPRING_PARALLAX);
+
+  useEffect(() => {
+    onMotionValue(smoothY);
+    return () => onMotionValue(null);
+  }, [smoothY, onMotionValue]);
+
+  return null;
+}
+
 /**
  * GPU-composited scroll-linked parallax (useScroll -> useTransform -> useSpring).
- * Short-circuits cleanly to 0px when prefers-reduced-motion is enabled.
+ * Mounted only on desktop fine-pointer viewports when motion is allowed so mobile
+ * incurs 0 useScroll/useSpring hooks and 0 permanent compositor layers.
  */
 export function ScrollDepthParallax({
   children,
@@ -154,21 +220,17 @@ export function ScrollDepthParallax({
   distance = 22,
 }: ScrollDepthParallaxProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const isDesktopFine = useIsDesktopFinePointer();
   const shouldReduceMotion = useIsReducedMotionHydrated();
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-  const rawY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? [0, 0] : [distance, -distance]
-  );
-  const smoothY = useSpring(rawY, SPRING_PARALLAX);
+  const active = isDesktopFine && !shouldReduceMotion;
+  const [y, setY] = useState<MotionValue<number> | null>(null);
 
   return (
     <div ref={containerRef} className={className}>
-      <m.div style={{ y: shouldReduceMotion ? 0 : smoothY }}>
+      {active ? (
+        <ScrollDepthDriver targetRef={containerRef} distance={distance} onMotionValue={setY} />
+      ) : null}
+      <m.div className="relative" style={active && y ? { y } : undefined}>
         {children}
       </m.div>
     </div>
@@ -180,32 +242,51 @@ interface ScrollScaleStageProps {
   className?: string;
 }
 
+interface ScrollScaleValues {
+  scale: MotionValue<number>;
+  y: MotionValue<number>;
+}
+
+function ScrollScaleDriver({
+  targetRef,
+  onMotionValues,
+}: {
+  targetRef: React.RefObject<HTMLDivElement | null>;
+  onMotionValues: (values: ScrollScaleValues | null) => void;
+}) {
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["start end", "center 72%"],
+  });
+  const rawScale = useTransform(scrollYProgress, [0, 1], [0.968, 1]);
+  const rawY = useTransform(scrollYProgress, [0, 1], [20, 0]);
+  const scale = useSpring(rawScale, SPRING_PARALLAX);
+  const y = useSpring(rawY, SPRING_PARALLAX);
+  const values = useMemo(() => ({ scale, y }), [scale, y]);
+
+  useEffect(() => {
+    onMotionValues(values);
+    return () => onMotionValues(null);
+  }, [values, onMotionValues]);
+
+  return null;
+}
+
 /**
- * Subtle scroll-linked entrance scale & elevation for hero showcase frames.
+ * Subtle scroll-linked entrance scale & elevation for showcase frames.
+ * Only attaches useScroll/useSpring on desktop fine-pointer viewports.
  */
 export function ScrollScaleStage({ children, className }: ScrollScaleStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const isDesktopFine = useIsDesktopFinePointer();
   const shouldReduceMotion = useIsReducedMotionHydrated();
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ["start end", "center 72%"],
-  });
-  const rawScale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? [1, 1] : [0.968, 1]
-  );
-  const rawY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? [0, 0] : [20, 0]
-  );
-  const scale = useSpring(rawScale, SPRING_PARALLAX);
-  const y = useSpring(rawY, SPRING_PARALLAX);
+  const active = isDesktopFine && !shouldReduceMotion;
+  const [motionValues, setMotionValues] = useState<ScrollScaleValues | null>(null);
 
   return (
     <div ref={stageRef} className={className}>
-      <m.div style={shouldReduceMotion ? undefined : { scale, y }}>
+      {active ? <ScrollScaleDriver targetRef={stageRef} onMotionValues={setMotionValues} /> : null}
+      <m.div className="relative" style={active && motionValues ? motionValues : undefined}>
         {children}
       </m.div>
     </div>
@@ -253,20 +334,51 @@ export function ScrollProgressLine({
 }
 
 interface SlidingPillProps {
-  layoutId: string;
   className?: string;
 }
 
 /**
- * Shared-element spring pill indicator for navigation & category filter tabs.
+ * Spring pill indicator for navigation & category filter tabs.
+ * Uses pure transform/opacity animation compatible with <LazyMotion features={domAnimation} strict>.
  */
-export function SlidingPill({ layoutId, className }: SlidingPillProps) {
+export function SlidingPill({ className }: SlidingPillProps) {
   return (
     <m.span
-      layoutId={layoutId}
       aria-hidden="true"
+      initial={{ opacity: 0, scale: 0.94 }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={SPRING_PILL}
       className={className}
+    />
+  );
+}
+
+/**
+ * Single animated SVG path wrapper for Server Components using <LazyMotion strict>.
+ */
+export function AnimatedSvgPath({
+  d,
+  stroke,
+  strokeWidth = 1.8,
+  strokeLinecap = "round",
+  duration = 1.05,
+}: {
+  d: string;
+  stroke: string;
+  strokeWidth?: number;
+  strokeLinecap?: "round" | "butt" | "square";
+  duration?: number;
+}) {
+  return (
+    <m.path
+      d={d}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+      strokeLinecap={strokeLinecap}
+      initial={{ pathLength: 0.15 }}
+      whileInView={{ pathLength: 1 }}
+      viewport={VIEWPORT_ONCE}
+      transition={{ duration, ease: ARCHITECTURAL_EASE }}
     />
   );
 }
@@ -348,9 +460,37 @@ interface KineticScrollBandProps {
   className?: string;
 }
 
+function KineticBandDriver({
+  targetRef,
+  direction,
+  onMotionValue,
+}: {
+  targetRef: React.RefObject<HTMLDivElement | null>;
+  direction: "left" | "right";
+  onMotionValue: (value: MotionValue<number> | null) => void;
+}) {
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["start end", "end start"],
+  });
+  const rawX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    direction === "left" ? [44, -76] : [-76, 44]
+  );
+  const smoothX = useSpring(rawX, SPRING_PARALLAX);
+
+  useEffect(() => {
+    onMotionValue(smoothX);
+    return () => onMotionValue(null);
+  }, [smoothX, onMotionValue]);
+
+  return null;
+}
+
 /**
  * Decorative scroll-linked kinetic typographic ribbon.
- * Translates smoothly on horizontal scroll axis via useScroll + useTransform + useSpring.
+ * Only attaches useScroll/useSpring on desktop fine-pointer viewports.
  */
 export function KineticScrollBand({
   items,
@@ -358,22 +498,10 @@ export function KineticScrollBand({
   className,
 }: KineticScrollBandProps) {
   const bandRef = useRef<HTMLDivElement>(null);
+  const isDesktopFine = useIsDesktopFinePointer();
   const shouldReduceMotion = useIsReducedMotionHydrated();
-  const { scrollYProgress } = useScroll({
-    target: bandRef,
-    offset: ["start end", "end start"],
-  });
-
-  const rawX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion
-      ? [0, 0]
-      : direction === "left"
-      ? [44, -76]
-      : [-76, 44]
-  );
-  const smoothX = useSpring(rawX, SPRING_PARALLAX);
+  const active = isDesktopFine && !shouldReduceMotion;
+  const [x, setX] = useState<MotionValue<number> | null>(null);
 
   return (
     <div
@@ -382,8 +510,11 @@ export function KineticScrollBand({
       aria-hidden="true"
       className={`pointer-events-none select-none overflow-x-clip border-y border-border/60 py-3 ${className ?? ""}`}
     >
+      {active ? (
+        <KineticBandDriver targetRef={bandRef} direction={direction} onMotionValue={setX} />
+      ) : null}
       <m.div
-        style={{ x: shouldReduceMotion ? 0 : smoothX }}
+        style={active && x ? { x } : undefined}
         className="flex w-max items-center gap-6 whitespace-nowrap font-heading text-xs font-bold uppercase tracking-[0.26em] text-muted sm:text-sm"
       >
         {[...items, ...items].map((item, idx) => (
@@ -497,28 +628,182 @@ export function useBackdropParallax({
   };
 }
 
+const BackdropParallaxContext = createContext<Record<ParallaxLayerDepth, MotionValue<number>> | null>(
+  null
+);
+
+function BackdropParallaxDriver({
+  mode,
+  targetRef,
+  onLayers,
+}: {
+  mode: BackdropParallaxMode;
+  targetRef: React.RefObject<HTMLDivElement | null>;
+  onLayers: (layers: Record<ParallaxLayerDepth, MotionValue<number>> | null) => void;
+}) {
+  const { layers } = useBackdropParallax({
+    mode,
+    targetRef: mode === "section" ? targetRef : undefined,
+  });
+
+  useEffect(() => {
+    onLayers(layers);
+    return () => onLayers(null);
+  }, [layers, onLayers]);
+
+  return null;
+}
+
+export interface BackdropParallaxScopeProps {
+  mode: BackdropParallaxMode;
+  className?: string;
+  style?: React.CSSProperties;
+  /** Track non-touch pointer coordinates into --hud-cursor-* CSS vars (global HUD only). */
+  trackPointer?: boolean;
+  "data-backdrop-scope"?: string;
+  "data-backdrop-variant"?: string;
+  children: React.ReactNode;
+}
+
+/**
+ * Client island that owns the scroll-parallax motion values for a backdrop.
+ * - Static SVG geometry is passed as `children` from Server Component `StudioBackdrop`.
+ * - Disables scroll parallax on mobile/touch viewports and under `prefers-reduced-motion`
+ *   so mobile mounts 0 useScroll/useSpring hooks and 0 GPU compositor layers.
+ * - For section backdrops on desktop, activates useScroll only while within 220px of viewport.
+ */
+export function BackdropParallaxScope({
+  mode,
+  className,
+  style,
+  trackPointer = false,
+  children,
+  ...dataAttrs
+}: BackdropParallaxScopeProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const isDesktopFine = useIsDesktopFinePointer();
+  const shouldReduceMotion = useIsReducedMotionHydrated();
+  const parallaxAllowed = isDesktopFine && !shouldReduceMotion;
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [layers, setLayers] = useState<Record<ParallaxLayerDepth, MotionValue<number>> | null>(
+    null
+  );
+
+  useEffect(() => {
+    if (mode !== "section" || !parallaxAllowed) return;
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        setIsNearViewport(visible);
+      },
+      { rootMargin: "220px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mode, parallaxAllowed]);
+
+  const shouldMountDriver = parallaxAllowed && (mode === "global" || isNearViewport);
+
+  useEffect(() => {
+    if (!trackPointer) return;
+    const rootEl = rootRef.current;
+    if (!rootEl) return;
+
+    if (!parallaxAllowed) {
+      rootEl.style.setProperty("--hud-cursor-opacity", "0");
+      return;
+    }
+
+    let rafId = 0;
+    let pendingX = 0;
+    let pendingY = 0;
+
+    const flushCursor = () => {
+      rafId = 0;
+      const el = rootRef.current;
+      if (!el) return;
+      el.style.setProperty("--hud-cursor-x", `${pendingX}px`);
+      el.style.setProperty("--hud-cursor-y", `${pendingY}px`);
+      el.style.setProperty("--hud-cursor-opacity", "1");
+    };
+
+    const hideCursor = () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      rootRef.current?.style.setProperty("--hud-cursor-opacity", "0");
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        hideCursor();
+        return;
+      }
+      pendingX = Math.round(e.clientX);
+      pendingY = Math.round(e.clientY);
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(flushCursor);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") hideCursor();
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointercancel", hideCursor, { passive: true });
+    window.addEventListener("blur", hideCursor, { passive: true });
+    document.addEventListener("mouseleave", hideCursor, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointercancel", hideCursor);
+      window.removeEventListener("blur", hideCursor);
+      document.removeEventListener("mouseleave", hideCursor);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [trackPointer, parallaxAllowed]);
+
+  return (
+    <div ref={rootRef} aria-hidden="true" className={className} style={style} {...dataAttrs}>
+      {shouldMountDriver ? (
+        <BackdropParallaxDriver mode={mode} targetRef={rootRef} onLayers={setLayers} />
+      ) : null}
+      <BackdropParallaxContext.Provider value={shouldMountDriver ? layers : null}>
+        {children}
+      </BackdropParallaxContext.Provider>
+    </div>
+  );
+}
+
 export interface ParallaxBackdropLayerProps {
   depth: ParallaxLayerDepth;
-  y: MotionValue<number>;
-  isActive: boolean;
   className?: string;
   children: React.ReactNode;
 }
 
 /**
- * GPU-composited parallax layer wrapper compatible with <LazyMotion strict>.
+ * Parallax layer wrapper compatible with <LazyMotion strict>.
+ * Avoids permanent `will-change: transform`; applies transform only when its
+ * parent <BackdropParallaxScope> is active on desktop near the viewport.
  */
 export function ParallaxBackdropLayer({
   depth,
-  y,
-  isActive,
   className,
   children,
 }: ParallaxBackdropLayerProps): React.ReactElement {
+  const layers = useContext(BackdropParallaxContext);
   return (
     <m.div
       data-parallax-layer={depth}
-      style={isActive ? { y, willChange: "transform" } : undefined}
+      style={layers ? { y: layers[depth] } : undefined}
       className={className}
     >
       {children}

@@ -1,10 +1,13 @@
-"use client";
-
-import React, { useEffect, useId, useRef } from "react";
+import React, { useId } from "react";
 import {
+  BackdropParallaxScope,
   ParallaxBackdropLayer,
-  useBackdropParallax,
 } from "@/components/motion/MotionPrimitives";
+
+/** CSS/SVG-safe id from React.useId() (works in Server Components). */
+function useSafeId(): string {
+  return useId().replace(/[^a-zA-Z0-9_-]/g, "");
+}
 
 /**
  * Global Fixed Blueprint HUD, Interactive Coordinate Grid & Multi-Layer Parallax Backdrop.
@@ -15,83 +18,14 @@ import {
  * - Non-translated fixed .hud-interactive-grid tracks non-touch pointer coordinates via rAF + CSS vars.
  */
 export function StudioBackdrop() {
-  const uid = useId().replace(/:/g, "");
-  const rootRef = useRef<HTMLDivElement>(null);
-  const { isActive, layers } = useBackdropParallax({ mode: "global" });
-
-  useEffect(() => {
-    const rootEl = rootRef.current;
-    if (!rootEl) return;
-
-    if (!isActive) {
-      rootEl.style.setProperty("--hud-cursor-opacity", "0");
-      return;
-    }
-
-    let rafId = 0;
-    let pendingX = 0;
-    let pendingY = 0;
-
-    const flushCursor = () => {
-      rafId = 0;
-      const el = rootRef.current;
-      if (!el) return;
-      el.style.setProperty("--hud-cursor-x", `${pendingX}px`);
-      el.style.setProperty("--hud-cursor-y", `${pendingY}px`);
-      el.style.setProperty("--hud-cursor-opacity", "1");
-    };
-
-    const hideCursor = () => {
-      if (rafId !== 0) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      rootRef.current?.style.setProperty("--hud-cursor-opacity", "0");
-    };
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") {
-        hideCursor();
-        return;
-      }
-      pendingX = Math.round(e.clientX);
-      pendingY = Math.round(e.clientY);
-      if (rafId === 0) {
-        rafId = window.requestAnimationFrame(flushCursor);
-      }
-    };
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "hidden") {
-        hideCursor();
-      }
-    };
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("pointercancel", hideCursor, { passive: true });
-    window.addEventListener("blur", hideCursor, { passive: true });
-    document.addEventListener("mouseleave", hideCursor, { passive: true });
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-
-    return () => {
-      if (rafId !== 0) {
-        window.cancelAnimationFrame(rafId);
-      }
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointercancel", hideCursor);
-      window.removeEventListener("blur", hideCursor);
-      document.removeEventListener("mouseleave", hideCursor);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, [isActive]);
-
+  const uid = useSafeId();
   const busGradId = `${uid}-global-bus`;
   const railGradId = `${uid}-global-rail`;
 
   return (
-    <div
-      ref={rootRef}
-      aria-hidden="true"
+    <BackdropParallaxScope
+      mode="global"
+      trackPointer
       data-backdrop-scope="global"
       className="studio-backdrop-root pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
       style={
@@ -105,8 +39,6 @@ export function StudioBackdrop() {
       {/* Layer 1 (Slow Background): Architectural Dual-Resolution Grid & Outer Datum Frame */}
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-24 inset-x-0"
       >
         <div className="bg-architectural-grid absolute inset-0" />
@@ -194,8 +126,6 @@ export function StudioBackdrop() {
       {/* Layer 2 (Medium Midground): Edge & Corner-Anchored Blueprint HUD Chassis */}
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-24 inset-x-0"
       >
         {/* Top-Left 45-deg Chamfered Blueprint Corner Bracket & Rig Telemetry */}
@@ -431,8 +361,6 @@ export function StudioBackdrop() {
       {/* Layer 3 (Fast Counter-Parallax Accent): Outer-Margin Target Reticles & DAG Diamonds */}
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-24 inset-x-0"
       >
         {/* Mid-Right Precision Target Reticle (Wireframe Hairlines Only — Zero Shaded Spheres) */}
@@ -519,7 +447,7 @@ export function StudioBackdrop() {
         aria-hidden="true"
         className="hud-interactive-grid pointer-events-none fixed inset-0"
       />
-    </div>
+    </BackdropParallaxScope>
   );
 }
 
@@ -533,6 +461,22 @@ export type SectionBackdropVariant =
   | "stack"
   | "contact";
 
+export type BackdropSlotKey = SectionBackdropVariant | "global";
+export type BackdropSlots = Partial<Record<BackdropSlotKey, React.ReactNode>>;
+
+/**
+ * Server-side helper: pre-renders backdrops so Client Component sections can
+ * receive them as `backdrops` slot props without bundling the SVG geometry.
+ */
+export function getBackdropSlots(keys: readonly BackdropSlotKey[]): BackdropSlots {
+  return Object.fromEntries(
+    keys.map((key) => [
+      key,
+      key === "global" ? <StudioBackdrop key={key} /> : <SectionBackdrop key={key} variant={key} />,
+    ])
+  );
+}
+
 export interface SectionBackdropProps {
   variant: SectionBackdropVariant;
   className?: string;
@@ -545,70 +489,60 @@ export interface SectionBackdropProps {
  * - Strict Full-Stack engineering and Craftrig MCP / Blueprint / Kahn DAG / File-Sync / Playwright QA motifs only.
  */
 export function SectionBackdrop({ variant, className }: SectionBackdropProps) {
-  const uid = useId().replace(/:/g, "");
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { isActive, layers } = useBackdropParallax({
-    mode: "section",
-    targetRef: containerRef,
-  });
+  const uid = useSafeId();
 
   return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
+    <BackdropParallaxScope
+      mode="section"
       data-backdrop-variant={variant}
       className={`pointer-events-none absolute inset-0 overflow-hidden select-none ${className ?? ""}`}
     >
       {variant === "hero" ? (
-        <HeroBackdropLayers uid={uid} isActive={isActive} layers={layers} />
+        <HeroBackdropLayers uid={uid} />
       ) : null}
 
       {variant === "work" ? (
-        <WorkBackdropLayers uid={uid} isActive={isActive} layers={layers} />
+        <WorkBackdropLayers uid={uid} />
       ) : null}
 
       {variant === "archive" ? (
-        <ArchiveBackdropLayers uid={uid} isActive={isActive} layers={layers} />
+        <ArchiveBackdropLayers uid={uid} />
       ) : null}
 
       {variant === "workflow" ? (
-        <WorkflowBackdropLayers uid={uid} isActive={isActive} layers={layers} />
+        <WorkflowBackdropLayers uid={uid} />
       ) : null}
 
       {variant === "experience" ? (
-        <ExperienceBackdropLayers uid={uid} isActive={isActive} layers={layers} />
+        <ExperienceBackdropLayers uid={uid} />
       ) : null}
 
       {variant === "film" ? (
-        <FilmBackdropLayers uid={uid} isActive={isActive} layers={layers} />
+        <FilmBackdropLayers uid={uid} />
       ) : null}
 
       {variant === "stack" ? (
-        <StackBackdropLayers uid={uid} isActive={isActive} layers={layers} />
+        <StackBackdropLayers uid={uid} />
       ) : null}
 
       {variant === "contact" ? (
-        <ContactBackdropLayers uid={uid} isActive={isActive} layers={layers} />
+        <ContactBackdropLayers uid={uid} />
       ) : null}
-    </div>
+    </BackdropParallaxScope>
   );
 }
 
 interface VariantLayerProps {
   uid: string;
-  isActive: boolean;
-  layers: ReturnType<typeof useBackdropParallax>["layers"];
 }
 
-function HeroBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
+function HeroBackdropLayers({ uid }: VariantLayerProps) {
   const bgGlowId = `${uid}-hero-datum`;
   const railGradId = `${uid}-hero-rail`;
   return (
     <>
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <div
@@ -658,8 +592,6 @@ function HeroBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Left Chamfered Viewport Rail */}
@@ -757,8 +689,6 @@ function HeroBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Concentric Hairline Target Reticle near Portrait Outer Margin */}
@@ -840,14 +770,12 @@ function HeroBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
   );
 }
 
-function WorkBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
+function WorkBackdropLayers({ uid }: VariantLayerProps) {
   const runwayId = `${uid}-work-runway`;
   return (
     <>
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <div
@@ -906,8 +834,6 @@ function WorkBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Top-Right Full-Stack Vertical-Slice Topology (UI -> API -> QUEUE -> DB) */}
@@ -998,8 +924,6 @@ function WorkBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <svg
@@ -1058,14 +982,12 @@ function WorkBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
   );
 }
 
-function ArchiveBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
+function ArchiveBackdropLayers({ uid }: VariantLayerProps) {
   const vaultLineId = `${uid}-arch-vault`;
   return (
     <>
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <div
@@ -1105,8 +1027,6 @@ function ArchiveBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Top-Right Layered Module Rack Outlines */}
@@ -1188,8 +1108,6 @@ function ArchiveBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <svg
@@ -1226,14 +1144,12 @@ function ArchiveBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
   );
 }
 
-function WorkflowBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
+function WorkflowBackdropLayers({ uid }: VariantLayerProps) {
   const dagBusId = `${uid}-wf-dag`;
   return (
     <>
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <div
@@ -1282,8 +1198,6 @@ function WorkflowBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Top-Right Craftrig MCP Kahn DAG Topology (PRD -> DAG -> LOCK -> QA) */}
@@ -1390,8 +1304,6 @@ function WorkflowBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* SHA-256 Lock Shield Vector + Wave Diamond Markers */}
@@ -1456,14 +1368,12 @@ function WorkflowBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
   );
 }
 
-function ExperienceBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
+function ExperienceBackdropLayers({ uid }: VariantLayerProps) {
   const spineId = `${uid}-exp-spine`;
   return (
     <>
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <div
@@ -1535,8 +1445,6 @@ function ExperienceBackdropLayers({ uid, isActive, layers }: VariantLayerProps) 
 
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Right Margin Git Branch Fork & Merge Topology */}
@@ -1614,8 +1522,6 @@ function ExperienceBackdropLayers({ uid, isActive, layers }: VariantLayerProps) 
 
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Milestone Elevation Ticks (01..05) */}
@@ -1659,14 +1565,12 @@ function ExperienceBackdropLayers({ uid, isActive, layers }: VariantLayerProps) 
   );
 }
 
-function FilmBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
+function FilmBackdropLayers({ uid }: VariantLayerProps) {
   const frameGradId = `${uid}-film-frame`;
   return (
     <>
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <div
@@ -1701,8 +1605,6 @@ function FilmBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Top-Right Cinema Viewfinder Aperture Bracket & SMPTE Frame-Tick Ruler */}
@@ -1786,8 +1688,6 @@ function FilmBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Shutter-Angle Arc Ticks & Lens Calibration Crosshairs (Open Arcs Only) */}
@@ -1823,14 +1723,12 @@ function FilmBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
   );
 }
 
-function StackBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
+function StackBackdropLayers({ uid }: VariantLayerProps) {
   const tierId = `${uid}-stack-tier`;
   return (
     <>
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <div
@@ -1875,8 +1773,6 @@ function StackBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Top-Right 4-Tier Schema Matrix Block (FE / BE / DB / QA) */}
@@ -1969,8 +1865,6 @@ function StackBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Telemetry Waveform Vector + Polyglot Port Markers */}
@@ -2008,14 +1902,12 @@ function StackBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
   );
 }
 
-function ContactBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
+function ContactBackdropLayers({ uid }: VariantLayerProps) {
   const horizonId = `${uid}-ct-horizon`;
   return (
     <>
       <ParallaxBackdropLayer
         depth="background"
-        y={layers.background}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <div
@@ -2064,8 +1956,6 @@ function ContactBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="midground"
-        y={layers.midground}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         {/* Left Uplink Port Bracket */}
@@ -2137,8 +2027,6 @@ function ContactBackdropLayers({ uid, isActive, layers }: VariantLayerProps) {
 
       <ParallaxBackdropLayer
         depth="accent"
-        y={layers.accent}
-        isActive={isActive}
         className="pointer-events-none absolute -inset-y-16 inset-x-0"
       >
         <svg

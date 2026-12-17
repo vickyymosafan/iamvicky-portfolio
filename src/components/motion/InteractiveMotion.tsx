@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, type LucideIcon } from "lucide-react";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { useIsReducedMotionHydrated } from "./MotionPrimitives";
 
 /* ============================================================================
@@ -161,9 +162,69 @@ export function RippleLink({
   );
 }
 
+interface SmoothScrollLinkProps extends RippleLinkProps {
+  href: string;
+  scrollOffset?: number;
+}
+
+/**
+ * Client anchor island that combines RippleLink with Lenis smooth scrolling,
+ * allowing Server Components (Hero, Stack, Footer) to trigger smooth anchor jumps.
+ */
+export function SmoothScrollLink({
+  href,
+  scrollOffset = -80,
+  onClick,
+  ...rest
+}: SmoothScrollLinkProps) {
+  const { scrollTo } = useSmoothScroll();
+
+  return (
+    <RippleLink
+      href={href}
+      {...rest}
+      onClick={(e) => {
+        if (href.startsWith("#")) {
+          e.preventDefault();
+          scrollTo(href, scrollOffset);
+        }
+        onClick?.(e);
+      }}
+    />
+  );
+}
+
+interface SmoothScrollButtonProps extends RippleButtonProps {
+  scrollTarget: string | number;
+  scrollOffset?: number;
+}
+
+/**
+ * Client button island that triggers Lenis smooth scrolling from Server Components.
+ */
+export function SmoothScrollButton({
+  scrollTarget,
+  scrollOffset = -80,
+  onClick,
+  ...rest
+}: SmoothScrollButtonProps) {
+  const { scrollTo } = useSmoothScroll();
+
+  return (
+    <RippleButton
+      {...rest}
+      onClick={(e) => {
+        scrollTo(scrollTarget, scrollOffset);
+        onClick?.(e);
+      }}
+    />
+  );
+}
+
 /* ============================================================================
    2. Pointer-Tracking Studio Spotlight Hook (interactive-content-reveal)
-   Caches bounding rect via ResizeObserver so pointermove performs 0 layout reads.
+   Lazily caches bounding rect on pointerenter so hydration does 0 layout reads
+   and pointermove performs 0 layout reads.
    ============================================================================ */
 
 export function usePointerSpotlight<T extends HTMLElement>() {
@@ -171,24 +232,13 @@ export function usePointerSpotlight<T extends HTMLElement>() {
   const rectRef = useRef<DOMRect | null>(null);
   const shouldReduceMotion = useIsReducedMotionHydrated();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || shouldReduceMotion) return;
-
-    const updateRect = () => {
-      rectRef.current = el.getBoundingClientRect();
-    };
-    updateRect();
-
-    const observer = new ResizeObserver(updateRect);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [shouldReduceMotion]);
-
-  const onPointerEnter = useCallback(() => {
-    if (shouldReduceMotion || !ref.current) return;
-    rectRef.current = ref.current.getBoundingClientRect();
-  }, [shouldReduceMotion]);
+  const onPointerEnter = useCallback(
+    (e?: React.PointerEvent<T>) => {
+      if (shouldReduceMotion || !ref.current || e?.pointerType === "touch") return;
+      rectRef.current = ref.current.getBoundingClientRect();
+    },
+    [shouldReduceMotion]
+  );
 
   const onPointerMove = useCallback(
     (e: React.PointerEvent<T>) => {
@@ -196,6 +246,7 @@ export function usePointerSpotlight<T extends HTMLElement>() {
       const el = ref.current;
       if (!el) return;
       const rect = rectRef.current ?? el.getBoundingClientRect();
+      rectRef.current = rect;
       if (rect.width <= 0 || rect.height <= 0) return;
 
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -231,7 +282,7 @@ export function HoverSpotlightCard({
       ref={ref}
       {...rest}
       onPointerEnter={(e) => {
-        onPointerEnter();
+        onPointerEnter(e);
         userEnter?.(e);
       }}
       onPointerMove={(e) => {
@@ -254,6 +305,7 @@ export interface MarqueeItem {
   label: string;
   meta?: string;
   icon?: LucideIcon;
+  iconNode?: React.ReactNode;
 }
 
 interface InfiniteMarqueeProps {
@@ -281,7 +333,9 @@ export function InfiniteMarquee({
         key={key}
         className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-surface/90 px-3.5 py-1.5 font-mono text-xs text-foreground shadow-xs"
       >
-        {Icon ? (
+        {item.iconNode ? (
+          item.iconNode
+        ) : Icon ? (
           <Icon className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
         ) : (
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
