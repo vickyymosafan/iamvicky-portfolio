@@ -73,3 +73,4 @@ export {
   TypewriterText,
   type TypewriterTextProps,
 } from "./typewriter";
+export { ScrollProgressBar } from "./scroll-progress-bar";

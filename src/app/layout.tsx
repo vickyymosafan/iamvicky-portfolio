@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { SmoothScrollProvider, ThemeProvider } from "@/shared/providers";
 import { buildThemeInitScript } from "@/domain/theme";
 
 // Variable fonts: single WOFF2 file per family instead of 11 static weight slices.

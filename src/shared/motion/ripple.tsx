@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { useSmoothScroll } from "@/shared/providers";
 import { useIsReducedMotionHydrated } from "./tokens";
 
 export interface RippleWave {

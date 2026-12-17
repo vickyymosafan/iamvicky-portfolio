@@ -9,9 +9,9 @@ Dependencies MUST point **inward** toward `src/domain/`. Inner layers MUST NOT i
 ```mermaid
 flowchart TB
   App["src/app/<br/>Next.js App Router, Metadata & Composition"]
-  Features["src/features/ (Phase 4)<br/>Vertical Feature Slices (Sections & Interactive Islands)"]
-  Content["src/content/ (Phase 3 · currently src/data/)<br/>Static Portfolio & Case Study Repositories"]
-  Shared["src/shared/<br/>lib/, hooks/ (Phase 2), motion/ (Phase 2), ui/backdrops/ (Phase 3)"]
+  Features["src/features/<br/>Vertical Feature Slices (Sections & Interactive Islands)"]
+  Content["src/content/<br/>Static Portfolio & Server-Only Case Study Repositories"]
+  Shared["src/shared/<br/>lib/, hooks/, motion/, providers/, ui/ (server-only backdrops)"]
   Domain["src/domain/<br/>Pure TypeScript Types, Selectors, Rules & Theme Contract"]
 
   App --> Features
@@ -33,8 +33,8 @@ flowchart TB
 | --- | --- | --- |
 | `src/domain/**` | Other `src/domain/**` modules only | `react`, `react-dom`, `next/*`, `framer-motion`, `gsap`, `lenis`, `lucide-react`, `server-only`, `src/app`, `src/features`, `src/components`, `src/content`, `src/data`, `src/shared` |
 | `src/shared/**` | `src/domain/**`, other `src/shared/**`, UI/motion/browser packages (per module contract) | `src/app`, `src/features`, `src/components`, `src/content`, `src/data` |
-| `src/content/**` (`src/data/**`) | `src/domain/**`, `server-only` (for server-only datasets) | `src/app`, `src/features`, `src/components`, React/DOM/motion libraries |
-| `src/features/**` (`src/components/**`) | `src/domain/**`, `src/shared/**`, `src/content/**`, own slice internals | Other feature slice internals (cross-feature imports go through slice public `index.ts` or `src/shared/`) |
+| `src/content/**` | `src/domain/**`, `server-only` (for server-only datasets) | `src/app`, `src/features`, `src/shared`, React/DOM/motion libraries |
+| `src/features/**` | `src/domain/**`, `src/shared/**`, `src/content/**`, own slice internals | Other feature slice internals (cross-feature state goes through `src/shared/providers/` or `src/app/` composition root) |
 | `src/app/**` | `src/features/**`, `src/content/**`, `src/shared/**`, `src/domain/**` | Heavy business logic, duplicated selectors, or inline data blobs |
 
 > **Automated Enforcement:** `src/domain/architecture-boundary.test.ts` runs in `pnpm test` (Vitest) and fails CI/local gates if any production file inside `src/domain/` introduces `"use client"` or imports forbidden frameworks/outer layers.
@@ -97,14 +97,14 @@ Visual, responsive (13 viewports), accessibility (dark & light), interaction, an
   - Installed `server-only` and Vitest (`vitest.config.mts` with `vite-tsconfig-paths` + `@vitejs/plugin-react` + `jsdom`), added `typecheck` & `test` scripts, added `.vscode/settings.json` watcher excludes.
   - Created pure `src/domain/{portfolio,case-study,theme}` and `src/shared/lib/cn.ts` with unit tests + boundary fitness test; wired `layout.tsx`, `ThemeProvider`, `WorkSection`, `SkillFilterPanel`, and `src/data/*` facades with zero visual/behavior changes.
   - Authored `docs/ARCHITECTURE.md` and synchronized `README.md` with the actual codebase.
-- **Phase 2 — Shared Infrastructure Hooks & Motion Decomposition:**
-  - Extract reusable React 19 browser adapters (`useNativeDialog`, `useClipboard`, `useNearViewport`, `useDesktopFinePointer`, `useScrollSpy`) into `src/shared/hooks/` with jsdom tests.
-  - Split `MotionPrimitives.tsx` and `InteractiveMotion.tsx` into cohesive modules under `src/shared/motion/` and gate `ScrollProgressLine` on desktop.
-- **Phase 3 — Content Repositories & Server-Only Backdrops:**
-  - Split `src/data/caseStudies.ts` into `src/content/case-studies/{index,buildflow,arven,nexapip,craftrig,beyond-rag}.ts` (`server-only`).
-  - Split `src/data/portfolio.ts` into `src/content/{profile,projects,workflow,experiences,credentials,vo-beats}.ts` and eliminate duplicated hardcoded URLs/metrics.
-  - Split `StudioBackdrop.tsx` into `src/shared/ui/backdrops/*.tsx` (`server-only`).
-- **Phase 4 — Feature Vertical Slices Decomposition:**
-  - Decompose `ProjectVisualMockups.tsx`, `WorkSection.tsx`, `BangMotionStackExplainer.tsx`, and remaining sections into vertical slices under `src/features/*`, leaving `src/app/` thin.
-- **Phase 5 — Zero-Token QA Wave, Performance Parity & Quality Gate:**
+- **Phase 2 — Shared Infrastructure Hooks & Motion Decomposition (Completed):**
+  - Extracted reusable React 19 browser adapters (`useNativeDialog`, `useClipboard`, `useNearViewport`, `useDesktopFinePointer`, `useScrollSpy` with rAF mount) into `src/shared/hooks/` with jsdom tests.
+  - Split `MotionPrimitives.tsx` and `InteractiveMotion.tsx` into cohesive modules under `src/shared/motion/` and gated `ScrollProgressLine` on desktop.
+- **Phase 3 — Content Repositories & Server-Only Backdrops (Completed):**
+  - Split `caseStudies.ts` into `src/content/case-studies/{index,buildflow,arven,nexapip,craftrig,beyond-rag}.ts` (`import "server-only"`).
+  - Split `portfolio.ts` & `voBeats.ts` into `src/content/{profile,projects,workflow,experiences,credentials,vo-beats,index}.ts` and eliminated duplicated hardcoded URLs/metrics.
+  - Split `StudioBackdrop.tsx` into `src/shared/ui/backdrops/*.tsx` (`import "server-only"`).
+- **Phase 4 — Feature Vertical Slices Decomposition (Completed):**
+  - Decomposed `ProjectVisualMockups.tsx` (5 product modules, removed dead `MOCKUP_ICON_SET`), `WorkSection.tsx` (conditional desktop `DesktopRunwayDriver` with 0 `useScroll` on mobile), `BangMotionStackExplainer.tsx` (`useExplainerAudio`, `useStageScale`, `buildTimeline`, `CinemaControls`, 6 scene modules), and all remaining sections into `src/features/*`, leaving `src/app/` thin and removing legacy `src/components/` & `src/data/`.
+- **Phase 5 — Zero-Token QA Wave, Performance Parity & Quality Gate (In Progress):**
   - Full automated suite + Craftrig Playwright responsive/a11y/interaction QA across `/` and all 5 `/projects/*` routes + Lighthouse mobile & First Load JS parity check + `craftrig_evaluate_quality_gate`.

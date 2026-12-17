@@ -32,26 +32,36 @@ Built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5
 
 ## Architecture Overview
 
-The repository is undergoing a structured, phase-gated Clean Architecture refactoring (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full dependency matrix, RSC/Client Island rules, and Phase 1–5 roadmap):
+The repository follows **Clean Architecture** with automated Vitest boundary enforcement (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full dependency matrix and RSC/Client Island contract):
 
 ```text
 transparent-portfolio/
 ├── docs/
-│   └── ARCHITECTURE.md        # Layer rules, RSC boundaries, Phase 1–5 roadmap
+│   └── ARCHITECTURE.md          # Layer rules, RSC boundaries & testing strategy
 ├── public/
-│   └── images/                # WebP-optimized project & case study assets
+│   └── images/                  # WebP-optimized project & case study assets
 ├── src/
-│   ├── domain/                # Pure TypeScript (0 React/Next/Framer/DOM imports)
-│   │   ├── portfolio/         # Entities, filter constants & pure selectors
-│   │   ├── case-study/        # Case study types, canonical slugs & circular navigation
-│   │   ├── theme/             # Single source of truth for theme storage & head bootstrap
+│   ├── domain/                  # Pure TypeScript (0 React/Next/Framer/DOM imports)
+│   │   ├── portfolio/           # Entities, filter constants & pure selectors
+│   │   ├── case-study/          # Case study types, canonical slugs & circular navigation
+│   │   ├── theme/               # Single source of truth for theme storage & head bootstrap
 │   │   └── architecture-boundary.test.ts
+│   ├── content/                 # Static content repositories (case-studies/* are server-only)
+│   │   ├── case-studies/        # buildflow, arven, nexapip, craftrig, beyond-rag
+│   │   └── {profile,projects,workflow,experiences,credentials,vo-beats}.ts
 │   ├── shared/
-│   │   └── lib/               # cn() class-merging utility + unit tests
-│   ├── app/                   # Next.js App Router (/, /projects/[slug], layout, globals.css)
-│   ├── components/            # Providers, motion primitives, navigation, sections, case-study & UI
-│   └── data/                  # Portfolio & case study datasets (re-exporting @/domain types)
-├── vitest.config.mts          # Vitest + vite-tsconfig-paths + React + jsdom
+│   │   ├── lib/                 # cn() utility + unit tests
+│   │   ├── hooks/               # useDesktopFinePointer, useNativeDialog, useClipboard, useNearViewport, useScrollSpy
+│   │   ├── motion/              # tokens, reveals, scroll-drivers, backdrop-parallax, ripple, spotlight, marquee, typewriter
+│   │   ├── providers/           # ThemeProvider, SmoothScrollProvider, PortfolioInteractionsContext
+│   │   └── ui/                  # BrandLogo & server-only backdrops/*
+│   ├── features/                # Vertical feature slices
+│   │   ├── case-study/          # Page, interactive tabs/stepper, architecture diagram, dialog & 5 product mockups/
+│   │   ├── work/                # FeaturedShowcase, DesktopRunwayDriver, ArchiveVault & cards
+│   │   ├── explainer/           # ExplainerTheater, GSAP timeline builder, audio/scale hooks, controls & 6 scenes/
+│   │   └── {navigation,hero,workflow,experience,stack-credentials,contact}/
+│   └── app/                     # Thin Next.js App Router (/, /projects/[slug], layout, PortfolioInteractions, globals.css)
+├── vitest.config.mts            # Vitest + vite-tsconfig-paths + React + jsdom
 └── package.json
 ```
 
