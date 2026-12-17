@@ -68,6 +68,7 @@ This portfolio uses **Next.js 16 App Router (Turbopack)** with an **RSC-first** 
    - Server-rendered `StudioBackdrop` variants are passed into Client sections via ReactNode slot props (`backdrops`) so SVG markup is never duplicated in client JS chunks.
    - Client components that only need to check whether a flagship case study route exists MUST import `hasCaseStudyPage` / `CASE_STUDY_SLUGS` from `@/domain/case-study` (never the full `CASE_STUDIES` dataset).
    - Starting in **Phase 3**, `src/content/case-studies/**` and `src/shared/ui/backdrops/**` declare `import "server-only";` to make accidental client imports a compile-time error.
+   - **Zero-Barrel-Leak Rule:** Lazy-loaded overlays (`CommandPalette`, `ProjectCaseStudyDialog`, `BangMotionStackExplainer`) MUST NOT be re-exported from eager slice barrels (`src/features/*/index.ts`), and RSC pages import motion/hook subpaths directly to preserve strict First Load JS budgets.
 2. **Motion & Performance Guardrails:**
    - Framer Motion runs inside `<LazyMotion features={domAnimation} strict>` — never import `domMax` or heavy 3D bundles (`three`) globally.
    - GSAP is lazy-loaded only when the Explainer Theater enters near-viewport.
@@ -106,5 +107,9 @@ Visual, responsive (13 viewports), accessibility (dark & light), interaction, an
   - Split `StudioBackdrop.tsx` into `src/shared/ui/backdrops/*.tsx` (`import "server-only"`).
 - **Phase 4 — Feature Vertical Slices Decomposition (Completed):**
   - Decomposed `ProjectVisualMockups.tsx` (5 product modules, removed dead `MOCKUP_ICON_SET`), `WorkSection.tsx` (conditional desktop `DesktopRunwayDriver` with 0 `useScroll` on mobile), `BangMotionStackExplainer.tsx` (`useExplainerAudio`, `useStageScale`, `buildTimeline`, `CinemaControls`, 6 scene modules), and all remaining sections into `src/features/*`, leaving `src/app/` thin and removing legacy `src/components/` & `src/data/`.
-- **Phase 5 — Zero-Token QA Wave, Performance Parity & Quality Gate (In Progress):**
-  - Full automated suite + Craftrig Playwright responsive/a11y/interaction QA across `/` and all 5 `/projects/*` routes + Lighthouse mobile & First Load JS parity check + `craftrig_evaluate_quality_gate`.
+- **Phase 5 — Zero-Token QA Wave, Performance Parity & Quality Gate (Completed):**
+  - Full automated suite PASS (`pnpm typecheck`, `pnpm lint`, `pnpm test` 11 files / 41 tests including boundary & ThemeProvider suites, `pnpm build` 12/12 static routes).
+  - Zero-barrel-leak subpath optimizations + `useExplainerAudio` Play/Pause race fix.
+  - Craftrig Playwright QA PASS across `/` and all 5 `/projects/*` routes: 78/78 responsive (13 viewports, CLS 0), 24/24 dual-theme visual & axe a11y (0 violations), 28/28 `/` interactions, 13/13 `/projects/buildflow-erp` interactions.
+  - Lighthouse mobile 3-run median improved over baseline on both `/` (Score 76 vs 72, TBT 524 ms vs 707 ms, CLS 0.0000) and `/projects/buildflow-erp` (Score 92 vs 87, TBT 54 ms vs 244 ms, First Load JS 222.6 KB gz vs 223.1 KB gz, CLS 0.0000).
+  - All 9 Craftrig quality checkpoints passed and `craftrig_evaluate_quality_gate` approved.

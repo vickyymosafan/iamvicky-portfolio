@@ -19,17 +19,17 @@ import {
 import type { CaseStudyRecord } from "@/domain/case-study";
 import { BrandLogo } from "@/shared/ui/BrandLogo";
 import { SectionBackdrop, StudioBackdrop } from "@/shared/ui/backdrops";
-import { ScrollProgressBar } from "@/shared/motion";
+import { ScrollProgressBar } from "@/shared/motion/scroll-progress-bar";
 import { ProjectArchitectureDiagram } from "@/features/case-study/ProjectArchitectureDiagram";
 import {
-  HoverSpotlightCard,
   KineticTextReveal,
-  RippleLink,
-  ScrollDepthParallax,
   SectionReveal,
   StaggerGroup,
   StaggerItem,
-} from "@/shared/motion";
+} from "@/shared/motion/reveals";
+import { ScrollDepthParallax } from "@/shared/motion/scroll-drivers";
+import { HoverSpotlightCard } from "@/shared/motion/spotlight";
+import { RippleLink } from "@/shared/motion/ripple";
 import {
   CaseStudyModulesFilter,
   CaseStudyScreensShowcase,

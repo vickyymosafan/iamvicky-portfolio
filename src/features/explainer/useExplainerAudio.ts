@@ -29,6 +29,8 @@ export function useExplainerAudio({
   const audioRef = useRef<HTMLAudioElement>(null);
   const blobUrlRef = useRef<string | null>(null);
   const audioLoadedRef = useRef(false);
+  const wantPlayRef = useRef(false);
+  const isMountedRef = useRef(true);
   const getTimeRef = useRef(getTimelineTime);
 
   const [isMuted, setIsMuted] = useState(false);
@@ -43,11 +45,15 @@ export function useExplainerAudio({
     audioLoadedRef.current = true;
     try {
       const res = await fetch(audioSrc);
-      if (!res.ok) {
+      if (!res.ok || !isMountedRef.current) {
         audioLoadedRef.current = false;
         return;
       }
       const blob = await res.blob();
+      if (!isMountedRef.current) {
+        audioLoadedRef.current = false;
+        return;
+      }
       const url = URL.createObjectURL(blob);
       blobUrlRef.current = url;
       if (audioRef.current) {
@@ -59,7 +65,14 @@ export function useExplainerAudio({
   }, [audioSrc]);
 
   useEffect(() => {
+    isMountedRef.current = true;
+    const audio = audioRef.current;
     return () => {
+      isMountedRef.current = false;
+      wantPlayRef.current = false;
+      if (audio && !audio.paused) {
+        audio.pause();
+      }
       if (blobUrlRef.current) {
         URL.revokeObjectURL(blobUrlRef.current);
         blobUrlRef.current = null;
@@ -71,15 +84,20 @@ export function useExplainerAudio({
     (fromStart: boolean) => {
       const audio = audioRef.current;
       if (!audio) return;
+      wantPlayRef.current = true;
 
       const startNow = () => {
-        if (!audioRef.current) return;
+        if (!wantPlayRef.current || !isMountedRef.current || !audioRef.current) return;
         audioRef.current.currentTime = fromStart ? 0 : getTimeRef.current();
         audioRef.current.muted = isMuted;
         audioRef.current
           .play()
-          .then(() => setNeedsAudioGesture(false))
-          .catch(() => setNeedsAudioGesture(true));
+          .then(() => {
+            if (isMountedRef.current) setNeedsAudioGesture(false);
+          })
+          .catch(() => {
+            if (isMountedRef.current) setNeedsAudioGesture(true);
+          });
       };
 
       if (!blobUrlRef.current) {
@@ -92,6 +110,7 @@ export function useExplainerAudio({
   );
 
   const pauseAudio = useCallback(() => {
+    wantPlayRef.current = false;
     const audio = audioRef.current;
     if (audio && !audio.paused) {
       audio.pause();

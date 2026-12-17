@@ -14,9 +14,9 @@ import type {
   UiScreenShowcase,
   WorkflowStep,
 } from "@/domain/case-study";
-import { useTheme } from "@/shared/providers";
-import { useNearViewport } from "@/shared/hooks";
-import { HoverSpotlightCard } from "@/shared/motion";
+import { useTheme } from "@/shared/providers/ThemeProvider";
+import { useNearViewport } from "@/shared/hooks/useNearViewport";
+import { HoverSpotlightCard } from "@/shared/motion/spotlight";
 
 const ProjectVisualMockups = dynamic(
   () =>

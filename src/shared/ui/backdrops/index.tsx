@@ -1,6 +1,6 @@
 import "server-only";
 import React, { useId } from "react";
-import { BackdropParallaxScope } from "@/shared/motion";
+import { BackdropParallaxScope } from "@/shared/motion/backdrop-parallax";
 import { ArchiveBackdropLayers } from "./archive";
 import { ContactBackdropLayers } from "./contact";
 import { ExperienceBackdropLayers } from "./experience";

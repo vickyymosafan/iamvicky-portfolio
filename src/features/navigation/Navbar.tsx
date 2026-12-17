@@ -4,17 +4,14 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Command, FileDown, Menu, Moon, Sun, X } from "lucide-react";
 import { PROFILE } from "@/content/profile";
-import { useTheme } from "@/shared/providers";
-import { useSmoothScroll } from "@/shared/providers";
-import {
-  ARCHITECTURAL_EASE,
-  RippleButton,
-  RippleLink,
-  SlidingPill,
-} from "@/shared/motion";
-import { useScrollSpy, type ScrollSpyEntry } from "@/shared/hooks";
+import { useTheme } from "@/shared/providers/ThemeProvider";
+import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
+import { ARCHITECTURAL_EASE } from "@/shared/motion/tokens";
+import { SlidingPill } from "@/shared/motion/reveals";
+import { RippleButton, RippleLink } from "@/shared/motion/ripple";
+import { useScrollSpy, type ScrollSpyEntry } from "@/shared/hooks/useScrollSpy";
 import { BrandLogo } from "@/shared/ui/BrandLogo";
-import { usePortfolioInteractions } from "@/shared/providers";
+import { usePortfolioInteractions } from "@/shared/providers/PortfolioInteractionsContext";
 
 const NAV_ITEMS = [
   { id: "hero", label: "Home" },

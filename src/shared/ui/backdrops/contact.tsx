@@ -1,6 +1,6 @@
 import "server-only";
 import React from "react";
-import { ParallaxBackdropLayer } from "@/shared/motion";
+import { ParallaxBackdropLayer } from "@/shared/motion/backdrop-parallax";
 import type { VariantLayerProps } from "./types";
 
 export function ContactBackdropLayers({ uid }: VariantLayerProps) {

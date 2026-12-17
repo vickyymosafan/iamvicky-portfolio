@@ -7,7 +7,7 @@ import type { FeaturedProject } from "@/domain/portfolio";
 import { hasCaseStudyPage } from "@/domain/case-study";
 import { ProjectArchitectureDiagram } from "@/features/case-study/ProjectArchitectureDiagram";
 import { useSmoothScroll } from "@/shared/providers";
-import { useNativeDialog } from "@/shared/hooks";
+import { useNativeDialog } from "@/shared/hooks/useNativeDialog";
 
 interface ProjectCaseStudyDialogProps {
   project: FeaturedProject | null;

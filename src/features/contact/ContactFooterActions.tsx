@@ -2,9 +2,9 @@
 
 import React from "react";
 import { ArrowUp, Check, Copy } from "lucide-react";
-import { useSmoothScroll } from "@/shared/providers";
-import { useClipboard } from "@/shared/hooks";
-import { RippleButton } from "@/shared/motion";
+import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
+import { useClipboard } from "@/shared/hooks/useClipboard";
+import { RippleButton } from "@/shared/motion/ripple";
 
 export function CopyEmailButton({ email }: { email: string }) {
   const { copied, copy } = useClipboard({

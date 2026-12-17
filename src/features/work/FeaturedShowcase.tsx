@@ -10,7 +10,7 @@ import {
   filterFeaturedProjects,
   type FeaturedCategoryFilter,
 } from "@/domain/portfolio";
-import { useDesktopFinePointer } from "@/shared/hooks";
+import { useDesktopFinePointer } from "@/shared/hooks/useDesktopFinePointer";
 import {
   RippleButton,
   RippleLink,

@@ -6,7 +6,7 @@ import { Navbar } from "@/features/navigation";
 import { StackAndCredentialsSection } from "@/features/stack-credentials";
 import { WorkSection } from "@/features/work";
 import { AiWorkflowSection } from "@/features/workflow";
-import { ScrollProgressBar } from "@/shared/motion";
+import { ScrollProgressBar } from "@/shared/motion/scroll-progress-bar";
 import { StudioBackdrop, getBackdropSlots } from "@/shared/ui/backdrops";
 
 /**

@@ -23,7 +23,8 @@ import type { FeaturedProject } from "@/domain/portfolio";
 import { useTheme } from "@/shared/providers";
 import { useSmoothScroll } from "@/shared/providers";
 import { BrandLogo } from "@/shared/ui/BrandLogo";
-import { useClipboard, useNativeDialog } from "@/shared/hooks";
+import { useClipboard } from "@/shared/hooks/useClipboard";
+import { useNativeDialog } from "@/shared/hooks/useNativeDialog";
 
 interface CommandPaletteProps {
   open: boolean;

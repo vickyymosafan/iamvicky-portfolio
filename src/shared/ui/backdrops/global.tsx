@@ -1,6 +1,6 @@
 import "server-only";
 import React, { useId } from "react";
-import { BackdropParallaxScope, ParallaxBackdropLayer } from "@/shared/motion";
+import { BackdropParallaxScope, ParallaxBackdropLayer } from "@/shared/motion/backdrop-parallax";
 
 function useSafeId(): string {
   return useId().replace(/[^a-zA-Z0-9_-]/g, "");

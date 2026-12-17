@@ -16,20 +16,14 @@ import {
 } from "lucide-react";
 import { AI_WORKFLOW_STAGES } from "@/content/workflow";
 import { PROFILE } from "@/content/profile";
-import { useSmoothScroll } from "@/shared/providers";
-import {
-  ARCHITECTURAL_EASE,
-  HoverSpotlightCard,
-  KineticTextReveal,
-  OneShotTypewriter,
-  RippleButton,
-  RippleLink,
-  ScrollDepthParallax,
-  SectionReveal,
-  SlidingPill,
-  SPRING_PILL,
-} from "@/shared/motion";
-import { useClipboard } from "@/shared/hooks";
+import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
+import { ARCHITECTURAL_EASE, SPRING_PILL } from "@/shared/motion/tokens";
+import { KineticTextReveal, SectionReveal, SlidingPill } from "@/shared/motion/reveals";
+import { ScrollDepthParallax } from "@/shared/motion/scroll-drivers";
+import { HoverSpotlightCard } from "@/shared/motion/spotlight";
+import { OneShotTypewriter } from "@/shared/motion/typewriter";
+import { RippleButton, RippleLink } from "@/shared/motion/ripple";
+import { useClipboard } from "@/shared/hooks/useClipboard";
 import type { BackdropSlots } from "@/shared/ui/backdrops/types";
 
 const INSPECTOR_TABS = ["Code", "Console", "Flow", "Outcome"] as const;

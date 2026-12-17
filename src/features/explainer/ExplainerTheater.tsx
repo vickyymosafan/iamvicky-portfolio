@@ -3,7 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { Play } from "lucide-react";
-import { useNearViewport } from "@/shared/hooks";
+import { useNearViewport } from "@/shared/hooks/useNearViewport";
 
 const BangMotionStackExplainer = dynamic(
   () =>
