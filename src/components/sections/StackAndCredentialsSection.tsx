@@ -18,13 +18,9 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import {
-  CERTIFICATIONS,
-  EDUCATION,
-  LEADERSHIP,
-  PROFILE,
-} from "@/data/portfolio";
-import { VO_BEATS } from "@/data/voBeats";
+import { CERTIFICATIONS, EDUCATION, LEADERSHIP } from "@/content/credentials";
+import { PROFILE } from "@/content/profile";
+import { VO_BEATS } from "@/content/vo-beats";
 import {
   AnimatedSvgPath,
   HoverSpotlightCard,
@@ -41,7 +37,7 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/shared/motion";
-import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
+import { SectionBackdrop } from "@/shared/ui/backdrops";
 import { ExplainerTheater } from "@/components/sections/ExplainerTheater";
 import { SkillFilterPanel } from "@/components/sections/SkillFilterPanel";
 
@@ -307,19 +303,19 @@ export function StackAndCredentialsSection() {
                   <div className="grid grid-cols-3 gap-2 border-y border-border py-4 text-center">
                     <div>
                       <div className="font-heading text-xl font-bold text-foreground tabular-nums">
-                        10+
+                        {PROFILE.metrics.shippedSystemsCount}
                       </div>
                       <div className="font-mono text-[11px] text-muted">Systems</div>
                     </div>
                     <div className="border-x border-border">
                       <div className="font-heading text-xl font-bold text-primary tabular-nums">
-                        3.94
+                        {PROFILE.metrics.gpa}
                       </div>
                       <div className="font-mono text-[11px] text-muted">GPA</div>
                     </div>
                     <div>
                       <div className="font-heading text-xl font-bold text-accent tabular-nums">
-                        8
+                        {CERTIFICATIONS.length}
                       </div>
                       <div className="font-mono text-[11px] text-muted">Certs</div>
                     </div>
@@ -355,30 +351,29 @@ export function StackAndCredentialsSection() {
               </div>
 
               <div className="grid grid-cols-3 gap-3 sm:gap-8">
-                <div className="flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-2.5">
-                  <span className="font-heading text-lg font-bold text-primary tabular-nums sm:text-xl">
-                    10+
-                  </span>
-                  <span className="font-mono text-[11px] leading-tight text-muted">
-                    Shipped Systems
-                  </span>
-                </div>
-                <div className="flex min-w-0 flex-col items-start gap-0.5 border-l border-border pl-3 sm:flex-row sm:items-center sm:gap-2.5 sm:pl-8">
-                  <span className="font-heading text-lg font-bold text-foreground tabular-nums sm:text-xl">
-                    40
-                  </span>
-                  <span className="font-mono text-[11px] leading-tight text-muted">
-                    Craftrig MCP Tools
-                  </span>
-                </div>
-                <div className="flex min-w-0 flex-col items-start gap-0.5 border-l border-border pl-3 sm:flex-row sm:items-center sm:gap-2.5 sm:pl-8">
-                  <span className="font-heading text-lg font-bold text-accent tabular-nums sm:text-xl">
-                    88/88
-                  </span>
-                  <span className="font-mono text-[11px] leading-tight text-muted">
-                    Craftrig Tests
-                  </span>
-                </div>
+                {PROFILE.careerHighlights.map((highlight, idx) => (
+                  <div
+                    key={highlight.label}
+                    className={`flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-2.5 ${
+                      idx > 0 ? "border-l border-border pl-3 sm:pl-8" : ""
+                    }`}
+                  >
+                    <span
+                      className={`font-heading text-lg font-bold tabular-nums sm:text-xl ${
+                        highlight.tone === "primary"
+                          ? "text-primary"
+                          : highlight.tone === "accent"
+                          ? "text-accent"
+                          : "text-foreground"
+                      }`}
+                    >
+                      {highlight.value}
+                    </span>
+                    <span className="font-mono text-[11px] leading-tight text-muted">
+                      {highlight.label}
+                    </span>
+                  </div>
+                ))}
               </div>
 
               {/* Animated Luminous Telemetry Node Wave SVG */}
@@ -487,7 +482,9 @@ export function StackAndCredentialsSection() {
                 <div className="studio-card rounded-2xl p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted">
                     <span>Languages: Indonesian (Native) · English (Technical)</span>
-                    <span className="font-semibold text-primary">8 Verified Badges</span>
+                    <span className="font-semibold text-primary">
+                      {CERTIFICATIONS.length} Verified Badges
+                    </span>
                   </div>
                 </div>
               </div>

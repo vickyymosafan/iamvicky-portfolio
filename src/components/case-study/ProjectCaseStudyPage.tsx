@@ -16,9 +16,9 @@ import {
   ShieldCheck,
   Workflow,
 } from "lucide-react";
-import type { CaseStudyRecord } from "@/data/caseStudies";
+import type { CaseStudyRecord } from "@/domain/case-study";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { SectionBackdrop, StudioBackdrop } from "@/components/ui/StudioBackdrop";
+import { SectionBackdrop, StudioBackdrop } from "@/shared/ui/backdrops";
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
 import { ProjectArchitectureDiagram } from "@/components/motion/ProjectArchitectureDiagram";
 import {

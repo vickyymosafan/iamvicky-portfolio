@@ -17,7 +17,7 @@ import {
   Terminal,
   Zap,
 } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/content/profile";
 import {
   DividerReveal,
   HoverSpotlightCard,
@@ -32,7 +32,7 @@ import {
   StaggerItem,
   TypewriterText,
 } from "@/shared/motion";
-import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
+import { SectionBackdrop } from "@/shared/ui/backdrops";
 
 const METRIC_ICONS = [Briefcase, FolderKanban, Award] as const;
 
@@ -271,7 +271,7 @@ export function HeroSection() {
                     </p>
                   </div>
                   <span className="shrink-0 rounded-full border border-primary/35 bg-primary-soft px-3 py-1 font-mono text-[11px] font-semibold text-primary">
-                    GPA 3.94
+                    {PROFILE.metrics.gpaBadge}
                   </span>
                 </div>
               </HoverSpotlightCard>
@@ -304,7 +304,7 @@ export function HeroSection() {
                     Craftrig MCP
                   </span>
                   <span className="block truncate font-mono text-[11px] text-muted">
-                    40 Tools · 88/88 tests
+                    {PROFILE.metrics.craftrigSummaryBadge}
                     <ArrowRight
                       className="ml-1 inline h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"
@@ -335,7 +335,7 @@ export function HeroSection() {
                 <KineticTextReveal text={PROFILE.aboutHeadline} />
               </h2>
               <p className="font-mono text-xs text-muted">
-                B.S. in Information Systems, Universitas Muhammadiyah Jember (GPA 3.94/4.00)
+                {PROFILE.educationSummary}
               </p>
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <SmoothScrollLink

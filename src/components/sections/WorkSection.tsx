@@ -24,12 +24,9 @@ import {
   Star,
   X,
 } from "lucide-react";
-import {
-  ADDITIONAL_PROJECTS,
-  FEATURED_PROJECTS,
-  FeaturedProject,
-  PROFILE,
-} from "@/data/portfolio";
+import { ADDITIONAL_PROJECTS, FEATURED_PROJECTS } from "@/content/projects";
+import { PROFILE } from "@/content/profile";
+import type { FeaturedProject } from "@/domain/portfolio";
 import {
   ARCHIVE_CATEGORIES,
   FEATURED_CATEGORIES,
@@ -56,7 +53,7 @@ import {
   StaggerItem,
   usePointerSpotlight,
 } from "@/shared/motion";
-import type { BackdropSlots } from "@/components/ui/StudioBackdrop";
+import type { BackdropSlots } from "@/shared/ui/backdrops/types";
 import { usePortfolioInteractions } from "@/components/providers/PortfolioInteractions";
 
 interface WorkSectionProps {

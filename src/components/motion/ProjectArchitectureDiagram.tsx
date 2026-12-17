@@ -1,4 +1,4 @@
-import { ArchitectureNode } from "@/data/portfolio";
+import type { ArchitectureNode } from "@/domain/portfolio";
 import { ArrowRight, Cpu, Database, Layers, Monitor } from "lucide-react";
 
 const LAYER_STYLES: Record<

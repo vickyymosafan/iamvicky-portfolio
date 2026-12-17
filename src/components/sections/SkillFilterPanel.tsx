@@ -10,7 +10,7 @@ import {
   Server,
   ShieldCheck,
 } from "lucide-react";
-import { SKILL_GROUPS } from "@/data/portfolio";
+import { SKILL_GROUPS } from "@/content/credentials";
 import {
   SKILL_FILTERS,
   filterSkillGroups,

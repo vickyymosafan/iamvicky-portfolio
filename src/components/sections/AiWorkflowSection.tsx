@@ -14,7 +14,8 @@ import {
   Play,
   Terminal,
 } from "lucide-react";
-import { AI_WORKFLOW_STAGES, PROFILE } from "@/data/portfolio";
+import { AI_WORKFLOW_STAGES } from "@/content/workflow";
+import { PROFILE } from "@/content/profile";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import {
   ARCHITECTURAL_EASE,
@@ -29,7 +30,7 @@ import {
   SPRING_PILL,
 } from "@/shared/motion";
 import { useClipboard } from "@/shared/hooks";
-import type { BackdropSlots } from "@/components/ui/StudioBackdrop";
+import type { BackdropSlots } from "@/shared/ui/backdrops/types";
 
 const INSPECTOR_TABS = ["Code", "Console", "Flow", "Outcome"] as const;
 type InspectorTab = (typeof INSPECTOR_TABS)[number];
@@ -109,7 +110,7 @@ export function AiWorkflowSection({ backdrops }: { backdrops: BackdropSlots }) {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <RippleLink
-                href="https://github.com/vickyymosafan/mcp-craftrig"
+                href={PROFILE.socials.craftrig}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cta-glow inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 font-mono text-xs font-semibold text-primary-foreground hover:bg-primary-hover sm:text-sm"

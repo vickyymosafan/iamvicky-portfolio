@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { BarChart3, Rocket, Sparkles } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/content/profile";
 import {
   KineticTextReveal,
   ScrollDepthParallax,
@@ -9,7 +9,7 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/shared/motion";
-import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
+import { SectionBackdrop } from "@/shared/ui/backdrops";
 import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
 
 const STAT_ICONS = [BarChart3, Rocket, Sparkles] as const;

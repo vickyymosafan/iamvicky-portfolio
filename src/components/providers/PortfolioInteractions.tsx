@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import type { FeaturedProject } from "@/data/portfolio";
+import type { FeaturedProject } from "@/domain/portfolio";
 
 const CommandPalette = dynamic(
   () => import("@/components/navigation/CommandPalette").then((m) => m.CommandPalette),

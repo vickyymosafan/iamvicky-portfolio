@@ -3,7 +3,7 @@
 import React, { useId, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, CheckCircle2, ExternalLink, Github, X } from "lucide-react";
-import { FeaturedProject } from "@/data/portfolio";
+import type { FeaturedProject } from "@/domain/portfolio";
 import { hasCaseStudyPage } from "@/domain/case-study";
 import { ProjectArchitectureDiagram } from "@/components/motion/ProjectArchitectureDiagram";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";

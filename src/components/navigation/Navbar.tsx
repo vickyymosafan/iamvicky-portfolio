@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Command, FileDown, Menu, Moon, Sun, X } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/content/profile";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import {

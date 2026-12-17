@@ -1,6 +1,6 @@
 import { PortfolioInteractions } from "@/components/providers/PortfolioInteractions";
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
-import { StudioBackdrop, getBackdropSlots } from "@/components/ui/StudioBackdrop";
+import { StudioBackdrop, getBackdropSlots } from "@/shared/ui/backdrops";
 import { Navbar } from "@/components/navigation/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { WorkSection } from "@/components/sections/WorkSection";

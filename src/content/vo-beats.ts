@@ -1,6 +1,8 @@
+import type { VoBeat } from "@/domain/portfolio";
+
 export const EXPLAINER_TOTAL_DURATION = 97.59;
 
-export const VO_BEATS = [
+export const VO_BEATS: readonly VoBeat[] = [
   {
     id: "hook",
     start: 0.1,
@@ -44,3 +46,4 @@ export const VO_BEATS = [
     text: "Autopilot runs zero-token Playwright QA across thirteen viewports in light and dark themes with axe-core and WebGL audits, enforces anti-gaming quality gates, and prepares local Conventional Commits before shipping to Vercel and Cloudflare Workers. Engineered to ship — verified to last.",
   },
 ] as const;
+

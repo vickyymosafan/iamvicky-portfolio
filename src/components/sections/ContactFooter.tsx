@@ -9,9 +9,9 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/content/profile";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
+import { SectionBackdrop } from "@/shared/ui/backdrops";
 import {
   HoverSpotlightCard,
   KineticTextReveal,

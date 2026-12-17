@@ -11,7 +11,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
-import { EXPLAINER_TOTAL_DURATION, VO_BEATS } from "@/data/voBeats";
+import { EXPLAINER_TOTAL_DURATION, VO_BEATS } from "@/content/vo-beats";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const STAGE_W = 960;

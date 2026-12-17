@@ -4,7 +4,7 @@ import {
   CASE_STUDY_SLUGS,
   getAdjacentCaseStudies,
   getCaseStudyBySlug,
-} from "@/data/caseStudies";
+} from "@/content/case-studies";
 import { ProjectCaseStudyPage } from "@/components/case-study/ProjectCaseStudyPage";
 
 export const dynamicParams = false;

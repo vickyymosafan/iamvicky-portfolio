@@ -27,7 +27,7 @@ import {
   WifiOff,
   XCircle,
 } from "lucide-react";
-import type { MockupScreenId } from "@/data/caseStudies";
+import type { MockupScreenId } from "@/domain/case-study";
 
 /* ============================================================================
    BUILDFLOW CONSTRUCTION ERP — 4 VISUAL UI/UX SCREENS

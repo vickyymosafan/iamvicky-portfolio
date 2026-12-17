@@ -18,7 +18,8 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { FEATURED_PROJECTS, FeaturedProject, PROFILE } from "@/data/portfolio";
+import { FEATURED_PROJECTS, PROFILE } from "@/content";
+import type { FeaturedProject } from "@/domain/portfolio";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { BrandLogo } from "@/components/ui/BrandLogo";

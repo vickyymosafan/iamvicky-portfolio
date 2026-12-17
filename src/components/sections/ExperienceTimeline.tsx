@@ -11,7 +11,7 @@ import {
   ExternalLink,
   Github,
 } from "lucide-react";
-import { EXPERIENCES } from "@/data/portfolio";
+import { EXPERIENCES } from "@/content/experiences";
 import {
   ARCHITECTURAL_EASE,
   HoverSpotlightCard,
