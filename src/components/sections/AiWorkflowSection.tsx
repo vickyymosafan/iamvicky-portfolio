@@ -30,7 +30,7 @@ import {
   RippleButton,
   RippleLink,
 } from "@/components/motion/InteractiveMotion";
-import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
+import type { BackdropSlots } from "@/components/ui/StudioBackdrop";
 
 const INSPECTOR_TABS = ["Code", "Console", "Flow", "Outcome"] as const;
 type InspectorTab = (typeof INSPECTOR_TABS)[number];
@@ -45,7 +45,7 @@ const IDE_TREE = [
   { name: "package.json", indent: 0, folder: false },
 ] as const;
 
-export function AiWorkflowSection() {
+export function AiWorkflowSection({ backdrops }: { backdrops: BackdropSlots }) {
   const { scrollTo } = useSmoothScroll();
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<InspectorTab>("Code");
@@ -70,8 +70,8 @@ export function AiWorkflowSection() {
       id="workflow"
       className="cv-auto-section relative scroll-mt-20 overflow-x-clip border-t border-border py-20 sm:py-28"
     >
-      {/* Reference-Matched Diagonal Orbital Ribbon & Glow Backdrop */}
-      <SectionBackdrop variant="workflow" />
+      {/* Workflow Section Technical Blueprint HUD Backdrop */}
+      {backdrops.workflow}
 
       <div className="relative z-10 mx-auto max-w-7xl space-y-12 px-5 sm:px-8">
         {/* ================================================================
@@ -349,10 +349,7 @@ export function AiWorkflowSection() {
                       }`}
                     >
                       {active ? (
-                        <SlidingPill
-                          layoutId="workflow-inspector-tab"
-                          className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]"
-                        />
+                        <SlidingPill className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]" />
                       ) : null}
                       <span className="relative z-10">{tab}</span>
                     </RippleButton>
@@ -531,10 +528,7 @@ export function AiWorkflowSection() {
                   }`}
                 >
                   {active ? (
-                    <SlidingPill
-                      layoutId="workflow-stage-bg"
-                      className="pointer-events-none absolute inset-0 rounded-xl bg-primary-soft/60"
-                    />
+                    <SlidingPill className="pointer-events-none absolute inset-0 rounded-xl bg-primary-soft/60" />
                   ) : null}
                   <span
                     className={`relative z-10 inline-flex h-4 w-4 items-center justify-center rounded-full border ${

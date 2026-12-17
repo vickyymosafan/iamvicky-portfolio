@@ -1,17 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { FeaturedProject } from "@/data/portfolio";
-import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
-import { StudioBackdrop } from "@/components/ui/StudioBackdrop";
-import { Navbar } from "@/components/navigation/Navbar";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { WorkSection } from "@/components/sections/WorkSection";
-import { AiWorkflowSection } from "@/components/sections/AiWorkflowSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { StackAndCredentialsSection } from "@/components/sections/StackAndCredentialsSection";
-import { ContactFooter } from "@/components/sections/ContactFooter";
+import type { FeaturedProject } from "@/data/portfolio";
 
 const CommandPalette = dynamic(
   () => import("@/components/navigation/CommandPalette").then((m) => m.CommandPalette),
@@ -26,7 +17,22 @@ const ProjectCaseStudyDialog = dynamic(
   { ssr: false }
 );
 
-export function PortfolioShell() {
+interface PortfolioInteractionsValue {
+  openCommand: () => void;
+  inspectProject: (project: FeaturedProject) => void;
+}
+
+const PortfolioInteractionsContext = createContext<PortfolioInteractionsValue>({
+  openCommand: () => {},
+  inspectProject: () => {},
+});
+
+/**
+ * Client island holding the home page's interactive state (⌘K palette + case
+ * study dialog). Sections are rendered by the Server Component page and passed
+ * as children, so only components that actually need this state hydrate it.
+ */
+export function PortfolioInteractions({ children }: { children: React.ReactNode }) {
   const [commandOpen, setCommandOpen] = useState(false);
   const [commandLoaded, setCommandLoaded] = useState(false);
   const [activeProject, setActiveProject] = useState<FeaturedProject | null>(null);
@@ -54,27 +60,11 @@ export function PortfolioShell() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const value = useMemo(() => ({ openCommand, inspectProject }), [openCommand, inspectProject]);
+
   return (
-    <div className="relative min-h-screen text-foreground">
-      {/* Global Sculptural 3D Glass Orb, Silk Wave & Coordinate Grid Backdrop */}
-      <StudioBackdrop />
-
-      {/* Native CSS Scroll-Driven Top Progress Bar */}
-      <ScrollProgressBar />
-
-      {/* Floating Pill Navbar */}
-      <Navbar onOpenCommandPalette={openCommand} />
-
-      {/* Clean 6-Chapter Storytelling Flow */}
-      <main id="main-content" className="relative z-10">
-        <HeroSection />
-        <WorkSection onInspectProject={inspectProject} />
-        <AiWorkflowSection />
-        <ExperienceSection />
-        <StackAndCredentialsSection />
-      </main>
-
-      <ContactFooter />
+    <PortfolioInteractionsContext.Provider value={value}>
+      {children}
 
       {/* Native <dialog> Command Palette */}
       {commandLoaded ? (
@@ -87,11 +77,12 @@ export function PortfolioShell() {
 
       {/* Native <dialog> Project Case Study Modal */}
       {dialogLoaded ? (
-        <ProjectCaseStudyDialog
-          project={activeProject}
-          onClose={() => setActiveProject(null)}
-        />
+        <ProjectCaseStudyDialog project={activeProject} onClose={() => setActiveProject(null)} />
       ) : null}
-    </div>
+    </PortfolioInteractionsContext.Provider>
   );
+}
+
+export function usePortfolioInteractions() {
+  return useContext(PortfolioInteractionsContext);
 }

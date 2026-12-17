@@ -1,11 +1,6 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import {
-  ArrowUp,
   ArrowUpRight,
-  Check,
-  Copy,
   Cpu,
   FileDown,
   Github,
@@ -15,7 +10,6 @@ import {
   Phone,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
-import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
 import {
@@ -27,24 +21,11 @@ import {
 } from "@/components/motion/MotionPrimitives";
 import {
   HoverSpotlightCard,
-  RippleButton,
   RippleLink,
 } from "@/components/motion/InteractiveMotion";
+import { BackToTopButton, CopyEmailButton } from "@/components/sections/ContactFooterActions";
 
 export function ContactFooter() {
-  const [copied, setCopied] = useState(false);
-  const { scrollTo } = useSmoothScroll();
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
-    }
-  };
-
   return (
     <footer
       id="contact"
@@ -96,22 +77,7 @@ export function ContactFooter() {
                     />
                   </RippleLink>
 
-                  <RippleButton
-                    onClick={handleCopyEmail}
-                    className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-border-strong bg-surface-elevated px-5 py-3 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4 text-primary" aria-hidden="true" />
-                        <span>Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" aria-hidden="true" />
-                        <span>Copy Email</span>
-                      </>
-                    )}
-                  </RippleButton>
+                  <CopyEmailButton email={PROFILE.email} />
 
                   <RippleLink
                     href={PROFILE.cvPdfPath}
@@ -123,10 +89,6 @@ export function ContactFooter() {
                     <span>Download CV</span>
                   </RippleLink>
                 </div>
-
-                <span className="sr-only" aria-live="polite">
-                  {copied ? "Email address copied to clipboard." : ""}
-                </span>
               </SectionReveal>
 
               {/* Right Direct Channels */}
@@ -231,16 +193,7 @@ export function ContactFooter() {
               React 19, Tailwind CSS 4 &amp; Framer Motion.
             </p>
           </div>
-          <RippleButton
-            onClick={() => scrollTo(0, 0)}
-            className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-border-strong bg-surface px-4 py-2 text-foreground hover:border-primary hover:text-primary"
-          >
-            <span>Back to top</span>
-            <ArrowUp
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </RippleButton>
+          <BackToTopButton />
         </div>
       </div>
     </footer>

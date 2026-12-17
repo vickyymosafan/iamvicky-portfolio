@@ -30,7 +30,7 @@ import {
   FeaturedProject,
   PROFILE,
 } from "@/data/portfolio";
-import { hasCaseStudyPage } from "@/data/caseStudies";
+import { hasCaseStudyPage } from "@/data/caseStudySlugs";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import {
   ARCHITECTURAL_EASE,
@@ -50,10 +50,11 @@ import {
   SpotlightOverlay,
   usePointerSpotlight,
 } from "@/components/motion/InteractiveMotion";
-import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
+import type { BackdropSlots } from "@/components/ui/StudioBackdrop";
+import { usePortfolioInteractions } from "@/components/providers/PortfolioInteractions";
 
 interface WorkSectionProps {
-  onInspectProject: (project: FeaturedProject) => void;
+  backdrops: BackdropSlots;
 }
 
 const FEATURED_CATEGORIES = [
@@ -265,7 +266,6 @@ function ArchiveSpotlightCard({ item }: ArchiveCardItemProps) {
   return (
     <m.a
       ref={ref}
-      layout="position"
       whileHover={{ y: -3 }}
       transition={SPRING_TACTILE}
       onPointerEnter={onPointerEnter}
@@ -332,7 +332,8 @@ function ArchiveSpotlightCard({ item }: ArchiveCardItemProps) {
   );
 }
 
-export function WorkSection({ onInspectProject }: WorkSectionProps) {
+export function WorkSection({ backdrops }: WorkSectionProps) {
+  const { inspectProject: onInspectProject } = usePortfolioInteractions();
   const { scrollTo } = useSmoothScroll();
   const shouldReduceMotion = useReducedMotion();
 
@@ -540,8 +541,8 @@ export function WorkSection({ onInspectProject }: WorkSectionProps) {
 
   return (
     <section id="projects" className="relative scroll-mt-20 overflow-x-clip py-20 sm:py-28">
-      {/* Reference-Matched Sweeping Silk Ribbon & Floating Micro-Sphere Backdrop */}
-      <SectionBackdrop variant="work" />
+      {/* Work Section Technical Blueprint HUD Backdrop */}
+      {backdrops.work}
 
       {/* Delicate Left Scroll Rail on Ultra-Wide Screens */}
       <div
@@ -711,10 +712,7 @@ export function WorkSection({ onInspectProject }: WorkSectionProps) {
                         }`}
                       >
                         {isSelected ? (
-                          <SlidingPill
-                            layoutId="work-category-pill"
-                            className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]"
-                          />
+                          <SlidingPill className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]" />
                         ) : null}
                         <span className="relative z-10">{category}</span>
                       </RippleButton>
@@ -862,7 +860,7 @@ export function WorkSection({ onInspectProject }: WorkSectionProps) {
           id="archive"
           className="cv-auto-section relative scroll-mt-24 space-y-10 border-t border-border pt-20"
         >
-          <SectionBackdrop variant="archive" />
+          {backdrops.archive}
 
           {/* Archive Hero Row */}
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -934,10 +932,7 @@ export function WorkSection({ onInspectProject }: WorkSectionProps) {
                     }`}
                   >
                     {active ? (
-                      <SlidingPill
-                        layoutId="archive-category-pill"
-                        className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]"
-                      />
+                      <SlidingPill className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]" />
                     ) : null}
                     <span className="relative z-10">{cat}</span>
                   </RippleButton>

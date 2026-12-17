@@ -1,8 +1,5 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
-import { m } from "framer-motion";
 import {
   ArrowRight,
   Award,
@@ -21,14 +18,11 @@ import {
   Zap,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
-import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import {
-  ARCHITECTURAL_EASE,
   DividerReveal,
   KineticTextReveal,
   ScrollDepthParallax,
   SectionReveal,
-  SPRING_TACTILE,
   StaggerGroup,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
@@ -37,6 +31,7 @@ import {
   InfiniteMarquee,
   type MarqueeItem,
   RippleLink,
+  SmoothScrollLink,
   TypewriterText,
 } from "@/components/motion/InteractiveMotion";
 import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
@@ -51,24 +46,22 @@ const HERO_TYPEWRITER_PHRASES = [
 ] as const;
 
 const HERO_MARQUEE_ITEMS: readonly MarqueeItem[] = [
-  { label: "Next.js 16", meta: "App Router", icon: Layers },
-  { label: "NestJS & Express", meta: "Modular APIs", icon: Server },
-  { label: "TypeScript", meta: "Strict End-to-End", icon: Code2 },
-  { label: "PostgreSQL & Prisma", meta: "Relational ERD", icon: Database },
-  { label: "Craftrig MCP", meta: "40 Tools · 88/88 Tests", icon: Cpu },
-  { label: "Arven Luxury", meta: "3D Studio · Atomic Stock", icon: Sparkles },
-  { label: "BuildFlow ERP", meta: "12 Vertical Slices", icon: Rocket },
-  { label: "NexaPip Marketplace", meta: "SHA-256 .ex5 Vault", icon: ShieldCheck },
-  { label: "Playwright QA", meta: "Zero-Token 13-VP", icon: Terminal },
-  { label: "Redis & BullMQ", meta: "Outbox Queues", icon: Zap },
+  { label: "Next.js 16", meta: "App Router", iconNode: <Layers className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "NestJS & Express", meta: "Modular APIs", iconNode: <Server className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "TypeScript", meta: "Strict End-to-End", iconNode: <Code2 className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "PostgreSQL & Prisma", meta: "Relational ERD", iconNode: <Database className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "Craftrig MCP", meta: "40 Tools · 88/88 Tests", iconNode: <Cpu className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "Arven Luxury", meta: "3D Studio · Atomic Stock", iconNode: <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "BuildFlow ERP", meta: "12 Vertical Slices", iconNode: <Rocket className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "NexaPip Marketplace", meta: "SHA-256 .ex5 Vault", iconNode: <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "Playwright QA", meta: "Zero-Token 13-VP", iconNode: <Terminal className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+  { label: "Redis & BullMQ", meta: "Outbox Queues", iconNode: <Zap className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
 ];
 
 export function HeroSection() {
-  const { scrollTo } = useSmoothScroll();
-
   return (
     <section id="hero" className="relative overflow-x-clip pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36">
-      {/* Reference-Matched Hero Atmospheric Backdrop (Orbital Arc, Studio Spotlight, Sparkles) */}
+      {/* Hero Technical Blueprint HUD Backdrop */}
       <SectionBackdrop variant="hero" />
 
       {/* Delicate Vertical Scroll Down Rail on Ultra-Wide Screens */}
@@ -91,12 +84,7 @@ export function HeroSection() {
           {/* Left Narrative Column */}
           <div className="space-y-6 lg:col-span-7">
             {/* Availability Status Pill + Zero-CLS Typewriter Specialty Bar */}
-            <m.div
-              initial={{ y: 8 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.4, ease: ARCHITECTURAL_EASE }}
-              className="flex flex-col items-start gap-2.5"
-            >
+            <div className="flex flex-col items-start gap-2.5">
               <span className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-surface/90 px-4 py-1.5 font-mono text-xs font-medium text-foreground">
                 <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
                 <span>{PROFILE.availability}</span>
@@ -107,7 +95,7 @@ export function HeroSection() {
                 phrases={HERO_TYPEWRITER_PHRASES}
                 className="w-full max-w-md sm:w-auto sm:min-w-[360px]"
               />
-            </m.div>
+            </div>
 
             {/* Primary Kinetic Typography Headline */}
             <div className="space-y-5">
@@ -132,55 +120,39 @@ export function HeroSection() {
                 />
               </h1>
 
-              <m.p
-                initial={{ y: 14 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.5, delay: 0.18, ease: ARCHITECTURAL_EASE }}
-                className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg"
-              >
+              {/* Rendered as pure SSR HTML so mobile LCP paints immediately without client hydration delay */}
+              <p className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
                 {PROFILE.summary}
-              </m.p>
+              </p>
             </div>
 
-            {/* Primary & Secondary Pill CTAs with Pointer-Origin Ripple + Tactile Spring Hover */}
-            <m.div
-              initial={{ y: 12 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.48, delay: 0.22, ease: ARCHITECTURAL_EASE }}
-              className="flex flex-wrap items-center gap-3.5 pt-1"
-            >
-              <m.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={SPRING_TACTILE}>
-                <RippleLink
-                  href="#projects"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo("#projects", -78);
-                  }}
-                  className="cta-glow group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-primary px-6 py-3 font-mono text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
-                >
-                  <span>View My Projects</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </RippleLink>
-              </m.div>
+            {/* Primary & Secondary Pill CTAs with Pointer-Origin Ripple + CSS Tactile Hover */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <SmoothScrollLink
+                href="#projects"
+                scrollOffset={-78}
+                className="cta-glow group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-primary px-6 py-3 font-mono text-sm font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
+              >
+                <span>View My Projects</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </SmoothScrollLink>
 
-              <m.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={SPRING_TACTILE}>
-                <RippleLink
-                  href={PROFILE.cvPdfPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-border-strong bg-surface/90 px-6 py-3 font-mono text-sm font-semibold text-foreground hover:border-primary hover:text-primary"
-                >
-                  <span>Download Resume</span>
-                  <Download
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </RippleLink>
-              </m.div>
-            </m.div>
+              <RippleLink
+                href={PROFILE.cvPdfPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-border-strong bg-surface/90 px-6 py-3 font-mono text-sm font-semibold text-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+              >
+                <span>Download Resume</span>
+                <Download
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </RippleLink>
+            </div>
 
             {/* 3-Column Verified Proof Metrics Strip */}
             <StaggerGroup
@@ -222,12 +194,7 @@ export function HeroSection() {
             distance={20}
             className="relative mx-auto w-full max-w-[430px] lg:col-span-5 lg:max-w-none"
           >
-            <m.div
-              initial={{ y: 16, scale: 0.985 }}
-              animate={{ y: 0, scale: 1 }}
-              transition={{ duration: 0.58, delay: 0.08, ease: ARCHITECTURAL_EASE }}
-              className="relative"
-            >
+            <div className="relative">
               {/* Decorative Luminous Orbital Ring Behind Portrait */}
               <svg
                 aria-hidden="true"
@@ -281,12 +248,12 @@ export function HeroSection() {
 
                 <div className="relative aspect-[4/4.45] w-full overflow-hidden">
                   <Image
-                    src="/profile.png"
+                    src="/profile.webp"
                     alt="Portrait of M. Vicky Mosafan, Full-Stack Web Developer"
                     fill
                     priority
                     quality={82}
-                    sizes="(max-width: 1024px) 90vw, 460px"
+                    sizes="(max-width: 640px) 90vw, 430px"
                     className="object-cover object-top transition-transform duration-500 hover:scale-[1.025]"
                   />
                   <div
@@ -326,12 +293,9 @@ export function HeroSection() {
               </div>
 
               {/* Floating Highlight Card: Mid-Right */}
-              <RippleLink
+              <SmoothScrollLink
                 href="#workflow"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo("#workflow", -80);
-                }}
+                scrollOffset={-80}
                 className="group absolute top-1/2 -right-3 z-20 hidden max-w-[210px] -translate-y-1/2 items-center gap-2.5 rounded-2xl border border-border-strong bg-surface/95 px-3.5 py-2.5 shadow-2xl hover:border-primary xl:flex"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
@@ -349,14 +313,14 @@ export function HeroSection() {
                     />
                   </span>
                 </span>
-              </RippleLink>
+              </SmoothScrollLink>
 
               {/* Floating Proof Pill: Bottom-Left above portrait footer */}
               <div className="absolute bottom-[78px] left-3 z-20 inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/95 px-3.5 py-1.5 font-mono text-[11px] font-medium text-foreground shadow-xl sm:-left-4">
                 <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 <span>BuildFlow ERP · NexaPip</span>
               </div>
-            </m.div>
+            </div>
           </ScrollDepthParallax>
         </div>
 
@@ -376,12 +340,9 @@ export function HeroSection() {
                 B.S. in Information Systems, Universitas Muhammadiyah Jember (GPA 3.94/4.00)
               </p>
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <RippleLink
+                <SmoothScrollLink
                   href="#workflow"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo("#workflow", -80);
-                  }}
+                  scrollOffset={-80}
                   className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
                 >
                   <span>Inspect Craftrig Workflow</span>
@@ -389,7 +350,7 @@ export function HeroSection() {
                     className="h-3.5 w-3.5 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
-                </RippleLink>
+                </SmoothScrollLink>
                 <RippleLink
                   href={PROFILE.socials.craftrig}
                   target="_blank"
