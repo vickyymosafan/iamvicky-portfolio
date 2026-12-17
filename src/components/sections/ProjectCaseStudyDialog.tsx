@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, CheckCircle2, ExternalLink, Github, X } from "lucide-react";
 import { FeaturedProject } from "@/data/portfolio";
-import { hasCaseStudyPage } from "@/data/caseStudies";
+import { hasCaseStudyPage } from "@/data/caseStudySlugs";
 import { ProjectArchitectureDiagram } from "@/components/motion/ProjectArchitectureDiagram";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 

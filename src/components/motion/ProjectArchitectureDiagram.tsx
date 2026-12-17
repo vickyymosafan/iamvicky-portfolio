@@ -1,5 +1,3 @@
-"use client";
-
 import { ArchitectureNode } from "@/data/portfolio";
 import { ArrowRight, Cpu, Database, Layers, Monitor } from "lucide-react";
 
