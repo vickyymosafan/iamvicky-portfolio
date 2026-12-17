@@ -1,9 +1,14 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { m, type MotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import * as m from "framer-motion/m";
+import { type MotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { useDesktopFinePointer } from "@/shared/hooks/useDesktopFinePointer";
 import { SPRING_PARALLAX, useIsReducedMotionHydrated } from "./tokens";
+
+/**
+ * Scroll drivers designed for <LazyMotion features={domAnimation} strict> trees.
+ */
 
 export interface ScrollDepthParallaxProps {
   children: React.ReactNode;

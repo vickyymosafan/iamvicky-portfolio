@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Semantic Color System — Zero Green, Zero Pink · WCAG AA/AAA Dual Theme
-   Default: Architectural Obsidian Dark + Electric Amber-Gold & Glacier Blue
-   Light: Warm Ivory Paper + Deep Burnished Amber-Bronze & Deep Cobalt Blue
+   MotionCraft Paket A — Solar Obsidian Precision Engineering Theme (Single Dark)
+   OKLCH + Semantic Token Bridge · GPU-Safe Liquid Glass (<=14px blur)
+   Zero Purple-Indigo Clichés · Molten Amber + Glacier Cyan Telemetry
    ========================================================================== */
 :root {
   color-scheme: dark;
 
+  /* Core Solar-Obsidian Surface Hierarchy */
   --bg: #07090e;
-  --surface: #0e121b;
-  --surface-elevated: #151b27;
+  --surface: #0d111a;
+  --surface-elevated: #141a26;
+  --surface-glass: oklch(0.20 0.016 250 / 0.56);
 
+  /* Typography & Ink Hierarchy (WCAG AAA on Obsidian) */
   --ink: #f5f6f8;
-  --ink-secondary: #cbd3de;
-  --ink-muted: #96a3b5;
+  --ink-secondary: #cfd6e1;
+  --ink-muted: #93a1b5;
 
+  /* Hairlines & Architectural Specular Borders */
   --border: rgba(245, 246, 248, 0.10);
   --border-strong: rgba(245, 246, 248, 0.22);
+  --rim-highlight: oklch(0.86 0.12 65 / 0.28);
 
+  /* Molten Amber Primary + Glacier Cyan Secondary */
   --primary: #f5a623;
-  --primary-hover: #ffba42;
+  --primary-hover: #ffbe4d;
   --primary-ink: #07090e;
   --primary-soft: rgba(245, 166, 35, 0.14);
   --primary-glow: rgba(245, 166, 35, 0.34);
@@ -32,96 +38,40 @@
   --warm-soft: rgba(251, 146, 60, 0.14);
 
   --focus-ring: #f5a623;
-  --grid-line: rgba(245, 246, 248, 0.048);
+  --grid-line: rgba(245, 246, 248, 0.045);
 
-  /* Blueprint HUD & Coordinate Grid Tokens (Dark Obsidian) */
-  --hud-grid: rgba(245, 246, 248, 0.052);
-  --hud-grid-major: rgba(245, 246, 248, 0.095);
-  --hud-line: rgba(245, 246, 248, 0.15);
-  --hud-line-strong: rgba(245, 166, 35, 0.44);
+  /* Architectural Blueprint HUD & Chamfer Frame Tokens */
+  --hud-grid: rgba(245, 246, 248, 0.048);
+  --hud-grid-major: rgba(245, 246, 248, 0.09);
+  --hud-line: rgba(245, 246, 248, 0.16);
+  --hud-line-strong: rgba(245, 166, 35, 0.45);
   --hud-primary: #f5a623;
   --hud-highlight: #ffe39e;
   --hud-accent: #38bdf8;
   --hud-node-fill: #0b0f17;
-  --hud-glow: rgba(245, 166, 35, 0.20);
-  --hud-cursor-glow: rgba(56, 189, 248, 0.16);
+  --hud-glow: rgba(245, 166, 35, 0.18);
+  --hud-cursor-glow: rgba(56, 189, 248, 0.14);
 
+  /* Proportional Design Frame Units (Chamfer Cinema 1280x800) */
+  --mc-u: clamp(0.68px, min(100vw / 1280, 100dvh / 800), 1.42px);
+  --mc-ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --mc-ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Translucent Obsidian Card Surfaces */
   --glass-card-bg: linear-gradient(
-    155deg,
-    rgba(20, 25, 36, 0.78) 0%,
-    rgba(11, 14, 21, 0.88) 100%
+    152deg,
+    rgba(20, 26, 38, 0.80) 0%,
+    rgba(10, 13, 20, 0.90) 100%
   );
   --glass-featured-bg:
-    radial-gradient(280px circle at 14% 12%, rgba(245, 166, 35, 0.16), transparent 68%),
-    radial-gradient(240px circle at 88% 92%, rgba(56, 189, 248, 0.08), transparent 68%),
-    linear-gradient(155deg, rgba(22, 27, 38, 0.84) 0%, rgba(11, 14, 21, 0.92) 100%);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    radial-gradient(280px circle at 14% 10%, rgba(245, 166, 35, 0.16), transparent 68%),
+    radial-gradient(240px circle at 88% 92%, rgba(56, 189, 248, 0.09), transparent 68%),
+    linear-gradient(155deg, rgba(22, 28, 41, 0.86) 0%, rgba(10, 13, 20, 0.94) 100%);
+  --glass-specular: inset 0 1px 0 rgba(255, 232, 186, 0.12);
   --glass-featured-shadow:
-    inset 0 1px 0 rgba(255, 227, 158, 0.22),
-    0 18px 46px -20px rgba(0, 0, 0, 0.75),
-    0 0 42px -12px rgba(245, 166, 35, 0.38);
-}
-
-:root[data-theme="light"],
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
-  color-scheme: light;
-
-  --bg: #f8f6f0;
-  --surface: #ffffff;
-  --surface-elevated: #efece3;
-
-  --ink: #0e131b;
-  --ink-secondary: #283240;
-  --ink-muted: #4b5768;
-
-  --border: rgba(14, 19, 27, 0.12);
-  --border-strong: rgba(14, 19, 27, 0.24);
-
-  --primary: #9a3412;
-  --primary-hover: #7c2d12;
-  --primary-ink: #ffffff;
-  --primary-soft: rgba(154, 52, 18, 0.10);
-  --primary-glow: rgba(154, 52, 18, 0.22);
-
-  --accent: #0369a1;
-  --accent-soft: rgba(3, 105, 161, 0.11);
-
-  --warm: #9a3412;
-  --warm-soft: rgba(154, 52, 18, 0.11);
-
-  --focus-ring: #9a3412;
-  --grid-line: rgba(14, 19, 27, 0.055);
-
-  /* Blueprint HUD & Coordinate Grid Tokens (Warm Ivory Paper) */
-  --hud-grid: rgba(14, 19, 27, 0.062);
-  --hud-grid-major: rgba(14, 19, 27, 0.11);
-  --hud-line: rgba(14, 19, 27, 0.16);
-  --hud-line-strong: rgba(154, 52, 18, 0.34);
-  --hud-primary: #9a3412;
-  --hud-highlight: #b45309;
-  --hud-accent: #0369a1;
-  --hud-node-fill: #ffffff;
-  --hud-glow: rgba(154, 52, 18, 0.10);
-  --hud-cursor-glow: rgba(3, 105, 161, 0.11);
-
-  --glass-card-bg: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.90) 0%,
-    rgba(250, 247, 240, 0.94) 100%
-  );
-  --glass-featured-bg:
-    radial-gradient(280px circle at 14% 12%, rgba(180, 83, 9, 0.10), transparent 68%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(252, 248, 240, 0.96) 100%);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --glass-featured-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 18px 40px -22px rgba(14, 19, 27, 0.16),
-    0 0 34px -12px rgba(154, 52, 18, 0.22);
-}
-
-:root[data-theme="dark"],
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  color-scheme: dark;
+    inset 0 1px 0 rgba(255, 227, 158, 0.24),
+    0 20px 52px -22px rgba(0, 0, 0, 0.78),
+    0 0 42px -14px rgba(245, 166, 35, 0.34);
 }
 
 @theme inline {
@@ -142,9 +92,21 @@
   --color-amber: var(--warm);
   --color-amber-soft: var(--warm-soft);
 
+  /* MotionCraft Preset Semantic Aliases */
+  --color-surface-primary: var(--bg);
+  --color-surface-glass: var(--surface-glass);
+  --color-ink-primary: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent-primary: var(--primary);
+  --color-accent-secondary: var(--accent);
+  --color-rim-highlight: var(--rim-highlight);
+  --color-border-subtle: var(--border);
+
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-chamfer: var(--font-chakra-petch), var(--font-jetbrains-mono), ui-sans-serif, sans-serif;
 }
 
 /* ==========================================================================
@@ -165,7 +127,7 @@ body {
   min-height: 100dvh;
 }
 
-/* Fixed GPU-isolated architectural grid + ambient depth */
+/* Fixed GPU-isolated architectural grid + ambient Solar-Obsidian glow */
 .studio-backdrop-root {
   transform: translate3d(0, 0, 0);
   contain: strict;
@@ -173,9 +135,9 @@ body {
 
 .bg-architectural-grid {
   background-image:
-    radial-gradient(680px circle at 4% 4%, var(--hud-glow), transparent 62%),
-    radial-gradient(640px circle at 96% 92%, var(--hud-glow), transparent 60%),
-    radial-gradient(520px circle at 92% 14%, var(--accent-soft), transparent 64%),
+    radial-gradient(760px circle at 6% 4%, rgba(245, 166, 35, 0.12), transparent 62%),
+    radial-gradient(660px circle at 94% 92%, rgba(245, 166, 35, 0.10), transparent 60%),
+    radial-gradient(540px circle at 90% 16%, rgba(56, 189, 248, 0.08), transparent 64%),
     linear-gradient(to right, var(--hud-grid-major) 1px, transparent 1px),
     linear-gradient(to bottom, var(--hud-grid-major) 1px, transparent 1px),
     linear-gradient(to right, var(--hud-grid) 1px, transparent 1px),
@@ -190,59 +152,79 @@ body {
     52px 52px;
 }
 
-/* Non-translated fixed pointer-tracking coordinate grid illumination + crosshair halo */
-.hud-interactive-grid {
-  opacity: var(--hud-cursor-opacity, 0);
-  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  background-image:
-    radial-gradient(
-      260px circle at var(--hud-cursor-x, 50vw) var(--hud-cursor-y, 50vh),
-      var(--hud-cursor-glow) 0%,
-      transparent 72%
-    ),
-    linear-gradient(
-      to right,
-      transparent calc(var(--hud-cursor-x, 50vw) - 24px),
-      var(--hud-line-strong) var(--hud-cursor-x, 50vw),
-      transparent calc(var(--hud-cursor-x, 50vw) + 24px)
-    ),
-    linear-gradient(
-      to bottom,
-      transparent calc(var(--hud-cursor-y, 50vh) - 24px),
-      var(--hud-line-strong) var(--hud-cursor-y, 50vh),
-      transparent calc(var(--hud-cursor-y, 50vh) + 24px)
-    ),
-    linear-gradient(to right, var(--hud-line-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hud-line-strong) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 1px, 1px 100%, 52px 52px, 52px 52px;
-  background-position:
-    0 0,
-    0 var(--hud-cursor-y, 50vh),
-    var(--hud-cursor-x, 50vw) 0,
-    0 0,
-    0 0;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
-  mask-image: radial-gradient(
-    240px circle at var(--hud-cursor-x, 50vw) var(--hud-cursor-y, 50vh),
-    #000 0%,
-    rgba(0, 0, 0, 0.65) 45%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    240px circle at var(--hud-cursor-x, 50vw) var(--hud-cursor-y, 50vh),
-    #000 0%,
-    rgba(0, 0, 0, 0.65) 45%,
-    transparent 100%
-  );
-}
-
-/* Translucent obsidian glass cards + seamless borderless studio visual mask */
+/* ==========================================================================
+   MotionCraft GPU-Safe Liquid Glass System (<=14px blur cap + specular rim)
+   ========================================================================== */
 @layer components {
+  .mc-liquid-glass {
+    position: relative;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 224, 166, 0.08) 0%,
+      rgba(16, 21, 32, 0.72) 48%,
+      rgba(10, 14, 22, 0.86) 100%
+    );
+    border: 1px solid rgba(245, 246, 248, 0.14);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 232, 186, 0.22),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
+      0 20px 48px -22px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .mc-liquid-glass-subtle {
+    position: relative;
+    background: linear-gradient(
+      152deg,
+      rgba(20, 26, 38, 0.82) 0%,
+      rgba(10, 13, 21, 0.92) 100%
+    );
+    border: 1px solid rgba(245, 246, 248, 0.11);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 232, 186, 0.14),
+      0 18px 42px -22px rgba(0, 0, 0, 0.65);
+  }
+
+  /* MotionCraft Chamfered 45° Corner Architecture (Stratum-class) */
+  .mc-chamfer-panel {
+    clip-path: polygon(
+      18px 0%,
+      calc(100% - 18px) 0%,
+      100% 18px,
+      100% calc(100% - 18px),
+      calc(100% - 18px) 100%,
+      18px 100%,
+      0% calc(100% - 18px),
+      0% 18px
+    );
+  }
+
+  .mc-chamfer-btn {
+    clip-path: polygon(
+      10px 0%,
+      calc(100% - 10px) 0%,
+      100% 10px,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      10px 100%,
+      0% calc(100% - 10px),
+      0% 10px
+    );
+  }
+
+  .mc-below-fold {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
+
+  /* Legacy-compatible obsidian glass cards for /projects/[slug] & dialogs */
   .studio-card {
     background: var(--glass-card-bg);
     border: 1px solid var(--border);
     box-shadow: var(--glass-specular);
-    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transition:
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -255,7 +237,7 @@ body {
 
   .studio-card-featured {
     background: var(--glass-featured-bg);
-    border: 1px solid color-mix(in srgb, var(--primary) 68%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary) 64%, transparent);
     box-shadow: var(--glass-featured-shadow);
   }
 
@@ -263,37 +245,55 @@ body {
     box-shadow: 0 0 28px -4px var(--primary-glow);
   }
 
-  /* Seamless borderless dissolve for studio 3D sculptures in Dark Mode (matches all 7 references) */
+  /* Soft vignette edge blend for dark architectural imagery */
   .studio-visual-blend {
-    mask-image: radial-gradient(
-      ellipse 50% 50% at 50% 50%,
-      #000 42%,
-      rgba(0, 0, 0, 0.55) 70%,
-      transparent 98%
-    );
-    -webkit-mask-image: radial-gradient(
-      ellipse 50% 50% at 50% 50%,
-      #000 42%,
-      rgba(0, 0, 0, 0.55) 70%,
-      transparent 98%
-    );
+    position: relative;
   }
 
-  :root:not([data-theme="light"]) .studio-visual-blend {
-    mix-blend-mode: lighten;
-  }
-
-  :root[data-theme="light"] .studio-visual-blend {
-    mask-image: none;
-    -webkit-mask-image: none;
-    mix-blend-mode: normal;
-    border-radius: 1.5rem;
-    border: 1px solid var(--border-strong);
-    box-shadow: 0 22px 46px -22px rgba(14, 19, 27, 0.32);
+  .studio-visual-blend::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 72% 72% at 50% 50%,
+      transparent 48%,
+      rgba(7, 9, 14, 0.85) 100%
+    );
   }
 }
 
-/* Subtle floating studio animations (compositor-only, respects reduced motion) */
+@media (prefers-reduced-transparency: reduce) {
+  .mc-liquid-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface-elevated);
+  }
+}
+
+/* ==========================================================================
+   MotionCraft 4-Behaviour Chamfer Entrance & Subtle Ambient Motion
+   ========================================================================== */
+@keyframes mc-hairline-draw {
+  from {
+    stroke-dashoffset: 4200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mc-mask-rise {
+  from {
+    transform: translate3d(0, 108%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
 @keyframes studio-float {
   0%,
   100% {
@@ -304,22 +304,19 @@ body {
   }
 }
 
-@keyframes orbit-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
+  .mc-hairline-svg-path {
+    stroke-dasharray: 4200;
+    stroke-dashoffset: 0;
+    animation: mc-hairline-draw 1.15s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .mc-mask-rise-line {
+    animation: mc-mask-rise 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
   .animate-studio-float {
     animation: studio-float 6.5s ease-in-out infinite;
-  }
-
-  .animate-orbit-slow {
-    animation: orbit-spin 28s linear infinite;
   }
 }
 
@@ -329,8 +326,16 @@ body {
     will-change: auto !important;
   }
 
-  .hud-interactive-grid {
-    display: none !important;
+  .mc-hairline-svg-path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .mc-mask-rise-line {
+    animation: none;
+    transform: none;
+    opacity: 1;
   }
 }
 
@@ -354,34 +359,7 @@ body {
 }
 
 /* ==========================================================================
-   Modern Web Guidance: Top-Level @property Registrations for Smooth Masks
-   ========================================================================== */
-@property --spot-inner {
-  syntax: "<length-percentage>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --spot-outer {
-  syntax: "<length-percentage>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --fade-start {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --fade-end {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-/* ==========================================================================
-   Modern Web Guidance: Native CSS Scroll-Driven Animations (view() + scroll())
+   Modern Web Guidance: Native CSS Scroll-Driven Animations (scroll() + view())
    ========================================================================== */
 .scroll-progress-bar {
   transform-origin: 0 50%;
@@ -396,7 +374,7 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     @keyframes root-scroll-grow {
       from {
         transform: scaleX(0);
@@ -407,19 +385,21 @@ body {
     }
 
     .scroll-progress-bar {
-      animation: root-scroll-grow auto linear;
+      animation: root-scroll-grow auto linear both;
       animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
     }
   }
 
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
     @keyframes mwg-view-lift {
       entry 0% {
-        transform: translate3d(0, 18px, 0) scale(0.988);
+        transform: translate3d(0, 18px, 0) scale(0.986);
+        opacity: 0.72;
       }
-      entry 100%,
-      exit 0% {
+      cover 24% {
         transform: translate3d(0, 0, 0) scale(1);
+        opacity: 1;
       }
     }
 
@@ -432,19 +412,12 @@ body {
 }
 
 /* ==========================================================================
-   Interactive Pointer-Tracking Studio Spotlight (interactive-content-reveal)
+   Zero-Mask-Jank GPU Pointer Spotlight (CSS Variables + Opacity Only)
    ========================================================================== */
 .studio-spotlight-card {
   position: relative;
   --mouse-x: 50%;
   --mouse-y: 50%;
-  --spot-inner: 0px;
-  --spot-outer: 0px;
-}
-
-.studio-spotlight-card:hover {
-  --spot-inner: 90px;
-  --spot-outer: 240px;
 }
 
 .studio-spotlight-layer {
@@ -455,27 +428,12 @@ body {
   border-radius: inherit;
   opacity: 0;
   background: radial-gradient(
-    320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    color-mix(in srgb, var(--primary) 16%, transparent) 0%,
-    color-mix(in srgb, var(--accent) 7%, transparent) 46%,
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(245, 166, 35, 0.16) 0%,
+    rgba(56, 189, 248, 0.06) 48%,
     transparent 74%
   );
-  mask-image: radial-gradient(
-    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    black var(--spot-inner, 0px),
-    transparent var(--spot-outer, 0px)
-  );
-  -webkit-mask-image: radial-gradient(
-    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    black var(--spot-inner, 0px),
-    transparent var(--spot-outer, 0px)
-  );
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
-  transition:
-    --spot-inner 220ms ease-out,
-    --spot-outer 260ms ease-out,
-    opacity 200ms ease-out;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .studio-spotlight-card:hover > .studio-spotlight-layer {
@@ -484,7 +442,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .studio-spotlight-layer {
-    transition: none !important;
+    transition: none;
     display: none;
   }
 }
@@ -524,78 +482,7 @@ body {
 }
 
 /* ==========================================================================
-   Infinite Marquee / Ticker (GPU-Composited, WCAG 2.2.2 Pause-Safe)
-   ========================================================================== */
-.marquee-viewport {
-  position: relative;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 6%,
-    #000 94%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 6%,
-    #000 94%,
-    transparent 100%
-  );
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes marquee-scroll {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  .marquee-track {
-    animation: marquee-scroll var(--marquee-duration, 34s) linear infinite;
-    will-change: transform;
-  }
-
-  .marquee-track[data-direction="right"] {
-    animation-direction: reverse;
-  }
-
-  .marquee-viewport:hover .marquee-track,
-  .marquee-viewport:focus-within .marquee-track,
-  .marquee-viewport[data-paused="true"] .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-viewport {
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .marquee-track {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .marquee-duplicate {
-    display: none;
-  }
-}
-
-/* ==========================================================================
-   Native Horizontal Snap Carousel & Scrollability Affordance Hints
+   Native Horizontal Snap & Tab Bar Scroll
    ========================================================================== */
 .horizontal-snap-track {
   display: flex;
@@ -606,37 +493,6 @@ body {
   scroll-padding-inline: 1.5rem;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--primary) 50%, transparent) transparent;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .horizontal-snap-track {
-    scroll-behavior: smooth;
-  }
-
-  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-    @keyframes reveal-fade-start {
-      to {
-        --fade-start: var(--fade-size);
-      }
-    }
-
-    @keyframes hide-fade-end {
-      from {
-        --fade-end: var(--fade-size);
-      }
-    }
-
-    .horizontal-snap-track {
-      --fade-size: 2.25rem;
-      mask:
-        linear-gradient(black, black) no-clip subtract,
-        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
-        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
-      animation: reveal-fade-start linear both, hide-fade-end linear both;
-      animation-timeline: scroll(self inline);
-      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
-    }
-  }
 }
 
 /* ==========================================================================
@@ -709,8 +565,8 @@ dialog.native-modal:modal {
 }
 
 dialog.native-modal::backdrop {
-  background: rgba(6, 8, 12, 0.78);
-  backdrop-filter: blur(6px);
+  background: rgba(5, 7, 11, 0.82);
+  backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -736,7 +592,7 @@ dialog.native-modal::backdrop {
 }
 
 /* ==========================================================================
-   Modern Web Guidance: Accessible Breadcrumbs & Single-Row Scrollable Tabs
+   Accessible Breadcrumbs & Single-Row Scrollable Tabs (/projects/[slug])
    ========================================================================== */
 .cs-breadcrumb > ol {
   display: flex;
@@ -796,16 +652,4 @@ dialog.native-modal::backdrop {
   .cs-tab[aria-selected="true"]::after {
     border-block-end-color: Highlight;
   }
-}
-
-/* ==========================================================================
-   CSS Layout & Style Containment for smooth 60fps scrolling
-   ========================================================================== */
-.cv-auto-section,
-.cv-auto-footer {
-  contain: layout style;
-}
-
-.isolate-stage {
-  contain: layout style paint;
 }

@@ -13,14 +13,11 @@ import {
   Globe,
   Layers,
   Linkedin,
-  Moon,
   Search,
-  Sun,
   X,
 } from "lucide-react";
 import { FEATURED_PROJECTS, PROFILE } from "@/content";
 import type { FeaturedProject } from "@/domain/portfolio";
-import { useTheme } from "@/shared/providers";
 import { useSmoothScroll } from "@/shared/providers";
 import { BrandLogo } from "@/shared/ui/BrandLogo";
 import { useClipboard } from "@/shared/hooks/useClipboard";
@@ -34,7 +31,7 @@ interface CommandPaletteProps {
 
 interface PaletteAction {
   id: string;
-  group: "Sections" | "Case Studies" | "Quick Actions";
+  group: "Story Chapters" | "Case Studies" | "Quick Actions";
   label: string;
   hint: string;
   keywords: string;
@@ -43,10 +40,7 @@ interface PaletteAction {
 }
 
 /**
- * Native <dialog> Command Palette (Ctrl+K / Cmd+K) following Modern Web Guidance:
- * - Opened via showModal() (top layer, native Esc, native inert page, native focus return)
- * - No redundant role="dialog" or aria-modal
- * - closedby="any" + bounding-rect pointerdown/pointerup fallback for Safari
+ * Native <dialog> Command Palette (Ctrl+K / Cmd+K) aligned to MotionCraft Solar-Obsidian single theme.
  */
 export function CommandPalette({
   open,
@@ -58,7 +52,6 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const { theme, toggleTheme } = useTheme();
   const { scrollTo, pauseScroll, resumeScroll } = useSmoothScroll();
 
   const { copied: copiedEmail, copy: copyEmail } = useClipboard({
@@ -83,78 +76,78 @@ export function CommandPalette({
   const actions = useMemo<PaletteAction[]>(() => {
     const goTo = (selector: string) => {
       onClose();
-      setTimeout(() => scrollTo(selector, -78), 40);
+      setTimeout(() => scrollTo(selector, -84), 40);
     };
 
     return [
       {
-        id: "sec-about",
-        group: "Sections",
-        label: "Jump to About Vicky",
-        hint: "Story & Background",
-        keywords: "about bio story vicky mosafan",
+        id: "sec-hero",
+        group: "Story Chapters",
+        label: "01 · Chamfered Cinema Intro",
+        hint: "Hero Stage",
+        keywords: "hero intro chamfer identity vicky mosafan",
         icon: ArrowRight,
-        run: () => goTo("#about"),
+        run: () => goTo("#hero"),
+      },
+      {
+        id: "sec-story",
+        group: "Story Chapters",
+        label: "02 · Pinned Engineering Narrative",
+        hint: "4-Act Philosophy",
+        keywords: "about bio story philosophy structure craftrig",
+        icon: ArrowRight,
+        run: () => goTo("#story"),
       },
       {
         id: "sec-work",
-        group: "Sections",
-        label: "Jump to Featured Engineering Work",
-        hint: `${FEATURED_PROJECTS.length} Flagship Projects`,
-        keywords: "work projects portfolio rag mcp erp nexapip buildflow",
+        group: "Story Chapters",
+        label: "03 · Flagship Systems Film Reel",
+        hint: `${FEATURED_PROJECTS.length} Flagship Systems`,
+        keywords: "work projects portfolio rag mcp erp nexapip buildflow arven",
         icon: ArrowRight,
         run: () => goTo("#projects"),
       },
       {
         id: "sec-archive",
-        group: "Sections",
-        label: "Jump to Shipped Archive & Utilities",
-        hint: "6 Additional Systems",
+        group: "Story Chapters",
+        label: "03B · Scramble Archive Directory",
+        hint: "6 Shipped Systems",
         keywords: "archive vault shipped mql5 sim architect pos",
         icon: ArrowRight,
         run: () => goTo("#archive"),
       },
       {
         id: "sec-ai",
-        group: "Sections",
-        label: "Jump to Engineering Workflow",
-        hint: "5-Stage Process",
-        keywords: "ai workflow process claude antigravity prd craftrig",
+        group: "Story Chapters",
+        label: "04 · Craftrig MCP Node Constellation",
+        hint: "Interactive Graph",
+        keywords: "ai workflow process claude antigravity prd craftrig dag bezier",
         icon: ArrowRight,
         run: () => goTo("#workflow"),
       },
       {
         id: "sec-exp",
-        group: "Sections",
-        label: "Jump to Career Journey",
-        hint: "5 Roles · Fintech · Health",
-        keywords: "experience destino mql5 posyandu antosa mandiri",
+        group: "Story Chapters",
+        label: "05 · Career Monograph Chronicle",
+        hint: "Milestone Ruler",
+        keywords: "experience destino mql5 posyandu antosa mandiri chronicle",
         icon: ArrowRight,
         run: () => goTo("#experience"),
       },
       {
-        id: "sec-film",
-        group: "Sections",
-        label: "Jump to Engineering Process Film",
-        hint: "6-Chapter Walkthrough",
-        keywords: "film video walkthrough explainer motion",
-        icon: ArrowRight,
-        run: () => goTo("#film"),
-      },
-      {
         id: "sec-stack",
-        group: "Sections",
-        label: "Jump to Tech Stack & Credentials",
-        hint: "GPA 3.94 · 8 Google Badges",
-        keywords: "stack skills education certifications leadership",
+        group: "Story Chapters",
+        label: "06 · Telemetry Bento & Credentials",
+        hint: "GPA 3.94 · 8 Certs",
+        keywords: "stack skills bento education certifications leadership",
         icon: ArrowRight,
         run: () => goTo("#stack"),
       },
       {
         id: "sec-contact",
-        group: "Sections",
-        label: "Jump to Contact & Collaboration",
-        hint: "Email · Phone · Links",
+        group: "Story Chapters",
+        label: "07 · Magnetic Contact Stage",
+        hint: "Email · CV · Links",
         keywords: "contact hire email phone linkedin github",
         icon: ArrowRight,
         run: () => goTo("#contact"),
@@ -171,18 +164,6 @@ export function CommandPalette({
           setTimeout(() => onSelectProject(project), 50);
         },
       })),
-      {
-        id: "act-theme",
-        group: "Quick Actions",
-        label: `Switch to ${theme === "dark" ? "Light Editorial" : "Dark Obsidian"} Theme`,
-        hint: "Theme",
-        keywords: "theme dark light mode color",
-        icon: theme === "dark" ? Sun : Moon,
-        run: () => {
-          toggleTheme();
-          onClose();
-        },
-      },
       {
         id: "act-copy-email",
         group: "Quick Actions",
@@ -255,7 +236,7 @@ export function CommandPalette({
         },
       },
     ];
-  }, [copiedEmail, copyEmail, onClose, onSelectProject, scrollTo, theme, toggleTheme]);
+  }, [copiedEmail, copyEmail, onClose, onSelectProject, scrollTo]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -292,7 +273,7 @@ export function CommandPalette({
       className="native-modal native-modal-sm"
       {...({ closedby: "any" } as Record<string, string>)}
     >
-      <div className="flex max-h-[80dvh] w-full flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl">
+      <div className="mc-liquid-glass flex max-h-[80dvh] w-full flex-col overflow-hidden rounded-2xl shadow-2xl">
         <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
           <Search className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <h2 id={titleId} className="sr-only">
@@ -307,36 +288,33 @@ export function CommandPalette({
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Search projects, AI workflow, stack, or actions..."
-            aria-label="Search portfolio sections, case studies, and actions"
+            placeholder="Jump to chapter, inspect case study, or run action..."
+            aria-label="Search portfolio chapters, case studies, and actions"
             className="w-full bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={close}
             aria-label="Close command palette"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-muted hover:border-primary hover:text-foreground cursor-pointer"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border text-muted hover:border-primary hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div
-          data-lenis-prevent
-          className="overflow-y-auto p-2.5"
-        >
+        <div data-lenis-prevent className="overflow-y-auto p-2.5">
           {filtered.length === 0 ? (
             <p className="py-10 text-center font-mono text-xs text-muted">
-              No matching sections or projects for &ldquo;{query}&rdquo;.
+              No matching chapters or projects for &ldquo;{query}&rdquo;.
             </p>
           ) : (
-            (["Sections", "Case Studies", "Quick Actions"] as const).map((group) => {
+            (["Story Chapters", "Case Studies", "Quick Actions"] as const).map((group) => {
               const items = filtered.filter((item) => item.group === group);
               if (items.length === 0) return null;
 
               return (
                 <div key={group} className="mb-3 last:mb-0">
-                  <div className="px-2.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                  <div className="px-2.5 py-1.5 font-chamfer text-[11px] font-semibold uppercase tracking-[0.16em] text-primary/85">
                     {group}
                   </div>
                   <div className="space-y-1">
@@ -350,7 +328,7 @@ export function CommandPalette({
                           type="button"
                           onClick={item.run}
                           onMouseEnter={() => setSelectedIndex(globalIdx)}
-                          className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm cursor-pointer ${
+                          className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${
                             isHighlighted
                               ? "bg-primary-soft text-foreground"
                               : "text-ink-secondary hover:bg-surface-elevated"
@@ -381,7 +359,11 @@ export function CommandPalette({
         <div className="flex items-center justify-between border-t border-border bg-surface-elevated/60 px-4 py-2.5 font-mono text-[11px] text-muted">
           <span className="inline-flex items-center gap-2">
             <BrandLogo size={18} className="shrink-0" />
-            <span className="inline-flex items-center gap-1"><ArrowUp className="h-3 w-3" aria-hidden="true" /><ArrowDown className="h-3 w-3" aria-hidden="true" /><span>Navigate · Enter Open</span></span>
+            <span className="inline-flex items-center gap-1">
+              <ArrowUp className="h-3 w-3" aria-hidden="true" />
+              <ArrowDown className="h-3 w-3" aria-hidden="true" />
+              <span>Navigate · Enter Open</span>
+            </span>
           </span>
           <span>Esc Close</span>
         </div>

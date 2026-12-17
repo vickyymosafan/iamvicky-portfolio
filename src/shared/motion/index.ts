@@ -74,3 +74,19 @@ export {
   type TypewriterTextProps,
 } from "./typewriter";
 export { ScrollProgressBar } from "./scroll-progress-bar";
+export {
+  DecodeText,
+  LiquidGlassSurface,
+  SpecularTiltCard,
+  computeCardTilt,
+  createWidthPinnedDecoder,
+  sampleCubicBezier,
+  stepMarqueeTrack,
+  type DecodeTextProps,
+  type LiquidGlassSurfaceProps,
+  type SpecularTiltCardProps,
+} from "./motioncraft-primitives";
+export {
+  VelocitySkewMarquee,
+  type VelocitySkewMarqueeProps,
+} from "./velocity-skew-marquee";

@@ -8,10 +8,13 @@ import React, {
   useMemo,
   useRef,
 } from "react";
-import { ReactLenis } from "lenis/react";
-import type { LenisRef } from "lenis/react";
-import { LazyMotion, MotionConfig, cancelFrame, domAnimation, frame } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
+import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import "lenis/dist/lenis.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollTo: (target: string | number | HTMLElement, offset?: number) => void;
@@ -27,76 +30,32 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   resizeScroll: () => {},
 });
 
+function ScrollTriggerSync() {
+  useLenis(() => {
+    ScrollTrigger.update();
+  });
+  return null;
+}
+
 /**
- * On-Demand Zero-Desync Smooth Scroll Provider (Motion LazyMotion + Lenis):
- * - Uses `<LazyMotion features={domAnimation} strict>` to cut Framer Motion client bundle dramatically.
- * - Respects user reduced-motion preferences (`reducedMotion="user"` + Lenis `respectReducedMotion: true`).
- * - Runs Lenis inside Motion's `frame.setup` (BEFORE `frame.read` measures scrollY for 0-frame desync),
- *   and automatically sleeps the frameloop once scrolling settles (0% idle CPU/GPU overhead).
- * - Relies on Lenis's built-in `autoResize: true` instead of a duplicate body ResizeObserver.
+ * MotionCraft Single-Ticker Smooth Scroll Provider (Lenis + GSAP ScrollTrigger + LazyMotion):
+ * - Drives Lenis directly from GSAP's ticker with lagSmoothing(0) and lenis.on('scroll', ScrollTrigger.update)
+ *   so pinned horizontal & vertical scrollytelling stays 100% frame-locked with zero scroll drift.
+ * - Wraps the app in <LazyMotion features={domAnimation} strict> + <MotionConfig reducedMotion="user">.
  */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<LenisRef>(null);
-  const wakeRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    let active = false;
-    let idleFrames = 0;
-
-    const update = (data: { timestamp: number }) => {
-      const lenis = lenisRef.current?.lenis;
-      if (!lenis) return;
-
-      lenis.raf(data.timestamp);
-
-      if (lenis.isScrolling) {
-        idleFrames = 0;
-      } else {
-        idleFrames++;
-        // Sleep the Motion frameloop cleanly once inertia completely settles (~200ms)
-        if (idleFrames >= 12) {
-          active = false;
-          cancelFrame(update);
-        }
-      }
+    const update = (time: number) => {
+      lenisRef.current?.lenis?.raf(time * 1000);
     };
 
-    const wake = () => {
-      idleFrames = 0;
-      if (!active) {
-        active = true;
-        frame.setup(update, true);
-      }
-    };
-
-    wakeRef.current = wake;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.key === "ArrowDown" ||
-        e.key === "ArrowUp" ||
-        e.key === "PageDown" ||
-        e.key === "PageUp" ||
-        e.key === "Home" ||
-        e.key === "End" ||
-        e.key === " "
-      ) {
-        wake();
-      }
-    };
-
-    window.addEventListener("wheel", wake, { passive: true });
-    window.addEventListener("scroll", wake, { passive: true });
-    window.addEventListener("touchmove", wake, { passive: true });
-    window.addEventListener("keydown", onKeyDown, { passive: true });
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      wakeRef.current = null;
-      if (active) cancelFrame(update);
-      window.removeEventListener("wheel", wake);
-      window.removeEventListener("scroll", wake);
-      window.removeEventListener("touchmove", wake);
-      window.removeEventListener("keydown", onKeyDown);
+      gsap.ticker.remove(update);
     };
   }, []);
 
@@ -104,10 +63,9 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     const lenis = lenisRef.current?.lenis;
 
     if (lenis) {
-      wakeRef.current?.();
       lenis.scrollTo(target, {
         offset,
-        duration: 0.78,
+        duration: 0.85,
       });
       return;
     }
@@ -132,6 +90,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   const resizeScroll = useCallback(() => {
     lenisRef.current?.lenis?.resize();
+    ScrollTrigger.refresh();
   }, []);
 
   const value = useMemo(
@@ -149,16 +108,17 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
             options={{
               autoRaf: false,
               autoResize: true,
-              lerp: 0.14,
+              lerp: 0.12,
               smoothWheel: true,
               syncTouch: false,
-              wheelMultiplier: 1.15,
+              wheelMultiplier: 1.05,
               touchMultiplier: 1.0,
               respectReducedMotion: true,
               stopInertiaOnNavigate: true,
               anchors: { offset: -76 },
             }}
           >
+            <ScrollTriggerSync />
             {children}
           </ReactLenis>
         </SmoothScrollContext.Provider>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useReducedMotion } from "framer-motion";
 import { useDesktopFinePointer } from "@/shared/hooks/useDesktopFinePointer";
 
 export const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -30,22 +29,34 @@ export const VIEWPORT_ONCE = {
   amount: 0.12,
 } as const;
 
-const emptySubscribe = () => () => {};
-const getClientMountedSnapshot = () => true;
-const getServerMountedSnapshot = () => false;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(callback: () => void): () => void {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getClientReducedMotionSnapshot(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getServerReducedMotionSnapshot(): boolean {
+  return false;
+}
 
 /**
  * Hydration-safe reduced-motion hook: returns `false` on SSR and initial hydration,
- * then mirrors OS `prefers-reduced-motion` post-mount.
+ * then mirrors OS `prefers-reduced-motion` post-mount with zero animation-library overhead.
  */
 export function useIsReducedMotionHydrated(): boolean {
-  const isMounted = useSyncExternalStore(
-    emptySubscribe,
-    getClientMountedSnapshot,
-    getServerMountedSnapshot
+  return useSyncExternalStore(
+    subscribeReducedMotion,
+    getClientReducedMotionSnapshot,
+    getServerReducedMotionSnapshot
   );
-  const reducedMotion = useReducedMotion();
-  return isMounted && Boolean(reducedMotion);
 }
 
 export { useDesktopFinePointer, useDesktopFinePointer as useIsDesktopFinePointer };

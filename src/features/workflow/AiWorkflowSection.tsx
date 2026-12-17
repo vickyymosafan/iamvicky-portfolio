@@ -1,545 +1,595 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
   CheckCircle2,
-  Copy,
+  Cpu,
   FileCode2,
-  FolderOpen,
-  Github,
+  Move,
+  Pause,
   Play,
+  RotateCcw,
   Terminal,
 } from "lucide-react";
 import { AI_WORKFLOW_STAGES } from "@/content/workflow";
-import { PROFILE } from "@/content/profile";
-import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
-import { ARCHITECTURAL_EASE, SPRING_PILL } from "@/shared/motion/tokens";
-import { KineticTextReveal, SectionReveal, SlidingPill } from "@/shared/motion/reveals";
-import { ScrollDepthParallax } from "@/shared/motion/scroll-drivers";
-import { HoverSpotlightCard } from "@/shared/motion/spotlight";
-import { OneShotTypewriter } from "@/shared/motion/typewriter";
-import { RippleButton, RippleLink } from "@/shared/motion/ripple";
-import { useClipboard } from "@/shared/hooks/useClipboard";
-import type { BackdropSlots } from "@/shared/ui/backdrops/types";
+import { DecodeText, sampleCubicBezier } from "@/shared/motion/motioncraft-primitives";
 
-const INSPECTOR_TABS = ["Code", "Console", "Flow", "Outcome"] as const;
-type InspectorTab = (typeof INSPECTOR_TABS)[number];
+type TopologyId = "craftrig" | "rag" | "outbox";
 
-const IDE_TREE = [
-  { name: "src/", indent: 0, folder: true },
-  { name: "blueprints/", indent: 1, folder: true },
-  { name: "mcp-rig/", indent: 1, folder: true },
-  { name: "file-sync/", indent: 1, folder: true },
-  { name: "qa-playwright/", indent: 1, folder: true },
-  { name: "autopilot.ts", indent: 1, folder: false, active: true },
-  { name: "package.json", indent: 0, folder: false },
-] as const;
+interface NodePoint {
+  x: number; // normalized 0..1 inside stage
+  y: number; // normalized 0..1 inside stage
+}
 
-export function AiWorkflowSection({ backdrops }: { backdrops: BackdropSlots }) {
-  const { scrollTo } = useSmoothScroll();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [activeTab, setActiveTab] = useState<InspectorTab>("Code");
-  const { copied, copy } = useClipboard({ resetMs: 1800 });
+const TOPOLOGY_PRESETS: Record<
+  TopologyId,
+  {
+    label: string;
+    subtitle: string;
+    packetColor: string;
+    edgeColor: string;
+    positions: readonly NodePoint[];
+    edges: readonly [number, number][];
+  }
+> = {
+  craftrig: {
+    label: "CRAFTRIG DAG",
+    subtitle: "Deterministic Kahn critical-path pipeline · 40 MCP tools · 88/88 tests",
+    packetColor: "#f5a623",
+    edgeColor: "rgba(245, 166, 35, 0.34)",
+    positions: [
+      { x: 0.18, y: 0.34 },
+      { x: 0.35, y: 0.68 },
+      { x: 0.51, y: 0.28 },
+      { x: 0.68, y: 0.68 },
+      { x: 0.82, y: 0.36 },
+    ],
+    edges: [
+      [0, 1],
+      [0, 2],
+      [1, 2],
+      [2, 3],
+      [1, 3],
+      [3, 4],
+      [2, 4],
+    ],
+  },
+  rag: {
+    label: "HYBRID RAG",
+    subtitle: "pgvector + BM25 wRRF + Redis 694ms fast-path + Self-Critic loop",
+    packetColor: "#38bdf8",
+    edgeColor: "rgba(56, 189, 248, 0.34)",
+    positions: [
+      { x: 0.18, y: 0.50 },
+      { x: 0.39, y: 0.24 },
+      { x: 0.39, y: 0.76 },
+      { x: 0.63, y: 0.50 },
+      { x: 0.82, y: 0.50 },
+    ],
+    edges: [
+      [0, 1],
+      [0, 2],
+      [1, 3],
+      [2, 3],
+      [3, 4],
+    ],
+  },
+  outbox: {
+    label: "ERP OUTBOX",
+    subtitle: "NestJS CQRS → Redis 7 BullMQ Outbox → Double-Entry Ledger & QA",
+    packetColor: "#fb923c",
+    edgeColor: "rgba(251, 146, 60, 0.34)",
+    positions: [
+      { x: 0.18, y: 0.28 },
+      { x: 0.35, y: 0.52 },
+      { x: 0.52, y: 0.74 },
+      { x: 0.69, y: 0.44 },
+      { x: 0.82, y: 0.26 },
+    ],
+    edges: [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+      [1, 3],
+      [3, 4],
+    ],
+  },
+};
 
-  const stage = AI_WORKFLOW_STAGES[activeIndex];
-  const nextIndex = (activeIndex + 1) % AI_WORKFLOW_STAGES.length;
-  const prevIndex = (activeIndex - 1 + AI_WORKFLOW_STAGES.length) % AI_WORKFLOW_STAGES.length;
+/**
+ * MotionCraft Paket A Chapter 04 — `interactive-node-constellation`:
+ * - Draggable translucent glass capability nodes linked by glowing Canvas 2D cubic Bezier signal packets.
+ * - Topology presets (`CRAFTRIG DAG` / `HYBRID RAG` / `ERP OUTBOX`), WCAG 2.2.2 Pause/Play toggle,
+ *   offscreen IntersectionObserver pause, DPR cap <= 1.5, and live node telemetry inspector.
+ */
+export function AiWorkflowSection({
+  backdrops,
+}: {
+  backdrops?: Record<string, React.ReactNode>;
+}) {
+  void backdrops;
+  const [topology, setTopology] = useState<TopologyId>("craftrig");
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [inspectorTab, setInspectorTab] = useState<"console" | "artifact">("console");
+  const [paused, setPaused] = useState(false);
+  const [positions, setPositions] = useState<NodePoint[]>(() => [
+    ...TOPOLOGY_PRESETS.craftrig.positions,
+  ]);
 
-  const handleCopyCode = () => {
-    void copy(stage.artifactLines.join("\n"));
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const positionsRef = useRef<NodePoint[]>(positions);
+  const topologyRef = useRef<TopologyId>(topology);
+  const selectedRef = useRef<number>(selectedIdx);
+  const pausedRef = useRef<boolean>(paused);
+  const dragStateRef = useRef<{
+    idx: number;
+    pointerId: number;
+  } | null>(null);
+
+  useEffect(() => {
+    positionsRef.current = positions;
+  }, [positions]);
+
+  useEffect(() => {
+    topologyRef.current = topology;
+  }, [topology]);
+
+  useEffect(() => {
+    selectedRef.current = selectedIdx;
+  }, [selectedIdx]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+
+  const handleSelectTopology = useCallback((next: TopologyId) => {
+    setTopology(next);
+    setPositions([...TOPOLOGY_PRESETS[next].positions]);
+  }, []);
+
+  const handleResetLayout = useCallback(() => {
+    setPositions([...TOPOLOGY_PRESETS[topology].positions]);
+  }, [topology]);
+
+  // 60fps Offscreen-Paused DPR-Capped (<=1.5) Canvas 2D Cubic Bezier Signal Engine
+  useEffect(() => {
+    const stage = stageRef.current;
+    const canvas = canvasRef.current;
+    if (!stage || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let inView = false;
+    let rafId = 0;
+    let width = 0;
+    let height = 0;
+    let phase = 0;
+    let lastTime = performance.now();
+
+    const resize = () => {
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const renderFrame = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!prefersReduced && !pausedRef.current) {
+        phase = (phase + dt * 0.42) % 1;
+      }
+
+      const preset = TOPOLOGY_PRESETS[topologyRef.current];
+      const pts = positionsRef.current;
+      const activeNode = selectedRef.current;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle architectural coordinate dot matrix inside constellation canvas
+      ctx.fillStyle = "rgba(245, 246, 248, 0.08)";
+      const gridStep = 36;
+      for (let gx = 18; gx < width; gx += gridStep) {
+        for (let gy = 18; gy < height; gy += gridStep) {
+          ctx.fillRect(gx, gy, 1.2, 1.2);
+        }
+      }
+
+      // Draw cubic Bezier edges + glowing signal packets
+      preset.edges.forEach(([fromIdx, toIdx], edgeIdx) => {
+        const a = pts[fromIdx];
+        const b = pts[toIdx];
+        if (!a || !b) return;
+
+        const ax = a.x * width;
+        const ay = a.y * height;
+        const bx = b.x * width;
+        const by = b.y * height;
+        const dx = Math.max(56, Math.abs(bx - ax) * 0.48);
+        const isHighlighted = fromIdx === activeNode || toIdx === activeNode;
+
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.bezierCurveTo(ax + dx, ay, bx - dx, by, bx, by);
+        ctx.strokeStyle = isHighlighted ? preset.packetColor : preset.edgeColor;
+        ctx.lineWidth = isHighlighted ? 2 : 1.25;
+        ctx.stroke();
+
+        // Two staggered glowing packets per edge
+        for (let pIdx = 0; pIdx < 2; pIdx++) {
+          const t = (phase + edgeIdx * 0.17 + pIdx * 0.5) % 1;
+          const pos = sampleCubicBezier(ax, ay, bx, by, t);
+
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, isHighlighted ? 4.5 : 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = preset.packetColor;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, isHighlighted ? 9.5 : 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = preset.edgeColor;
+          ctx.fill();
+        }
+      });
+
+      if (inView) {
+        rafId = requestAnimationFrame(renderFrame);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    resize();
+    renderFrame(performance.now());
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? false;
+        if (inView && !rafId) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      },
+      { rootMargin: "100px 0px" }
+    );
+
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (!rafId) renderFrame(performance.now());
+    });
+
+    io.observe(stage);
+    ro.observe(stage);
+
+    return () => {
+      inView = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      io.disconnect();
+      ro.disconnect();
+    };
+  }, []);
+
+  const handleNodePointerDown = (idx: number, e: React.PointerEvent<HTMLButtonElement>) => {
+    setSelectedIdx(idx);
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragStateRef.current = { idx, pointerId: e.pointerId };
   };
+
+  const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    const stage = stageRef.current;
+    if (!drag || !stage) return;
+
+    const rect = stage.getBoundingClientRect();
+    const nx = Math.min(0.84, Math.max(0.16, (e.clientX - rect.left) / rect.width));
+    const ny = Math.min(0.84, Math.max(0.16, (e.clientY - rect.top) / rect.height));
+
+    setPositions((prev) => {
+      const next = [...prev];
+      next[drag.idx] = { x: nx, y: ny };
+      return next;
+    });
+  };
+
+  const handleStagePointerUp = () => {
+    dragStateRef.current = null;
+  };
+
+  const activeStage = AI_WORKFLOW_STAGES[selectedIdx] ?? AI_WORKFLOW_STAGES[0];
+  const activePreset = useMemo(() => TOPOLOGY_PRESETS[topology], [topology]);
 
   return (
     <section
       id="workflow"
-      className="cv-auto-section relative scroll-mt-20 overflow-x-clip border-t border-border py-20 sm:py-28"
+      aria-label="Chapter 04 — Craftrig MCP Interactive Node Constellation"
+      className="relative border-t border-border py-20 sm:py-28"
     >
-      {/* Workflow Section Technical Blueprint HUD Backdrop */}
-      {backdrops.workflow}
-
-      <div className="relative z-10 mx-auto max-w-7xl space-y-12 px-5 sm:px-8">
-        {/* ================================================================
-            TOP HERO SPLIT (Modeled after redesign-section-2.png)
-           ================================================================ */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <m.div
-            initial={{ y: 14 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-            className="space-y-6 lg:col-span-6"
-          >
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-              <span>02 / Craftrig MCP &amp; Workflow</span>
+      <div className="mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
+        {/* Header & Topology Preset Switcher */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-accent">
+              <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>04 // INTERACTIVE AI NODE CONSTELLATION</span>
             </div>
-
-            <h2 className="font-heading text-3xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl">
-              <KineticTextReveal text="Structured PRDs." />{" "}
-              <KineticTextReveal text="Repeatable AI delivery." delay={0.12} className="text-primary" />
+            <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
+              Craftrig MCP{" "}
+              <span className="text-primary">Deterministic Governance.</span>
             </h2>
-
-            <p className="max-w-xl text-base leading-relaxed text-ink-secondary">
-              Every project starts with linted Blueprint PRDs, relational ERDs, and clear module
-              boundaries, never blind prompting. Craftrig, my open-source deterministic MCP server
-              (40 tools, 88/88 tests — zero hidden LLMs or RAG), keeps Antigravity, Claude Code,
-              Cursor, VS Code Copilot, and Windsurf aligned via Kahn DAG autopilot, SHA-256 file
-              locks, and zero-token Playwright QA.
+            <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Drag any capability node below to reroute live cubic Bezier signal packets, or
+              click a node to inspect the exact Craftrig MCP command, SHA-256 lock flow, and
+              verification artifact.
             </p>
+          </div>
 
-            <div className="flex flex-wrap gap-2">
-              {stage.tools.map((tool) => (
-                <span
-                  key={tool}
-                  className="rounded-full border border-border-strong bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-foreground"
+          {/* Preset Tabs + Motion Controls */}
+          <div className="flex flex-wrap items-center gap-2">
+            {(Object.keys(TOPOLOGY_PRESETS) as TopologyId[]).map((key) => {
+              const selected = key === topology;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => handleSelectTopology(key)}
+                  className={`min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 font-chamfer text-xs font-bold tracking-[0.12em] uppercase transition-colors ${
+                    selected
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-surface/85 text-muted hover:border-primary/60 hover:text-foreground"
+                  }`}
                 >
-                  {tool}
-                </span>
-              ))}
-            </div>
+                  {TOPOLOGY_PRESETS[key].label}
+                </button>
+              );
+            })}
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <RippleLink
-                href={PROFILE.socials.craftrig}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta-glow inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 font-mono text-xs font-semibold text-primary-foreground hover:bg-primary-hover sm:text-sm"
-              >
-                <Github className="h-4 w-4" aria-hidden="true" />
-                <span>View Craftrig Repo</span>
-              </RippleLink>
-
-              <RippleLink
-                href="#film"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo("#film", -80);
-                }}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-3 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary sm:text-sm"
-              >
-                <Play className="h-3.5 w-3.5 fill-current text-primary" aria-hidden="true" />
-                <span>Watch Walkthrough</span>
-              </RippleLink>
-            </div>
-          </m.div>
-
-          {/* Right Live 3D-Tilted Obsidian IDE Visual with Scroll Parallax */}
-          <ScrollDepthParallax distance={20} className="relative lg:col-span-6">
-            {/* Glowing Orbital Ring + Floating Translucent Glass Cubes Behind/Around IDE */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 600 360"
-              className="pointer-events-none absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] opacity-85"
-              fill="none"
+            <button
+              type="button"
+              onClick={handleResetLayout}
+              aria-label="Reset node positions"
+              title="Reset node layout"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-muted hover:border-primary hover:text-primary"
             >
-              <defs>
-                <linearGradient id="ide-ring-grad" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stopColor="var(--hud-primary)" stopOpacity="0.18" />
-                  <stop offset="48%" stopColor="var(--hud-highlight)" stopOpacity="0.82" />
-                  <stop offset="82%" stopColor="var(--hud-accent)" stopOpacity="0.58" />
-                  <stop offset="100%" stopColor="var(--hud-primary)" stopOpacity="0.16" />
-                </linearGradient>
-              </defs>
-              <ellipse
-                cx="300"
-                cy="185"
-                rx="276"
-                ry="92"
-                transform="rotate(-10 300 185)"
-                stroke="url(#ide-ring-grad)"
-                strokeWidth="1.6"
-              />
-              {/* Floating isometric frosted glass cube 1 (left-bottom) */}
-              <g transform="translate(22, 198)" opacity="0.82">
-                <polygon points="18,0 36,10 18,20 0,10" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" strokeWidth="1" />
-                <polygon points="0,10 18,20 18,40 0,30" fill="rgba(14,19,30,0.85)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                <polygon points="36,10 18,20 18,40 36,30" fill="rgba(245,166,35,0.18)" stroke="rgba(245,166,35,0.55)" strokeWidth="1" />
-              </g>
-              {/* Floating isometric frosted glass cube 2 (top-right) */}
-              <g transform="translate(534, 92)" opacity="0.82">
-                <polygon points="16,0 32,9 16,18 0,9" fill="rgba(245,166,35,0.26)" stroke="#f5a623" strokeWidth="1" />
-                <polygon points="0,9 16,18 16,36 0,27" fill="rgba(14,19,30,0.85)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                <polygon points="32,9 16,18 16,36 32,27" fill="rgba(56,189,248,0.20)" stroke="rgba(56,189,248,0.55)" strokeWidth="1" />
-              </g>
-            </svg>
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
 
-            <div className="relative overflow-hidden rounded-2xl border border-primary/65 bg-[#0b0e15] text-[#f5f6f8] shadow-[0_0_42px_-12px_var(--primary-glow)] transition-transform duration-500 lg:[transform:perspective(1200px)_rotateY(-8deg)_rotateX(3deg)] lg:hover:[transform:perspective(1200px)_rotateY(-2deg)_rotateX(1deg)]">
-              {/* Blazing Top & Bottom Edge Rim Light Lines */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#ffe39e] to-transparent opacity-80"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-12 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#f5a623] to-transparent opacity-75"
-              />
-              {/* Editor Top Window Bar */}
-              <div className="flex items-center justify-between border-b border-white/10 bg-[#10141e] px-4 py-3">
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#fb923c]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#f5a623]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]" />
-                </div>
-                <span className="font-mono text-[11px] text-[#93a0b2]">
-                  craftrig-studio / {stage.terminalTitle}
-                </span>
-                <span className="rounded-full border border-[#f5a623]/40 bg-[#f5a623]/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#f5a623]">
-                  Architecture
-                </span>
-              </div>
-
-              {/* Split File Tree + Live Pipeline Code */}
-              <div className="grid grid-cols-1 sm:grid-cols-12">
-                <div className="hidden border-r border-white/10 bg-[#0d111a] p-4 font-mono text-[11px] sm:col-span-4 sm:block">
-                  <ul className="space-y-1.5">
-                    {IDE_TREE.map((node) => (
-                      <li
-                        key={node.name}
-                        style={{ paddingLeft: `${node.indent * 12}px` }}
-                        className={`flex items-center gap-1.5 rounded-md px-2 py-1 ${
-                          "active" in node && node.active
-                            ? "bg-[#f5a623]/15 font-semibold text-[#f5a623]"
-                            : "text-[#93a0b2]"
-                        }`}
-                      >
-                        {node.folder ? (
-                          <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[#f5a623]/80" />
-                        ) : (
-                          <FileCode2 className="h-3.5 w-3.5 shrink-0 text-[#38bdf8]" />
-                        )}
-                        <span className="truncate">{node.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="overflow-x-auto p-5 font-mono text-xs leading-relaxed sm:col-span-8">
-                  <div className="text-[#93a0b2]">{"// Deterministic control loop (no hidden LLM, no RAG)"}</div>
-                  <div className="mt-1">
-                    <span className="text-[#38bdf8]">export async function</span>{" "}
-                    <span className="font-semibold text-[#f5a623]">runAutopilot</span>
-                    <span>(spec: Blueprint) {"{"}</span>
-                  </div>
-                  <div className="pl-4 text-[#cbd3de]">
-                    <span className="text-[#38bdf8]">const</span> dag ={" "}
-                    <span className="text-[#f5a623]">ingestBlueprint</span>(spec);
-                  </div>
-                  <div className="pl-4 text-[#cbd3de]">
-                    <span className="text-[#38bdf8]">const</span> wave ={" "}
-                    <span className="text-[#38bdf8]">await</span> claimReadyBatch(dag);
-                  </div>
-                  <div className="pl-4 text-[#cbd3de]">
-                    <span className="text-[#38bdf8]">return</span> evaluateQualityGate(wave,{" "}
-                    <span className="text-[#fb923c]">13</span>);
-                  </div>
-                  <div>{"}"}</div>
-                  <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3 text-[11px] text-[#38bdf8]">
-                    <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <OneShotTypewriter text={stage.statusLine} className="truncate" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </ScrollDepthParallax>
+            <button
+              type="button"
+              onClick={() => setPaused((prev) => !prev)}
+              aria-label={paused ? "Play signal packet animation" : "Pause signal packet animation"}
+              title={paused ? "Play packets" : "Pause packets"}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-muted hover:border-primary hover:text-primary"
+            >
+              {paused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
 
-        {/* ================================================================
-            INTERACTIVE 2-COLUMN STAGE WORKBENCH
-           ================================================================ */}
-        <SectionReveal className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Left Narrative Card */}
-          <HoverSpotlightCard className="studio-card flex flex-col justify-between gap-6 rounded-2xl p-6 sm:p-7 lg:col-span-5">
-            <div className="relative z-10 space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                  <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                  <span>STAGE {stage.step} / 05</span>
-                </span>
+        {/* 12-Col Split: Interactive Bezier Canvas Stage (7 cols) + Live Node Inspector (5 cols) */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Draggable Spatial Constellation Stage */}
+          <div className="flex flex-col gap-3 lg:col-span-7">
+            <div
+              ref={stageRef}
+              onPointerMove={handleStagePointerMove}
+              onPointerUp={handleStagePointerUp}
+              onPointerCancel={handleStagePointerUp}
+              className="mc-liquid-glass relative h-[360px] w-full overflow-hidden rounded-3xl select-none touch-none sm:h-[430px]"
+            >
+              <canvas
+                ref={canvasRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+              />
 
-                <div className="flex items-center gap-1.5">
-                  <RippleButton
-                    onClick={() => setActiveIndex(prevIndex)}
-                    aria-label="Previous workflow stage"
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface-elevated text-foreground hover:border-primary hover:text-primary"
+              {/* Top Overlay Status Pill */}
+              <div className="pointer-events-none absolute top-3.5 left-4 z-20 flex flex-wrap items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-1 font-mono text-[11px] text-ink-secondary">
+                <Move className="h-3 w-3 text-primary" aria-hidden="true" />
+                <span>{activePreset.subtitle}</span>
+              </div>
+
+              {/* 5 Draggable Glass Capability Nodes */}
+              {AI_WORKFLOW_STAGES.map((stage, idx) => {
+                const pos = positions[idx] ?? TOPOLOGY_PRESETS.craftrig.positions[idx];
+                const isSelected = idx === selectedIdx;
+
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onPointerDown={(e) => handleNodePointerDown(idx, e)}
+                    onClick={() => setSelectedIdx(idx)}
+                    aria-pressed={isSelected}
+                    style={{
+                      left: `${(pos.x * 100).toFixed(2)}%`,
+                      top: `${(pos.y * 100).toFixed(2)}%`,
+                      transform: "translate3d(-50%, -50%, 0)",
+                    }}
+                    className={`absolute z-10 flex w-[96px] cursor-grab flex-col items-start rounded-2xl border px-2.5 py-2 text-left transition-colors active:cursor-grabbing sm:w-auto sm:min-w-[138px] sm:px-3.5 sm:py-2.5 ${
+                      isSelected
+                        ? "border-primary bg-background/95 text-foreground shadow-[0_0_28px_-4px_var(--primary-glow)]"
+                        : "border-border-strong/75 bg-surface/90 text-ink-secondary hover:border-primary/60"
+                    }`}
                   >
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  </RippleButton>
-                  <RippleButton
-                    onClick={() => setActiveIndex(nextIndex)}
-                    aria-label="Next workflow stage"
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface-elevated text-foreground hover:border-primary hover:text-primary"
+                    <div className="flex w-full items-center justify-between gap-1.5 font-chamfer text-[11px] font-bold tracking-[0.12em] text-primary">
+                      <span>{stage.step}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`h-2 w-2 rounded-full ${
+                          isSelected ? "bg-primary" : "bg-accent/70"
+                        }`}
+                      />
+                    </div>
+                    <span className="mt-1 max-w-full truncate font-heading text-xs font-bold text-foreground sm:text-sm">
+                      {stage.shortTitle}
+                    </span>
+                    <span className="mt-0.5 hidden truncate font-mono text-[11px] text-muted sm:block">
+                      {stage.tools[0]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Mobile/Keyboard Quick Stage Selector Pills */}
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {AI_WORKFLOW_STAGES.map((stage, idx) => {
+                const isCurrent = idx === selectedIdx;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => setSelectedIdx(idx)}
+                    className={`min-h-11 cursor-pointer rounded-xl border px-3 py-2 text-left font-mono text-[11px] transition-colors ${
+                      isCurrent
+                        ? "border-primary bg-primary-soft text-foreground"
+                        : "border-border bg-surface/75 text-muted hover:border-border-strong hover:text-foreground"
+                    }`}
                   >
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </RippleButton>
+                    <span className="block font-bold text-primary">{stage.step}</span>
+                    <span className="block truncate">{stage.shortTitle}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right 5-Col Liquid Glass Node Telemetry Inspector */}
+          <aside className="mc-liquid-glass flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-5">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-4">
+                <div>
+                  <span className="font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-primary">
+                    <DecodeText
+                      text={`STAGE ${activeStage.step} // TELEMETRY`}
+                      triggerKey={activeStage.id}
+                    />
+                  </span>
+                  <h3 className="mt-1 font-heading text-xl font-bold text-foreground">
+                    {activeStage.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                    {activeStage.description}
+                  </p>
                 </div>
               </div>
 
-              <AnimatePresence mode="wait">
-                <m.div
-                  key={stage.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
-                  className="space-y-3"
-                >
-                  <h3 className="font-heading text-2xl font-bold leading-tight text-foreground sm:text-[26px]">
-                    {stage.title}
-                  </h3>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                    {stage.tagline}
-                  </p>
-                  <p className="text-sm leading-relaxed text-ink-secondary">
-                    {stage.description}
-                  </p>
-                </m.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Clean Input -> Verified Box */}
-            <div className="relative z-10 space-y-2 rounded-xl border border-border bg-surface-elevated/60 p-4 font-mono text-xs">
-              <div className="flex items-start gap-2.5">
-                <span className="shrink-0 font-bold text-primary">1. INPUT</span>
-                <span className="min-w-0 [overflow-wrap:anywhere] text-ink-secondary">{stage.readableFlow.input}</span>
+              {/* Readable 3-Step Flow */}
+              <div className="grid grid-cols-1 gap-2 text-xs">
+                <div className="rounded-xl border border-border bg-background/70 px-3.5 py-2.5">
+                  <span className="font-mono text-[11px] font-bold uppercase text-primary">
+                    Input:
+                  </span>{" "}
+                  <span className="text-ink-secondary">{activeStage.readableFlow.input}</span>
+                </div>
+                <div className="rounded-xl border border-border bg-background/70 px-3.5 py-2.5">
+                  <span className="font-mono text-[11px] font-bold uppercase text-accent">
+                    Process:
+                  </span>{" "}
+                  <span className="text-ink-secondary">{activeStage.readableFlow.process}</span>
+                </div>
+                <div className="rounded-xl border border-primary/35 bg-primary-soft/50 px-3.5 py-2.5">
+                  <span className="font-mono text-[11px] font-bold uppercase text-primary">
+                    Verified:
+                  </span>{" "}
+                  <span className="text-foreground">{activeStage.readableFlow.verified}</span>
+                </div>
               </div>
-              <div className="flex items-start gap-2.5 border-t border-border pt-2">
-                <span className="shrink-0 font-bold text-accent">2. VERIFIED</span>
-                <span className="min-w-0 [overflow-wrap:anywhere] text-foreground">{stage.readableFlow.verified}</span>
-              </div>
-            </div>
-          </HoverSpotlightCard>
 
-          {/* Right Tabbed Artifact Viewer */}
-          <HoverSpotlightCard className="studio-card flex flex-col justify-between overflow-hidden rounded-2xl lg:col-span-7">
-            {/* Top Tabs + Copy Button */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-elevated/55 px-4 py-3 sm:px-5">
-              <div
-                className="flex flex-wrap items-center gap-1"
-                role="tablist"
-                aria-label="Inspect stage artifacts"
-              >
-                {INSPECTOR_TABS.map((tab) => {
-                  const active = activeTab === tab;
-                  return (
-                    <RippleButton
-                      key={tab}
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveTab(tab)}
-                      className={`min-h-9 cursor-pointer rounded-full px-3.5 py-1 font-mono text-xs font-semibold ${
-                        active
+              {/* Console vs Artifact Switcher */}
+              <div className="overflow-hidden rounded-2xl border border-border bg-background/90">
+                <div className="flex items-center justify-between border-b border-border px-3 py-2">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setInspectorTab("console")}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                        inspectorTab === "console"
                           ? "bg-primary text-primary-foreground"
                           : "text-muted hover:text-foreground"
                       }`}
                     >
-                      {active ? (
-                        <SlidingPill className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]" />
-                      ) : null}
-                      <span className="relative z-10">{tab}</span>
-                    </RippleButton>
-                  );
-                })}
-              </div>
-
-              <RippleButton
-                onClick={handleCopyCode}
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border-strong bg-surface px-3.5 py-1 font-mono text-xs font-medium text-foreground hover:border-primary hover:text-primary"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </RippleButton>
-            </div>
-
-            {/* Active Tab Body */}
-            <div className="relative z-10 flex-1 bg-[#0b0e15] p-5 font-mono text-xs leading-relaxed text-[#f5f6f8] sm:p-6">
-              <AnimatePresence mode="wait">
-                <m.div
-                  key={`${stage.id}-${activeTab}`}
-                  initial={{ y: 6, opacity: 0.4 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -6, opacity: 0.4 }}
-                  transition={{ duration: 0.18, ease: ARCHITECTURAL_EASE }}
-                  className="h-full"
-                >
-              {activeTab === "Code" ? (
-                <div className="overflow-x-auto">
-                  <ol className="space-y-1.5">
-                    {stage.artifactLines.map((line, i) => (
-                      <li key={`${stage.id}-line-${i}`} className="flex gap-4">
-                        <span className="w-5 shrink-0 select-none text-right text-[#96a3b5]">
-                          {i + 1}
-                        </span>
-                        <code
-                          className={
-                            line.startsWith("//") || line.startsWith("#")
-                              ? "text-[#93a0b2]"
-                              : line.startsWith("[PASS]")
-                              ? "text-[#f5a623]"
-                              : "text-[#e2e8f0]"
-                          }
-                        >
-                          {line}
-                        </code>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ) : activeTab === "Console" ? (
-                <div className="space-y-2.5">
-                  <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-[#f5a623]">
-                    $ <OneShotTypewriter text={stage.command} />
+                      <Terminal className="h-3 w-3" aria-hidden="true" />
+                      <span>Console</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInspectorTab("artifact")}
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                        inspectorTab === "artifact"
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted hover:text-foreground"
+                      }`}
+                    >
+                      <FileCode2 className="h-3 w-3" aria-hidden="true" />
+                      <span>{activeStage.artifactLanguage}</span>
+                    </button>
                   </div>
-                  {stage.consoleLines.map((cl, i) => (
-                    <div key={`${stage.id}-cl-${i}`} className="flex flex-wrap gap-2">
-                      {cl.label ? (
-                        <span
-                          className={`font-bold ${
-                            cl.kind === "pass"
-                              ? "text-[#f5a623]"
-                              : cl.kind === "metric"
-                              ? "text-[#38bdf8]"
-                              : "text-[#93a0b2]"
-                          }`}
-                        >
-                          [{cl.label}]
-                        </span>
-                      ) : null}
-                      <span className="text-[#cbd3de]">{cl.value}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : activeTab === "Flow" ? (
-                <div className="space-y-3">
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
-                    <span className="font-bold text-[#f5a623]">STEP 01 · INPUT</span>
-                    <p className="mt-1 font-body text-sm text-[#e2e8f0]">
-                      {stage.readableFlow.input}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
-                    <span className="font-bold text-[#38bdf8]">STEP 02 · PROCESS</span>
-                    <p className="mt-1 font-body text-sm text-[#e2e8f0]">
-                      {stage.readableFlow.process}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[#f5a623]/35 bg-[#f5a623]/10 p-3.5">
-                    <span className="font-bold text-[#f5a623]">STEP 03 · VERIFIED</span>
-                    <p className="mt-1 font-body text-sm text-[#f5f6f8]">
-                      {stage.readableFlow.verified}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex h-full flex-col justify-between gap-4">
-                  <div className="flex items-start gap-3 rounded-xl border border-[#f5a623]/35 bg-[#f5a623]/10 p-4">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#f5a623]"
-                      aria-hidden="true"
-                    />
-                    <div className="space-y-1.5">
-                      <div className="font-bold text-[#f5a623]">WHY THIS STAGE MATTERS</div>
-                      <p className="font-body text-sm leading-relaxed text-[#f5f6f8]">
-                        {stage.outcome}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="text-[11px] text-[#93a0b2]">
-                    Author: {PROFILE.fullName} · Verified across shipped repositories.
-                  </p>
-                </div>
-              )}
-                </m.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Bottom File Footer + Next Step CTA */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface-elevated/55 px-4 py-3 font-mono text-xs sm:px-5">
-              <span className="inline-flex items-center gap-2 text-muted">
-                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                <span>{stage.terminalTitle}</span>
-              </span>
-
-              <RippleButton
-                onClick={() => setActiveIndex(nextIndex)}
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-semibold text-primary hover:underline"
-              >
-                <span>
-                  Next: {AI_WORKFLOW_STAGES[nextIndex].step} / 05 (
-                  {AI_WORKFLOW_STAGES[nextIndex].shortTitle})
-                </span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </RippleButton>
-            </div>
-          </HoverSpotlightCard>
-        </SectionReveal>
-
-        {/* ================================================================
-            BOTTOM 5-STEP CONNECTED TIMELINE RAIL
-           ================================================================ */}
-        <div className="relative pt-2">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[22px] right-8 left-8 hidden h-px overflow-hidden bg-border lg:block"
-          >
-            <m.div
-              className="h-full w-full bg-gradient-to-r from-primary via-primary to-accent"
-              style={{ transformOrigin: "left center" }}
-              animate={{ scaleX: (activeIndex + 1) / AI_WORKFLOW_STAGES.length }}
-              transition={SPRING_PILL}
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {AI_WORKFLOW_STAGES.map((item, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <RippleButton
-                  key={item.id}
-                  onClick={() => setActiveIndex(idx)}
-                  aria-current={active ? "step" : undefined}
-                  className={`group flex cursor-pointer flex-col items-start gap-2 overflow-hidden rounded-xl border p-3 text-left ${
-                    active
-                      ? "border-primary/60"
-                      : "border-border bg-surface/80 hover:border-border-strong"
-                  }`}
-                >
-                  {active ? (
-                    <SlidingPill className="pointer-events-none absolute inset-0 rounded-xl bg-primary-soft/60" />
-                  ) : null}
-                  <span
-                    className={`relative z-10 inline-flex h-4 w-4 items-center justify-center rounded-full border ${
-                      active
-                        ? "border-primary bg-primary"
-                        : "border-border-strong bg-background group-hover:border-primary"
-                    }`}
-                    aria-hidden="true"
-                  >
-                    {active ? <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground" /> : null}
+                  <span className="truncate font-mono text-[11px] text-muted">
+                    {inspectorTab === "console"
+                      ? activeStage.terminalTitle
+                      : activeStage.artifactTitle}
                   </span>
-                  <div className="relative z-10">
-                    <div className="font-mono text-[11px] font-bold text-primary">
-                      {item.step} / 05
+                </div>
+
+                <div
+                  tabIndex={0}
+                  aria-label="Craftrig stage telemetry console output"
+                  className="max-h-48 overflow-y-auto overflow-x-hidden p-3.5 font-mono text-[11px] leading-relaxed [overflow-wrap:anywhere]"
+                >
+                  {inspectorTab === "console" ? (
+                    <div className="space-y-1.5">
+                      <div className="text-primary">$ {activeStage.command}</div>
+                      {activeStage.consoleLines.map((line, i) => (
+                        <div key={i} className="text-ink-secondary">
+                          {line.kind === "comment" ? (
+                            <span className="text-muted">{line.value}</span>
+                          ) : line.kind === "pass" ? (
+                            <span>
+                              <span className="font-bold text-primary">[{line.label}]</span>{" "}
+                              {line.value}
+                            </span>
+                          ) : line.kind === "metric" ? (
+                            <span>
+                              <span className="font-bold text-accent">[{line.label}]</span>{" "}
+                              {line.value}
+                            </span>
+                          ) : line.kind === "keyval" ? (
+                            <span>
+                              <span className="text-muted">{line.label}:</span> {line.value}
+                            </span>
+                          ) : (
+                            <span className="text-foreground">{line.value}</span>
+                          )}
+                        </div>
+                      ))}
                     </div>
-                    <div className="mt-0.5 font-heading text-xs font-bold text-foreground sm:text-sm">
-                      {item.shortTitle}
-                    </div>
-                  </div>
-                </RippleButton>
-              );
-            })}
-          </div>
+                  ) : (
+                    <pre className="whitespace-pre-wrap text-ink-secondary">
+                      {activeStage.artifactLines.join("\n")}
+                    </pre>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Verified Status */}
+            <div className="mt-4 flex items-center gap-2 border-t border-border pt-3.5 font-mono text-[11px] text-primary">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{activeStage.statusLine}</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

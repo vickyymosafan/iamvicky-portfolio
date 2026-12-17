@@ -13,29 +13,11 @@ function ThemeProbe() {
   );
 }
 
-function mockMatchMedia(prefersLight: boolean) {
-  Object.defineProperty(window, "matchMedia", {
-    writable: true,
-    configurable: true,
-    value: vi.fn().mockImplementation((query: string) => ({
-      matches: query === "(prefers-color-scheme: light)" ? prefersLight : false,
-      media: query,
-      onchange: null,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    })),
-  });
-}
-
-describe("ThemeProvider", () => {
+describe("ThemeProvider (single dark theme)", () => {
   beforeEach(() => {
     window.localStorage.clear();
     delete document.documentElement.dataset.theme;
-    document.head.innerHTML = '<meta name="color-scheme" content="dark" />';
-    mockMatchMedia(false);
+    document.head.innerHTML = '<meta name="color-scheme" content="light" />';
   });
 
   afterEach(() => {
@@ -43,34 +25,7 @@ describe("ThemeProvider", () => {
     vi.restoreAllMocks();
   });
 
-  it("resolves default dark theme when storage is empty and OS prefers dark", () => {
-    render(
-      <ThemeProvider>
-        <ThemeProbe />
-      </ThemeProvider>
-    );
-
-    expect(screen.getByTestId("theme-probe").textContent).toBe("dark");
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(
-      document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content
-    ).toBe("dark");
-  });
-
-  it("resolves light theme when OS prefers light and storage is empty", () => {
-    mockMatchMedia(true);
-
-    render(
-      <ThemeProvider>
-        <ThemeProbe />
-      </ThemeProvider>
-    );
-
-    expect(screen.getByTestId("theme-probe").textContent).toBe("light");
-    expect(document.documentElement.dataset.theme).toBe("light");
-  });
-
-  it("toggles between dark and light, syncing document dataset, meta tag, and localStorage", () => {
+  it("enforces Solar-Obsidian dark theme across document dataset, meta tag, and storage", () => {
     render(
       <ThemeProvider>
         <ThemeProbe />
@@ -79,21 +34,14 @@ describe("ThemeProvider", () => {
 
     const button = screen.getByTestId("theme-probe");
     expect(button.textContent).toBe("dark");
-
-    fireEvent.click(button);
-    expect(button.textContent).toBe("light");
-    expect(document.documentElement.dataset.theme).toBe("light");
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+    expect(document.documentElement.dataset.theme).toBe("dark");
     expect(
       document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content
-    ).toBe("light");
+    ).toBe("dark");
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
 
     fireEvent.click(button);
     expect(button.textContent).toBe("dark");
     expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
-    expect(
-      document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content
-    ).toBe("dark");
   });
 });

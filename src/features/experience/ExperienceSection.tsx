@@ -1,104 +1,247 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Image from "next/image";
-import { BarChart3, Rocket, Sparkles } from "lucide-react";
-import { PROFILE } from "@/content/profile";
 import {
-  KineticTextReveal,
-  ScrollDepthParallax,
-  SectionReveal,
-  StaggerGroup,
-  StaggerItem,
-} from "@/shared/motion";
-import { SectionBackdrop } from "@/shared/ui/backdrops";
-import { ExperienceTimeline } from "@/features/experience/ExperienceTimeline";
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  CheckCircle2,
+  ExternalLink,
+  Github,
+} from "lucide-react";
+import { EXPERIENCES } from "@/content/experiences";
+import { DecodeText } from "@/shared/motion/motioncraft-primitives";
 
-const STAT_ICONS = [BarChart3, Rocket, Sparkles] as const;
-
+/**
+ * MotionCraft Paket A Chapter 05 — `chronicle-career-monograph`:
+ * - Editorial timeline stage driven by a tactile horizontal milestone ruler scrubber.
+ * - Instant chapter switching via milestone ruler ticks, keyboard/prev/next buttons, or cards.
+ */
 export function ExperienceSection() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const active = EXPERIENCES[activeIdx] ?? EXPERIENCES[0];
+
+  const progressPercent =
+    EXPERIENCES.length > 1 ? (activeIdx / (EXPERIENCES.length - 1)) * 100 : 100;
+
   return (
     <section
       id="experience"
-      className="cv-auto-section relative scroll-mt-20 border-t border-border py-20 sm:py-28"
+      aria-label="Chapter 05 — Career Monograph Chronicle"
+      className="relative border-t border-border py-20 sm:py-28"
     >
-      {/* Experience Technical Blueprint HUD Backdrop */}
-      <SectionBackdrop variant="experience" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* ================================================================
-              LEFT STICKY STORYTELLING COLUMN (Server Component)
-             ================================================================ */}
-          <div className="space-y-7 lg:sticky lg:top-28 lg:col-span-5">
-            <SectionReveal className="space-y-5">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                <span>03 / Experience Timeline</span>
-              </div>
-
-              <h2 className="font-heading text-3xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl">
-                <KineticTextReveal text="Hands-on delivery across" />{" "}
-                <KineticTextReveal text="web, health & fintech." delay={0.12} className="text-primary" />
-              </h2>
-
-              <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
-                From Kotlin internships and custom PHP architecture platforms to offline
-                elderly healthcare PWAs, 11 MQL5 trading releases, and fintech portals,
-                every role sharpened how I ship dependable software under real constraints.
-              </p>
-
-              {/* Compact 3-Stat Journey Proof Pill Box */}
-              <StaggerGroup className="grid grid-cols-3 gap-2 rounded-2xl border border-border-strong bg-surface/90 p-3.5 sm:p-4">
-                {PROFILE.journeyHighlights.map((item, idx) => {
-                  const Icon = STAT_ICONS[idx] ?? Sparkles;
-                  return (
-                    <StaggerItem
-                      key={item.label}
-                      className={`flex min-w-0 flex-col items-start gap-1 ${
-                        idx > 0 ? "border-l border-border pl-2.5 sm:pl-3" : ""
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <Icon className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-                        <span className="font-heading text-base font-bold text-foreground tabular-nums sm:text-xl">
-                          {item.value}
-                        </span>
-                      </div>
-                      <span className="font-mono text-[11px] leading-tight text-muted">
-                        {item.label}
-                      </span>
-                    </StaggerItem>
-                  );
-                })}
-              </StaggerGroup>
-            </SectionReveal>
-
-            {/* Borderless Seamlessly-Blended Workstation Visual with Scroll Parallax */}
-            <ScrollDepthParallax distance={18} className="relative hidden lg:block">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-full opacity-70"
-                style={{
-                  background:
-                    "radial-gradient(circle at 50% 56%, var(--primary-glow) 0%, var(--primary-soft) 45%, transparent 74%)",
-                }}
-              />
-              <div className="studio-visual-blend relative aspect-[16/10] w-full overflow-hidden">
-                <Image
-                  src="/images/redesign/hero-stack-laptop.jpg"
-                  alt="VM developer workstation surrounded by floating tech stack tiles"
-                  fill
-                  sizes="480px"
-                  className="animate-studio-float scale-[1.06] object-cover"
-                />
-              </div>
-            </ScrollDepthParallax>
+      <div className="mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
+              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>05 // CAREER MONOGRAPH CHRONICLE</span>
+            </div>
+            <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
+              Shipped Across{" "}
+              <span className="text-primary">Fintech, Health &amp; Enterprise.</span>
+            </h2>
           </div>
 
-          {/* ================================================================
-              RIGHT VERTICAL TIMELINE RAIL & CARDS (Client Island)
-             ================================================================ */}
-          <ExperienceTimeline />
+          {/* Prev / Next Monograph Controls */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveIdx((prev) => (prev - 1 + EXPERIENCES.length) % EXPERIENCES.length)
+              }
+              aria-label="Previous career milestone"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface text-foreground hover:border-primary hover:text-primary"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <span className="min-w-[82px] text-center font-chamfer text-xs font-bold tracking-[0.16em] text-primary">
+              ERA 0{activeIdx + 1} / 0{EXPERIENCES.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveIdx((prev) => (prev + 1) % EXPERIENCES.length)}
+              aria-label="Next career milestone"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface text-foreground hover:border-primary hover:text-primary"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
+
+        {/* Tactile Horizontal Milestone Ruler Scrubber */}
+        <div className="mc-liquid-glass rounded-3xl p-5 sm:p-6">
+          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+            <span>LATEST · OCT 2026</span>
+            <span className="text-primary">MILESTONE RULER SCRUBBER</span>
+            <span>FEB 2025 · ORIGIN</span>
+          </div>
+
+          {/* Precision Ruler Track */}
+          <div className="relative mt-4 mb-5">
+            <div className="h-1 w-full rounded-full bg-border" />
+            <div
+              className="absolute top-0 left-0 h-1 rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-300"
+              style={{ width: `${Math.max(8, progressPercent)}%` }}
+            />
+
+            {/* Ruler Micro-Ticks */}
+            <div
+              aria-hidden="true"
+              className="mt-2 flex justify-between opacity-35"
+            >
+              {Array.from({ length: 25 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`block w-px ${
+                    i % 6 === 0 ? "h-3 bg-primary" : "h-1.5 bg-foreground/50"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Interactive Milestone Tabs */}
+          <div
+            role="tablist"
+            aria-label="Career chronicle milestones"
+            className="grid grid-cols-1 gap-2 sm:grid-cols-5"
+          >
+            {EXPERIENCES.map((exp, idx) => {
+              const isSelected = idx === activeIdx;
+              return (
+                <button
+                  key={exp.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveIdx(idx)}
+                  className={`flex min-h-16 cursor-pointer flex-col justify-between rounded-2xl border p-3 text-left transition-all ${
+                    isSelected
+                      ? "border-primary bg-primary-soft/75 text-foreground shadow-[0_0_24px_-8px_var(--primary-glow)]"
+                      : "border-border bg-background/60 text-muted hover:border-border-strong hover:text-foreground"
+                  }`}
+                >
+                  <div className="flex items-center justify-between font-chamfer text-[11px] font-bold tracking-[0.12em]">
+                    <span className="text-primary">{exp.index}</span>
+                    <span className="truncate text-[11px] text-muted">{exp.period}</span>
+                  </div>
+                  <div className="mt-1.5 truncate font-heading text-xs font-bold text-foreground sm:text-sm">
+                    {exp.company.split("·")[0]?.trim()}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Active Monograph Stage */}
+        <article className="mc-liquid-glass-subtle mc-chamfer-panel overflow-hidden border border-border-strong/70 p-6 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            {/* Left Monograph Details */}
+            <div className="space-y-5 lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                <span className="rounded-md border border-primary/40 bg-primary-soft px-2.5 py-0.5 font-chamfer font-bold text-primary">
+                  <DecodeText
+                    text={`MILESTONE ${active.index} // ${active.period}`}
+                    triggerKey={active.id}
+                  />
+                </span>
+                <span className="text-muted">·</span>
+                <span className="text-accent">{active.locationOrMode}</span>
+              </div>
+
+              <div>
+                <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
+                  {active.role}
+                </h3>
+                <p className="mt-1 font-mono text-sm font-semibold text-primary">
+                  {active.company}
+                </p>
+              </div>
+
+              <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
+                {active.summary}
+              </p>
+
+              <ul className="space-y-2.5 border-t border-border pt-4">
+                {active.highlights.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {active.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[11px] text-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {active.links.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {active.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary/50 bg-primary-soft px-3.5 py-1.5 font-mono text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+                      >
+                        {link.kind === "github" ? (
+                          <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : link.kind === "live" ? (
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span>{link.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Right Visual Plate */}
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-border-strong/75 bg-background">
+                <Image
+                  key={active.id}
+                  src={active.image}
+                  alt={`${active.company} engineering milestone showcase`}
+                  fill
+                  sizes="(max-width: 1024px) 92vw, 480px"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"
+                />
+                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between font-mono text-xs">
+                  <span className="text-primary">{active.period}</span>
+                  <span className="text-foreground">{active.index} / 05</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   );

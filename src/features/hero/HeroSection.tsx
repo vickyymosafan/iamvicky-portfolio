@@ -1,386 +1,575 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Award,
-  Briefcase,
-  Code2,
-  Cpu,
-  Database,
-  Download,
-  FolderKanban,
-  Layers,
-  Rocket,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-  Zap,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, FileDown, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { PROFILE } from "@/content/profile";
-import {
-  DividerReveal,
-  HoverSpotlightCard,
-  InfiniteMarquee,
-  KineticTextReveal,
-  type MarqueeItem,
-  RippleLink,
-  ScrollDepthParallax,
-  SectionReveal,
-  SmoothScrollLink,
-  StaggerGroup,
-  StaggerItem,
-  TypewriterText,
-} from "@/shared/motion";
-import { SectionBackdrop } from "@/shared/ui/backdrops";
+import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
+import { DecodeText, SpecularTiltCard } from "@/shared/motion/motioncraft-primitives";
+import { RippleLink } from "@/shared/motion/ripple";
 
-const METRIC_ICONS = [Briefcase, FolderKanban, Award] as const;
+interface HeroScene {
+  id: string;
+  code: string;
+  label: string;
+  eyebrow: string;
+  headlineTop: string;
+  headlineAccent: string;
+  description: string;
+  image: string;
+  metricBadge: string;
+  targetAnchor: string;
+}
 
-const HERO_TYPEWRITER_PHRASES = [
-  "12-Module BuildFlow Construction ERP",
-  "NexaPip MT5 Expert Advisor Marketplace",
-  "Arven Luxury 3D Fashion E-Commerce",
-  "Craftrig 40-Tool Multi-Agent Governance MCP",
-] as const;
-
-const HERO_MARQUEE_ITEMS: readonly MarqueeItem[] = [
-  { label: "Next.js 16", meta: "App Router", iconNode: <Layers className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "NestJS & Express", meta: "Modular APIs", iconNode: <Server className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "TypeScript", meta: "Strict End-to-End", iconNode: <Code2 className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "PostgreSQL & Prisma", meta: "Relational ERD", iconNode: <Database className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "Craftrig MCP", meta: "40 Tools · 88/88 Tests", iconNode: <Cpu className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "Arven Luxury", meta: "3D Studio · Atomic Stock", iconNode: <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "BuildFlow ERP", meta: "12 Vertical Slices", iconNode: <Rocket className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "NexaPip Marketplace", meta: "SHA-256 .ex5 Vault", iconNode: <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "Playwright QA", meta: "Zero-Token 13-VP", iconNode: <Terminal className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
-  { label: "Redis & BullMQ", meta: "Outbox Queues", iconNode: <Zap className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" /> },
+const HERO_SCENES: readonly HeroScene[] = [
+  {
+    id: "craft",
+    code: "01",
+    label: "IDENTITY & CRAFT",
+    eyebrow: "CHAPTER 01 // PRECISION ENGINEERING",
+    headlineTop: "FULL-STACK CRAFT.",
+    headlineAccent: "AI-AUGMENTED SPEED.",
+    description:
+      "Pairing classic software fundamentals—PRDs, ERDs, Clean Architecture, and PostgreSQL—with deterministic AI workflows so production systems ship fast without breaking under load.",
+    image: "/images/redesign/hero-work-monolith.jpg",
+    metricBadge: "NEXT.JS 16 · NESTJS · POSTGRESQL",
+    targetAnchor: "#story",
+  },
+  {
+    id: "craftrig",
+    code: "02",
+    label: "CRAFTRIG MCP RIG",
+    eyebrow: "CHAPTER 02 // MULTI-AGENT GOVERNANCE",
+    headlineTop: "DETERMINISTIC RIG.",
+    headlineAccent: "40 TOOLS · 88/88 TESTS.",
+    description:
+      "Creator of Craftrig MCP: a strict TypeScript control layer with Kahn critical-path DAG scheduling, SHA-256 file locks, and zero-token 13-viewport Playwright QA.",
+    image: "/images/redesign/proj-mcp-craftrig.jpg",
+    metricBadge: "ZERO HIDDEN LLMS · ZERO DRIFT",
+    targetAnchor: "#workflow",
+  },
+  {
+    id: "enterprise",
+    code: "03",
+    label: "ENTERPRISE SYSTEMS",
+    eyebrow: "CHAPTER 03 // PRODUCTION ARCHITECTURES",
+    headlineTop: "12-MODULE ERP.",
+    headlineAccent: "ATOMIC PRODUCTION.",
+    description:
+      "From BuildFlow Construction ERP (BOQ costing, 3-way procurement, BullMQ outbox) to Arven Atomic E-Commerce and NexaPip SHA-256 verified .ex5 Marketplace.",
+    image: "/images/redesign/proj-buildflow-erp.jpg",
+    metricBadge: "8 FLAGSHIP SYSTEMS SHIPPED",
+    targetAnchor: "#projects",
+  },
+  {
+    id: "rag",
+    code: "04",
+    label: "HYBRID AI & RAG",
+    eyebrow: "CHAPTER 04 // MEASURABLE PERFORMANCE",
+    headlineTop: "91.67% RECALL.",
+    headlineAccent: "26× CACHE SPEEDUP.",
+    description:
+      "Weighted Reciprocal Rank Fusion (pgvector + BM25) and Redis caching cutting LLM latency from 18.3s to 694ms—plus multi-hop self-critic search on Cloudflare Workers.",
+    image: "/images/redesign/proj-hybrid-rag.jpg",
+    metricBadge: "MRR 1.00 · 694MS FAST PATH",
+    targetAnchor: "#projects",
+  },
 ];
 
+/**
+ * MotionCraft Paket A Hero — `chamfer-cinema-hero` (Stratum-class):
+ * - 1px octagonal chamfered hairline perimeter with animated SVG draw entrance.
+ * - 4-scene left index rail with 400ms width-pinned A-Z decode labels & crossfading architectural plates.
+ * - Zero-idle-CPU 0.045-lerp mouse scene parallax (halts completely when settled).
+ * - Offscreen-paused DPR-capped (<=1.5) Canvas 2D architectural amber/cyan motes.
+ * - 3-cell hairline bottom dock handing off seamlessly into the scrolling story.
+ */
 export function HeroSection() {
-  return (
-    <section id="hero" className="relative overflow-x-clip pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36">
-      {/* Hero Technical Blueprint HUD Backdrop */}
-      <SectionBackdrop variant="hero" />
+  const { scrollTo } = useSmoothScroll();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const stageRef = useRef<HTMLElement>(null);
+  const bgParallaxRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
-      {/* Delicate Vertical Scroll Down Rail on Ultra-Wide Screens */}
+  const activeScene = HERO_SCENES[activeIdx] ?? HERO_SCENES[0];
+
+  // Zero-idle-CPU 0.045-lerp mouse-only parallax (halts automatically when delta < 0.0004)
+  useEffect(() => {
+    const stage = stageRef.current;
+    const layer = bgParallaxRef.current;
+    if (!stage || !layer) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (reduced || !finePointer) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = 0;
+
+    const step = () => {
+      currentX += (targetX - currentX) * 0.045;
+      currentY += (targetY - currentY) * 0.045;
+
+      layer.style.transform = `translate3d(${(currentX * -18).toFixed(2)}px, ${(
+        currentY * -12
+      ).toFixed(2)}px, 0) scale(1.06)`;
+
+      if (Math.abs(targetX - currentX) > 0.0004 || Math.abs(targetY - currentY) > 0.0004) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const wake = () => {
+      if (!rafId) rafId = requestAnimationFrame(step);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = stage.getBoundingClientRect();
+      targetX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      targetY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      wake();
+    };
+
+    const onPointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      wake();
+    };
+
+    stage.addEventListener("pointermove", onPointerMove, { passive: true });
+    stage.addEventListener("pointerleave", onPointerLeave, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      stage.removeEventListener("pointermove", onPointerMove);
+      stage.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, []);
+
+  // Offscreen-paused DPR-capped (<=1.5) Canvas 2D Solar-Obsidian architectural embers
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const stage = stageRef.current;
+    if (!canvas || !stage) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let rafId = 0;
+    let inView = true;
+    let width = 0;
+    let height = 0;
+    let lastTime = performance.now();
+
+    interface Mote {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      r: number;
+      alpha: number;
+      hue: "amber" | "cyan";
+    }
+
+    const motes: Mote[] = [];
+
+    const resize = () => {
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (motes.length === 0) {
+        for (let i = 0; i < 34; i++) {
+          motes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -6 - Math.random() * 14,
+            r: 0.9 + Math.random() * 1.9,
+            alpha: 0.16 + Math.random() * 0.42,
+            hue: i % 4 === 0 ? "cyan" : "amber",
+          });
+        }
+      }
+    };
+
+    resize();
+
+    const draw = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+      for (const p of motes) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle =
+          p.hue === "amber"
+            ? `rgba(245, 166, 35, ${p.alpha})`
+            : `rgba(56, 189, 248, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      if (inView) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? false;
+        if (inView && !rafId) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(draw);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    io.observe(stage);
+    window.addEventListener("resize", resize);
+    rafId = requestAnimationFrame(draw);
+
+    return () => {
+      inView = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      io.disconnect();
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  return (
+    <section
+      id="hero"
+      ref={stageRef}
+      aria-label="M. Vicky Mosafan — Chamfered Architectural Cinema Hero"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-3 pt-20 pb-4 sm:px-6 sm:pt-24 sm:pb-6"
+    >
+      {/* Layer 0: Crossfading Architectural Backdrop Plates with 0.045-Lerp Mouse Parallax */}
       <div
+        ref={bgParallaxRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-6 z-20 hidden -translate-y-1/2 flex-col items-center gap-3 2xl:flex"
+        className="pointer-events-none absolute inset-0 z-0 scale-[1.04] will-change-transform"
       >
-        <span className="[writing-mode:vertical-rl] font-mono text-[11px] tracking-[0.2em] uppercase text-muted">
-          Scroll Down
-        </span>
-        <span className="h-10 w-px bg-gradient-to-b from-primary/70 to-transparent" />
-        <span className="flex h-7 w-4 items-start justify-center rounded-full border border-border-strong p-1">
-          <span className="h-1.5 w-1 rounded-full bg-primary" />
-        </span>
+        {HERO_SCENES.map((scene, idx) => (
+          <div
+            key={scene.id}
+            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+              idx === activeIdx ? "opacity-35" : "opacity-0"
+            }`}
+          >
+            <Image
+              src={scene.image}
+              alt=""
+              fill
+              priority={idx === 0}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </div>
+        ))}
+        {/* Cinematic Solar-Obsidian Scrims for Guaranteed AAA Text Contrast */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(64% 58% at 72% 40%, rgba(245, 166, 35, 0.14) 0%, rgba(7, 9, 14, 0.72) 55%, rgba(7, 9, 14, 0.96) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(7, 9, 14, 0.88) 0%, rgba(7, 9, 14, 0.45) 45%, rgba(7, 9, 14, 0.98) 100%)",
+          }}
+        />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Main Hero Split Composition */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Narrative Column */}
-          <div className="space-y-6 lg:col-span-7">
-            {/* Availability Status Pill + Zero-CLS Typewriter Specialty Bar */}
-            <div className="flex flex-col items-start gap-2.5">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-surface/90 px-4 py-1.5 font-mono text-xs font-medium text-foreground">
-                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                <span>{PROFILE.availability}</span>
-              </span>
+      {/* Ambient Offscreen-Paused Canvas Motes */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
+      />
 
-              <TypewriterText
-                prefix="FOCUS //"
-                phrases={HERO_TYPEWRITER_PHRASES}
-                className="w-full max-w-md sm:w-auto sm:min-w-[360px]"
+      {/* Layer 1: Chamfered 1px Hairline Architectural Frame Container */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between">
+        <div className="relative flex flex-1 flex-col justify-between p-5 sm:p-8 lg:p-10">
+          {/* Animated 45° Chamfer Octagonal SVG Hairline Frame */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1200 720"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            fill="none"
+          >
+            <path
+              d="M 28 1 L 1172 1 L 1199 28 L 1199 692 L 1172 719 L 28 719 L 1 692 L 1 28 Z"
+              stroke="rgba(245, 246, 248, 0.16)"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+              className="mc-hairline-svg-path"
+            />
+            {/* Top-left & bottom-right amber structural corner chamfers */}
+            <path
+              d="M 1 64 L 1 28 L 28 1 L 78 1"
+              stroke="#f5a623"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
+            <path
+              d="M 1199 656 L 1199 692 L 1172 719 L 1122 719"
+              stroke="#38bdf8"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+
+          {/* Top Frame Telemetry Strip */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_var(--primary-glow)]"
               />
+              <span className="font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
+                <DecodeText
+                  text={activeScene.eyebrow}
+                  triggerOnMount
+                  triggerKey={activeScene.id}
+                />
+              </span>
             </div>
 
-            {/* Primary Kinetic Typography Headline */}
-            <div className="space-y-5">
-              <h1 className="font-heading text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:text-5xl lg:text-6xl xl:text-[66px]">
-                <KineticTextReveal
-                  text={PROFILE.heroHeadlineTop}
-                  trigger="mount"
-                  delay={0.02}
-                  className="block"
-                />
-                <KineticTextReveal
-                  text={PROFILE.heroHeadlineMid}
-                  trigger="mount"
-                  delay={0.12}
-                  className="block"
-                />
-                <KineticTextReveal
-                  text={PROFILE.heroHeadlineAccent}
-                  trigger="mount"
-                  delay={0.22}
-                  className="mt-1 inline-block italic text-primary"
-                />
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted">
+              <span className="inline-flex items-center gap-1.5 text-ink-secondary">
+                <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <span>{PROFILE.location}</span>
+              </span>
+              <span aria-hidden="true" className="hidden text-muted sm:inline">|</span>
+              <span className="inline-flex items-center gap-1.5 text-accent">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{activeScene.metricBadge}</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Main Stage Grid: Left Chapter Rail + Center Editorial Copy + Right Identity Reticle */}
+          <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-8 py-8 lg:grid-cols-12 lg:py-10">
+            {/* Left Vertical 4-Scene Chapter Switcher Rail (Stratum-class) */}
+            <div className="order-3 lg:order-1 lg:col-span-3">
+              <p className="mb-3 font-chamfer text-[11px] font-semibold tracking-[0.2em] uppercase text-muted">
+                SELECT STAGE // 01–04
+              </p>
+              <div
+                role="tablist"
+                aria-label="Hero showcase scenes"
+                className="grid grid-cols-2 gap-2 lg:grid-cols-1"
+              >
+                {HERO_SCENES.map((scene, idx) => {
+                  const isCurrent = idx === activeIdx;
+                  return (
+                    <button
+                      key={scene.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isCurrent}
+                      onClick={() => setActiveIdx(idx)}
+                      className={`group flex min-h-11 cursor-pointer items-center gap-3 border px-3 py-2 text-left transition-all ${
+                        isCurrent
+                          ? "border-primary/70 bg-primary-soft/80 text-foreground"
+                          : "border-border/70 bg-surface/50 text-muted hover:border-border-strong hover:text-foreground"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`h-2 w-2 shrink-0 transition-transform ${
+                          isCurrent
+                            ? "scale-110 bg-primary shadow-[0_0_10px_var(--primary-glow)]"
+                            : "border border-muted/60 bg-transparent group-hover:border-primary"
+                        }`}
+                      />
+                      <span className="min-w-0 font-chamfer text-[11px] font-semibold tracking-[0.14em] uppercase">
+                        <span className="mr-1.5 text-primary">{scene.code}</span>
+                        <DecodeText text={scene.label} triggerOnHover />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Center Monumental Masked Display Copy */}
+            <div className="order-1 space-y-5 lg:order-2 lg:col-span-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary-soft px-3 py-1 font-mono text-[11px] font-semibold text-primary">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{PROFILE.availability}</span>
+              </div>
+
+              <h1
+                key={`h1-${activeScene.id}`}
+                className="font-heading text-4xl font-bold leading-[0.98] tracking-[-0.03em] text-foreground sm:text-5xl xl:text-[3.5rem]"
+              >
+                <span className="block overflow-hidden">
+                  <span className="mc-mask-rise-line block">{activeScene.headlineTop}</span>
+                </span>
+                <span className="mt-1 block overflow-hidden text-primary">
+                  <span
+                    className="mc-mask-rise-line block"
+                    style={{ animationDelay: "90ms" }}
+                  >
+                    {activeScene.headlineAccent}
+                  </span>
+                </span>
               </h1>
 
-              {/* Rendered as pure SSR HTML so mobile LCP paints immediately without client hydration delay */}
-              <p className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
-                {PROFILE.summary}
+              <p
+                key={`desc-${activeScene.id}`}
+                className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base"
+              >
+                {activeScene.description}
               </p>
-            </div>
 
-            {/* Primary & Secondary Pill CTAs with Pointer-Origin Ripple + CSS Tactile Hover */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <SmoothScrollLink
-                href="#projects"
-                scrollOffset={-78}
-                className="cta-glow group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-primary px-6 py-3 font-mono text-sm font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary-hover"
-              >
-                <span>View My Projects</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </SmoothScrollLink>
-
-              <RippleLink
-                href={PROFILE.cvPdfPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-border-strong bg-surface/90 px-6 py-3 font-mono text-sm font-semibold text-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
-              >
-                <span>Download Resume</span>
-                <Download
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </RippleLink>
-            </div>
-
-            {/* 3-Column Verified Proof Metrics Strip */}
-            <StaggerGroup
-              staggerDelay={0.07}
-              delayChildren={0.2}
-              className="grid max-w-xl grid-cols-3 gap-4 pt-3 sm:gap-6"
-            >
-              {PROFILE.heroProofMetrics.map((metric, idx) => {
-                const Icon = METRIC_ICONS[idx] ?? Briefcase;
-                return (
-                  <StaggerItem
-                    key={metric.label}
-                    className={`flex items-start gap-2.5 sm:gap-3 ${
-                      idx > 0 ? "border-l border-border pl-4 sm:pl-6" : ""
-                    }`}
-                  >
-                    <span
-                      className="mt-0.5 hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary-soft text-primary sm:inline-flex"
-                      aria-hidden="true"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-heading text-2xl font-bold tracking-tight text-foreground tabular-nums sm:text-3xl">
-                        {metric.value}
-                      </div>
-                      <div className="mt-0.5 text-xs font-medium text-muted">
-                        {metric.label}
-                      </div>
-                    </div>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGroup>
-          </div>
-
-          {/* Right Portrait Studio Card with Scroll-Linked Depth Parallax & Pointer Spotlight */}
-          <ScrollDepthParallax
-            distance={20}
-            className="relative mx-auto w-full max-w-[430px] lg:col-span-5 lg:max-w-none"
-          >
-            <div className="relative">
-              {/* Decorative Luminous Orbital Ring Behind Portrait */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 480 480"
-                className="animate-orbit-slow pointer-events-none absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] opacity-75"
-                fill="none"
-              >
-                <ellipse
-                  cx="240"
-                  cy="248"
-                  rx="218"
-                  ry="88"
-                  transform="rotate(-22 240 248)"
-                  stroke="var(--primary)"
-                  strokeOpacity="0.42"
-                  strokeWidth="1.25"
-                />
-                <ellipse
-                  cx="240"
-                  cy="252"
-                  rx="192"
-                  ry="68"
-                  transform="rotate(14 240 252)"
-                  stroke="var(--accent)"
-                  strokeOpacity="0.28"
-                  strokeWidth="1"
-                />
-              </svg>
-
-              {/* Tilted Luminous Studio Spotlight Backing Panel */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-2 -rotate-3 rounded-[34px] border border-primary/35 opacity-85"
-                style={{
-                  background:
-                    "radial-gradient(circle at 46% 38%, var(--primary-glow) 0%, var(--primary-soft) 44%, transparent 76%)",
-                }}
-              />
-
-              {/* Framed Obsidian Glass Portrait Card with Hover Spotlight */}
-              <HoverSpotlightCard className="studio-card-featured overflow-hidden rounded-[28px]">
-                {/* Warm Amber-Gold Studio Backlight Halo Behind Portrait */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 50% 34%, var(--primary-glow) 0%, var(--primary-soft) 40%, transparent 74%)",
-                  }}
-                />
-
-                <div className="relative aspect-[4/4.45] w-full overflow-hidden">
-                  <Image
-                    src="/profile.webp"
-                    alt="Portrait of M. Vicky Mosafan, Full-Stack Web Developer"
-                    fill
-                    priority
-                    quality={82}
-                    sizes="(max-width: 640px) 90vw, 430px"
-                    className="object-cover object-top transition-transform duration-500 hover:scale-[1.025]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080a0f]/80 via-[#080a0f]/25 to-transparent"
-                  />
-                </div>
-
-                {/* Bottom Identity Strip Inside Portrait Card */}
-                <div className="relative z-10 flex items-center justify-between gap-3 border-t border-border bg-surface/95 px-5 py-3.5">
-                  <div className="min-w-0">
-                    <p className="font-heading text-sm font-bold text-foreground">
-                      {PROFILE.fullName}
-                    </p>
-                    <p className="truncate font-mono text-[11px] text-muted">
-                      {PROFILE.location}
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-primary/35 bg-primary-soft px-3 py-1 font-mono text-[11px] font-semibold text-primary">
-                    {PROFILE.metrics.gpaBadge}
-                  </span>
-                </div>
-              </HoverSpotlightCard>
-
-              {/* Floating Studio Badge: Top-Left */}
-              <div className="animate-studio-float absolute -top-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/95 px-3.5 py-1.5 font-mono text-xs font-medium text-foreground shadow-xl sm:-left-4">
-                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                <span>Software Engineer</span>
-              </div>
-
-              {/* Floating Code Badge: Top-Right */}
-              <div
-                aria-hidden="true"
-                className="absolute top-6 -right-2 z-20 hidden h-11 w-12 items-center justify-center rounded-xl border border-primary/35 bg-surface/95 text-primary shadow-xl sm:flex"
-              >
-                <Code2 className="h-5 w-5" />
-              </div>
-
-              {/* Floating Highlight Card: Mid-Right */}
-              <SmoothScrollLink
-                href="#workflow"
-                scrollOffset={-80}
-                className="group absolute top-1/2 -right-3 z-20 hidden max-w-[210px] -translate-y-1/2 items-center gap-2.5 rounded-2xl border border-border-strong bg-surface/95 px-3.5 py-2.5 shadow-2xl hover:border-primary xl:flex"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <Cpu className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate font-heading text-xs font-bold text-foreground">
-                    Craftrig MCP
-                  </span>
-                  <span className="block truncate font-mono text-[11px] text-muted">
-                    {PROFILE.metrics.craftrigSummaryBadge}
-                    <ArrowRight
-                      className="ml-1 inline h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </span>
-              </SmoothScrollLink>
-
-              {/* Floating Proof Pill: Bottom-Left above portrait footer */}
-              <div className="absolute bottom-[78px] left-3 z-20 inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/95 px-3.5 py-1.5 font-mono text-[11px] font-medium text-foreground shadow-xl sm:-left-4">
-                <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                <span>BuildFlow ERP · NexaPip</span>
-              </div>
-            </div>
-          </ScrollDepthParallax>
-        </div>
-
-        {/* Bottom-of-Hero Storytelling "About Me" Section */}
-        <div id="about" className="mt-16 scroll-mt-24 pt-10 sm:mt-20 sm:pt-12">
-          <DividerReveal className="mb-10 h-px w-full bg-gradient-to-r from-primary/65 via-border-strong to-transparent sm:mb-12" />
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            <SectionReveal className="space-y-4 lg:col-span-5">
-              <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                <span>{PROFILE.aboutEyebrow}</span>
-              </p>
-              <h2 className="font-heading text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
-                <KineticTextReveal text={PROFILE.aboutHeadline} />
-              </h2>
-              <p className="font-mono text-xs text-muted">
-                {PROFILE.educationSummary}
-              </p>
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <SmoothScrollLink
-                  href="#workflow"
-                  scrollOffset={-80}
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
+              {/* Action Row */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => scrollTo(activeScene.targetAnchor, -84)}
+                  className="cta-glow mc-chamfer-btn group inline-flex min-h-12 cursor-pointer items-center gap-2.5 bg-primary px-6 py-3 font-chamfer text-xs font-bold tracking-[0.14em] uppercase text-primary-foreground hover:bg-primary-hover"
                 >
-                  <span>Inspect Craftrig Workflow</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
+                  <DecodeText text="Enter Scrolling Story" triggerOnHover />
+                  <ArrowDown
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
                     aria-hidden="true"
                   />
-                </SmoothScrollLink>
+                </button>
+
                 <RippleLink
-                  href={PROFILE.socials.craftrig}
+                  href={PROFILE.cvPdfPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface-elevated/70 px-4 py-2.5 font-mono text-xs font-semibold text-ink-secondary hover:border-primary hover:text-primary"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-5 py-3 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
                 >
-                  <span>Craftrig MCP Repo</span>
+                  <FileDown className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span>Resume PDF</span>
                 </RippleLink>
               </div>
-            </SectionReveal>
+            </div>
 
-            <StaggerGroup
-              staggerDelay={0.08}
-              className="space-y-3.5 text-sm leading-relaxed text-ink-secondary sm:text-base lg:col-span-7"
+            {/* Right Specular 3D Tilt Identity & Proof Reticle Card */}
+            <div className="order-2 lg:order-3 lg:col-span-4">
+              <SpecularTiltCard
+                maxDeg={7}
+                className="mc-liquid-glass mc-chamfer-panel p-4 sm:p-5"
+              >
+                <div className="space-y-4">
+                  {/* Portrait Frame with Corner Reticle */}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border-strong/70 bg-background">
+                    <Image
+                      src="/profile.webp"
+                      alt="M. Vicky Mosafan — Full-Stack Web Developer & AI-Augmented Engineer"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 90vw, 380px"
+                      className="object-cover object-top"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"
+                    />
+                    <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
+                      <div>
+                        <p className="font-heading text-base font-bold text-foreground">
+                          {PROFILE.fullName}
+                        </p>
+                        <p className="font-mono text-[11px] text-primary">
+                          {PROFILE.roleTitle}
+                        </p>
+                      </div>
+                      <span className="rounded-md border border-primary/40 bg-background/85 px-2 py-0.5 font-mono text-[11px] font-bold text-primary">
+                        GPA {PROFILE.metrics.gpa}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* 3 Proof Telemetry Metrics */}
+                  <div className="grid grid-cols-3 gap-2">
+                    {PROFILE.heroProofMetrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="rounded-xl border border-border bg-background/70 p-2.5 text-center"
+                      >
+                        <div className="font-heading text-lg font-bold text-primary tabular-nums sm:text-xl">
+                          {metric.value}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[11px] font-semibold text-foreground">
+                          {metric.label}
+                        </div>
+                        <div className="text-[11px] text-muted">{metric.sub}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </SpecularTiltCard>
+            </div>
+          </div>
+
+          {/* Bottom 3-Cell Chamfered Hairline Dock (Stratum-class) */}
+          <div className="relative z-10 grid grid-cols-1 divide-y divide-border/80 border-t border-border/80 pt-3 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="flex items-center justify-between py-2 sm:justify-start sm:gap-3 sm:pr-4">
+              <span className="font-chamfer text-[11px] font-semibold tracking-[0.18em] uppercase text-muted">
+                CORE STACK
+              </span>
+              <span className="font-mono text-xs text-ink-secondary">
+                Next.js · NestJS · Prisma · PG
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("#story", -84)}
+              className="group flex min-h-10 cursor-pointer items-center justify-center gap-2 py-2 font-chamfer text-xs font-bold tracking-[0.18em] uppercase text-primary hover:text-primary-hover sm:px-4"
             >
-              {PROFILE.aboutParagraphs.map((paragraph) => (
-                <StaggerItem key={paragraph}>
-                  <p>{paragraph}</p>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
+              <span>SCROLL TO EXPLORE STORY</span>
+              <ArrowDown
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
+            </button>
+
+            <div className="flex items-center justify-between py-2 sm:justify-end sm:gap-4 sm:pl-4">
+              <button
+                type="button"
+                onClick={() => scrollTo("#projects", -84)}
+                className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-semibold text-foreground hover:text-primary"
+              >
+                <span>8 Flagship Systems</span>
+                <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
-
-        {/* Seamless Pause-Safe Infinite Engineering & Tech Ticker */}
-        <SectionReveal className="mt-12 sm:mt-14">
-          <InfiniteMarquee
-            items={HERO_MARQUEE_ITEMS}
-            label="Core Engineering Stack and Shipped Proof Ticker"
-            durationSeconds={38}
-          />
-        </SectionReveal>
       </div>
     </section>
   );

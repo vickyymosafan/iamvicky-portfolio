@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Chakra_Petch,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/shared/providers/SmoothScrollProvider";
 import { ThemeProvider } from "@/shared/providers/ThemeProvider";
 import { buildThemeInitScript } from "@/domain/theme";
 
-// Variable fonts: single WOFF2 file per family instead of 11 static weight slices.
-// Preload all three families because heading, body, and mono UI chrome all render above the fold (prevents webfont-swap CLS).
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
@@ -24,6 +27,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
+});
+
+const chakraPetch = Chakra_Petch({
+  variable: "--font-chakra-petch",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
   preload: true,
 });
@@ -65,7 +76,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${chakraPetch.variable}`}
     >
       <head>
         <meta name="color-scheme" content="dark" />
@@ -78,7 +89,7 @@ export default function RootLayout({
       <body className="antialiased bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
         <a
           href="#main-content"
-          className="pointer-events-none fixed top-4 left-4 z-100 -translate-y-28 rounded-lg bg-primary px-4 py-2.5 font-mono text-sm font-semibold text-primary-foreground opacity-0 transition-transform focus:pointer-events-auto focus:translate-y-0 focus:opacity-100"
+          className="pointer-events-none fixed top-4 left-4 z-100 -translate-y-28 rounded-full bg-primary px-4 py-2.5 font-mono text-xs font-semibold text-primary-foreground opacity-0 transition-transform focus:pointer-events-auto focus:translate-y-0 focus:opacity-100"
         >
           Skip to main content
         </a>

@@ -33,7 +33,6 @@ import { RippleLink } from "@/shared/motion/ripple";
 import {
   CaseStudyModulesFilter,
   CaseStudyScreensShowcase,
-  CaseStudyThemeToggle,
   CaseStudyWorkflowStepper,
 } from "@/features/case-study/CaseStudyInteractive";
 
@@ -101,8 +100,6 @@ export function ProjectCaseStudyPage({
           </div>
 
           <div className="flex items-center gap-2">
-            <CaseStudyThemeToggle />
-
             <RippleLink
               href={study.repoUrl}
               target="_blank"
