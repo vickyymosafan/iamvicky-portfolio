@@ -5,7 +5,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 
 // Variable fonts: single WOFF2 file per family instead of 11 static weight slices.
-// Only preload primary above-the-fold display/body faces to avoid starving LCP image fetch.
+// Preload all three families because heading, body, and mono UI chrome all render above the fold (prevents webfont-swap CLS).
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],

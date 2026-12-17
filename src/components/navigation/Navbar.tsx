@@ -9,10 +9,7 @@ import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { ARCHITECTURAL_EASE, SlidingPill } from "@/components/motion/MotionPrimitives";
 import { RippleButton, RippleLink } from "@/components/motion/InteractiveMotion";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-
-interface NavbarProps {
-  onOpenCommandPalette: () => void;
-}
+import { usePortfolioInteractions } from "@/components/providers/PortfolioInteractions";
 
 const NAV_ITEMS = [
   { id: "hero", label: "Home" },
@@ -24,69 +21,92 @@ const NAV_ITEMS = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export function Navbar({ onOpenCommandPalette }: NavbarProps) {
+const SPY_MAP: ReadonlyArray<{ id: string; navId: string }> = [
+  { id: "hero", navId: "hero" },
+  { id: "about", navId: "about" },
+  { id: "projects", navId: "projects" },
+  { id: "archive", navId: "projects" },
+  { id: "workflow", navId: "workflow" },
+  { id: "experience", navId: "experience" },
+  { id: "film", navId: "stack" },
+  { id: "stack", navId: "stack" },
+  { id: "contact", navId: "contact" },
+];
+
+export function Navbar() {
+  const { openCommand: onOpenCommandPalette } = usePortfolioInteractions();
   const { theme, toggleTheme } = useTheme();
   const { scrollTo } = useSmoothScroll();
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  // Zero-layout-read scroll spy: section top offsets & scrollHeight are cached on
+  // mount / resize / body ResizeObserver, so scroll frames only read window.scrollY.
   useEffect(() => {
-    const onScroll = () => {
-      const next = window.scrollY > 24;
-      setScrolled((prev) => (prev === next ? prev : next));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    let cachedOffsets: Array<{ navId: string; top: number }> = [];
+    let maxScrollBottom = 0;
+    let scrollRafId = 0;
+    let measureRafId = 0;
 
-  useEffect(() => {
-    const SPY_MAP: ReadonlyArray<{ id: string; navId: string }> = [
-      { id: "hero", navId: "hero" },
-      { id: "about", navId: "about" },
-      { id: "projects", navId: "projects" },
-      { id: "archive", navId: "projects" },
-      { id: "workflow", navId: "workflow" },
-      { id: "experience", navId: "experience" },
-      { id: "film", navId: "stack" },
-      { id: "stack", navId: "stack" },
-      { id: "contact", navId: "contact" },
-    ];
+    const updateFromScroll = () => {
+      scrollRafId = 0;
+      const y = window.scrollY;
+      const isScrolled = y > 24;
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
 
-    let rafId = 0;
-    const updateActive = () => {
-      rafId = 0;
-      const offset = 150;
+      const triggerY = y + 150;
       let current = "hero";
-      for (const entry of SPY_MAP) {
-        const el = document.getElementById(entry.id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= offset) {
-          current = entry.navId;
+      for (const item of cachedOffsets) {
+        if (triggerY >= item.top) {
+          current = item.navId;
         }
       }
       // At very bottom of page, always highlight Contact
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 40
-      ) {
+      if (maxScrollBottom > 0 && y >= maxScrollBottom - 40) {
         current = "contact";
       }
       setActiveSection((prev) => (prev === current ? prev : current));
     };
 
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateActive);
+    const measureSections = () => {
+      measureRafId = 0;
+      const y = window.scrollY;
+      const next: Array<{ navId: string; top: number }> = [];
+      for (const entry of SPY_MAP) {
+        const el = document.getElementById(entry.id);
+        if (!el) continue;
+        next.push({ navId: entry.navId, top: el.getBoundingClientRect().top + y });
+      }
+      cachedOffsets = next;
+      maxScrollBottom = document.documentElement.scrollHeight - window.innerHeight;
+      updateFromScroll();
     };
 
-    updateActive();
+    const scheduleMeasure = () => {
+      if (!measureRafId) measureRafId = window.requestAnimationFrame(measureSections);
+    };
+
+    const onScroll = () => {
+      if (!scrollRafId) scrollRafId = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    measureSections();
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(scheduleMeasure) : null;
+    resizeObserver?.observe(document.body);
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    window.addEventListener("load", scheduleMeasure, { passive: true });
     return () => {
+      resizeObserver?.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", scheduleMeasure);
+      window.removeEventListener("load", scheduleMeasure);
+      if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
+      if (measureRafId) window.cancelAnimationFrame(measureRafId);
     };
   }, []);
 
@@ -155,10 +175,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 }`}
               >
                 {isActive ? (
-                  <SlidingPill
-                    layoutId="nav-active-pill"
-                    className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]"
-                  />
+                  <SlidingPill className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]" />
                 ) : null}
                 {isActive ? (
                   <span
