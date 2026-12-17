@@ -91,9 +91,9 @@ const NARRATIVE_BEATS: readonly NarrativeBeat[] = [
     metricLabel: "18.3s → 694ms Cached RAG",
     body: `${PROFILE.aboutShortBio} Motto: "${PROFILE.motto}"`,
     proofs: [
-      "Undergraduate Thesis Hybrid wRRF RAG: 91.67% Recall & 1.00 MRR score",
-      "Beyond-RAG Edge Platform: Cloudflare Workers + Hono + 4-LLM automatic failover",
-      "5.0 / 5.0 global customer rating across 11 shipped MetaTrader 5 products",
+      "Peer-reviewed SEJURNAL 2026 Hybrid wRRF RAG: 91.67% Recall & 1.00 MRR score",
+      "Registered National Software Copyright (HAKI / DJKI) for Digital Posyandu PWA",
+      "5.0 / 5.0 global trader rating across 11 commercial MetaTrader 5 products",
     ],
     image: "/images/redesign/proj-hybrid-rag.jpg",
     imageAlt: "Hybrid retrieval academic AI chatbot and latency telemetry",
@@ -123,7 +123,7 @@ export function PinnedNarrativeStory() {
           scaleX: 1,
           ease: "none",
           scrollTrigger: {
-            trigger: ".mc-story-container",
+            trigger: scopeRef.current,
             start: "top 15%",
             end: "bottom 80%",
             scrub: 0.35,
@@ -179,7 +179,7 @@ export function PinnedNarrativeStory() {
         </div>
 
         {/* Sticky Scrubbed Progress Track */}
-        <div className="sticky top-[4.5rem] z-20 mb-10 rounded-full border border-border/80 bg-background/85 px-4 py-2.5 shadow-lg">
+        <div className="sticky top-[5rem] z-20 mb-10 rounded-full border border-border/80 bg-background/90 px-4 py-2.5 shadow-lg">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-primary">
               <span>ACT {active.index} / 0{NARRATIVE_BEATS.length}</span>
@@ -268,7 +268,7 @@ export function PinnedNarrativeStory() {
           </div>
 
           {/* Right 7-Col Sticky Liquid Glass Architectural Stage */}
-          <div className="md:sticky md:top-36 md:col-span-7">
+          <div className="md:sticky md:top-[10.5rem] md:col-span-7">
             <div className="mc-liquid-glass mc-chamfer-panel overflow-hidden p-5 sm:p-7">
               {/* Top Stage Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">

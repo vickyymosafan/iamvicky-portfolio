@@ -8,7 +8,7 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
   shortTitle: "BuildFlow ERP",
   subtitle: "12 Core Vertical Slices + 21 Enterprise Extensions for Mid-Size Contractors",
   tagline:
-    "Unifying RAB/BOQ budget baselines, 3-way procurement matching, multi-warehouse stock ledgers, offline PWA daily site reports, and double-entry accounting in one calm enterprise workspace.",
+    "Unifying Bill of Quantities (BOQ) budget baselines, 3-way procurement matching, multi-warehouse stock ledgers, offline PWA daily site reports, and double-entry accounting in one calm enterprise workspace.",
   category: "Enterprise Construction ERP",
   year: "2026",
   role: "Lead Full-Stack Architect & UI/UX Designer",
@@ -45,7 +45,7 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
       index: "01",
       eyebrow: "THE OPERATIONAL BREAKDOWN",
       title: "Closing the Gap Between Field Execution and Financial Truth",
-      body: "When an estimator locks a Bill of Quantities (RAB/BOQ) at contract signing, every subsequent Purchase Request, site delivery, subcontract progress claim, and journal voucher must stay tied to that baseline. In traditional contractor setups, site supervisors text material requests over chat, warehouses track cement by hand, and Finance discovers a 14% budget overrun only at monthly closing.",
+      body: "When an estimator locks a Bill of Quantities (BOQ) at contract signing, every subsequent Purchase Request, site delivery, subcontract progress claim, and journal voucher must stay tied to that baseline. In traditional contractor setups, site supervisors text material requests over chat, warehouses track cement by hand, and Finance discovers a 14% budget overrun only at monthly closing.",
       calloutLabel: "Core Objective",
       calloutValue: "Every rupiah spent on site traces directly back to a locked WBS & BOQ cost code.",
     },
@@ -122,7 +122,7 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
       title: "Offline-First Daily Site Report (DSR) for Job Sites",
       routeBadge: "/site-ops/daily-reports · Official Mobile Asset",
       summary:
-        "Designed for Site Supervisors standing on active scaffolding with unstable 4G signal. Captures weather conditions, active mandor/worker headcount, progress notes, and geo-tagged site photos into a resilient offline sync queue.",
+        "Designed for Site Supervisors standing on active scaffolding with unstable 4G signal. Captures weather conditions, active crew and worker headcount, progress notes, and geo-tagged site photos into a resilient offline sync queue.",
       uxHighlights: [
         "Single-column thumb-friendly form with oversized weather & status selectors.",
         "Local draft persistence queues photos and progress payloads until connectivity recovers.",
@@ -135,7 +135,7 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
       title: "Interactive PO · Goods Receipt · Invoice Matching & BOQ Control",
       routeBadge: "/procurement/three-way-match · Live UI Simulation",
       summary:
-        "Prevents over-billing and ghost deliveries by cross-checking Purchase Order quantities, Warehouse Goods Receipts, and Vendor Invoices against the locked RAB/BOQ baseline before Finance can post Accounts Payable.",
+        "Prevents over-billing and ghost deliveries by cross-checking Purchase Order quantities, Warehouse Goods Receipts, and Vendor Invoices against the locked BOQ baseline before Finance can post Accounts Payable.",
       uxHighlights: [
         "Filter live rows by Match Status (Matched, Variance Hold, Awaiting GR) to inspect automated blocks.",
         "Inline BOQ variance telemetry flags unit-price drift before approval reaches Finance.",
@@ -148,7 +148,7 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
       title: "6-Stage Construction Lifecycle & Multi-Tenant Conceptual ERD",
       routeBadge: "docs/architecture · Official Blueprint Diagrams",
       summary:
-        "Toggle between BuildFlow's end-to-end 6-stage contractor value stream (Acquire -> Close) and its normalized PostgreSQL 16 conceptual domain ERD linking Projects, RAB/BOQ, Procurement, Stock, and Double-Entry GL.",
+        "Toggle between BuildFlow's end-to-end 6-stage contractor value stream (Acquire -> Close) and its normalized PostgreSQL 16 conceptual domain ERD linking Projects, BOQ Costing, Procurement, Stock, and Double-Entry GL.",
       uxHighlights: [
         "Maps every operational handoff from CRM Lead & Contract down to As-Built Handover.",
         "Visualizes Triple-Tier Tenant scoping (Organization -> Branch -> Project) across core tables.",
@@ -174,10 +174,10 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
     {
       step: "02",
       phase: "PLAN",
-      title: "WBS Scheduling & RAB / BOQ Baseline Lock",
+      title: "WBS Scheduling & BOQ Baseline Lock",
       actor: "Project Manager & Quantity Surveyor",
       userAction:
-        "Defines Work Breakdown Structure (WBS), Gantt milestones, and itemized RAB/BOQ material, labor, and equipment budgets, then submits baseline for Director lock.",
+        "Defines Work Breakdown Structure (WBS), Gantt milestones, and itemized BOQ material, labor, and equipment budgets, then submits baseline for Director lock.",
       systemAction:
         "Freezes versioned BOQ baseline snapshot. Any subsequent scope increase requires a tracked Change Order (Addendum) rather than silent budget edits.",
       guarantee: "Committed cost checks always compare against an auditable, version-locked baseline.",
@@ -199,7 +199,7 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
       title: "Offline PWA Daily Site Reports, QC Checklists & HSE Logs",
       actor: "Site Supervisor & HSE Officer",
       userAction:
-        "Records daily weather, mandor/labor attendance, physical % progress, QC inspection checklists, NCR defects, and site photos directly on mobile PWA.",
+        "Records daily weather, foreman and labor attendance, physical % progress, QC inspection checklists, NCR defects, and site photos directly on mobile PWA.",
       systemAction:
         "Queues offline entries locally when signal drops, uploads encrypted attachments to private S3/R2 buckets (15-min signed URLs), and updates WBS actual progress.",
       guarantee: "Field progress updates continuously without losing evidence in zero-signal basements or remote sites.",
@@ -262,18 +262,18 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
       group: "Core Operations",
       summary: "Hierarchical Work Breakdown Structure linking schedule baselines, physical progress %, and milestone deliverables.",
       capabilities: [
-        "Multi-level WBS tree tied to RAB cost codes and daily site progress",
+        "Multi-level WBS tree tied to BOQ cost codes and daily site progress",
         "Baseline vs. actual schedule variance and milestone completion gates",
         "Project team roster assignment with branch/site-scoped visibility",
       ],
     },
     {
       code: "M04",
-      name: "Cost Estimation & RAB / BOQ Control",
+      name: "Cost Estimation & BOQ Control",
       group: "Finance & Supply Chain",
       summary: "Itemized Bill of Quantities baseline locking, real-time Budget vs. Committed vs. Actual variance, and formal Change Orders.",
       capabilities: [
-        "Version-locked RAB/BOQ baseline preventing unapproved budget drift",
+        "Version-locked BOQ baseline preventing unapproved budget drift",
         "Automated pre-commitment budget check on every Purchase Request",
         "Change Order / Variation workflow revising contract and budget ceilings",
       ],
@@ -315,7 +315,7 @@ export const BUILDFLOW_CASE_STUDY: CaseStudyRecord = {
       code: "M08",
       name: "HR, Workforce & Project Timesheets",
       group: "Core Operations",
-      summary: "Employee & mandor directory, site attendance logs, leave workflows, and labor cost allocation back to project WBS.",
+      summary: "Employee & site foreman directory, site attendance logs, leave workflows, and labor cost allocation back to project WBS.",
       capabilities: [
         "Daily project timesheets charging labor hours directly to WBS cost codes",
         "Attendance, overtime, and leave approval aligned with site calendars",

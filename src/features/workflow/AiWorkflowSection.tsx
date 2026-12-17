@@ -38,11 +38,11 @@ const TOPOLOGY_PRESETS: Record<
     packetColor: "#f5a623",
     edgeColor: "rgba(245, 166, 35, 0.34)",
     positions: [
-      { x: 0.18, y: 0.34 },
-      { x: 0.35, y: 0.68 },
-      { x: 0.51, y: 0.28 },
-      { x: 0.68, y: 0.68 },
-      { x: 0.82, y: 0.36 },
+      { x: 0.14, y: 0.24 },
+      { x: 0.33, y: 0.74 },
+      { x: 0.50, y: 0.24 },
+      { x: 0.67, y: 0.74 },
+      { x: 0.86, y: 0.24 },
     ],
     edges: [
       [0, 1],
@@ -60,11 +60,11 @@ const TOPOLOGY_PRESETS: Record<
     packetColor: "#38bdf8",
     edgeColor: "rgba(56, 189, 248, 0.34)",
     positions: [
-      { x: 0.18, y: 0.50 },
-      { x: 0.39, y: 0.24 },
-      { x: 0.39, y: 0.76 },
+      { x: 0.14, y: 0.50 },
+      { x: 0.38, y: 0.22 },
+      { x: 0.38, y: 0.78 },
       { x: 0.63, y: 0.50 },
-      { x: 0.82, y: 0.50 },
+      { x: 0.86, y: 0.24 },
     ],
     edges: [
       [0, 1],
@@ -80,11 +80,11 @@ const TOPOLOGY_PRESETS: Record<
     packetColor: "#fb923c",
     edgeColor: "rgba(251, 146, 60, 0.34)",
     positions: [
-      { x: 0.18, y: 0.28 },
-      { x: 0.35, y: 0.52 },
-      { x: 0.52, y: 0.74 },
-      { x: 0.69, y: 0.44 },
-      { x: 0.82, y: 0.26 },
+      { x: 0.14, y: 0.22 },
+      { x: 0.33, y: 0.76 },
+      { x: 0.50, y: 0.48 },
+      { x: 0.68, y: 0.76 },
+      { x: 0.86, y: 0.22 },
     ],
     edges: [
       [0, 1],
@@ -92,15 +92,18 @@ const TOPOLOGY_PRESETS: Record<
       [2, 3],
       [1, 3],
       [3, 4],
+      [2, 4],
     ],
   },
 };
 
 /**
  * MotionCraft Paket A Chapter 04 — `interactive-node-constellation`:
- * - Draggable translucent glass capability nodes linked by glowing Canvas 2D cubic Bezier signal packets.
- * - Topology presets (`CRAFTRIG DAG` / `HYBRID RAG` / `ERP OUTBOX`), WCAG 2.2.2 Pause/Play toggle,
- *   offscreen IntersectionObserver pause, DPR cap <= 1.5, and live node telemetry inspector.
+ * - Desktop & tablet (`>= 640px`): draggable translucent glass capability nodes linked by glowing
+ *   Canvas 2D cubic Bezier signal packets with guaranteed non-overlapping node spacing and an
+ *   isolated header status strip above the canvas.
+ * - Mobile (`< 640px`): clean touch-friendly 5-step vertical interactive pipeline (zero overlap).
+ * - Topology presets, WCAG 2.2.2 Pause/Play toggle, offscreen pause, DPR cap <= 1.5, and live telemetry.
  */
 export function AiWorkflowSection({
   backdrops,
@@ -182,6 +185,11 @@ export function AiWorkflowSection({
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
+      if (width < 10 || height < 10) {
+        rafId = 0;
+        return;
+      }
+
       if (!prefersReduced && !pausedRef.current) {
         phase = (phase + dt * 0.42) % 1;
       }
@@ -251,7 +259,7 @@ export function AiWorkflowSection({
     const io = new IntersectionObserver(
       (entries) => {
         inView = entries[0]?.isIntersecting ?? false;
-        if (inView && !rafId) {
+        if (inView && !rafId && width >= 10 && height >= 10) {
           lastTime = performance.now();
           rafId = requestAnimationFrame(renderFrame);
         }
@@ -261,7 +269,14 @@ export function AiWorkflowSection({
 
     const ro = new ResizeObserver(() => {
       resize();
-      if (!rafId) renderFrame(performance.now());
+      if (width >= 10 && height >= 10 && !rafId) {
+        lastTime = performance.now();
+        if (inView) {
+          rafId = requestAnimationFrame(renderFrame);
+        } else {
+          renderFrame(performance.now());
+        }
+      }
     });
 
     io.observe(stage);
@@ -287,7 +302,7 @@ export function AiWorkflowSection({
     if (!drag || !stage) return;
 
     const rect = stage.getBoundingClientRect();
-    const nx = Math.min(0.84, Math.max(0.16, (e.clientX - rect.left) / rect.width));
+    const nx = Math.min(0.86, Math.max(0.14, (e.clientX - rect.left) / rect.width));
     const ny = Math.min(0.84, Math.max(0.16, (e.clientY - rect.top) / rect.height));
 
     setPositions((prev) => {
@@ -323,9 +338,8 @@ export function AiWorkflowSection({
               <span className="text-primary">Deterministic Governance.</span>
             </h2>
             <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Drag any capability node below to reroute live cubic Bezier signal packets, or
-              click a node to inspect the exact Craftrig MCP command, SHA-256 lock flow, and
-              verification artifact.
+              Select or drag any capability node to trace live cubic Bezier signal packets and
+              inspect the exact Craftrig MCP command, SHA-256 lock flow, and verification artifact.
             </p>
           </div>
 
@@ -355,7 +369,7 @@ export function AiWorkflowSection({
               onClick={handleResetLayout}
               aria-label="Reset node positions"
               title="Reset node layout"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-muted hover:border-primary hover:text-primary"
+              className="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-muted hover:border-primary hover:text-primary sm:inline-flex"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -365,7 +379,7 @@ export function AiWorkflowSection({
               onClick={() => setPaused((prev) => !prev)}
               aria-label={paused ? "Play signal packet animation" : "Pause signal packet animation"}
               title={paused ? "Play packets" : "Pause packets"}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-muted hover:border-primary hover:text-primary"
+              className="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-muted hover:border-primary hover:text-primary sm:inline-flex"
             >
               {paused ? (
                 <Play className="h-4 w-4" aria-hidden="true" />
@@ -378,72 +392,118 @@ export function AiWorkflowSection({
 
         {/* 12-Col Split: Interactive Bezier Canvas Stage (7 cols) + Live Node Inspector (5 cols) */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Draggable Spatial Constellation Stage */}
+          {/* Draggable Spatial Constellation Stage (Desktop/Tablet) + Clean Vertical Pipeline (Mobile) */}
           <div className="flex flex-col gap-3 lg:col-span-7">
-            <div
-              ref={stageRef}
-              onPointerMove={handleStagePointerMove}
-              onPointerUp={handleStagePointerUp}
-              onPointerCancel={handleStagePointerUp}
-              className="mc-liquid-glass relative h-[360px] w-full overflow-hidden rounded-3xl select-none touch-none sm:h-[430px]"
-            >
-              <canvas
-                ref={canvasRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full"
-              />
-
-              {/* Top Overlay Status Pill */}
-              <div className="pointer-events-none absolute top-3.5 left-4 z-20 flex flex-wrap items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-1 font-mono text-[11px] text-ink-secondary">
-                <Move className="h-3 w-3 text-primary" aria-hidden="true" />
-                <span>{activePreset.subtitle}</span>
+            <div className="mc-liquid-glass overflow-hidden rounded-3xl">
+              {/* Isolated Header Status Strip (Never overlaps canvas nodes) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/80 bg-background/75 px-4 py-2.5 font-mono text-[11px] text-ink-secondary">
+                <span className="inline-flex items-center gap-2">
+                  <Move className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+                  <span>{activePreset.subtitle}</span>
+                </span>
+                <span className="hidden text-muted sm:inline">Drag nodes to reroute</span>
               </div>
 
-              {/* 5 Draggable Glass Capability Nodes */}
-              {AI_WORKFLOW_STAGES.map((stage, idx) => {
-                const pos = positions[idx] ?? TOPOLOGY_PRESETS.craftrig.positions[idx];
-                const isSelected = idx === selectedIdx;
-
-                return (
-                  <button
-                    key={stage.id}
-                    type="button"
-                    onPointerDown={(e) => handleNodePointerDown(idx, e)}
-                    onClick={() => setSelectedIdx(idx)}
-                    aria-pressed={isSelected}
-                    style={{
-                      left: `${(pos.x * 100).toFixed(2)}%`,
-                      top: `${(pos.y * 100).toFixed(2)}%`,
-                      transform: "translate3d(-50%, -50%, 0)",
-                    }}
-                    className={`absolute z-10 flex w-[96px] cursor-grab flex-col items-start rounded-2xl border px-2.5 py-2 text-left transition-colors active:cursor-grabbing sm:w-auto sm:min-w-[138px] sm:px-3.5 sm:py-2.5 ${
-                      isSelected
-                        ? "border-primary bg-background/95 text-foreground shadow-[0_0_28px_-4px_var(--primary-glow)]"
-                        : "border-border-strong/75 bg-surface/90 text-ink-secondary hover:border-primary/60"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between gap-1.5 font-chamfer text-[11px] font-bold tracking-[0.12em] text-primary">
-                      <span>{stage.step}</span>
+              {/* Mobile (< 640px): Zero-Overlap Vertical Signal Pipeline */}
+              <div className="space-y-2.5 p-4 sm:hidden">
+                {AI_WORKFLOW_STAGES.map((stage, idx) => {
+                  const isSelected = idx === selectedIdx;
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      onClick={() => setSelectedIdx(idx)}
+                      aria-pressed={isSelected}
+                      className={`flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
+                        isSelected
+                          ? "border-primary bg-primary-soft/75 text-foreground shadow-[0_0_24px_-8px_var(--primary-glow)]"
+                          : "border-border bg-background/75 text-ink-secondary hover:border-border-strong"
+                      }`}
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/40 bg-background font-chamfer text-xs font-bold text-primary">
+                          {stage.step}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="truncate font-heading text-sm font-bold text-foreground">
+                            {stage.shortTitle}
+                          </div>
+                          <div className="truncate font-mono text-[11px] text-muted">
+                            {stage.tools[0]}
+                          </div>
+                        </div>
+                      </div>
                       <span
                         aria-hidden="true"
-                        className={`h-2 w-2 rounded-full ${
-                          isSelected ? "bg-primary" : "bg-accent/70"
+                        className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                          isSelected ? "bg-primary" : "bg-accent/60"
                         }`}
                       />
-                    </div>
-                    <span className="mt-1 max-w-full truncate font-heading text-xs font-bold text-foreground sm:text-sm">
-                      {stage.shortTitle}
-                    </span>
-                    <span className="mt-0.5 hidden truncate font-mono text-[11px] text-muted sm:block">
-                      {stage.tools[0]}
-                    </span>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Tablet & Desktop (>= 640px): Draggable Bezier Constellation Canvas */}
+              <div
+                ref={stageRef}
+                onPointerMove={handleStagePointerMove}
+                onPointerUp={handleStagePointerUp}
+                onPointerCancel={handleStagePointerUp}
+                className="relative hidden h-[410px] w-full overflow-hidden select-none touch-none sm:block"
+              >
+                <canvas
+                  ref={canvasRef}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                />
+
+                {/* 5 Draggable Glass Capability Nodes */}
+                {AI_WORKFLOW_STAGES.map((stage, idx) => {
+                  const pos = positions[idx] ?? TOPOLOGY_PRESETS.craftrig.positions[idx];
+                  const isSelected = idx === selectedIdx;
+
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      onPointerDown={(e) => handleNodePointerDown(idx, e)}
+                      onClick={() => setSelectedIdx(idx)}
+                      aria-pressed={isSelected}
+                      style={{
+                        left: `${(pos.x * 100).toFixed(2)}%`,
+                        top: `${(pos.y * 100).toFixed(2)}%`,
+                        transform: "translate3d(-50%, -50%, 0)",
+                      }}
+                      className={`absolute z-10 flex w-[116px] cursor-grab flex-col items-start rounded-2xl border px-3 py-2 text-left transition-colors active:cursor-grabbing md:w-[132px] md:px-3.5 md:py-2.5 ${
+                        isSelected
+                          ? "border-primary bg-background/95 text-foreground shadow-[0_0_28px_-4px_var(--primary-glow)]"
+                          : "border-border-strong/75 bg-surface/90 text-ink-secondary hover:border-primary/60"
+                      }`}
+                    >
+                      <div className="flex w-full items-center justify-between gap-1.5 font-chamfer text-[11px] font-bold tracking-[0.12em] text-primary">
+                        <span>{stage.step}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`h-2 w-2 rounded-full ${
+                            isSelected ? "bg-primary" : "bg-accent/70"
+                          }`}
+                        />
+                      </div>
+                      <span className="mt-1 max-w-full truncate font-heading text-xs font-bold text-foreground md:text-sm">
+                        {stage.shortTitle}
+                      </span>
+                      <span className="mt-0.5 max-w-full truncate font-mono text-[11px] text-muted">
+                        {stage.tools[0]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Mobile/Keyboard Quick Stage Selector Pills */}
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            {/* Keyboard Quick Stage Selector Pills (Desktop/Tablet) */}
+            <div className="hidden gap-2 sm:grid sm:grid-cols-5">
               {AI_WORKFLOW_STAGES.map((stage, idx) => {
                 const isCurrent = idx === selectedIdx;
                 return (
@@ -509,12 +569,12 @@ export function AiWorkflowSection({
 
               {/* Console vs Artifact Switcher */}
               <div className="overflow-hidden rounded-2xl border border-border bg-background/90">
-                <div className="flex items-center justify-between border-b border-border px-3 py-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2">
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setInspectorTab("console")}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                      className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
                         inspectorTab === "console"
                           ? "bg-primary text-primary-foreground"
                           : "text-muted hover:text-foreground"
@@ -526,7 +586,7 @@ export function AiWorkflowSection({
                     <button
                       type="button"
                       onClick={() => setInspectorTab("artifact")}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                      className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
                         inspectorTab === "artifact"
                           ? "bg-primary text-primary-foreground"
                           : "text-muted hover:text-foreground"

@@ -41,27 +41,32 @@ const chakraPetch = Chakra_Petch({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vickylabs.vercel.app"),
-  title: "M. Vicky Mosafan | Full-Stack Web Developer & AI-Augmented Engineer",
+  title: "M. Vicky Mosafan | Full-Stack Developer & AI-Augmented Engineer",
   description:
-    "Full-Stack Web Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL) pairing classic software fundamentals with AI-augmented workflows via Craftrig MCP (40 tools, 88/88 tests) across BuildFlow ERP, Arven Luxury E-Commerce, and NexaPip Marketplace.",
+    "Full-Stack Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, Redis, Kotlin, Rust) pairing classic software fundamentals with Craftrig MCP (40 tools, 88/88 tests) across 21 shipped projects, 2 peer-reviewed papers, 1 registered IP copyright (HAKI / DJKI), and 22 verified credentials.",
   keywords: [
     "M. Vicky Mosafan",
-    "Full-Stack Web Developer",
+    "Full-Stack Developer",
     "AI-Augmented Software Engineering",
     "Craftrig MCP",
     "MCP Server Developer",
     "Next.js",
     "NestJS",
+    "TypeScript",
     "PostgreSQL",
     "Prisma",
+    "Rust",
+    "Kotlin",
+    "MQL5 Expert Advisor Developer",
     "BuildFlow ERP",
     "NexaPip Marketplace",
     "Arven Luxury E-Commerce",
+    "Hybrid RAG",
   ],
   openGraph: {
-    title: "M. Vicky Mosafan | Full-Stack Web Developer & AI-Augmented Engineer",
+    title: "M. Vicky Mosafan | Full-Stack Developer & AI-Augmented Engineer",
     description:
-      "Classic software fundamentals paired with Craftrig MCP (40 tools, 88/88 tests): BuildFlow ERP (12 modules), Arven Luxury E-Commerce, NexaPip Marketplace, and Playwright-verified full-stack web apps.",
+      "Classic software fundamentals paired with Craftrig MCP (40 tools, 88/88 tests): 21 shipped projects, 2 peer-reviewed publications, 1 registered IP copyright (HAKI / DJKI), 11 MQL5 products (5.0/5.0), and 22 verified credentials.",
     type: "website",
   },
 };

@@ -31,10 +31,10 @@ const HERO_SCENES: readonly HeroScene[] = [
     headlineTop: "FULL-STACK CRAFT.",
     headlineAccent: "AI-AUGMENTED SPEED.",
     description:
-      "Pairing classic software fundamentals—PRDs, ERDs, Clean Architecture, and PostgreSQL—with deterministic AI workflows so production systems ship fast without breaking under load.",
+      "Pairing classic software fundamentals—PRDs, ERDs, Clean Architecture, PostgreSQL, Kotlin, and Rust—with deterministic AI workflows so production systems ship fast without breaking under load.",
     image: "/assets/img/background.webp",
     isMasterPlate: true,
-    metricBadge: "NEXT.JS 16 · NESTJS · POSTGRESQL",
+    metricBadge: "NEXT.JS 16 · NESTJS · RUST · KOTLIN",
     targetAnchor: "#story",
   },
   {
@@ -58,9 +58,9 @@ const HERO_SCENES: readonly HeroScene[] = [
     headlineTop: "12-MODULE ERP.",
     headlineAccent: "ATOMIC PRODUCTION.",
     description:
-      "From BuildFlow Construction ERP (BOQ costing, 3-way procurement, BullMQ outbox) to Arven Atomic E-Commerce and NexaPip SHA-256 verified .ex5 Marketplace.",
+      "From BuildFlow Construction ERP (BOQ costing, 3-way procurement, BullMQ outbox) to Arven Atomic E-Commerce, NexaPip .ex5 Marketplace, and 11 MetaTrader 5 apps rated 5.0 / 5.0.",
     image: "/images/redesign/proj-buildflow-erp.jpg",
-    metricBadge: "8 FLAGSHIP SYSTEMS SHIPPED",
+    metricBadge: "21 SHIPPED PROJECTS · 5.0★ MQL5",
     targetAnchor: "#projects",
   },
   {
@@ -71,10 +71,10 @@ const HERO_SCENES: readonly HeroScene[] = [
     headlineTop: "91.67% RECALL.",
     headlineAccent: "26× CACHE SPEEDUP.",
     description:
-      "Weighted Reciprocal Rank Fusion (pgvector + BM25) and Redis caching cutting LLM latency from 18.3s to 694ms—plus multi-hop self-critic search on Cloudflare Workers.",
+      "Peer-reviewed Weighted RRF (pgvector + BM25) and Redis caching cutting LLM latency from 18.3s to 694ms (SEJURNAL 2026), paired with a registered IP (HAKI / DJKI) healthcare PWA.",
     image: "/images/redesign/proj-hybrid-rag.jpg",
-    metricBadge: "MRR 1.00 · 694MS FAST PATH",
-    targetAnchor: "#projects",
+    metricBadge: "SEJURNAL 2026 · 2 PAPERS · 1 IP",
+    targetAnchor: "#publications",
   },
 ];
 
@@ -266,7 +266,7 @@ export function HeroSection() {
       id="hero"
       ref={stageRef}
       aria-label="M. Vicky Mosafan — Chamfered Architectural Cinema Hero"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-3 pt-20 pb-4 sm:px-6 sm:pt-24 sm:pb-6"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-3 pt-24 pb-4 sm:px-6 sm:pt-28 sm:pb-6"
     >
       {/* Layer 0: Crossfading Architectural Backdrop Plates with 0.045-Lerp Mouse Parallax */}
       <div
@@ -434,9 +434,9 @@ export function HeroSection() {
 
             {/* Center Monumental Masked Display Copy */}
             <div className="order-1 space-y-5 lg:order-2 lg:col-span-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary-soft px-3 py-1 font-mono text-[11px] font-semibold text-primary">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{PROFILE.availability}</span>
+              <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-primary/35 bg-primary-soft px-3 py-1.5 font-mono text-[11px] font-semibold text-primary sm:rounded-full">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="leading-snug">{PROFILE.availability}</span>
               </div>
 
               <h1
@@ -554,7 +554,7 @@ export function HeroSection() {
                 CORE STACK
               </span>
               <span className="font-mono text-xs text-ink-secondary">
-                Next.js · NestJS · Prisma · PG
+                Next.js · NestJS · PG · Rust
               </span>
             </div>
 
@@ -576,7 +576,7 @@ export function HeroSection() {
                 onClick={() => scrollTo("#projects", -84)}
                 className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-semibold text-foreground hover:text-primary"
               >
-                <span>8 Flagship Systems</span>
+                <span>21 Shipped Projects</span>
                 <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               </button>
             </div>

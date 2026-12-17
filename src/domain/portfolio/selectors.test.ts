@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   filterArchiveProjects,
+  filterCertifications,
   filterFeaturedProjects,
   filterSkillGroups,
   type AdditionalProject,
+  type CertificationItem,
   type FeaturedProject,
   type SkillGroup,
 } from "./index";
@@ -222,5 +224,59 @@ describe("filterSkillGroups", () => {
 
   it("returns empty array when no skill group matches filter", () => {
     expect(filterSkillGroups(MOCK_SKILLS, "Languages")).toEqual([]);
+  });
+});
+
+const MOCK_CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "google-llm",
+    title: "Introduction to Large Language Models",
+    issuer: "Google",
+    category: "Google Cloud & AI",
+    issued: "Mar 2026",
+    credentialId: "22928479",
+    href: "https://example.com/google-llm",
+  },
+  {
+    id: "codepolitan-nest",
+    title: "Nest.js Backend Development",
+    issuer: "CODEPOLITAN",
+    category: "Full-Stack & Backend",
+    issued: "Dec 2025",
+    credentialId: "BC8A9DL",
+    href: "https://example.com/nest",
+  },
+  {
+    id: "dicoding-ai",
+    title: "AI Fundamentals",
+    issuer: "Dicoding Indonesia",
+    category: "AI & Mobile",
+    issued: "Nov 2025",
+    credentialId: "NVP7J648OXR0",
+    href: "https://example.com/dicoding",
+  },
+];
+
+describe("filterCertifications", () => {
+  it("returns all certifications unchanged when category is All", () => {
+    const result = filterCertifications(MOCK_CERTIFICATIONS, "All");
+    expect(result).toBe(MOCK_CERTIFICATIONS);
+    expect(result).toHaveLength(3);
+  });
+
+  it("filters certifications by exact category while preserving order", () => {
+    expect(
+      filterCertifications(MOCK_CERTIFICATIONS, "Google Cloud & AI").map((c) => c.id)
+    ).toEqual(["google-llm"]);
+    expect(
+      filterCertifications(MOCK_CERTIFICATIONS, "Full-Stack & Backend").map((c) => c.id)
+    ).toEqual(["codepolitan-nest"]);
+    expect(filterCertifications(MOCK_CERTIFICATIONS, "AI & Mobile").map((c) => c.id)).toEqual([
+      "dicoding-ai",
+    ]);
+  });
+
+  it("returns an empty array when no certification matches", () => {
+    expect(filterCertifications([], "Google Cloud & AI")).toEqual([]);
   });
 });

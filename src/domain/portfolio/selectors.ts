@@ -1,6 +1,8 @@
 import type {
   AdditionalProject,
   ArchiveCategoryFilter,
+  CertificationFilter,
+  CertificationItem,
   FeaturedCategoryFilter,
   FeaturedProject,
   SkillFilter,
@@ -49,4 +51,15 @@ export function filterSkillGroups(
 ): readonly SkillGroup[] {
   if (filter === "All") return groups;
   return groups.filter((group) => group.filterKey === filter);
+}
+
+/**
+ * Filters verified certifications by category while preserving order.
+ */
+export function filterCertifications(
+  items: readonly CertificationItem[],
+  category: CertificationFilter
+): readonly CertificationItem[] {
+  if (category === "All") return items;
+  return items.filter((item) => item.category === category);
 }

@@ -5,21 +5,21 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "hybrid-rag-thesis",
     index: "01",
     title: "Hybrid Retrieval Academic Chatbot",
-    subtitle: "Undergraduate Thesis · Weighted RRF RAG Engine",
+    subtitle: "Published Peer-Reviewed Research (SEJURNAL 2026) · Weighted RRF RAG",
     category: "AI & RAG",
     year: "2026",
     image: "/images/redesign/proj-hybrid-rag.jpg",
-    featuredTag: "91.67% Recall · 26× Cache Speedup",
+    featuredTag: "SEJURNAL 2026 · 91.67% Recall · 26× Faster",
     summary:
-      "Academic assistant PWA pairing semantic vector search with BM25 keyword reranking and Redis caching so students get cited answers in under a second.",
+      "Academic assistant PWA combining semantic vector search with BM25 keyword reranking and Redis caching so university students receive cited answers in under a second.",
     problem:
-      "Dense semantic search alone frequently missed exact course codes and academic policy clauses, while uncached LLM calls took ~18.3 seconds per answer.",
+      "Dense semantic search alone frequently missed exact course codes and institutional policy clauses, while uncached LLM responses averaged 18.3 seconds per query.",
     solution:
-      "Built an n8n hybrid retrieval pipeline pulling top-50 semantic chunks from Supabase pgvector, reranking with BM25 via weighted Reciprocal Rank Fusion (wRRF) for Cohere Aya 32B, backed by Redis caching and a Next.js 16 PWA with voice input.",
+      "Engineered an n8n hybrid retrieval pipeline retrieving top-50 semantic chunks from Supabase pgvector (Google Gemini embeddings), reranking with BM25 via weighted Reciprocal Rank Fusion (wRRF) for Cohere Aya Expanse 32B, backed by Redis caching and a voice-enabled Next.js 16 PWA.",
     engineeringDecisions: [
-      "Benchmarked 3 retrieval setups on real university documents: raised Recall from 75% to 91.67% and MRR from 0.71 to 1.00 using wRRF.",
-      "Added Redis response caching + session memory, cutting median latency from 18.3s down to 694ms (~26× faster).",
-      "Shipped a mobile-ready Next.js 16 PWA with Supabase chat history, speech-to-text input, and guided onboarding.",
+      "Evaluated 3 retrieval pipelines on university policy corpora: increased Recall from 75.0% to 91.67% and MRR from 0.71 to 1.00 using weighted RRF—published in SEJURNAL (Jul 2026).",
+      "Implemented Redis response caching and session memory, cutting median response latency from 18.3s down to 694ms (a 26× speedup).",
+      "Delivered an installable Next.js 16 PWA with Supabase conversation history, speech-to-text input, and guided student onboarding.",
     ],
     metrics: [
       { label: "Recall", value: "91.67%", detail: "up from 75.0%" },
@@ -29,6 +29,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     tech: ["Next.js 16", "Supabase pgvector", "BM25 + wRRF", "Redis", "n8n", "Cohere Aya 32B"],
     links: [
       { label: "Live Demo", href: "https://ai-smartchat.vercel.app/", kind: "live" },
+      {
+        label: "Journal Paper",
+        href: "https://sejurnal.com/pub/index.php/jikm/article/view/9451",
+        kind: "live",
+      },
       {
         label: "GitHub",
         href: "https://github.com/vickyymosafan/FullStack_ai-smartchat",
@@ -46,25 +51,25 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "beyond-rag",
     index: "02",
     title: "Beyond RAG: Agentic Search Platform",
-    subtitle: "Multi-Hop Retrieval & Self-Critic Verification",
+    subtitle: "Multi-Hop Retrieval & Self-Critic Verification on Edge",
     category: "AI & RAG",
     year: "2026",
     image: "/images/redesign/proj-beyond-rag.jpg",
     featuredTag: "Self-Critic Loop · 4-LLM Fallback",
     summary:
-      "Edge-deployed AI document engine that breaks complex questions into sub-queries, checks its own citations, and fails over across 4 LLM providers automatically.",
+      "Edge-deployed AI document engine that decomposes complex questions into sub-queries, verifies its own citations, and fails over automatically across 4 LLM providers.",
     problem:
-      "Single-pass RAG chatbots struggle with multi-step analytical questions and break silently whenever one LLM API hits rate limits.",
+      "Single-pass RAG chatbots break down on multi-step analytical queries and fail silently whenever an upstream LLM API hits rate limits.",
     solution:
-      "Engineered an edge API on Cloudflare Workers + Hono with Neon PostgreSQL, multi-provider LLM fallback (Gemini, Groq, Cohere, OpenRouter), admin PDF/DOCX ingestion, and a citation-aware Next.js chat interface.",
+      "Built an edge API on Cloudflare Workers + Hono with Neon PostgreSQL, multi-provider LLM failover (Gemini, Groq, Cohere, OpenRouter), automated PDF/DOCX ingestion, and a citation-aware Next.js chat workspace.",
     engineeringDecisions: [
-      "Built query rewriting, multi-hop decomposition, reranking, and a self-critic loop that flags and repairs ungrounded claims.",
-      "Wired automatic 4-provider failover (Gemini, Groq, Cohere, then OpenRouter) with edge rate limiting and response caching.",
-      "Delivered virtualized chat history, inline citations, Markdown/LaTeX math rendering, and PDF/DOCX upload workflows.",
+      "Engineered query rewriting, multi-hop decomposition, reranking, and a self-critic verification loop that flags and repairs ungrounded claims.",
+      "Configured automatic 4-provider failover (Gemini, Groq, Cohere, and OpenRouter) with Durable Object rate limiting and L1/L2 edge caching.",
+      "Delivered virtualized chat history, inline citations, Markdown/LaTeX math rendering, and admin PDF/DOCX ingestion pipelines.",
     ],
     metrics: [
       { label: "Runtime", value: "Edge", detail: "Cloudflare Workers" },
-      { label: "LLM Providers", value: "4×", detail: "Automatic fallback" },
+      { label: "LLM Providers", value: "4×", detail: "Automatic failover" },
       { label: "Ingestion", value: "PDF/DOCX", detail: "Admin pipeline" },
     ],
     tech: ["Cloudflare Workers", "Hono", "Neon Postgres", "Next.js", "Multi-LLM", "LaTeX"],
@@ -84,7 +89,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       { id: "chat", label: "Next.js Chat UI", sublabel: "Citations + LaTeX", layer: "client" },
       { id: "edge", label: "Hono @ Workers", sublabel: "Rewrite + Multi-Hop", layer: "orchestration" },
       { id: "critic", label: "Self-Critic Loop", sublabel: "Grounding Check", layer: "ai" },
-      { id: "neon", label: "Neon Postgres", sublabel: "4-LLM Fallback", layer: "data" },
+      { id: "neon", label: "Neon Postgres", sublabel: "4-LLM Failover", layer: "data" },
     ],
   },
   {
@@ -97,22 +102,22 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     image: "/images/redesign/proj-mcp-craftrig.jpg",
     featuredTag: "MCP SDK v2 · 40 Tools · 88/88 Tests",
     summary:
-      "Open-source Strict TypeScript MCP server built as a deterministic control, state, and verification layer—zero hidden LLMs and zero vector/RRF RAG—keeping Antigravity, Claude Code, Cursor, VS Code Copilot, and Windsurf aligned via multi-phase DAG autopilot, SHA-256 file locks, and zero-token Playwright QA.",
+      "Open-source Strict TypeScript MCP server designed as a deterministic control, state, and verification layer—with zero hidden LLMs—keeping Antigravity, Claude Code, Cursor, VS Code Copilot, and Windsurf aligned via Kahn DAG autopilot, SHA-256 file locks, and zero-token Playwright QA.",
     problem:
-      "Autonomous coding agents often drift off-spec, overwrite each other's files across case-insensitive OS paths, cause IDE save conflicts, or claim UI checks passed without ever inspecting a live browser.",
+      "Autonomous coding agents often drift off-specification, overwrite shared files across case-insensitive OS paths, trigger IDE save conflicts, or report UI checks as passed without inspecting a live browser.",
     solution:
       "Built Craftrig MCP (Strict TypeScript, MCP SDK v2, Node >= 22.12, 40 tools, 21 portable Agent Skills, 88/88 passing tests) combining Blueprint Architect interviews, Kahn critical-path DAG autopilot, case-insensitive SHA-256 file locks, zero-token 13-viewport Playwright/axe/WebGL QA, and anti-gaming quality gates.",
     engineeringDecisions: [
-      "Deterministic control layer (no hidden LLMs, no vector/RRF RAG): rule/regex SkillRouter + Kahn's algorithm + reverse topological DP compile all blueprint phases into compact <= 2500-token task packets.",
-      "Zero-conflict file I/O: per-path AsyncMutex serialized atomic writer, Windows EPERM/EBUSY retry, case-insensitive ownership locks, SHA-256 baselines, and mandatory fileSyncAudit stale-tab protection.",
-      "Zero-token deterministic QA runs first (13-viewport Playwright, dual-theme @axe-core/playwright, WebGL guard) before QA subagents; anti-gaming gates emit Conventional Commits 1.0.0 with noPush: true.",
+      "Deterministic control layer (no hidden LLMs, no vector/RRF RAG): rule-based SkillRouter, Kahn topological sort, and reverse DP compile blueprint phases into compact <= 2,500-token task packets.",
+      "Zero-conflict file I/O: per-path AsyncMutex serialized atomic writes, Windows EPERM/EBUSY retries, case-insensitive ownership locks, SHA-256 drift baselines, and mandatory fileSyncAudit stale-tab protection.",
+      "Zero-token deterministic QA runs first (13-viewport Playwright, dual-theme @axe-core/playwright, WebGL guard) before QA subagents; anti-gaming gates synthesize Conventional Commits 1.0.0 with noPush: true.",
     ],
     metrics: [
       { label: "MCP Surface", value: "40 Tools", detail: "SDK v2 · 6 tool groups" },
       { label: "Test Suite", value: "88/88", detail: "Strict TypeScript PASS" },
       { label: "QA Matrix", value: "13 VPs", detail: "Zero-token Playwright" },
     ],
-    tech: ["TypeScript", "MCP SDK v2", "Playwright + Axe", "node:sqlite WAL", "Kahn DAG", "Node 22"],
+    tech: ["TypeScript", "MCP SDK v2", "Playwright + Axe", "SQLite WAL", "Kahn DAG", "Node 22"],
     links: [
       {
         label: "GitHub",
@@ -142,15 +147,15 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     image: "/images/redesign/proj-buildflow-erp.jpg",
     featuredTag: "12 Vertical Slices · Outbox Pattern",
     summary:
-      "Modular monolith ERP tailored for mid-size contractors (50–300 staff) unifying BOQ cost baselines, 3-way procurement, warehouse stock, and double-entry accounting.",
+      "Modular monolith ERP built for mid-size contractors (50–300 staff) unifying Bill of Quantities (BOQ) cost baselines, 3-way procurement matching, warehouse stock ledgers, and double-entry accounting.",
     problem:
-      "Construction firms lose visibility when field logs, BOQ budgets, purchase orders, and ledgers live in disconnected spreadsheets.",
+      "Construction firms lose margin visibility when field logs, BOQ cost estimates, purchase orders, and financial ledgers remain trapped in disconnected spreadsheets.",
     solution:
       "Architected a 12-module Next.js 15 + NestJS CQRS modular monolith backed by PostgreSQL 16, Prisma/Drizzle, Redis 7 + BullMQ transactional outbox queues, S3/R2 document vaults, and offline PWA daily site reporting.",
     engineeringDecisions: [
-      "Separated 12 vertical slices: Multi-Tenant RBAC, CRM, Project WBS, BOQ/RAB Costing, 3-Way Procurement, Stock Ledger, Double-Entry GL, HR Timesheets, Offline Site Ops, Docs, QC/HSE Safety, and Executive BI.",
-      "Used Redis 7 + BullMQ transactional outbox queues for reliable event propagation across procurement, stock, and accounting.",
-      "Locked full architecture contracts up front: ERD, OpenAPI spec, module boundaries, and RBAC security matrix.",
+      "Isolated 12 vertical slices: Multi-Tenant RBAC, CRM, Project WBS, BOQ Cost Estimation, 3-Way Procurement, Stock Ledger, Double-Entry GL, HR Timesheets, Offline Site Ops, Docs, QC/HSE Safety, and Executive BI.",
+      "Implemented Redis 7 + BullMQ transactional outbox queues for reliable cross-module event propagation across procurement, inventory, and accounting.",
+      "Locked architectural contracts up front: relational ERD, OpenAPI 3.1 spec, vertical slice boundaries, and RBAC Segregation of Duties matrix.",
     ],
     metrics: [
       { label: "Domain Modules", value: "12", detail: "Vertical Slices" },
@@ -182,15 +187,15 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     image: "/images/redesign/proj-arven-ecommerce.jpg",
     featuredTag: "Atomic Inventory · Midtrans Webhooks",
     summary:
-      "End-to-end luxury D2C fashion platform engineered with atomic inventory locks and idempotent Midtrans payment processing to survive high-traffic drops.",
+      "End-to-end luxury D2C fashion platform engineered with atomic inventory reservations and idempotent Midtrans payment webhooks to handle high-concurrency product drops.",
     problem:
-      "Limited luxury product releases risk overselling during concurrent checkouts and duplicate order states when payment webhooks retry.",
+      "Limited luxury product launches risk overselling during concurrent checkouts and creating duplicate order transitions when payment webhooks retry.",
     solution:
-      "Built a pnpm + Turborepo monorepo combining a Next.js storefront & admin dashboard, NestJS commerce API, PostgreSQL + Prisma, Redis/BullMQ queues, Midtrans adapter, and RBAC security controls.",
+      "Built a pnpm + Turborepo monorepo combining a Next.js storefront and admin console, NestJS commerce API, PostgreSQL + Prisma, Redis/BullMQ queues, Midtrans adapter, and RBAC security controls.",
     engineeringDecisions: [
-      "Implemented atomic stock reservation windows so concurrent checkouts can never oversell limited SKU inventory.",
+      "Engineered atomic stock reservation windows so concurrent checkouts can never oversell scarce SKU inventory.",
       "Added idempotency keys on Midtrans webhooks paired with a transactional outbox for dependable order fulfillment.",
-      "Documented complete business & technical PRDs, RBAC policies, and CI pipelines across the monorepo.",
+      "Authored complete business and technical PRDs, RBAC security policies, and automated CI checks across the monorepo.",
     ],
     metrics: [
       { label: "Checkout Safety", value: "Atomic", detail: "Stock reservation" },
@@ -216,33 +221,38 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "digital-posyandu",
     index: "06",
     title: "Digital Posyandu Healthcare PWA",
-    subtitle: "Offline-First Elderly Health Monitoring · UM Jember",
+    subtitle: "Offline-First Elderly Health Monitoring · Registered IP (HAKI / DJKI)",
     category: "Full-Stack",
     year: "2026",
     image: "/images/redesign/proj-digital-posyandu.jpg",
-    featuredTag: "Offline-First PWA · Tested REST API",
+    featuredTag: "Registered IP (HAKI) · Offline PWA",
     summary:
-      "Community health web app enabling Posyandu cadres to record elderly biometrics offline with automatic clinical risk classification and trend dashboards.",
+      "Community healthcare PWA with national registered copyright (HAKI / DJKI) enabling field health officers to log elderly biometrics offline via patient QR IDs with automatic clinical risk classification.",
     problem:
-      "Community health cadres frequently work in areas with unreliable mobile signal while classifying blood pressure, glucose, and cholesterol by hand on paper.",
+      "Community health officers frequently operate in low-connectivity neighborhoods while manually calculating blood pressure, glucose, uric acid, and cholesterol risks on paper.",
     solution:
-      "Delivered a Next.js + Dexie IndexedDB offline-first PWA with Recharts trend visualizations connected to a hardened Express.js + TypeScript + Prisma + PostgreSQL REST API.",
+      "Delivered a Next.js + Dexie.js IndexedDB offline-first PWA with patient QR scanning and Recharts clinical trend dashboards connected to a hardened Express.js + TypeScript + Prisma + PostgreSQL REST API.",
     engineeringDecisions: [
-      "Hardened backend with httpOnly cookie JWT auth, Admin/Petugas RBAC, Zod schema validation, and request rate limiting.",
-      "Covered critical API endpoints with automated Jest and Supertest integration tests.",
-      "Built Dexie IndexedDB local caching so checkups keep working offline and sync smoothly once reconnected.",
+      "Hardened the backend with httpOnly cookie JWT authentication, Admin & Health Officer RBAC, Zod schema validation, and request rate limiting.",
+      "Covered critical clinical and auth API endpoints with automated Jest and Supertest integration test suites.",
+      "Implemented Dexie.js IndexedDB local persistence so checkups continue smoothly offline and synchronize reliably once connectivity returns.",
     ],
     metrics: [
-      { label: "Biometrics", value: "5+", detail: "Auto-classification" },
-      { label: "Offline Sync", value: "Dexie", detail: "IndexedDB PWA" },
+      { label: "IP Status", value: "HAKI", detail: "Registered DJKI Copyright" },
+      { label: "Offline Sync", value: "Dexie", detail: "IndexedDB + QR IDs" },
       { label: "API QA", value: "Jest", detail: "+ Supertest + Zod" },
     ],
     tech: ["Next.js", "Express.js", "TypeScript", "Prisma", "PostgreSQL", "Dexie PWA"],
     links: [
       {
         label: "Live Demo",
-        href: "https://fe-posyandu-digital.vercel.app/",
+        href: "https://posyandu-digital.vercel.app",
         kind: "live",
+      },
+      {
+        label: "IP Registry (PDKI)",
+        href: "https://pdki-indonesia.dgip.go.id/detail/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        kind: "profile",
       },
       {
         label: "Frontend",
@@ -256,9 +266,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
     ],
     architecture: [
-      { id: "pwa", label: "Next.js + Dexie", sublabel: "Offline-First PWA", layer: "client" },
+      { id: "pwa", label: "Next.js + Dexie", sublabel: "Offline PWA + QR", layer: "client" },
       { id: "rest", label: "Express + TS API", sublabel: "Zod + Rate Limit", layer: "orchestration" },
-      { id: "auth", label: "httpOnly JWT", sublabel: "Admin / Petugas", layer: "ai" },
+      { id: "auth", label: "httpOnly JWT", sublabel: "Admin & Officer RBAC", layer: "ai" },
       { id: "db", label: "Prisma + Postgres", sublabel: "Jest/Supertest QA", layer: "data" },
     ],
   },
@@ -272,18 +282,18 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     image: "/images/redesign/proj-destino-copytrade.jpg",
     featuredTag: "Next.js 16 · Live Feeds & Risk Calc",
     summary:
-      "5-page client portal for a TMGM copytrading partner delivering live market tickers, verified Myfxbook performance tables, and an interactive lot-sizing calculator.",
+      "Five-page client portal for a TMGM copytrading partner—developed in collaboration with founder Al Fikri—delivering live market tickers, verified Myfxbook performance ledgers, and an interactive lot-sizing simulator.",
     problem:
-      "Investors needed clear, verifiable historical PnL reporting and risk simulation that stays online even when third-party market APIs lag.",
+      "Prospective investors needed verifiable historical PnL reporting and drawdown simulation that stays online even when third-party market APIs experience latency spikes.",
     solution:
-      "Shipped 5 responsive pages (Home, Strategies, Performance Ledger, Risk Calculator, Testimonials) in Next.js 16, React 19, and Tailwind CSS 4 backed by resilient API routes with deterministic fallbacks.",
+      "Shipped 5 responsive routes (Home, Trading Strategies, Verified Performance Ledger, Interactive Risk Calculator, Client Testimonials) in Next.js 16, React 19, and Tailwind CSS 4 backed by resilient API routes with deterministic fallbacks.",
     engineeringDecisions: [
-      "Engineered Next.js API routes for live market tickers and Myfxbook feeds with automatic fallback snapshots for 100% availability.",
-      "Built an interactive risk & multiplier calculator giving instant drawdown and lot-sizing estimates.",
-      "Structured mobile-friendly financial ledger tables and smooth transitions across all 5 routes.",
+      "Engineered Next.js API routes for live market tickers and Myfxbook performance feeds with deterministic fallback snapshots for 100% uptime.",
+      "Built an interactive risk, lot-sizing, and multiplier calculator delivering instant drawdown simulations.",
+      "Structured mobile-ready financial ledger tables with crisp tabular typography across all 5 routes.",
     ],
     metrics: [
-      { label: "Routes", value: "5", detail: "Thematic pages" },
+      { label: "Routes", value: "5", detail: "Responsive pages" },
       { label: "Data Feed", value: "Live", detail: "Myfxbook + fallback" },
       { label: "Stack", value: "Next 16", detail: "React 19 + TW 4" },
     ],
@@ -297,7 +307,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     architecture: [
       { id: "pages", label: "5 Thematic Pages", sublabel: "Responsive Portal", layer: "client" },
-      { id: "calc", label: "Risk Calculator", sublabel: "Multiplier Engine", layer: "ai" },
+      { id: "calc", label: "Risk Calculator", sublabel: "Drawdown Simulator", layer: "ai" },
       { id: "api", label: "Next.js Routes", sublabel: "Ticker + Myfxbook", layer: "orchestration" },
       { id: "fb", label: "Fallback Dataset", sublabel: "Zero-Downtime UI", layer: "data" },
     ],
@@ -312,15 +322,15 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     image: "/images/redesign/proj-nexapip-marketplace.jpg",
     featuredTag: "Lifetime IDR · SHA-256 .ex5 Vault",
     summary:
-      "Full-stack Indonesian MetaTrader 5 Expert Advisor marketplace built with Next.js 16, Prisma 7, and PostgreSQL, pairing one-time lifetime IDR checkout via Mayar with a SHA-256 verified .ex5 vault.",
+      "Full-stack MetaTrader 5 Expert Advisor marketplace built with Next.js 16, Prisma 7, and PostgreSQL, pairing one-time lifetime IDR checkout via Mayar with a SHA-256 verified .ex5 binary vault.",
     problem:
-      "Indonesian traders buy EAs through scattered chats and rental schemes, with no trusted way to pay in Rupiah, verify the binary, or re-download purchases later.",
+      "Retail traders frequently purchase EAs through informal chats and recurring rental schemes with no trusted Rupiah checkout, binary integrity verification, or permanent download library.",
     solution:
-      "Built a Next.js 16 + Prisma 7 + PostgreSQL storefront with Mayar IDR checkout (QRIS, e-wallet, virtual account), a validated .ex5 binary vault, a permanent buyer library, and an admin studio for catalog and version updates.",
+      "Built a Clean Architecture Next.js 16 + Prisma 7 + PostgreSQL storefront with Mayar IDR checkout (QRIS, e-wallet, virtual account), a private SHA-256 validated .ex5 binary vault, a permanent buyer library, and an admin release studio.",
     engineeringDecisions: [
-      "Stored .ex5 files outside public/ and validated extension, binary header, size limit, and SHA-256 checksum, rejecting .ex4 and .mq5 uploads.",
-      "Split the codebase into domain, application, infrastructure, and app layers so pricing, checkout, and library logic stay testable without the framework.",
-      "Secured access with HTTP-only sessions, scrypt password hashing, and a route-guard proxy, and added an admin studio to publish new EA versions straight to buyers' libraries.",
+      "Stored .ex5 binaries outside public/ and verified file extensions, binary headers, file size caps, and SHA-256 checksums while rejecting .ex4 and .mq5 uploads.",
+      "Separated domain, application, infrastructure, and app layers so pricing, checkout, and library rules stay framework-independent and unit-testable.",
+      "Secured access with HTTP-only session cookies, scrypt password hashing, and route guards, plus an admin studio for publishing version updates straight to buyers.",
     ],
     metrics: [
       { label: "License", value: "Lifetime", detail: "One-time IDR price" },
@@ -346,58 +356,136 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 
 export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
   {
-    name: "SIM Architect & Company Site",
-    fileCode: "SIM-ARCH.php",
+    name: "Interactive 3D Portfolio — Cartoonverse",
+    fileCode: "CARTOON-3D.tsx",
     category: "Full-Stack",
-    tags: ["Full-Stack", "PHP MVC"],
-    image: "/images/redesign/icon-architecture-building.jpg",
-    focus: "3-role architecture project & RAB management platform with custom PHP MVC, MySQL, and automated Railway CI/CD.",
-    href: "https://github.com/vickyymosafan/antosa-architect",
+    tags: ["Three.js", "Rapier Physics", "WebGL"],
+    image: "/images/redesign/hero-stack-laptop.jpg",
+    focus:
+      "Explorable 3D stylized universe powered by Three.js and Rapier rigid-body physics with interactive camera navigation, character physics, and custom lighting.",
+    href: "https://iamvicky.vercel.app/",
+    featured: true,
+  },
+  {
+    name: "Three.js Visual QA MCP Server",
+    fileCode: "3D-QA.mcp",
+    category: "Utilities",
+    tags: ["MCP Server", "Three.js", "Playwright"],
+    image: "/images/redesign/proj-mcp-craftrig.jpg",
+    focus:
+      "Specialized Model Context Protocol server exposing 20+ WebGL and 3D scene diagnostic tools including Box3 collision auditing, multi-angle snapshots, and visual pixel diffing.",
+    href: "https://github.com/vickyymosafan/mcp_threejs-visual-qa",
     featured: true,
   },
   {
     name: "MQL5 Algorithmic Trading Suite",
     fileCode: "MQL5-SUITE.mq5",
     category: "Trading & Data",
-    tags: ["Trading & Data", "11 Products · 5.0 Rating"],
+    tags: ["MQL5", "MetaTrader 5", "11 Apps · 5.0★"],
     image: "/images/redesign/proj-destino-copytrade.jpg",
-    focus: "11 published MetaTrader 5 products (2 Expert Advisors, 9 custom indicators) earning a 5.0 global trader rating.",
+    focus:
+      "Eleven commercial MetaTrader 5 products (2 automated Expert Advisors and 9 custom technical indicators) engineered in C++/MQL5 with a 5.0 / 5.0 global trader rating.",
     href: "https://www.mql5.com/en/users/vickymosafan",
+    featured: true,
   },
   {
-    name: "POS API for PT IndoAugust",
+    name: "CommOS — Real-Time Community OS",
+    fileCode: "COMM-OS.dart",
+    category: "Full-Stack",
+    tags: ["Flutter", "Riverpod", "Hono + WS"],
+    image: "/images/redesign/icon-mobile-kotlin.jpg",
+    focus:
+      "Cross-platform community operating system pairing a Flutter/Dart Riverpod mobile client with a Hono TypeScript backend, Better Auth sessions, and WebSockets.",
+    href: "https://github.com/vickyymosafan/BE_commOS",
+  },
+  {
+    name: "Distributed Dual-Database POS Backend",
     fileCode: "POS-API.ts",
     category: "Full-Stack",
-    tags: ["Backend", "REST API"],
+    tags: ["NestJS 11", "Redis + Bull", "Socket.IO"],
     image: "/images/redesign/icon-pos-terminal.jpg",
-    focus: "Retail point-of-sale backend API managing product catalogs, stock updates, and transactional sales services.",
-    href: "https://github.com/vickyymosafan",
+    focus:
+      "Enterprise retail point-of-sale API built for PT IndoAugust featuring dual-database synchronization, Redis/Bull async job queues, Socket.IO events, and OpenAPI Swagger docs.",
+    href: "https://github.com/vickyymosafan/BE_POS-PT.IndoAugust",
   },
   {
-    name: "CommOS & Sistem Pemerintahan",
-    fileCode: "COMM-OS.sys",
+    name: "Civic E-Government Public Service Portal",
+    fileCode: "CIVIC-GOV.php",
     category: "Full-Stack",
-    tags: ["Community", "Web App"],
+    tags: ["Laravel 12", "Inertia.js", "React + TS"],
     image: "/images/redesign/icon-civic-platform.jpg",
-    focus: "Community operations and public administration web tools focused on structured data workflows.",
-    href: "https://github.com/vickyymosafan",
+    focus:
+      "Public administration and citizen service platform (155+ commits) built with Laravel 12, Inertia.js, React, TypeScript, Sanctum auth, MySQL, and automated DomPDF certificates.",
+    href: "https://github.com/vickyymosafan/system-pemerintahan",
   },
   {
-    name: "Ngopi Jember & Analytical XAUUSD",
-    fileCode: "XAUUSD-LAB.py",
+    name: "SIM Architect & Corporate Web Platform",
+    fileCode: "SIM-ARCH.php",
+    category: "Full-Stack",
+    tags: ["PHP MVC", "MySQL", "Railway CI/CD"],
+    image: "/images/redesign/icon-architecture-building.jpg",
+    focus:
+      "Three-role architecture project management system (Admin, Staff, Client) with Bill of Quantities verification logs, 10-table MySQL schema, and GitHub-to-Railway CI/CD.",
+    href: "https://github.com/vickyymosafan/antosa-architect",
+  },
+  {
+    name: "AI Market Chart Analyzer — XAUUSD Gold",
+    fileCode: "XAUUSD-AI.ts",
     category: "Trading & Data",
-    tags: ["Analytics", "Discovery"],
+    tags: ["React", "TypeScript", "Gemini Vision"],
     image: "/images/redesign/icon-coffee-analytics.jpg",
-    focus: "Local specialty coffee discovery platform alongside quantitative XAUUSD gold market analytics tooling.",
-    href: "https://github.com/vickyymosafan",
+    focus:
+      "Visual technical-analysis assistant for XAUUSD gold charts leveraging Google Gemini Vision API to detect market structure, liquidity zones, and risk-reward setups.",
+    href: "https://github.com/vickyymosafan/auto-analysis-market",
   },
   {
-    name: "Utilities & Desktop / CLI Apps",
-    fileCode: "DEV-UTILS.cli",
+    name: "Ngopi Jember — Geospatial Cafe Discovery",
+    fileCode: "NGOPI-MAP.ts",
+    category: "Full-Stack",
+    tags: ["Next.js 16", "NestJS 11", "OpenStreetMap"],
+    image: "/images/redesign/icon-coffee-analytics.jpg",
+    focus:
+      "Specialty coffee and workspace discovery web application integrating Next.js 16, NestJS 11, Supabase storage, and interactive OpenStreetMap geospatial filtering.",
+    href: "https://github.com/vickyymosafan/FE_NgopiJember",
+  },
+  {
+    name: "Instagram Unfollower Checker",
+    fileCode: "PRIVACY-IG.ts",
     category: "Utilities",
-    tags: ["Desktop", "Automation"],
-    image: "/images/redesign/icon-mobile-kotlin.jpg",
-    focus: "Everyday productivity tools: Instagram Unfollower Checker, Windows Alarm App, Playlist Downloader & Image Converter.",
-    href: "https://github.com/vickyymosafan",
+    tags: ["Next.js", "Client-Side", "Privacy-First"],
+    image: "/images/redesign/hero-archive-vault.jpg",
+    focus:
+      "Zero-backend Next.js privacy utility that parses official Instagram data export ZIP/JSON files entirely in the browser to compare followers without storing credentials.",
+    href: "https://unfollowig.vercel.app/",
+  },
+  {
+    name: "YouTube Playlist Downloader Suite",
+    fileCode: "YT-PIPE.ts",
+    category: "Utilities",
+    tags: ["Next.js 15", "Express", "yt-dlp · FFmpeg"],
+    image: "/images/redesign/hero-work-monolith.jpg",
+    focus:
+      "Full-stack batch media extraction suite combining a Next.js 15 dashboard with an Express streaming worker wrapping yt-dlp and FFmpeg transcoding.",
+    href: "https://github.com/vickyymosafan/FE_playlist-downloader",
+  },
+  {
+    name: "HD Multi-Format Batch Image Converter PWA",
+    fileCode: "IMG-CONV.pwa",
+    category: "Utilities",
+    tags: ["React", "HTML5 Canvas", "Offline PWA"],
+    image: "/images/redesign/hero-stack-laptop.jpg",
+    focus:
+      "Offline-capable browser image conversion tool leveraging HTML5 Canvas to batch-convert PNG, WebP, and JPEG assets locally with quality presets and zero server uploads.",
+    href: "https://github.com/vickyymosafan/imageconverter",
+  },
+  {
+    name: "Windows Alarm Desktop Application",
+    fileCode: "ALARM-WPF.cs",
+    category: "Utilities",
+    tags: ["C#", ".NET 6", "WPF MVVM"],
+    image: "/images/redesign/hero-archive-vault.jpg",
+    focus:
+      "Native Windows desktop alarm and timer utility architected in C# and .NET 6 using the WPF MVVM pattern with audio scheduling and clean system-tray controls.",
+    href: "https://github.com/vickyymosafan/aplikasi-alarm-windows-WPF",
   },
 ];

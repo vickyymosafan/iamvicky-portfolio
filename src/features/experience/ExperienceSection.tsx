@@ -74,9 +74,9 @@ export function ExperienceSection() {
 
         {/* Tactile Horizontal Milestone Ruler Scrubber */}
         <div className="mc-liquid-glass rounded-3xl p-5 sm:p-6">
-          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-            <span>LATEST · OCT 2026</span>
-            <span className="text-primary">MILESTONE RULER SCRUBBER</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            <span>LATEST · DEC 2026</span>
+            <span className="hidden text-primary sm:inline">MILESTONE RULER SCRUBBER</span>
             <span>FEB 2025 · ORIGIN</span>
           </div>
 
@@ -108,7 +108,7 @@ export function ExperienceSection() {
           <div
             role="tablist"
             aria-label="Career chronicle milestones"
-            className="grid grid-cols-1 gap-2 sm:grid-cols-5"
+            className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"
           >
             {EXPERIENCES.map((exp, idx) => {
               const isSelected = idx === activeIdx;
@@ -125,8 +125,8 @@ export function ExperienceSection() {
                       : "border-border bg-background/60 text-muted hover:border-border-strong hover:text-foreground"
                   }`}
                 >
-                  <div className="flex items-center justify-between font-chamfer text-[11px] font-bold tracking-[0.12em]">
-                    <span className="text-primary">{exp.index}</span>
+                  <div className="flex items-center justify-between gap-2 font-chamfer text-[11px] font-bold tracking-[0.12em]">
+                    <span className="shrink-0 text-primary">{exp.index}</span>
                     <span className="truncate text-[11px] text-muted">{exp.period}</span>
                   </div>
                   <div className="mt-1.5 truncate font-heading text-xs font-bold text-foreground sm:text-sm">

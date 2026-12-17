@@ -57,7 +57,7 @@ export function ScrollDepthParallax({
   const [y, setY] = useState<MotionValue<number> | null>(null);
 
   return (
-    <div ref={containerRef} className={className}>
+    <div ref={containerRef} className={`relative ${className ?? ""}`}>
       {active ? (
         <ScrollDepthDriver targetRef={containerRef} distance={distance} onMotionValue={setY} />
       ) : null}
@@ -115,7 +115,7 @@ export function ScrollScaleStage({ children, className }: ScrollScaleStageProps)
   const [motionValues, setMotionValues] = useState<ScrollScaleValues | null>(null);
 
   return (
-    <div ref={stageRef} className={className}>
+    <div ref={stageRef} className={`relative ${className ?? ""}`}>
       {active ? <ScrollScaleDriver targetRef={stageRef} onMotionValues={setMotionValues} /> : null}
       <m.div className="relative" style={active && motionValues ? motionValues : undefined}>
         {children}
@@ -244,7 +244,7 @@ export function KineticScrollBand({
       ref={bandRef}
       data-kinetic-band
       aria-hidden="true"
-      className={`pointer-events-none select-none overflow-x-clip border-y border-border/60 py-3 ${className ?? ""}`}
+      className={`relative pointer-events-none select-none overflow-x-clip border-y border-border/60 py-3 ${className ?? ""}`}
     >
       {active ? (
         <KineticBandDriver targetRef={bandRef} direction={direction} onMotionValue={setX} />

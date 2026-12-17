@@ -65,7 +65,7 @@ export function HorizontalSystemsReel({
           ease: "none",
           scrollTrigger: {
             trigger: pinEl,
-            start: "top 64px",
+            start: "top 78px",
             end: () => `+=${Math.max(760, getScrollDistance() * 0.72)}`,
             pin: true,
             scrub: 0.55,
@@ -88,7 +88,7 @@ export function HorizontalSystemsReel({
           ease: "none",
           scrollTrigger: {
             trigger: pinEl,
-            start: "top 64px",
+            start: "top 78px",
             end: () => `+=${Math.max(760, getScrollDistance() * 0.72)}`,
             scrub: 0.3,
             invalidateOnRefresh: true,
@@ -191,7 +191,7 @@ export function HorizontalSystemsReel({
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-transparent"
                       />
-                      <div className="absolute top-3 left-3 flex items-center gap-2">
+                      <div className="absolute top-3 right-3 left-3 flex flex-wrap items-center gap-2">
                         <span className="mc-chamfer-btn bg-primary px-2.5 py-1 font-chamfer text-[11px] font-bold tracking-[0.14em] text-primary-foreground">
                           CASE {String(idx + 1).padStart(2, "0")}
                         </span>
@@ -199,7 +199,7 @@ export function HorizontalSystemsReel({
                           {project.category}
                         </span>
                       </div>
-                      <div className="absolute right-3 bottom-3 rounded-full border border-primary/40 bg-background/85 px-3 py-1 font-mono text-[11px] font-semibold text-primary">
+                      <div className="absolute right-3 bottom-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-primary/40 bg-background/90 px-3 py-1 font-mono text-[11px] font-semibold text-primary">
                         {project.featuredTag}
                       </div>
                     </div>

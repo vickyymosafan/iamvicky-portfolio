@@ -157,6 +157,48 @@ export interface LeadershipItem {
   period: string;
   summary: string;
   link?: string;
+  linkLabel?: string;
+}
+
+export interface PublicationItem {
+  id: string;
+  index: string;
+  title: string;
+  publisher: string;
+  date: string;
+  metricsBadge: string;
+  summary: string;
+  href: string;
+}
+
+export interface HonorAwardItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  registryBadge: string;
+  summary: string;
+  href: string;
+}
+
+export const CERTIFICATION_CATEGORIES = [
+  "All",
+  "Google Cloud & AI",
+  "Full-Stack & Backend",
+  "AI & Mobile",
+] as const;
+
+export type CertificationFilter = (typeof CERTIFICATION_CATEGORIES)[number];
+export type CertificationCategory = Exclude<CertificationFilter, "All">;
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  category: CertificationCategory;
+  issued: string;
+  credentialId?: string;
+  href: string;
 }
 
 export interface VoBeat {

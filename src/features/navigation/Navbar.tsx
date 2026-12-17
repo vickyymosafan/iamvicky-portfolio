@@ -80,7 +80,7 @@ export function Navbar() {
         <a
           href="#hero"
           onClick={(e) => handleNavClick(e, "hero")}
-          className="group inline-flex min-h-10 items-center gap-2.5 rounded-full pr-2 text-foreground"
+          className="group inline-flex min-h-10 shrink-0 items-center gap-2.5 rounded-full pr-1 text-foreground"
         >
           <BrandLogo
             size={34}
@@ -90,7 +90,7 @@ export function Navbar() {
             <span className="font-heading text-sm font-bold tracking-tight">
               {PROFILE.displayName}
             </span>
-            <span className="hidden font-chamfer text-[11px] font-semibold tracking-[0.18em] uppercase text-primary/90 sm:block">
+            <span className="hidden font-chamfer text-[11px] font-semibold tracking-[0.18em] uppercase text-primary/90 xl:block">
               <DecodeText text="SYSTEMS · AI RIG" triggerOnHover />
             </span>
           </span>
@@ -109,7 +109,7 @@ export function Navbar() {
                 href={`#${item.id}`}
                 onClick={(e) => handleNavClick(e, item.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                className={`relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors xl:gap-1.5 xl:px-3 ${
                   isActive
                     ? "bg-primary font-semibold text-primary-foreground"
                     : "text-muted hover:text-foreground"
@@ -118,7 +118,7 @@ export function Navbar() {
                 {isActive ? (
                   <SlidingPill className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]" />
                 ) : null}
-                <span className="relative z-10 opacity-75">{item.index}</span>
+                <span className="relative z-10 hidden opacity-75 xl:inline">{item.index}</span>
                 <span className="relative z-10">{item.label}</span>
               </a>
             );
@@ -126,7 +126,7 @@ export function Navbar() {
         </nav>
 
         {/* Action Cluster */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <RippleButton
             onClick={openCommand}
             aria-label="Search Ctrl K"
@@ -135,7 +135,7 @@ export function Navbar() {
           >
             <Command className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             <span className="hidden xl:inline">Index</span>
-            <kbd className="hidden rounded-full border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] text-muted sm:inline">
+            <kbd className="hidden rounded-full border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] text-muted sm:inline lg:hidden xl:inline">
               Ctrl K
             </kbd>
           </RippleButton>

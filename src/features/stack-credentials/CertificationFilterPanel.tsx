@@ -1,0 +1,164 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { Award, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { CERTIFICATIONS_LIST } from "@/content/credentials";
+import { PROFILE } from "@/content/profile";
+import {
+  CERTIFICATION_CATEGORIES,
+  filterCertifications,
+  type CertificationFilter,
+} from "@/domain/portfolio";
+import { RippleLink } from "@/shared/motion";
+
+const INITIAL_ALL_COUNT = 8;
+
+/**
+ * Interactive Verified Credentials Panel:
+ * - Filters all 22 LinkedIn-verified certifications across Google, CODEPOLITAN,
+ *   ASEAN Foundation, Dicoding Indonesia, and Great Learning using pure domain selector.
+ * - Keeps layout balanced on mobile & desktop with zero overlapping labels and direct verify links.
+ */
+export function CertificationFilterPanel() {
+  const [activeCategory, setActiveCategory] = useState<CertificationFilter>("All");
+  const [expandedAll, setExpandedAll] = useState(false);
+
+  const filtered = useMemo(
+    () => filterCertifications(CERTIFICATIONS_LIST, activeCategory),
+    [activeCategory]
+  );
+
+  const counts = useMemo(() => {
+    const map: Record<CertificationFilter, number> = {
+      All: CERTIFICATIONS_LIST.length,
+      "Google Cloud & AI": 0,
+      "Full-Stack & Backend": 0,
+      "AI & Mobile": 0,
+    };
+    for (const item of CERTIFICATIONS_LIST) {
+      map[item.category] += 1;
+    }
+    return map;
+  }, []);
+
+  const shouldTruncate = activeCategory === "All" && !expandedAll && filtered.length > INITIAL_ALL_COUNT;
+  const visibleItems = shouldTruncate ? filtered.slice(0, INITIAL_ALL_COUNT) : filtered;
+
+  return (
+    <div className="@container rounded-3xl border border-border bg-surface/90 p-6 sm:p-7 lg:col-span-7">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <Award className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+          <div>
+            <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-accent">
+              05 // LICENSES &amp; CERTIFICATIONS
+            </span>
+            <h3 className="font-heading text-xl font-bold text-foreground">
+              {CERTIFICATIONS_LIST.length} Verified Credentials
+            </h3>
+          </div>
+        </div>
+
+        <RippleLink
+          href={PROFILE.socials.googleSkills}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-strong bg-background/80 px-4 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
+        >
+          <span>Google Skills Profile</span>
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+        </RippleLink>
+      </div>
+
+      {/* Category Filter Pills */}
+      <div
+        role="group"
+        aria-label="Filter verified certifications by category"
+        className="mb-5 flex flex-wrap gap-1.5"
+      >
+        {CERTIFICATION_CATEGORIES.map((category) => {
+          const selected = category === activeCategory;
+          return (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => {
+                setActiveCategory(category);
+                setExpandedAll(false);
+              }}
+              className={`min-h-9 cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                selected
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-background/70 text-muted hover:border-primary/60 hover:text-foreground"
+              }`}
+            >
+              {category} ({counts[category]})
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Certification Cards Grid */}
+      <div className="grid grid-cols-1 gap-3 @md:grid-cols-2">
+        {visibleItems.map((cert, i) => (
+          <a
+            key={cert.id}
+            href={cert.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex min-h-24 flex-col justify-between gap-2.5 rounded-2xl border border-border bg-background/70 p-3.5 transition-colors hover:border-primary/60 hover:bg-background/90"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-chamfer text-xs font-bold text-primary">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+                {cert.issuer}
+              </span>
+            </div>
+
+            <p className="font-heading text-sm font-bold leading-snug text-foreground group-hover:text-primary">
+              {cert.title}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2 font-mono text-[11px] text-muted">
+              <span>
+                {cert.issued}
+                {cert.credentialId ? ` · ID ${cert.credentialId}` : ""}
+              </span>
+              <span className="inline-flex items-center gap-1 font-semibold text-primary">
+                <span>Verify</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {/* Expand / Collapse All 22 Control */}
+      {activeCategory === "All" && filtered.length > INITIAL_ALL_COUNT ? (
+        <div className="mt-5 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpandedAll((prev) => !prev)}
+            aria-expanded={expandedAll}
+            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-border-strong bg-background/80 px-5 py-2 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
+          >
+            {expandedAll ? (
+              <>
+                <span>Show Fewer Credentials</span>
+                <ChevronUp className="h-4 w-4 text-primary" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                <span>Show All {filtered.length} Verified Credentials</span>
+                <ChevronDown className="h-4 w-4 text-primary" aria-hidden="true" />
+              </>
+            )}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
