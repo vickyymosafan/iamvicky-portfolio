@@ -8,8 +8,14 @@ import React, {
   useMemo,
   useSyncExternalStore,
 } from "react";
-
-type ThemeMode = "dark" | "light";
+import {
+  DEFAULT_THEME,
+  THEME_CHANGE_EVENT,
+  THEME_STORAGE_KEY,
+  getNextThemeMode,
+  resolveThemeMode,
+  type ThemeMode,
+} from "@/domain/theme";
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -17,24 +23,20 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: DEFAULT_THEME,
   toggleTheme: () => {},
 });
 
-const STORAGE_KEY = "vicky-portfolio-theme";
-const THEME_EVENT = "vicky-portfolio-theme-change";
-
 function readStoredTheme(): ThemeMode {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return DEFAULT_THEME;
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "light" || stored === "dark") return stored;
-    if (window.matchMedia?.("(prefers-color-scheme: light)").matches) {
-      return "light";
-    }
-    return "dark";
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    const prefersLight = Boolean(
+      window.matchMedia?.("(prefers-color-scheme: light)").matches
+    );
+    return resolveThemeMode(stored, prefersLight);
   } catch {
-    return "dark";
+    return DEFAULT_THEME;
   }
 }
 
@@ -43,7 +45,7 @@ function getClientThemeSnapshot(): ThemeMode {
 }
 
 function getServerThemeSnapshot(): ThemeMode {
-  return "dark";
+  return DEFAULT_THEME;
 }
 
 function subscribeTheme(callback: () => void): () => void {
@@ -52,12 +54,12 @@ function subscribeTheme(callback: () => void): () => void {
   const mq = window.matchMedia?.("(prefers-color-scheme: light)");
 
   window.addEventListener("storage", onChange);
-  window.addEventListener(THEME_EVENT, onChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
   mq?.addEventListener("change", onChange);
 
   return () => {
     window.removeEventListener("storage", onChange);
-    window.removeEventListener(THEME_EVENT, onChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
     mq?.removeEventListener("change", onChange);
   };
 }
@@ -82,14 +84,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    const next: ThemeMode = theme === "dark" ? "light" : "dark";
+    const next = getNextThemeMode(theme);
     applyThemeToDocument(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
       // Storage blocked in restricted browsing mode — theme still applies live to document
     }
-    window.dispatchEvent(new Event(THEME_EVENT));
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, [theme]);
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);

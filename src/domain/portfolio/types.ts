@@ -1,0 +1,168 @@
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  detail?: string;
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+  kind: "live" | "github" | "profile";
+}
+
+export type ArchitectureLayer = "client" | "orchestration" | "data" | "ai";
+
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+  sublabel: string;
+  layer: ArchitectureLayer;
+}
+
+export type FeaturedProjectCategory =
+  | "AI & RAG"
+  | "MCP & Agentic"
+  | "Full-Stack"
+  | "Enterprise ERP";
+
+export const FEATURED_CATEGORIES = [
+  "All",
+  "AI & RAG",
+  "MCP & Agentic",
+  "Full-Stack",
+  "Enterprise ERP",
+] as const;
+
+export type FeaturedCategoryFilter = (typeof FEATURED_CATEGORIES)[number];
+
+export interface FeaturedProject {
+  id: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  category: FeaturedProjectCategory;
+  year: string;
+  image: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  engineeringDecisions: string[];
+  metrics: ProjectMetric[];
+  tech: string[];
+  links: ProjectLink[];
+  architecture: ArchitectureNode[];
+  featuredTag: string;
+}
+
+export type ArchiveProjectCategory = "Full-Stack" | "Trading & Data" | "Utilities";
+
+export const ARCHIVE_CATEGORIES = [
+  "All",
+  "Full-Stack",
+  "Trading & Data",
+  "Utilities",
+] as const;
+
+export type ArchiveCategoryFilter = (typeof ARCHIVE_CATEGORIES)[number];
+
+export interface AdditionalProject {
+  name: string;
+  fileCode: string;
+  category: ArchiveProjectCategory;
+  tags: string[];
+  image: string;
+  focus: string;
+  href: string;
+  featured?: boolean;
+}
+
+export interface ExperienceItem {
+  id: string;
+  index: string;
+  role: string;
+  company: string;
+  period: string;
+  locationOrMode: string;
+  image: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  links: ProjectLink[];
+}
+
+export type ConsoleLineKind = "comment" | "keyval" | "pass" | "metric" | "code";
+
+export interface ConsoleLine {
+  kind: ConsoleLineKind;
+  label?: string;
+  value: string;
+  note?: string;
+}
+
+export interface AiWorkflowStage {
+  id: string;
+  step: string;
+  title: string;
+  shortTitle: string;
+  tagline: string;
+  description: string;
+  tools: string[];
+  command: string;
+  terminalTitle: string;
+  artifactTitle: string;
+  artifactLanguage: string;
+  statusLine: string;
+  readableFlow: {
+    input: string;
+    process: string;
+    verified: string;
+  };
+  consoleLines: ConsoleLine[];
+  artifactLines: string[];
+  outcome: string;
+}
+
+export const SKILL_FILTERS = [
+  "All",
+  "AI & Agents",
+  "Frontend",
+  "Backend",
+  "Database & Cache",
+  "Languages",
+  "Testing & DevOps",
+] as const;
+
+export type SkillFilter = (typeof SKILL_FILTERS)[number];
+
+export interface SkillGroup {
+  id: string;
+  filterKey: Exclude<SkillFilter, "All">;
+  badge: string;
+  label: string;
+  description: string;
+  items: string[];
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  period: string;
+  highlight: string;
+  detail: string;
+}
+
+export interface LeadershipItem {
+  role: string;
+  organization: string;
+  period: string;
+  summary: string;
+  link?: string;
+}
+
+export interface VoBeat {
+  id: string;
+  start: number;
+  end: number;
+  label: string;
+  text: string;
+}

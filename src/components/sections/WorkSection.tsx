@@ -30,7 +30,15 @@ import {
   FeaturedProject,
   PROFILE,
 } from "@/data/portfolio";
-import { hasCaseStudyPage } from "@/data/caseStudySlugs";
+import {
+  ARCHIVE_CATEGORIES,
+  FEATURED_CATEGORIES,
+  filterArchiveProjects,
+  filterFeaturedProjects,
+  type ArchiveCategoryFilter,
+  type FeaturedCategoryFilter,
+} from "@/domain/portfolio";
+import { hasCaseStudyPage } from "@/domain/case-study";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import {
   ARCHITECTURAL_EASE,
@@ -56,16 +64,6 @@ import { usePortfolioInteractions } from "@/components/providers/PortfolioIntera
 interface WorkSectionProps {
   backdrops: BackdropSlots;
 }
-
-const FEATURED_CATEGORIES = [
-  "All",
-  "AI & RAG",
-  "MCP & Agentic",
-  "Full-Stack",
-  "Enterprise ERP",
-] as const;
-
-const ARCHIVE_CATEGORIES = ["All", "Full-Stack", "Trading & Data", "Utilities"] as const;
 
 const WORK_KINETIC_ITEMS = [
   "PRODUCTION WEB APPS",
@@ -338,7 +336,7 @@ export function WorkSection({ backdrops }: WorkSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const [activeCategory, setActiveCategory] =
-    useState<(typeof FEATURED_CATEGORIES)[number]>("All");
+    useState<FeaturedCategoryFilter>("All");
   const [selectedFeaturedId, setSelectedFeaturedId] = useState<string>(
     FEATURED_PROJECTS[0]?.id ?? ""
   );
@@ -347,7 +345,7 @@ export function WorkSection({ backdrops }: WorkSectionProps) {
   const [mobileScrollProgress, setMobileScrollProgress] = useState(0);
 
   const [archiveCategory, setArchiveCategory] =
-    useState<(typeof ARCHIVE_CATEGORIES)[number]>("All");
+    useState<ArchiveCategoryFilter>("All");
   const [archiveQuery, setArchiveQuery] = useState("");
 
   // Horizontal Showcase Refs & Measured Geometry (ResizeObserver — zero layout reads on scroll)
@@ -359,24 +357,15 @@ export function WorkSection({ backdrops }: WorkSectionProps) {
   const [isDesktopViewport, setIsDesktopViewport] = useState(false);
   const [metrics, setMetrics] = useState({ maxShift: 0, stageHeight: 760 });
 
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === "All") return FEATURED_PROJECTS;
-    return FEATURED_PROJECTS.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  const filteredProjects = useMemo(
+    () => filterFeaturedProjects(FEATURED_PROJECTS, activeCategory),
+    [activeCategory]
+  );
 
-  const filteredArchive = useMemo(() => {
-    const q = archiveQuery.trim().toLowerCase();
-    return ADDITIONAL_PROJECTS.filter((item) => {
-      const catMatch = archiveCategory === "All" || item.category === archiveCategory;
-      if (!catMatch) return false;
-      if (!q) return true;
-      return (
-        item.name.toLowerCase().includes(q) ||
-        item.focus.toLowerCase().includes(q) ||
-        item.tags.some((t) => t.toLowerCase().includes(q))
-      );
-    });
-  }, [archiveCategory, archiveQuery]);
+  const filteredArchive = useMemo(
+    () => filterArchiveProjects(ADDITIONAL_PROJECTS, archiveCategory, archiveQuery),
+    [archiveCategory, archiveQuery]
+  );
 
   // Track desktop breakpoint (lg >= 1024px)
   useEffect(() => {

@@ -1,112 +1,30 @@
-interface ProjectMetric {
-  label: string;
-  value: string;
-  detail?: string;
-}
+import type {
+  AdditionalProject,
+  AiWorkflowStage,
+  ArchitectureNode,
+  ConsoleLine,
+  EducationItem,
+  ExperienceItem,
+  FeaturedProject,
+  LeadershipItem,
+  ProjectLink,
+  ProjectMetric,
+  SkillGroup,
+} from "@/domain/portfolio";
 
-interface ProjectLink {
-  label: string;
-  href: string;
-  kind: "live" | "github" | "profile";
-}
-
-export interface ArchitectureNode {
-  id: string;
-  label: string;
-  sublabel: string;
-  layer: "client" | "orchestration" | "data" | "ai";
-}
-
-export interface FeaturedProject {
-  id: string;
-  index: string;
-  title: string;
-  subtitle: string;
-  category: "AI & RAG" | "MCP & Agentic" | "Full-Stack" | "Enterprise ERP";
-  year: string;
-  image: string;
-  summary: string;
-  problem: string;
-  solution: string;
-  engineeringDecisions: string[];
-  metrics: ProjectMetric[];
-  tech: string[];
-  links: ProjectLink[];
-  architecture: ArchitectureNode[];
-  featuredTag: string;
-}
-
-interface AdditionalProject {
-  name: string;
-  fileCode: string;
-  category: "Full-Stack" | "Trading & Data" | "Utilities";
-  tags: string[];
-  image: string;
-  focus: string;
-  href: string;
-  featured?: boolean;
-}
-
-interface ExperienceItem {
-  id: string;
-  index: string;
-  role: string;
-  company: string;
-  period: string;
-  locationOrMode: string;
-  image: string;
-  summary: string;
-  highlights: string[];
-  stack: string[];
-  links: ProjectLink[];
-}
-
-interface ConsoleLine {
-  kind: "comment" | "keyval" | "pass" | "metric" | "code";
-  label?: string;
-  value: string;
-  note?: string;
-}
-
-interface AiWorkflowStage {
-  id: string;
-  step: string;
-  title: string;
-  shortTitle: string;
-  tagline: string;
-  description: string;
-  tools: string[];
-  command: string;
-  terminalTitle: string;
-  artifactTitle: string;
-  artifactLanguage: string;
-  statusLine: string;
-  readableFlow: {
-    input: string;
-    process: string;
-    verified: string;
-  };
-  consoleLines: ConsoleLine[];
-  artifactLines: string[];
-  outcome: string;
-}
-
-interface SkillGroup {
-  id: string;
-  filterKey: string;
-  badge: string;
-  label: string;
-  description: string;
-  items: string[];
-}
-
-interface LeadershipItem {
-  role: string;
-  organization: string;
-  period: string;
-  summary: string;
-  link?: string;
-}
+export type {
+  AdditionalProject,
+  AiWorkflowStage,
+  ArchitectureNode,
+  ConsoleLine,
+  EducationItem,
+  ExperienceItem,
+  FeaturedProject,
+  LeadershipItem,
+  ProjectLink,
+  ProjectMetric,
+  SkillGroup,
+};
 
 export const PROFILE = {
   fullName: "M. Vicky Mosafan",

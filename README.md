@@ -1,219 +1,122 @@
-<div align="center">
+# M. Vicky Mosafan — Engineering Portfolio
 
-# 🚀 Portfolio Transparent
+Interactive engineering portfolio and deep-dive technical case study platform for **M. Vicky Mosafan** (*Full-Stack Web Developer & AI-Augmented Engineer*), live at [vickylabs.vercel.app](https://vickylabs.vercel.app).
 
-<img src="https://assets.vercel.com/image/upload/v1662130559/nextjs/Icon_dark_background.png" alt="Next.js Logo" width="120" height="120" />
-
-### ✨ Data-Driven Fullstack Developer Portfolio ✨
-
-[![Next.js](https://img.shields.io/badge/Next.js-16.1.6-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.2.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-
-<br/>
-
-*Modern, responsive, dan transparent portfolio yang menampilkan perjalanan development secara real-time*
+Built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript 5**, **Tailwind CSS 4**, **Framer Motion (`LazyMotion`/`domAnimation`)**, **GSAP** (lazy-loaded explainer theater), and **Lenis**, structured around **Clean Architecture** boundaries and **Vitest** automated guardrails.
 
 ---
 
-</div>
+## Highlights & Routes
 
-## 📋 Daftar Isi
-
-- [🎯 Tentang Project](#-tentang-project)
-- [✨ Fitur Utama](#-fitur-utama)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [📁 Struktur Project](#-struktur-project)
-- [🚀 Quick Start](#-quick-start)
-- [📜 Scripts](#-scripts)
-- [🎨 Design System](#-design-system)
-- [🤝 Contributing](#-contributing)
+- **`/` (Portfolio Landing):** 6-chapter editorial storytelling flow covering Hero, Flagship Work Horizontal Showcase + Filterable Engineering Archive, AI-Augmented Engineering Workflow (Craftrig MCP live console), Experience Timeline, Tech Stack & Credentials (with filterable skill matrix and lazy-loaded BangMotion Explainer Theater), Contact Footer, `Ctrl+K` Command Palette, and quick-inspect Project Case Study Dialog.
+- **`/projects/[slug]` (5 Statically Generated Technical Case Studies):**
+  - [`/projects/buildflow-erp`](https://vickylabs.vercel.app/projects/buildflow-erp) — BuildFlow Construction ERP (12 core slices + 21 enterprise extensions)
+  - [`/projects/arven-ecommerce`](https://vickylabs.vercel.app/projects/arven-ecommerce) — Arven Luxury E-Commerce & 3D Outfit Studio
+  - [`/projects/nexapip-marketplace`](https://vickylabs.vercel.app/projects/nexapip-marketplace) — NexaPip MT5 Marketplace & License Vault
+  - [`/projects/mcp-craftrig`](https://vickylabs.vercel.app/projects/mcp-craftrig) — Craftrig MCP Orchestration & Governance Engine
+  - [`/projects/beyond-rag`](https://vickylabs.vercel.app/projects/beyond-rag) — Beyond-RAG Hybrid Retrieval Academic Chatbot
 
 ---
 
-## 🎯 Tentang Project
+## Tech Stack
 
-**Portfolio Transparent** adalah portfolio website modern yang dibangun dengan prinsip **transparansi** dan **data-driven development**. Website ini tidak hanya menampilkan hasil kerja, tetapi juga proses development secara real-time, termasuk:
-
-- 📊 **Live commit statistics**
-- ⏱️ **Coding hours tracking**
-- 🔄 **Real-time project updates**
-- 📈 **Progress visualization**
-
-> *"Transparency builds trust. This portfolio shows not just what I built, but how I built it."*
-
----
-
-## ✨ Fitur Utama
-
-| Fitur | Deskripsi |
-|-------|-----------|
-| 🦸 **Hero Section** | Landing page yang eye-catching dengan animasi smooth |
-| 📊 **Live Stats** | Statistik real-time dari GitHub & coding activity |
-| 🎨 **Project Showcase** | Gallery project dengan detail informasi |
-| 🌙 **Dark Mode** | UI yang nyaman di mata dengan tema gelap |
-| 📱 **Responsive** | Perfect experience di semua device |
-| ⚡ **Performance** | Optimized dengan Next.js 16 App Router |
+| Category | Stack |
+| --- | --- |
+| Framework & Runtime | Next.js `16.1.6` (App Router, Turbopack, RSC-first), React `19.2.3`, Node.js `>=22` |
+| Language & Styling | TypeScript `5` (`strict: true`), Tailwind CSS `4`, `clsx`, `tailwind-merge` |
+| Motion & Scroll | `framer-motion` `12` (`LazyMotion` + `domAnimation`), `gsap` `3.15` (lazy explainer), `lenis` `1.3` |
+| Icons & Fonts | `lucide-react`, `next/font/google` variable fonts (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`) |
+| Server Guardrails & Testing | `server-only`, `vitest` `5`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `eslint-config-next` |
 
 ---
 
-## 🛠️ Tech Stack
+## Architecture Overview
 
-<table>
-<tr>
-<td align="center" width="120">
-<img src="https://skillicons.dev/icons?i=nextjs" width="48" height="48" alt="Next.js" />
-<br>Next.js 16
-</td>
-<td align="center" width="120">
-<img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React" />
-<br>React 19
-</td>
-<td align="center" width="120">
-<img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" />
-<br>TypeScript 5
-</td>
-<td align="center" width="120">
-<img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="Tailwind" />
-<br>Tailwind CSS 4
-</td>
-</tr>
-</table>
-
-### 📦 Dependencies Utama
+The repository is undergoing a structured, phase-gated Clean Architecture refactoring (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full dependency matrix, RSC/Client Island rules, and Phase 1–5 roadmap):
 
 ```text
-├── 🎭 framer-motion    → Animasi smooth & gesture support
-├── 🎨 lucide-react     → Icon library yang consisten
-├── 🔗 clsx + twMerge   → Utility untuk conditional styling
-└── 🗄️ zustand          → State management ringan
+transparent-portfolio/
+├── docs/
+│   └── ARCHITECTURE.md        # Layer rules, RSC boundaries, Phase 1–5 roadmap
+├── public/
+│   └── images/                # WebP-optimized project & case study assets
+├── src/
+│   ├── domain/                # Pure TypeScript (0 React/Next/Framer/DOM imports)
+│   │   ├── portfolio/         # Entities, filter constants & pure selectors
+│   │   ├── case-study/        # Case study types, canonical slugs & circular navigation
+│   │   ├── theme/             # Single source of truth for theme storage & head bootstrap
+│   │   └── architecture-boundary.test.ts
+│   ├── shared/
+│   │   └── lib/               # cn() class-merging utility + unit tests
+│   ├── app/                   # Next.js App Router (/, /projects/[slug], layout, globals.css)
+│   ├── components/            # Providers, motion primitives, navigation, sections, case-study & UI
+│   └── data/                  # Portfolio & case study datasets (re-exporting @/domain types)
+├── vitest.config.mts          # Vitest + vite-tsconfig-paths + React + jsdom
+└── package.json
 ```
 
 ---
 
-## 📁 Struktur Project
+## Design System (Dual WCAG AA/AAA Theme)
 
-```bash
-📦 frontend
-├── 📂 public/              # Static assets
-├── 📂 src/
-│   ├── 📂 app/             # Next.js App Router
-│   │   ├── 📄 page.tsx     # Homepage
-│   │   ├── 📄 layout.tsx   # Root layout
-│   │   └── 📄 globals.css  # Global styles
-│   ├── 📂 components/
-│   │   ├── 📂 features/    # Feature components
-│   │   │   ├── 🦸 Hero.tsx
-│   │   │   ├── 📊 Stats.tsx
-│   │   │   └── 📋 ProjectList.tsx
-│   │   ├── 📂 layout/      # Layout components
-│   │   └── 📂 ui/          # Reusable UI components
-│   │       ├── 🎬 Animations.tsx
-│   │       ├── 🔘 Button.tsx
-│   │       ├── 🃏 Card.tsx
-│   │       └── ✏️ Typography.tsx
-│   ├── 📂 hooks/           # Custom React hooks
-│   ├── 📂 lib/             # Utilities & helpers
-│   ├── 📂 services/        # API services
-│   └── 📂 styles/          # Additional styles
-└── 📄 package.json
-```
+Defined in [`src/app/globals.css`](src/app/globals.css) with zero-FOUC theme initialization powered by `buildThemeInitScript()` from [`src/domain/theme`](src/domain/theme/theme.ts):
+
+| Token | Obsidian Dark (Default) | Warm Ivory Paper (`[data-theme="light"]`) |
+| --- | --- | --- |
+| `--bg` | `#07090e` | `#f8f6f0` |
+| `--surface` | `#0e121b` | `#ffffff` |
+| `--surface-elevated` | `#151b27` | `#efece3` |
+| `--ink` | `#f5f6f8` | `#0e131b` |
+| `--primary` | `#f5a623` (Electric Amber-Gold) | `#9a3412` (Deep Burnished Amber-Bronze) |
+| `--accent` | `#38bdf8` (Glacier Blue) | `#0369a1` (Deep Cobalt Blue) |
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- **Node.js** 18.17 atau lebih baru
-- **npm**, **yarn**, **pnpm**, atau **bun**
+- **Node.js 22+** (matching `@types/node@^22` and Vitest 5)
+- **npm** (lockfile: `package-lock.json`) or **pnpm** for running project scripts
 
-### Installation
+### Setup & Local Development
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/username/portfolio-transparent.git
+git clone https://github.com/vickyymosafan/iamvicky-portfolio.git
+cd iamvicky-portfolio
 
-# 2. Masuk ke folder frontend
-cd portfolio-transparent/frontend
-
-# 3. Install dependencies
+# 2. Install dependencies
 npm install
-# atau
-pnpm install
 
-# 4. Jalankan development server
-npm run dev
-```
-
-### 🌐 Buka di Browser
-
-```
-http://localhost:3000
+# 3. Start local dev server (http://localhost:3000)
+pnpm dev
 ```
 
 ---
 
-## 📜 Scripts
+## Scripts
 
-| Script | Command | Deskripsi |
-|--------|---------|-----------|
-| 🔧 **Dev** | `npm run dev` | Jalankan development server |
-| 🏗️ **Build** | `npm run build` | Build untuk production |
-| 🚀 **Start** | `npm run start` | Jalankan production server |
-| 🔍 **Lint** | `npm run lint` | Check code quality dengan ESLint |
-
----
-
-## 🎨 Design System
-
-Portfolio ini menggunakan design system yang konsisten:
-
-### 🎨 Color Palette
-
-| Token | Contoh | Deskripsi |
-|-------|--------|-----------|
-| `primary` | 🟣 Purple | Warna utama untuk CTA |
-| `secondary` | 🔵 Blue | Warna pendukung |
-| `accent` | 🟢 Emerald | Highlight & status |
-| `background` | ⚫ Dark | Base dark theme |
-| `foreground` | ⚪ Light | Text color |
-
-### 📱 Breakpoints
-
-```css
-sm: 640px   /* Mobile landscape */
-md: 768px   /* Tablet */
-lg: 1024px  /* Desktop */
-xl: 1280px  /* Large desktop */
-```
+| Script | Command | Description |
+| --- | --- | --- |
+| Dev | `pnpm dev` | Start Next.js 16 Turbopack development server |
+| Typecheck | `pnpm typecheck` | Run strict TypeScript check (`tsc --noEmit`) |
+| Lint | `pnpm lint` | Run ESLint (`eslint-config-next/core-web-vitals` + TypeScript) |
+| Test | `pnpm test` | Run Vitest unit & architecture boundary tests (`vitest run`) |
+| Build | `pnpm build` | Build production bundle & statically generate `/` and `/projects/[slug]` |
+| Start | `pnpm start` | Serve production build locally |
 
 ---
 
-## 🤝 Contributing
+## Quality Governance
 
-Kontribusi sangat diterima! Berikut langkah-langkahnya:
-
-1. **Fork** repository ini
-2. **Create branch** untuk fitur baru (`git checkout -b feature/amazing-feature`)
-3. **Commit** perubahan (`git commit -m 'Add amazing feature'`)
-4. **Push** ke branch (`git push origin feature/amazing-feature`)
-5. **Open Pull Request**
+This project uses **Craftrig MCP** for dependency-aware execution planning, file-sync locking, evidence recording, and zero-token Playwright QA across 13 responsive viewports (dark & light modes).
 
 ---
 
-<div align="center">
+## Contact
 
-### 📫 Connect with Me
-
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/vickyymosafan)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/vickymosafan)
-
----
-
-**Made with ❤️ and ☕ by Vicky Mosafan**
-
-<sub>Built with Next.js 16 • React 19 • TypeScript • Tailwind CSS 4</sub>
-
-</div>
+- **Portfolio:** [vickylabs.vercel.app](https://vickylabs.vercel.app)
+- **GitHub:** [github.com/vickyymosafan](https://github.com/vickyymosafan)
+- **LinkedIn:** [linkedin.com/in/vickymosafan](https://linkedin.com/in/vickymosafan)
+- **Email:** mvickymosafan@gmail.com

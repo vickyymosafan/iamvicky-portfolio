@@ -12,6 +12,11 @@ import {
 } from "lucide-react";
 import { SKILL_GROUPS } from "@/data/portfolio";
 import {
+  SKILL_FILTERS,
+  filterSkillGroups,
+  type SkillFilter,
+} from "@/domain/portfolio";
+import {
   ARCHITECTURAL_EASE,
   SlidingPill,
   VIEWPORT_ONCE,
@@ -21,16 +26,6 @@ import {
   SpotlightOverlay,
   usePointerSpotlight,
 } from "@/components/motion/InteractiveMotion";
-
-const SKILL_FILTERS = [
-  "All",
-  "AI & Agents",
-  "Frontend",
-  "Backend",
-  "Database & Cache",
-  "Languages",
-  "Testing & DevOps",
-] as const;
 
 const SKILL_ICONS: Record<string, typeof Cpu> = {
   "ai-augmented": Cpu,
@@ -75,12 +70,12 @@ function SkillSpotlightCard({
 }
 
 export function SkillFilterPanel() {
-  const [skillFilter, setSkillFilter] = useState<(typeof SKILL_FILTERS)[number]>("All");
+  const [skillFilter, setSkillFilter] = useState<SkillFilter>("All");
 
-  const visibleSkillGroups = useMemo(() => {
-    if (skillFilter === "All") return SKILL_GROUPS;
-    return SKILL_GROUPS.filter((g) => g.filterKey === skillFilter);
-  }, [skillFilter]);
+  const visibleSkillGroups = useMemo(
+    () => filterSkillGroups(SKILL_GROUPS, skillFilter),
+    [skillFilter]
+  );
 
   return (
     <div className="studio-card space-y-6 rounded-3xl p-5 sm:p-7 lg:col-span-9">

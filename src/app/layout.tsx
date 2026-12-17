@@ -3,6 +3,7 @@ import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/goog
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { buildThemeInitScript } from "@/domain/theme";
 
 // Variable fonts: single WOFF2 file per family instead of 11 static weight slices.
 // Preload all three families because heading, body, and mono UI chrome all render above the fold (prevents webfont-swap CLS).
@@ -70,7 +71,7 @@ export default function RootLayout({
         <meta name="color-scheme" content="dark" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("vicky-portfolio-theme");var m=t==="light"||t==="dark"?t:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=m;var el=document.querySelector('meta[name="color-scheme"]');if(el)el.setAttribute("content",m);}catch(e){document.documentElement.dataset.theme="dark";}`,
+            __html: buildThemeInitScript(),
           }}
         />
       </head>
