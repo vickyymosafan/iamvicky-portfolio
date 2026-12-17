@@ -8,7 +8,7 @@ import {
   SectionReveal,
   StaggerGroup,
   StaggerItem,
-} from "@/components/motion/MotionPrimitives";
+} from "@/shared/motion";
 import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
 import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
 

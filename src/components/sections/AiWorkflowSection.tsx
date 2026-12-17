@@ -18,18 +18,17 @@ import { AI_WORKFLOW_STAGES, PROFILE } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import {
   ARCHITECTURAL_EASE,
+  HoverSpotlightCard,
   KineticTextReveal,
+  OneShotTypewriter,
+  RippleButton,
+  RippleLink,
   ScrollDepthParallax,
   SectionReveal,
   SlidingPill,
   SPRING_PILL,
-} from "@/components/motion/MotionPrimitives";
-import {
-  HoverSpotlightCard,
-  OneShotTypewriter,
-  RippleButton,
-  RippleLink,
-} from "@/components/motion/InteractiveMotion";
+} from "@/shared/motion";
+import { useClipboard } from "@/shared/hooks";
 import type { BackdropSlots } from "@/components/ui/StudioBackdrop";
 
 const INSPECTOR_TABS = ["Code", "Console", "Flow", "Outcome"] as const;
@@ -49,20 +48,14 @@ export function AiWorkflowSection({ backdrops }: { backdrops: BackdropSlots }) {
   const { scrollTo } = useSmoothScroll();
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<InspectorTab>("Code");
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useClipboard({ resetMs: 1800 });
 
   const stage = AI_WORKFLOW_STAGES[activeIndex];
   const nextIndex = (activeIndex + 1) % AI_WORKFLOW_STAGES.length;
   const prevIndex = (activeIndex - 1 + AI_WORKFLOW_STAGES.length) % AI_WORKFLOW_STAGES.length;
 
-  const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(stage.artifactLines.join("\n"));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
+  const handleCopyCode = () => {
+    void copy(stage.artifactLines.join("\n"));
   };
 
   return (

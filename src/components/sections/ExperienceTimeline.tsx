@@ -14,14 +14,12 @@ import {
 import { EXPERIENCES } from "@/data/portfolio";
 import {
   ARCHITECTURAL_EASE,
-  ScrollProgressLine,
-  SPRING_TACTILE,
-} from "@/components/motion/MotionPrimitives";
-import {
   HoverSpotlightCard,
   RippleButton,
   RippleLink,
-} from "@/components/motion/InteractiveMotion";
+  ScrollProgressLine,
+  SPRING_TACTILE,
+} from "@/shared/motion";
 
 export function ExperienceTimeline() {
   const [expandedId, setExpandedId] = useState<string>(EXPERIENCES[0]?.id ?? "");

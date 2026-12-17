@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useCallback, useId, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -22,6 +22,7 @@ import { FEATURED_PROJECTS, FeaturedProject, PROFILE } from "@/data/portfolio";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { useClipboard, useNativeDialog } from "@/shared/hooks";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -50,79 +51,32 @@ export function CommandPalette({
   onClose,
   onSelectProject,
 }: CommandPaletteProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const titleId = useId();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const { theme, toggleTheme } = useTheme();
   const { scrollTo, pauseScroll, resumeScroll } = useSmoothScroll();
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+  const { copied: copiedEmail, copy: copyEmail } = useClipboard({
+    resetMs: 550,
+    onReset: onClose,
+  });
 
-    if (open) {
-      if (!dialog.open) {
-        pauseScroll();
-        dialog.showModal();
-        requestAnimationFrame(() => inputRef.current?.focus());
-      }
-    } else if (dialog.open) {
-      dialog.close();
-      resumeScroll();
-    }
-  }, [open, pauseScroll, resumeScroll]);
+  const handleAfterClose = useCallback(() => {
+    setQuery("");
+    setSelectedIndex(0);
+    resumeScroll();
+  }, [resumeScroll]);
 
-  // Safari fallback for light-dismiss where HTMLDialogElement.prototype.closedBy is missing
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const handleClose = () => {
-      dialog.returnValue = "";
-      setQuery("");
-      setSelectedIndex(0);
-      resumeScroll();
-      onClose();
-    };
-    dialog.addEventListener("close", handleClose);
-
-    if ("closedBy" in HTMLDialogElement.prototype) {
-      return () => dialog.removeEventListener("close", handleClose);
-    }
-
-    const isOutside = (e: PointerEvent) => {
-      const rect = dialog.getBoundingClientRect();
-      return (
-        e.clientX < rect.left ||
-        e.clientX > rect.right ||
-        e.clientY < rect.top ||
-        e.clientY > rect.bottom
-      );
-    };
-
-    let pressedOutside = false;
-    const onPointerDown = (e: PointerEvent) => {
-      pressedOutside = isOutside(e);
-    };
-    const onPointerUp = (e: PointerEvent) => {
-      if (pressedOutside && isOutside(e)) {
-        dialog.close();
-      }
-    };
-
-    dialog.addEventListener("pointerdown", onPointerDown);
-    dialog.addEventListener("pointerup", onPointerUp);
-
-    return () => {
-      dialog.removeEventListener("close", handleClose);
-      dialog.removeEventListener("pointerdown", onPointerDown);
-      dialog.removeEventListener("pointerup", onPointerUp);
-    };
-  }, [onClose, resumeScroll]);
+  const { dialogRef, close } = useNativeDialog({
+    open,
+    onClose,
+    initialFocusRef: inputRef,
+    onOpen: pauseScroll,
+    onAfterClose: handleAfterClose,
+  });
 
   const actions = useMemo<PaletteAction[]>(() => {
     const goTo = (selector: string) => {
@@ -235,12 +189,7 @@ export function CommandPalette({
         keywords: "email copy contact gmail",
         icon: copiedEmail ? Check : Copy,
         run: () => {
-          navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
-          setCopiedEmail(true);
-          setTimeout(() => {
-            setCopiedEmail(false);
-            onClose();
-          }, 550);
+          void copyEmail(PROFILE.email);
         },
       },
       {
@@ -304,7 +253,7 @@ export function CommandPalette({
         },
       },
     ];
-  }, [copiedEmail, onClose, onSelectProject, scrollTo, theme, toggleTheme]);
+  }, [copiedEmail, copyEmail, onClose, onSelectProject, scrollTo, theme, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -362,7 +311,7 @@ export function CommandPalette({
           />
           <button
             type="button"
-            onClick={() => dialogRef.current?.close()}
+            onClick={close}
             aria-label="Close command palette"
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-muted hover:border-primary hover:text-foreground cursor-pointer"
           >

@@ -44,20 +44,18 @@ import {
   ARCHITECTURAL_EASE,
   KineticScrollBand,
   KineticTextReveal,
+  RippleButton,
+  RippleLink,
   ScrollDepthParallax,
   SectionReveal,
   SlidingPill,
+  SpotlightOverlay,
   SPRING_PARALLAX,
   SPRING_TACTILE,
   StaggerGroup,
   StaggerItem,
-} from "@/components/motion/MotionPrimitives";
-import {
-  RippleButton,
-  RippleLink,
-  SpotlightOverlay,
   usePointerSpotlight,
-} from "@/components/motion/InteractiveMotion";
+} from "@/shared/motion";
 import type { BackdropSlots } from "@/components/ui/StudioBackdrop";
 import { usePortfolioInteractions } from "@/components/providers/PortfolioInteractions";
 

@@ -18,14 +18,12 @@ import {
 } from "@/domain/portfolio";
 import {
   ARCHITECTURAL_EASE,
-  SlidingPill,
-  VIEWPORT_ONCE,
-} from "@/components/motion/MotionPrimitives";
-import {
   RippleButton,
+  SlidingPill,
   SpotlightOverlay,
   usePointerSpotlight,
-} from "@/components/motion/InteractiveMotion";
+  VIEWPORT_ONCE,
+} from "@/shared/motion";
 
 const SKILL_ICONS: Record<string, typeof Cpu> = {
   "ai-augmented": Cpu,

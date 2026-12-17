@@ -13,16 +13,14 @@ import { PROFILE } from "@/data/portfolio";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
 import {
+  HoverSpotlightCard,
   KineticTextReveal,
+  RippleLink,
   ScrollScaleStage,
   SectionReveal,
   StaggerGroup,
   StaggerItem,
-} from "@/components/motion/MotionPrimitives";
-import {
-  HoverSpotlightCard,
-  RippleLink,
-} from "@/components/motion/InteractiveMotion";
+} from "@/shared/motion";
 import { BackToTopButton, CopyEmailButton } from "@/components/sections/ContactFooterActions";
 
 export function ContactFooter() {

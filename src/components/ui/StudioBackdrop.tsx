@@ -2,7 +2,7 @@ import React, { useId } from "react";
 import {
   BackdropParallaxScope,
   ParallaxBackdropLayer,
-} from "@/components/motion/MotionPrimitives";
+} from "@/shared/motion";
 
 /** CSS/SVG-safe id from React.useId() (works in Server Components). */
 function useSafeId(): string {

@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import dynamic from "next/dynamic";
 import { Play } from "lucide-react";
+import { useNearViewport } from "@/shared/hooks";
 
 const BangMotionStackExplainer = dynamic(
   () =>
@@ -25,31 +26,14 @@ const BangMotionStackExplainer = dynamic(
  * JavaScript and DOM size lean.
  */
 export function ExplainerTheater() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [explainerReady, setExplainerReady] = useState(false);
-
-  useEffect(() => {
-    if (explainerReady) return;
-    const el = containerRef.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      const id = window.setTimeout(() => setExplainerReady(true), 0);
-      return () => window.clearTimeout(id);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setExplainerReady(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "320px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [explainerReady]);
+  const {
+    ref: containerRef,
+    isNearViewport: explainerReady,
+    activate: loadExplainer,
+  } = useNearViewport<HTMLDivElement>({
+    rootMargin: "320px 0px",
+    once: true,
+  });
 
   return (
     <div ref={containerRef}>
@@ -58,7 +42,7 @@ export function ExplainerTheater() {
       ) : (
         <button
           type="button"
-          onClick={() => setExplainerReady(true)}
+          onClick={loadExplainer}
           className="group flex aspect-video w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl bg-[#0b0e15] px-4 font-mono text-xs uppercase tracking-[0.16em] text-[#f5a623] hover:bg-[#0e121b]"
         >
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-primary/50 bg-primary/15 text-primary transition-transform duration-200 group-hover:scale-105">

@@ -20,20 +20,18 @@ import {
 import { PROFILE } from "@/data/portfolio";
 import {
   DividerReveal,
-  KineticTextReveal,
-  ScrollDepthParallax,
-  SectionReveal,
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/motion/MotionPrimitives";
-import {
   HoverSpotlightCard,
   InfiniteMarquee,
+  KineticTextReveal,
   type MarqueeItem,
   RippleLink,
+  ScrollDepthParallax,
+  SectionReveal,
   SmoothScrollLink,
+  StaggerGroup,
+  StaggerItem,
   TypewriterText,
-} from "@/components/motion/InteractiveMotion";
+} from "@/shared/motion";
 import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
 
 const METRIC_ICONS = [Briefcase, FolderKanban, Award] as const;

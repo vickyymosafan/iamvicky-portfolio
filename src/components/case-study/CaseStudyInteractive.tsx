@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   ArrowLeft,
@@ -13,9 +13,10 @@ import type {
   FunctionalModule,
   UiScreenShowcase,
   WorkflowStep,
-} from "@/data/caseStudies";
+} from "@/domain/case-study";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { HoverSpotlightCard } from "@/components/motion/InteractiveMotion";
+import { useNearViewport } from "@/shared/hooks";
+import { HoverSpotlightCard } from "@/shared/motion";
 
 const ProjectVisualMockups = dynamic(
   () =>
@@ -79,32 +80,15 @@ export function CaseStudyScreensShowcase({
   uiScreens: UiScreenShowcase[];
 }) {
   const [activeScreenIndex, setActiveScreenIndex] = useState(0);
-  const [mockupsReady, setMockupsReady] = useState(false);
   const screenTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (mockupsReady) return;
-    const el = containerRef.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      const id = window.setTimeout(() => setMockupsReady(true), 0);
-      return () => window.clearTimeout(id);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setMockupsReady(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "450px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [mockupsReady]);
+  const {
+    ref: containerRef,
+    isNearViewport: mockupsReady,
+    activate: loadMockups,
+  } = useNearViewport<HTMLDivElement>({
+    rootMargin: "450px 0px",
+    once: true,
+  });
 
   const activeScreen = uiScreens[activeScreenIndex] ?? uiScreens[0];
 
@@ -129,7 +113,7 @@ export function CaseStudyScreensShowcase({
                 aria-selected={selected}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => {
-                  setMockupsReady(true);
+                  loadMockups();
                   setActiveScreenIndex(idx);
                 }}
                 onKeyDown={(e) =>
@@ -138,7 +122,7 @@ export function CaseStudyScreensShowcase({
                     idx,
                     uiScreens.length,
                     (nextIdx) => {
-                      setMockupsReady(true);
+                      loadMockups();
                       setActiveScreenIndex(nextIdx);
                     },
                     screenTabRefs

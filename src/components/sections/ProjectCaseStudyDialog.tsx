@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useId, useRef } from "react";
+import React, { useId, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, CheckCircle2, ExternalLink, Github, X } from "lucide-react";
 import { FeaturedProject } from "@/data/portfolio";
-import { hasCaseStudyPage } from "@/data/caseStudySlugs";
+import { hasCaseStudyPage } from "@/domain/case-study";
 import { ProjectArchitectureDiagram } from "@/components/motion/ProjectArchitectureDiagram";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { useNativeDialog } from "@/shared/hooks";
 
 interface ProjectCaseStudyDialogProps {
   project: FeaturedProject | null;
@@ -23,71 +24,17 @@ export function ProjectCaseStudyDialog({
   project,
   onClose,
 }: ProjectCaseStudyDialogProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const { pauseScroll, resumeScroll } = useSmoothScroll();
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (project) {
-      if (!dialog.open) {
-        pauseScroll();
-        dialog.showModal();
-        requestAnimationFrame(() => closeBtnRef.current?.focus());
-      }
-    } else if (dialog.open) {
-      dialog.close();
-      resumeScroll();
-    }
-  }, [project, pauseScroll, resumeScroll]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const handleClose = () => {
-      dialog.returnValue = "";
-      resumeScroll();
-      onClose();
-    };
-    dialog.addEventListener("close", handleClose);
-
-    if ("closedBy" in HTMLDialogElement.prototype) {
-      return () => dialog.removeEventListener("close", handleClose);
-    }
-
-    const isOutside = (e: PointerEvent) => {
-      const rect = dialog.getBoundingClientRect();
-      return (
-        e.clientX < rect.left ||
-        e.clientX > rect.right ||
-        e.clientY < rect.top ||
-        e.clientY > rect.bottom
-      );
-    };
-
-    let pressedOutside = false;
-    const onPointerDown = (e: PointerEvent) => {
-      pressedOutside = isOutside(e);
-    };
-    const onPointerUp = (e: PointerEvent) => {
-      if (pressedOutside && isOutside(e)) {
-        dialog.close();
-      }
-    };
-
-    dialog.addEventListener("pointerdown", onPointerDown);
-    dialog.addEventListener("pointerup", onPointerUp);
-
-    return () => {
-      dialog.removeEventListener("close", handleClose);
-      dialog.removeEventListener("pointerdown", onPointerDown);
-      dialog.removeEventListener("pointerup", onPointerUp);
-    };
-  }, [onClose, resumeScroll]);
+  const { dialogRef, close } = useNativeDialog({
+    open: Boolean(project),
+    onClose,
+    initialFocusRef: closeBtnRef,
+    onOpen: pauseScroll,
+    onAfterClose: resumeScroll,
+  });
 
   return (
     <dialog
@@ -120,7 +67,7 @@ export function ProjectCaseStudyDialog({
             <button
               ref={closeBtnRef}
               type="button"
-              onClick={() => dialogRef.current?.close()}
+              onClick={close}
               aria-label="Close case study dialog"
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-elevated text-foreground hover:border-primary hover:text-primary cursor-pointer"
             >
@@ -218,7 +165,7 @@ export function ProjectCaseStudyDialog({
               {hasCaseStudyPage(project.id) ? (
                 <Link
                   href={`/projects/${project.id}`}
-                  onClick={() => dialogRef.current?.close()}
+                  onClick={close}
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2 font-mono text-xs font-semibold text-primary-foreground hover:bg-primary-hover"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
@@ -250,7 +197,7 @@ export function ProjectCaseStudyDialog({
 
             <button
               type="button"
-              onClick={() => dialogRef.current?.close()}
+              onClick={close}
               className="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface px-4 py-2 font-mono text-xs font-medium text-foreground hover:border-primary cursor-pointer"
             >
               Close

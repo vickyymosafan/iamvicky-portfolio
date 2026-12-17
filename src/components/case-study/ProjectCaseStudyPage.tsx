@@ -22,16 +22,14 @@ import { SectionBackdrop, StudioBackdrop } from "@/components/ui/StudioBackdrop"
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
 import { ProjectArchitectureDiagram } from "@/components/motion/ProjectArchitectureDiagram";
 import {
+  HoverSpotlightCard,
   KineticTextReveal,
+  RippleLink,
   ScrollDepthParallax,
   SectionReveal,
   StaggerGroup,
   StaggerItem,
-} from "@/components/motion/MotionPrimitives";
-import {
-  HoverSpotlightCard,
-  RippleLink,
-} from "@/components/motion/InteractiveMotion";
+} from "@/shared/motion";
 import {
   CaseStudyModulesFilter,
   CaseStudyScreensShowcase,

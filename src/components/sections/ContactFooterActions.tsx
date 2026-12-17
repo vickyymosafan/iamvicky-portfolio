@@ -1,21 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { ArrowUp, Check, Copy } from "lucide-react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
-import { RippleButton } from "@/components/motion/InteractiveMotion";
+import { useClipboard } from "@/shared/hooks";
+import { RippleButton } from "@/shared/motion";
 
 export function CopyEmailButton({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
+  const { copied, copy } = useClipboard({
+    resetMs: 2400,
+    onError: () => {
       window.location.href = `mailto:${email}`;
-    }
+    },
+  });
+
+  const handleCopyEmail = () => {
+    void copy(email);
   };
 
   return (

@@ -27,22 +27,20 @@ import {
 import { VO_BEATS } from "@/data/voBeats";
 import {
   AnimatedSvgPath,
+  HoverSpotlightCard,
+  InfiniteMarquee,
   KineticScrollBand,
   KineticTextReveal,
+  type MarqueeItem,
+  RippleLink,
   ScrollDepthParallax,
   ScrollScaleStage,
   SectionReveal,
-  StaggerGroup,
-  StaggerItem,
-} from "@/components/motion/MotionPrimitives";
-import {
-  HoverSpotlightCard,
-  InfiniteMarquee,
-  type MarqueeItem,
-  RippleLink,
   SmoothScrollButton,
   SmoothScrollLink,
-} from "@/components/motion/InteractiveMotion";
+  StaggerGroup,
+  StaggerItem,
+} from "@/shared/motion";
 import { SectionBackdrop } from "@/components/ui/StudioBackdrop";
 import { ExplainerTheater } from "@/components/sections/ExplainerTheater";
 import { SkillFilterPanel } from "@/components/sections/SkillFilterPanel";
