@@ -17,6 +17,7 @@ interface HeroScene {
   headlineAccent: string;
   description: string;
   image: string;
+  isMasterPlate?: boolean;
   metricBadge: string;
   targetAnchor: string;
 }
@@ -31,7 +32,8 @@ const HERO_SCENES: readonly HeroScene[] = [
     headlineAccent: "AI-AUGMENTED SPEED.",
     description:
       "Pairing classic software fundamentals—PRDs, ERDs, Clean Architecture, and PostgreSQL—with deterministic AI workflows so production systems ship fast without breaking under load.",
-    image: "/images/redesign/hero-work-monolith.jpg",
+    image: "/assets/img/background.webp",
+    isMasterPlate: true,
     metricBadge: "NEXT.JS 16 · NESTJS · POSTGRESQL",
     targetAnchor: "#story",
   },
@@ -272,36 +274,46 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 scale-[1.04] will-change-transform"
       >
-        {HERO_SCENES.map((scene, idx) => (
-          <div
-            key={scene.id}
-            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-              idx === activeIdx ? "opacity-35" : "opacity-0"
-            }`}
-          >
-            <Image
-              src={scene.image}
-              alt=""
-              fill
-              priority={idx === 0}
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
-        ))}
-        {/* Cinematic Solar-Obsidian Scrims for Guaranteed AAA Text Contrast */}
+        {HERO_SCENES.map((scene, idx) => {
+          const isCurrent = idx === activeIdx;
+          const visibleOpacity = scene.isMasterPlate ? "opacity-90" : "opacity-40";
+          return (
+            <div
+              key={scene.id}
+              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                isCurrent ? visibleOpacity : "opacity-0"
+              }`}
+            >
+              <Image
+                src={scene.image}
+                alt=""
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className={
+                  scene.isMasterPlate
+                    ? "object-cover object-[62%_52%]"
+                    : "object-cover object-center"
+                }
+              />
+            </div>
+          );
+        })}
+        {/* Directional Solar-Obsidian Cinema Scrim: keeps architectural pavilion luminous while locking AAA text contrast */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 transition-opacity duration-500"
           style={{
-            background:
-              "radial-gradient(64% 58% at 72% 40%, rgba(245, 166, 35, 0.14) 0%, rgba(7, 9, 14, 0.72) 55%, rgba(7, 9, 14, 0.96) 100%)",
+            background: activeScene.isMasterPlate
+              ? "linear-gradient(96deg, rgba(7, 9, 14, 0.84) 0%, rgba(7, 9, 14, 0.62) 44%, rgba(7, 9, 14, 0.18) 72%, rgba(7, 9, 14, 0.46) 100%)"
+              : "radial-gradient(64% 58% at 72% 40%, rgba(245, 166, 35, 0.14) 0%, rgba(7, 9, 14, 0.72) 55%, rgba(7, 9, 14, 0.96) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(7, 9, 14, 0.88) 0%, rgba(7, 9, 14, 0.45) 45%, rgba(7, 9, 14, 0.98) 100%)",
+            background: activeScene.isMasterPlate
+              ? "linear-gradient(180deg, rgba(7, 9, 14, 0.76) 0%, rgba(7, 9, 14, 0.14) 36%, rgba(7, 9, 14, 0.24) 70%, rgba(7, 9, 14, 0.96) 100%)"
+              : "linear-gradient(180deg, rgba(7, 9, 14, 0.88) 0%, rgba(7, 9, 14, 0.45) 45%, rgba(7, 9, 14, 0.98) 100%)",
           }}
         />
       </div>
@@ -481,7 +493,7 @@ export function HeroSection() {
             <div className="order-2 lg:order-3 lg:col-span-4">
               <SpecularTiltCard
                 maxDeg={7}
-                className="mc-liquid-glass mc-chamfer-panel p-4 sm:p-5"
+                className="mc-liquid-glass mc-chamfer-panel ml-auto w-full max-w-[360px] p-4 sm:p-5"
               >
                 <div className="space-y-4">
                   {/* Portrait Frame with Corner Reticle */}
