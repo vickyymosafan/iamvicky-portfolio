@@ -65,12 +65,12 @@ function BuildFlowExecDashboardScreen() {
           style={{ borderColor: "#D6E0EB" }}
         >
           <Image
-            src="/images/case-studies/buildflow-dashboard.png"
+            src="/images/case-studies/buildflow-dashboard.webp"
             alt="BuildFlow Construction ERP Executive Dashboard UI showing 12 active projects, IDR 32.0B contract value, 68% budget utilization, cash flow chart, and pending approvals"
             width={1200}
             height={760}
+            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
             className="h-auto w-full object-contain"
-            priority
           />
         </div>
 
@@ -123,10 +123,11 @@ function BuildFlowMobilePwaScreen() {
             style={{ borderColor: "#17324D" }}
           >
             <Image
-              src="/images/case-studies/buildflow-mobile-site.png"
+              src="/images/case-studies/buildflow-mobile-site.webp"
               alt="BuildFlow ERP Mobile Offline PWA Daily Site Report screen for Office Tower Jakarta"
               width={480}
               height={920}
+              sizes="(max-width: 640px) 84vw, 290px"
               className="h-auto w-full object-contain"
             />
           </div>
@@ -449,18 +450,20 @@ function BuildFlowProcessErdScreen() {
         >
           {diagram === "process" ? (
             <Image
-              src="/images/case-studies/buildflow-process.png"
+              src="/images/case-studies/buildflow-process.webp"
               alt="BuildFlow Construction ERP 6-stage business lifecycle diagram from Acquire and Plan through Procure, Execute, Control, and Close"
               width={1200}
               height={680}
+              sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
               className="h-auto w-full object-contain"
             />
           ) : (
             <Image
-              src="/images/case-studies/buildflow-erd.png"
+              src="/images/case-studies/buildflow-erd.webp"
               alt="BuildFlow Construction ERP PostgreSQL 16 multi-tenant conceptual Entity Relationship Diagram"
               width={1200}
               height={760}
+              sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
               className="h-auto w-full object-contain"
             />
           )}
@@ -511,6 +514,7 @@ function ArvenStorefrontEditorialScreen() {
               alt="ARVEN Luxury Atelier SS26 editorial collection campaign triptych"
               width={720}
               height={540}
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 44vw, 340px"
               className="h-56 w-full object-cover sm:h-64"
             />
             <div className="px-3 py-2 font-mono text-[11px]" style={{ backgroundColor: "#E9E4DA", color: "#17191B" }}>
@@ -523,6 +527,7 @@ function ArvenStorefrontEditorialScreen() {
               alt="ARVEN Archival SS26 ivory luxury fashion lookbook garment"
               width={720}
               height={540}
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 44vw, 340px"
               className="h-56 w-full object-cover sm:h-64"
             />
             <div className="px-3 py-2 font-mono text-[11px]" style={{ backgroundColor: "#E9E4DA", color: "#17191B" }}>
@@ -1041,8 +1046,8 @@ function NexaPipCatalogTesterScreen() {
               alt="Live desktop screenshot of NexaPip Marketplace /market catalog displaying ScalpZone EA v5.10 and QuantGridPro v6.0 cards with Lifetime IDR pricing and strategy filters"
               width={1440}
               height={1780}
+              sizes="(max-width: 1024px) 90vw, 760px"
               className="h-auto max-h-[460px] w-full object-cover object-top"
-              priority
             />
           </div>
 
@@ -1056,6 +1061,7 @@ function NexaPipCatalogTesterScreen() {
                 alt="NexaPip Equity Curve +247.8% official visual panel"
                 width={640}
                 height={640}
+                sizes="(max-width: 1024px) 90vw, 380px"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -1210,6 +1216,7 @@ function NexaPipEx5VaultScreen() {
               alt="Live desktop screenshot of NexaPip QuantGridPro v6.0 detail page showing Lifetime IDR Rp 890.000 checkout card, technical specifications, and strategy architecture"
               width={1440}
               height={2200}
+              sizes="(max-width: 1024px) 90vw, 660px"
               className="h-auto max-h-[380px] w-full object-cover object-top"
             />
           </div>
@@ -1223,6 +1230,7 @@ function NexaPipEx5VaultScreen() {
               alt="NexaPip Binary .EX5 Validation SHA-256 Security Check MT5 64-bit Verified artwork"
               width={960}
               height={540}
+              sizes="(max-width: 1024px) 90vw, 470px"
               className="h-auto w-full object-cover"
             />
             <div className="space-y-2 p-3.5">
@@ -1337,6 +1345,7 @@ function NexaPipBuyerLibraryScreen() {
               alt="NexaPip EA Product Dashboard visual showing Lifetime Revenue IDR, Total Licenses, and Release Velocity"
               width={1024}
               height={576}
+              sizes="(max-width: 768px) 90vw, 560px"
               className="h-auto w-full object-cover"
             />
           </div>
@@ -1349,6 +1358,7 @@ function NexaPipBuyerLibraryScreen() {
               alt="NexaPip Upload .EX5 Studio dropzone visual component"
               width={1024}
               height={576}
+              sizes="(max-width: 768px) 90vw, 560px"
               className="h-auto w-full object-cover"
             />
           </div>
@@ -1480,10 +1490,11 @@ function NexaPipMayarCircuitScreen() {
         </div>
         <div data-lenis-prevent className="max-h-[460px] overflow-y-auto">
           <Image
-            src="/images/case-studies/nexapip-home-full.jpg"
+            src="/images/case-studies/nexapip-home-full.webp"
             alt="Full-page live desktop screenshot of NexaPip Marketplace homepage showing 3D mascot hero, 4-stage neon-lime circuit, .EX5 security shield, featured EA cards, and Developer Studio"
-            width={1440}
-            height={5200}
+            width={1280}
+            height={4583}
+            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -1590,12 +1601,12 @@ function CraftrigDagLocksScreen() {
       <div className="space-y-4 p-4 sm:p-6">
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
           <Image
-            src="/images/case-studies/craftrig-dag-studio.png"
+            src="/images/case-studies/craftrig-dag-studio.webp"
             alt="Craftrig MCP Studio visual showing the deterministic Autopilot Control Loop (verify, dispatch, repair, needs_human, done), 40 MCP tools, 88/88 tests PASS, 5 connected MCP hosts, and case-insensitive SHA-256 file locks"
             width={1280}
             height={760}
+            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
             className="h-auto w-full object-contain"
-            priority
           />
         </div>
 
@@ -1692,10 +1703,11 @@ function CraftrigPlaywrightQaScreen() {
       <div className="space-y-4 p-4 sm:p-6">
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
           <Image
-            src="/images/case-studies/craftrig-playwright-qa.png"
+            src="/images/case-studies/craftrig-playwright-qa.webp"
             alt="Craftrig MCP Zero-Token Deterministic 13-Viewport Dual-Theme Playwright, Axe WCAG 2.2 AA, and WebGL QA Console showing Dark 1440px, Light 1440px, and Mobile 390px frames with 0 violations"
             width={1280}
             height={760}
+            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -1736,10 +1748,11 @@ function CraftrigBlueprintSqliteScreen() {
     >
       <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
         <Image
-          src="/images/case-studies/craftrig-blueprint-sqlite.png"
+          src="/images/case-studies/craftrig-blueprint-sqlite.webp"
           alt="Craftrig MCP Blueprint Architect Interview, deterministic rule/regex SkillRouter, <= 2500-token task packets, and Lean node:sqlite WAL 50 MB Evidence Diet visual dashboard"
           width={1280}
           height={760}
+          sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
           className="h-auto w-full object-contain"
         />
       </div>
@@ -1783,10 +1796,11 @@ function CraftrigQualityGateScreen() {
     >
       <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
         <Image
-          src="/images/case-studies/craftrig-architecture-gate.png"
+          src="/images/case-studies/craftrig-architecture-gate.webp"
           alt="Craftrig MCP 5-layer Clean Architecture (Domain, Application, Infrastructure, Interfaces Zod v4 40 tools, Skills and Catalogs) and Anti-Gaming Quality Gate with fileSyncAudit and noPush Conventional Commits 1.0.0"
           width={1280}
           height={760}
+          sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
           className="h-auto w-full object-contain"
         />
       </div>
@@ -1840,12 +1854,12 @@ function BeyondRagChatUiScreen() {
       <div className="space-y-4 p-4 sm:p-6">
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#1D3B46" }}>
           <Image
-            src="/images/case-studies/beyond-rag-chat-ui.png"
+            src="/images/case-studies/beyond-rag-chat-ui.webp"
             alt="Beyond RAG Smartchat AI Assistant UI displaying chat history sidebar, Markdown table, LaTeX formula, clickable page citation badges, voice input, and live ASI reasoning trace"
             width={1280}
             height={760}
+            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
             className="h-auto w-full object-contain"
-            priority
           />
         </div>
 
@@ -1898,10 +1912,11 @@ function BeyondRagAdminDashboardScreen() {
       <div className="space-y-4 p-4 sm:p-6">
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#1D3B46" }}>
           <Image
-            src="/images/case-studies/beyond-rag-admin-ui.png"
+            src="/images/case-studies/beyond-rag-admin-ui.webp"
             alt="Beyond RAG Admin Document Management Dashboard displaying 100/100 eval accuracy, 842 indexed chunks, 40 tables, 133 images, and PDF/DOCX document corpus table"
             width={1280}
             height={760}
+            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -1981,10 +1996,11 @@ function BeyondRagAsiPipelineScreen() {
       <div className="space-y-4 p-4 sm:p-6">
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#1D3B46" }}>
           <Image
-            src="/images/case-studies/beyond-rag-asi-pipeline.png"
+            src="/images/case-studies/beyond-rag-asi-pipeline.webp"
             alt="Beyond RAG 17-Module Cloudflare Workers Edge ASI Pipeline and 5-Layer Anti-Hallucination Shield architecture visual"
             width={1280}
             height={760}
+            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -2089,10 +2105,11 @@ function BeyondRagLlmCascadeScreen() {
       <div className="space-y-4 p-4 sm:p-6">
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#1D3B46" }}>
           <Image
-            src="/images/case-studies/beyond-rag-llm-cascade.png"
+            src="/images/case-studies/beyond-rag-llm-cascade.webp"
             alt="Beyond RAG 4-Provider LLM Circuit Breaker and SQLite Durable Objects Edge Guard telemetry visual"
             width={1280}
             height={760}
+            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
             className="h-auto w-full object-contain"
           />
         </div>
