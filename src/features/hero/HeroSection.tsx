@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowRight, FileDown, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { PROFILE } from "@/content/profile";
 import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
 import { DecodeText, SpecularTiltCard } from "@/shared/motion/motioncraft-primitives";
+import { WebGLFlowmapBackdrop } from "@/shared/motion/webgl-flowmap-backdrop";
 import { RippleLink } from "@/shared/motion/ripple";
 
 interface HeroScene {
@@ -79,187 +80,20 @@ const HERO_SCENES: readonly HeroScene[] = [
 ];
 
 /**
- * MotionCraft Paket A Hero — `chamfer-cinema-hero` (Stratum-class):
+ * MotionCraft Paket A Hero — `chamfer-cinema-hero` + `flowmap-fluid-hero` (Zero-Parallax):
  * - 1px octagonal chamfered hairline perimeter with animated SVG draw entrance.
- * - 4-scene left index rail with 400ms width-pinned A-Z decode labels & crossfading architectural plates.
- * - Zero-idle-CPU 0.045-lerp mouse scene parallax (halts completely when settled).
- * - Offscreen-paused DPR-capped (<=1.5) Canvas 2D architectural amber/cyan motes.
+ * - Stationary architectural backdrop plates enhanced by MotionCraft's zero-dependency WebGL 2
+ *   Dual-FBO Ping-Pong Flowmap (`webgl2-pingpong-flowmap`) for liquid chromatic UV refraction
+ *   under cursor/click wakes—zero background parallax translation.
+ * - 4-scene left index rail with 400ms width-pinned A-Z decode labels & crossfading plates.
  * - 3-cell hairline bottom dock handing off seamlessly into the scrolling story.
  */
 export function HeroSection() {
   const { scrollTo } = useSmoothScroll();
   const [activeIdx, setActiveIdx] = useState(0);
   const stageRef = useRef<HTMLElement>(null);
-  const bgParallaxRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const activeScene = HERO_SCENES[activeIdx] ?? HERO_SCENES[0];
-
-  // Zero-idle-CPU 0.045-lerp mouse-only parallax (halts automatically when delta < 0.0004)
-  useEffect(() => {
-    const stage = stageRef.current;
-    const layer = bgParallaxRef.current;
-    if (!stage || !layer) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (reduced || !finePointer) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let rafId = 0;
-
-    const step = () => {
-      currentX += (targetX - currentX) * 0.045;
-      currentY += (targetY - currentY) * 0.045;
-
-      layer.style.transform = `translate3d(${(currentX * -18).toFixed(2)}px, ${(
-        currentY * -12
-      ).toFixed(2)}px, 0) scale(1.06)`;
-
-      if (Math.abs(targetX - currentX) > 0.0004 || Math.abs(targetY - currentY) > 0.0004) {
-        rafId = requestAnimationFrame(step);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    const wake = () => {
-      if (!rafId) rafId = requestAnimationFrame(step);
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = stage.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      targetY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      wake();
-    };
-
-    const onPointerLeave = () => {
-      targetX = 0;
-      targetY = 0;
-      wake();
-    };
-
-    stage.addEventListener("pointermove", onPointerMove, { passive: true });
-    stage.addEventListener("pointerleave", onPointerLeave, { passive: true });
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      stage.removeEventListener("pointermove", onPointerMove);
-      stage.removeEventListener("pointerleave", onPointerLeave);
-    };
-  }, []);
-
-  // Offscreen-paused DPR-capped (<=1.5) Canvas 2D Solar-Obsidian architectural embers
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const stage = stageRef.current;
-    if (!canvas || !stage) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let rafId = 0;
-    let inView = true;
-    let width = 0;
-    let height = 0;
-    let lastTime = performance.now();
-
-    interface Mote {
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      r: number;
-      alpha: number;
-      hue: "amber" | "cyan";
-    }
-
-    const motes: Mote[] = [];
-
-    const resize = () => {
-      const rect = stage.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      if (motes.length === 0) {
-        for (let i = 0; i < 34; i++) {
-          motes.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 14,
-            vy: -6 - Math.random() * 14,
-            r: 0.9 + Math.random() * 1.9,
-            alpha: 0.16 + Math.random() * 0.42,
-            hue: i % 4 === 0 ? "cyan" : "amber",
-          });
-        }
-      }
-    };
-
-    resize();
-
-    const draw = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      ctx.clearRect(0, 0, width, height);
-      for (const p of motes) {
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        if (p.y < -10) {
-          p.y = height + 10;
-          p.x = Math.random() * width;
-        }
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle =
-          p.hue === "amber"
-            ? `rgba(245, 166, 35, ${p.alpha})`
-            : `rgba(56, 189, 248, ${p.alpha})`;
-        ctx.fill();
-      }
-
-      if (inView) {
-        rafId = requestAnimationFrame(draw);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        inView = entries[0]?.isIntersecting ?? false;
-        if (inView && !rafId) {
-          lastTime = performance.now();
-          rafId = requestAnimationFrame(draw);
-        }
-      },
-      { threshold: 0.05 }
-    );
-
-    io.observe(stage);
-    window.addEventListener("resize", resize);
-    rafId = requestAnimationFrame(draw);
-
-    return () => {
-      inView = false;
-      if (rafId) cancelAnimationFrame(rafId);
-      io.disconnect();
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
 
   return (
     <section
@@ -268,12 +102,8 @@ export function HeroSection() {
       aria-label="M. Vicky Mosafan — Chamfered Architectural Cinema Hero"
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-3 pt-24 pb-4 sm:px-6 sm:pt-28 sm:pb-6"
     >
-      {/* Layer 0: Crossfading Architectural Backdrop Plates with 0.045-Lerp Mouse Parallax */}
-      <div
-        ref={bgParallaxRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 scale-[1.04] will-change-transform"
-      >
+      {/* Layer 0: Stationary Architectural Plates + MotionCraft WebGL 2 Dual-FBO Flowmap Refraction (Zero Parallax) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {HERO_SCENES.map((scene, idx) => {
           const isCurrent = idx === activeIdx;
           const visibleOpacity = scene.isMasterPlate ? "opacity-90" : "opacity-40";
@@ -299,6 +129,15 @@ export function HeroSection() {
             </div>
           );
         })}
+
+        {/* MotionCraft MCP `webgl2-pingpong-flowmap`: interactive liquid UV refraction without parallax */}
+        <WebGLFlowmapBackdrop
+          imageSrc={activeScene.image}
+          focalPoint={activeScene.isMasterPlate ? [0.62, 0.52] : [0.5, 0.5]}
+          eventTargetRef={stageRef}
+          opacityClassName={activeScene.isMasterPlate ? "opacity-90" : "opacity-42"}
+        />
+
         {/* Directional Solar-Obsidian Cinema Scrim: keeps architectural pavilion luminous while locking AAA text contrast */}
         <div
           className="absolute inset-0 transition-opacity duration-500"
@@ -318,13 +157,6 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Ambient Offscreen-Paused Canvas Motes */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] h-full w-full"
-      />
-
       {/* Layer 1: Chamfered 1px Hairline Architectural Frame Container */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between">
         <div className="relative flex flex-1 flex-col justify-between p-5 sm:p-8 lg:p-10">
@@ -343,7 +175,7 @@ export function HeroSection() {
               vectorEffect="non-scaling-stroke"
               className="mc-hairline-svg-path"
             />
-            {/* Top-left & bottom-right amber structural corner chamfers */}
+            {/* Top-left & bottom-right amber/cyan structural corner chamfers */}
             <path
               d="M 1 64 L 1 28 L 28 1 L 78 1"
               stroke="#f5a623"
@@ -500,7 +332,7 @@ export function HeroSection() {
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border-strong/70 bg-background">
                     <Image
                       src="/profile.webp"
-                      alt="M. Vicky Mosafan — Full-Stack Web Developer & AI-Augmented Engineer"
+                      alt="M. Vicky Mosafan — Full-Stack Developer & AI-Augmented Engineer"
                       fill
                       priority
                       sizes="(max-width: 1024px) 90vw, 380px"

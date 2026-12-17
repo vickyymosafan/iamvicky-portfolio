@@ -34,16 +34,12 @@ export {
   type ScrollScaleStageProps,
 } from "./scroll-drivers";
 export {
-  BackdropParallaxScope,
-  ParallaxBackdropLayer,
-  useBackdropParallax,
-  type BackdropParallaxMode,
-  type BackdropParallaxResult,
-  type BackdropParallaxScopeProps,
-  type ParallaxBackdropLayerProps,
-  type ParallaxLayerDepth,
-  type UseBackdropParallaxOptions,
-} from "./backdrop-parallax";
+  MagneticVectorBackdrop,
+} from "./magnetic-vector-backdrop";
+export {
+  WebGLFlowmapBackdrop,
+  type WebGLFlowmapBackdropProps,
+} from "./webgl-flowmap-backdrop";
 export {
   RippleButton,
   RippleLayer,

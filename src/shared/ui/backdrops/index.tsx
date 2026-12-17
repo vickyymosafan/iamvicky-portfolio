@@ -1,16 +1,12 @@
 import "server-only";
-import React, { useId } from "react";
-import { BackdropParallaxScope } from "@/shared/motion/backdrop-parallax";
-import { ArchiveBackdropLayers } from "./archive";
-import { ContactBackdropLayers } from "./contact";
-import { ExperienceBackdropLayers } from "./experience";
-import { FilmBackdropLayers } from "./film";
+import React from "react";
 import { StudioBackdrop } from "./global";
-import { HeroBackdropLayers } from "./hero";
-import { StackBackdropLayers } from "./stack";
-import type { BackdropSlotKey, BackdropSlots, SectionBackdropProps } from "./types";
-import { WorkBackdropLayers } from "./work";
-import { WorkflowBackdropLayers } from "./workflow";
+import type {
+  BackdropSlotKey,
+  BackdropSlots,
+  SectionBackdropProps,
+  SectionBackdropVariant,
+} from "./types";
 
 export { StudioBackdrop } from "./global";
 export type {
@@ -20,13 +16,19 @@ export type {
   SectionBackdropVariant,
 } from "./types";
 
-function useSafeId(): string {
-  return useId().replace(/[^a-zA-Z0-9_-]/g, "");
-}
+const STATIC_SECTION_GLOWS: Record<SectionBackdropVariant, string> = {
+  hero: "radial-gradient(60% 45% at 74% 18%, rgba(245, 166, 35, 0.08) 0%, transparent 65%)",
+  work: "radial-gradient(56% 42% at 18% 22%, rgba(56, 189, 248, 0.07) 0%, transparent 65%)",
+  archive: "radial-gradient(52% 42% at 82% 28%, rgba(245, 166, 35, 0.06) 0%, transparent 65%)",
+  workflow: "radial-gradient(58% 46% at 50% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 68%)",
+  experience: "radial-gradient(55% 44% at 22% 26%, rgba(245, 166, 35, 0.07) 0%, transparent 66%)",
+  film: "radial-gradient(55% 44% at 78% 24%, rgba(245, 166, 35, 0.06) 0%, transparent 66%)",
+  stack: "radial-gradient(60% 44% at 80% 18%, rgba(56, 189, 248, 0.07) 0%, transparent 66%)",
+  contact: "radial-gradient(64% 48% at 50% 82%, rgba(245, 166, 35, 0.08) 0%, transparent 68%)",
+};
 
 /**
- * Server-side helper: pre-renders backdrops so Client Component sections can
- * receive them as `backdrops` slot props without bundling the SVG geometry.
+ * Server-side helper returning non-parallax MotionCraft backdrop slots.
  */
 export function getBackdropSlots(keys: readonly BackdropSlotKey[]): BackdropSlots {
   return Object.fromEntries(
@@ -38,27 +40,16 @@ export function getBackdropSlots(keys: readonly BackdropSlotKey[]): BackdropSlot
 }
 
 /**
- * Per-Section Multi-Layer Parallax Technical Blueprint Backdrop:
- * - Distinct 3-layer (background / midground / accent) engineering topology per variant.
- * - Mounted across all 8 sections on `/` and all 7 sections on `/projects/*`.
+ * Zero-Parallax Ambient Section Atmospheric Tint:
+ * - Static radial Solar-Obsidian depth layer with zero scroll transforms or SVG overhead.
  */
 export function SectionBackdrop({ variant, className }: SectionBackdropProps) {
-  const uid = useSafeId();
-
   return (
-    <BackdropParallaxScope
-      mode="section"
+    <div
+      aria-hidden="true"
       data-backdrop-variant={variant}
       className={`pointer-events-none absolute inset-0 overflow-hidden select-none ${className ?? ""}`}
-    >
-      {variant === "hero" ? <HeroBackdropLayers uid={uid} /> : null}
-      {variant === "work" ? <WorkBackdropLayers uid={uid} /> : null}
-      {variant === "archive" ? <ArchiveBackdropLayers uid={uid} /> : null}
-      {variant === "workflow" ? <WorkflowBackdropLayers uid={uid} /> : null}
-      {variant === "experience" ? <ExperienceBackdropLayers uid={uid} /> : null}
-      {variant === "film" ? <FilmBackdropLayers uid={uid} /> : null}
-      {variant === "stack" ? <StackBackdropLayers uid={uid} /> : null}
-      {variant === "contact" ? <ContactBackdropLayers uid={uid} /> : null}
-    </BackdropParallaxScope>
+      style={{ background: STATIC_SECTION_GLOWS[variant] }}
+    />
   );
 }

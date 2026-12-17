@@ -27,7 +27,6 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/shared/motion/reveals";
-import { ScrollDepthParallax } from "@/shared/motion/scroll-drivers";
 import { HoverSpotlightCard } from "@/shared/motion/spotlight";
 import { RippleLink } from "@/shared/motion/ripple";
 import {
@@ -188,7 +187,7 @@ export function ProjectCaseStudyPage({
               </div>
 
               {/* Framed Hero Sculpture */}
-              <ScrollDepthParallax distance={18} className="lg:col-span-5">
+              <div className="lg:col-span-5">
                 <div className="studio-card-featured overflow-hidden rounded-2xl p-2.5">
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-[#0e1117]">
                     <Image
@@ -205,7 +204,7 @@ export function ProjectCaseStudyPage({
                     <span className="font-semibold text-foreground">{study.role}</span>
                   </div>
                 </div>
-              </ScrollDepthParallax>
+              </div>
             </div>
 
             {/* 4 Key Proof Stats */}

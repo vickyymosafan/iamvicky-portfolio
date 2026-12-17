@@ -321,11 +321,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-parallax-layer] {
-    transform: none !important;
-    will-change: auto !important;
-  }
-
   .mc-hairline-svg-path {
     stroke-dasharray: none;
     stroke-dashoffset: 0;
