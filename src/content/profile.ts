@@ -9,8 +9,8 @@ export const PROFILE = {
   phone: "+62 851-7955-6798",
   phoneHref: "tel:+6285179556798",
   cvPdfPath: "/CV-M-Vicky-Mosafan.pdf",
-  heroHeadlineTop: "Full-Stack Craft.",
-  heroHeadlineMid: "AI-Augmented Speed.",
+  heroHeadlineTop: "Full-Stack Developer.",
+  heroHeadlineMid: "AI-Assisted & MCP.",
   heroHeadlineAccent: "Reliable Production.",
   summary:
     "Writing code faster with AI is easy; keeping it clean, secure, and reliable in production is the real engineering challenge. I am M. Vicky Mosafan, a Full-Stack Developer pairing Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, and Redis—complemented by Kotlin and Rust—with deterministic AI workflows.",

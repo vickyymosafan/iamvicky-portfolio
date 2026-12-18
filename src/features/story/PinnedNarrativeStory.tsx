@@ -31,7 +31,7 @@ const NARRATIVE_BEATS: readonly NarrativeBeat[] = [
   {
     id: "structure",
     index: "01",
-    eyebrow: "ACT 01 // STRUCTURE FIRST",
+    eyebrow: "01 // STRUCTURE FIRST",
     title: "Classic Software Fundamentals Before Any Prompt",
     metric: "PRD + ERD",
     metricLabel: "Locked Contracts Up Front",
@@ -42,14 +42,14 @@ const NARRATIVE_BEATS: readonly NarrativeBeat[] = [
       "Zero blind prompting—every build starts from verifiable specifications",
     ],
     image: "/assets/img/background.webp",
-    imageAlt: "Nocturnal Solar Obsidian chamfered engineering studio over reflective water",
+    imageAlt: "Modern dark architectural workspace overlooking calm reflective water",
     accentTone: "primary",
     icon: Layers,
   },
   {
     id: "craftrig",
     index: "02",
-    eyebrow: "ACT 02 // DETERMINISTIC GOVERNANCE",
+    eyebrow: "02 // DETERMINISTIC GOVERNANCE",
     title: "Built Craftrig MCP to Keep AI Agents Disciplined",
     metric: "40 Tools",
     metricLabel: "88/88 Strict TS Tests PASS",
@@ -67,7 +67,7 @@ const NARRATIVE_BEATS: readonly NarrativeBeat[] = [
   {
     id: "enterprise",
     index: "03",
-    eyebrow: "ACT 03 // PRODUCTION SYSTEMS",
+    eyebrow: "03 // PRODUCTION SYSTEMS",
     title: "From 12-Module Construction ERP to Atomic Marketplaces",
     metric: "12 Slices",
     metricLabel: "Outbox & Atomic Locking",
@@ -85,7 +85,7 @@ const NARRATIVE_BEATS: readonly NarrativeBeat[] = [
   {
     id: "proof",
     index: "04",
-    eyebrow: "ACT 04 // MEASURABLE VELOCITY",
+    eyebrow: "04 // MEASURABLE VELOCITY",
     title: "Academic Rigor Paired with Sub-Second Engineering Proof",
     metric: "26× Faster",
     metricLabel: "18.3s → 694ms Cached RAG",
@@ -155,7 +155,7 @@ export function PinnedNarrativeStory() {
     <section
       id="story"
       ref={scopeRef}
-      aria-label="Chapter 02 — Engineering Philosophy & Narrative Story"
+      aria-label="About and Engineering Philosophy"
       className="mc-story-container relative border-t border-border py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -164,7 +164,7 @@ export function PinnedNarrativeStory() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
               <span className="h-2 w-2 rotate-45 bg-primary" aria-hidden="true" />
-              <span>02 // PINNED ENGINEERING NARRATIVE</span>
+              <span>02 // ABOUT &amp; ENGINEERING APPROACH</span>
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
               {PROFILE.aboutHeadline.split(",")[0]},{" "}
@@ -173,16 +173,16 @@ export function PinnedNarrativeStory() {
           </div>
 
           <p className="max-w-md font-mono text-xs leading-relaxed text-muted">
-            Scroll through the 4 engineering acts below—each beat updates the pinned
-            architectural stage in real time.
+            How I structure, verify, and ship dependable software—from specification and
+            relational modeling to production delivery.
           </p>
         </div>
 
-        {/* Sticky Scrubbed Progress Track */}
+        {/* Sticky Progress Track */}
         <div className="sticky top-[5rem] z-20 mb-10 rounded-full border border-border/80 bg-background/90 px-4 py-2.5 shadow-lg">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-primary">
-              <span>ACT {active.index} / 0{NARRATIVE_BEATS.length}</span>
+              <span>PRINCIPLE {active.index} / 0{NARRATIVE_BEATS.length}</span>
               <span className="hidden text-muted sm:inline">·</span>
               <span className="hidden text-foreground sm:inline">{active.eyebrow.split("//")[1]}</span>
             </div>
@@ -330,7 +330,7 @@ export function PinnedNarrativeStory() {
                 <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-2">
                   <div>
                     <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
-                      CHAPTER TELEMETRY · {active.index}
+                      FOCUS {active.index}
                     </span>
                     <p className="font-heading text-lg font-bold text-foreground sm:text-xl">
                       {active.title}
@@ -357,7 +357,7 @@ export function PinnedNarrativeStory() {
                   onClick={() => scrollTo("#projects", -84)}
                   className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-border-strong bg-surface-elevated px-4 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
                 >
-                  <span>Watch Flagship Reel</span>
+                  <span>Explore Featured Projects</span>
                   <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 </button>
               </div>

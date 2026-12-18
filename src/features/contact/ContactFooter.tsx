@@ -5,11 +5,6 @@ import { BrandLogo } from "@/shared/ui/BrandLogo";
 import { BackToTopButton } from "@/features/contact/ContactFooterActions";
 import { MagneticCtaButtons } from "@/features/contact/MagneticCtaStage";
 
-/**
- * MotionCraft Paket A Closing Act — `cta-magnetic-stage` + `footer-editorial-index`:
- * - Liquid Glass magnetic closing stage anchored by chamfered BrandLogo emblem.
- * - Architectural editorial footer with oversized typographic wordmark & content-visibility: auto.
- */
 export function ContactFooter() {
   return (
     <footer
@@ -17,7 +12,7 @@ export function ContactFooter() {
       className="mc-below-fold relative z-10 overflow-x-clip border-t border-border pt-20 pb-12 sm:pt-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Magnetic Closing Stage (`cta-magnetic-stage`) */}
+        {/* Closing Contact Card */}
         <div className="mc-liquid-glass mc-chamfer-panel relative overflow-hidden p-7 sm:p-12 lg:p-14">
           <div
             aria-hidden="true"
@@ -33,7 +28,7 @@ export function ContactFooter() {
               <div className="inline-flex items-center gap-3">
                 <BrandLogo size={42} className="shrink-0" />
                 <span className="font-chamfer text-xs font-bold tracking-[0.2em] uppercase text-primary">
-                  07 // MAGNETIC CLOSING STAGE
+                  07 // GET IN TOUCH
                 </span>
               </div>
 
@@ -44,8 +39,8 @@ export function ContactFooter() {
 
               <p className="mx-auto max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base lg:mx-0">
                 {PROFILE.educationSummary}. Open to Full-Stack, Frontend, or Backend Engineer
-                roles (Remote, Hybrid, or On-site) where Clean Architecture, strict typing, and
-                deterministic AI workflows deliver measurable results.
+                roles (Remote, Hybrid, or On-site) where clean architecture, strong typing, and
+                disciplined AI-assisted workflows deliver measurable results.
               </p>
 
               <MagneticCtaButtons />
@@ -121,55 +116,87 @@ export function ContactFooter() {
           </div>
         </div>
 
-        {/* Architectural Editorial Footer Index (`footer-editorial-index`) */}
+        {/* Portfolio Footer Index (Pure Portfolio Content Only) */}
         <div className="mt-16 grid grid-cols-1 gap-8 border-b border-border pb-12 md:grid-cols-12">
           <div className="space-y-2 md:col-span-6">
             <p className="font-chamfer text-xs font-bold tracking-[0.2em] uppercase text-primary">
-              SOLAR OBSIDIAN · MOTIONCRAFT PAKET A
+              M. VICKY MOSAFAN · FULL-STACK &amp; AI ENGINEER
             </p>
             <p className="max-w-md text-sm leading-relaxed text-muted">
-              Precision engineering scrollytelling built with Next.js 16 App Router, React 19,
-              GSAP ScrollTrigger, Framer Motion LazyMotion, Lenis, and Tailwind CSS v4.
+              Full-Stack Developer focused on dependable web architectures, AI-assisted
+              engineering tooling, and algorithmic trading systems—based in Jember, East Java,
+              Indonesia.
             </p>
           </div>
 
           <div className="space-y-2 font-mono text-xs text-muted md:col-span-3">
             <div className="font-chamfer text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              Story Chapters
+              Portfolio
             </div>
             <a href="#story" className="block hover:text-primary">
-              02 · Pinned Narrative
+              About &amp; Approach
             </a>
             <a href="#projects" className="block hover:text-primary">
-              03 · Systems Film Reel
+              Featured Projects
             </a>
             <a href="#workflow" className="block hover:text-primary">
-              04 · Craftrig Constellation
+              Engineering Workflow
             </a>
             <a href="#experience" className="block hover:text-primary">
-              05 · Career Chronicle
+              Work Experience
+            </a>
+            <a href="#stack" className="block hover:text-primary">
+              Publications &amp; Credentials
             </a>
           </div>
 
           <div className="space-y-2 font-mono text-xs text-muted md:col-span-3">
             <div className="font-chamfer text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              Performance Budget
+              Profiles &amp; Proof
             </div>
-            <span className="block">60fps GPU-Composited Motion</span>
-            <span className="block">Liquid Glass &le;14px Blur Cap</span>
-            <span className="block">Reduced Motion &amp; Clean Arch</span>
+            <a
+              href={PROFILE.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block hover:text-primary"
+            >
+              LinkedIn Profile
+            </a>
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block hover:text-primary"
+            >
+              GitHub Repositories
+            </a>
+            <a
+              href={PROFILE.socials.mql5}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block hover:text-primary"
+            >
+              MQL5 Market (5.0★)
+            </a>
+            <a
+              href={PROFILE.socials.googleSkills}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block hover:text-primary"
+            >
+              Google Cloud Skills
+            </a>
           </div>
         </div>
 
-        {/* Oversized Editorial Wordmark + Back to Top */}
+        {/* Wordmark + Back to Top */}
         <div className="flex flex-col gap-6 pt-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="font-heading text-4xl font-bold leading-none tracking-[-0.04em] text-foreground/90 sm:text-6xl lg:text-7xl">
               VICKY MOSAFAN
             </div>
             <p className="mt-3 font-mono text-xs text-muted">
-              &copy; {new Date().getFullYear()} {PROFILE.fullName}. Structure first. Verify
-              everything. Ship cleanly.
+              &copy; {new Date().getFullYear()} {PROFILE.fullName}. {PROFILE.motto}
             </p>
           </div>
 

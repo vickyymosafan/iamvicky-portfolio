@@ -53,7 +53,7 @@ export function SkillFilterPanel() {
             </span>
             <div>
               <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-primary">
-                01 // TACTILE STACK MATRIX
+                01 // TECHNICAL STACK
               </span>
               <h3 className="font-heading text-xl font-bold text-foreground">
                 Production Tech Stack

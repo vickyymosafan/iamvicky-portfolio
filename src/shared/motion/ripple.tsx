@@ -188,30 +188,3 @@ export function SmoothScrollLink({
     />
   );
 }
-
-export interface SmoothScrollButtonProps extends RippleButtonProps {
-  scrollTarget: string | number;
-  scrollOffset?: number;
-}
-
-/**
- * Client button island that triggers Lenis smooth scrolling from Server Components.
- */
-export function SmoothScrollButton({
-  scrollTarget,
-  scrollOffset = -80,
-  onClick,
-  ...rest
-}: SmoothScrollButtonProps) {
-  const { scrollTo } = useSmoothScroll();
-
-  return (
-    <RippleButton
-      {...rest}
-      onClick={(e) => {
-        scrollTo(scrollTarget, scrollOffset);
-        onClick?.(e);
-      }}
-    />
-  );
-}

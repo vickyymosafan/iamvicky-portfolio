@@ -118,7 +118,7 @@ export function HorizontalSystemsReel({
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
               <span className="h-2 w-2 rotate-45 bg-primary" aria-hidden="true" />
-              <span>03A // PINNED HORIZONTAL FILM REEL</span>
+              <span>03 // FEATURED CASE STUDIES</span>
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
               Deep-Dive Flagship{" "}
@@ -129,7 +129,7 @@ export function HorizontalSystemsReel({
           <div className="flex flex-col items-start gap-2.5 lg:items-end">
             <div className="flex items-center gap-3 font-chamfer text-xs font-bold tracking-[0.16em] uppercase">
               <span className="text-primary">
-                REEL {String(activeSlide + 1).padStart(2, "0")} / 0{projects.length}
+                CASE {String(activeSlide + 1).padStart(2, "0")} / 0{projects.length}
               </span>
               <span aria-hidden="true" className="text-muted">·</span>
               <span className="text-ink-secondary">

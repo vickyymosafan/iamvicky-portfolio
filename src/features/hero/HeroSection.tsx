@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, FileDown, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, FileDown, MapPin, ShieldCheck } from "lucide-react";
 import { PROFILE } from "@/content/profile";
 import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
 import { DecodeText, SpecularTiltCard } from "@/shared/motion/motioncraft-primitives";
@@ -25,69 +25,60 @@ interface HeroScene {
 
 const HERO_SCENES: readonly HeroScene[] = [
   {
-    id: "craft",
+    id: "overview",
     code: "01",
-    label: "IDENTITY & CRAFT",
-    eyebrow: "CHAPTER 01 // PRECISION ENGINEERING",
-    headlineTop: "FULL-STACK CRAFT.",
-    headlineAccent: "AI-AUGMENTED SPEED.",
+    label: "OVERVIEW & STACK",
+    eyebrow: "M. VICKY MOSAFAN // FULL-STACK & AI ENGINEER",
+    headlineTop: "FULL-STACK DEVELOPER.",
+    headlineAccent: "AI-ASSISTED & MCP.",
     description:
-      "Pairing classic software fundamentals—PRDs, ERDs, Clean Architecture, PostgreSQL, Kotlin, and Rust—with deterministic AI workflows so production systems ship fast without breaking under load.",
+      "Building reliable production web systems with Next.js, NestJS, TypeScript, Prisma, PostgreSQL, and Redis—complemented by Kotlin, Rust, and disciplined AI-assisted engineering workflows.",
     image: "/assets/img/background.webp",
     isMasterPlate: true,
-    metricBadge: "NEXT.JS 16 · NESTJS · RUST · KOTLIN",
+    metricBadge: "NEXT.JS · NESTJS · TYPESCRIPT · RUST",
     targetAnchor: "#story",
   },
   {
     id: "craftrig",
     code: "02",
-    label: "CRAFTRIG MCP RIG",
-    eyebrow: "CHAPTER 02 // MULTI-AGENT GOVERNANCE",
-    headlineTop: "DETERMINISTIC RIG.",
+    label: "CRAFTRIG MCP",
+    eyebrow: "OPEN-SOURCE TOOLING // MULTI-AGENT GOVERNANCE",
+    headlineTop: "CRAFTRIG MCP SERVER.",
     headlineAccent: "40 TOOLS · 88/88 TESTS.",
     description:
-      "Creator of Craftrig MCP: a strict TypeScript control layer with Kahn critical-path DAG scheduling, SHA-256 file locks, and zero-token 13-viewport Playwright QA.",
+      "Creator of Craftrig MCP—an open-source TypeScript governance server keeping coding agents aligned through dependency-ordered task plans, exclusive file locks, and automated Playwright QA.",
     image: "/images/redesign/proj-mcp-craftrig.jpg",
-    metricBadge: "ZERO HIDDEN LLMS · ZERO DRIFT",
+    metricBadge: "OPEN SOURCE · 21 PORTABLE SKILLS",
     targetAnchor: "#workflow",
   },
   {
-    id: "enterprise",
+    id: "systems",
     code: "03",
-    label: "ENTERPRISE SYSTEMS",
-    eyebrow: "CHAPTER 03 // PRODUCTION ARCHITECTURES",
-    headlineTop: "12-MODULE ERP.",
-    headlineAccent: "ATOMIC PRODUCTION.",
+    label: "SHIPPED SYSTEMS",
+    eyebrow: "ENTERPRISE, FINTECH & ALGO TRADING",
+    headlineTop: "PRODUCTION SYSTEMS.",
+    headlineAccent: "21 SHIPPED PROJECTS.",
     description:
-      "From BuildFlow Construction ERP (BOQ costing, 3-way procurement, BullMQ outbox) to Arven Atomic E-Commerce, NexaPip .ex5 Marketplace, and 11 MetaTrader 5 apps rated 5.0 / 5.0.",
+      "From BuildFlow 12-module Construction ERP and Arven Luxury E-Commerce to NexaPip Marketplace and 11 commercial MetaTrader 5 products rated 5.0 / 5.0 globally.",
     image: "/images/redesign/proj-buildflow-erp.jpg",
-    metricBadge: "21 SHIPPED PROJECTS · 5.0★ MQL5",
+    metricBadge: "ERP · COMMERCE · 5.0★ MQL5",
     targetAnchor: "#projects",
   },
   {
-    id: "rag",
+    id: "research",
     code: "04",
-    label: "HYBRID AI & RAG",
-    eyebrow: "CHAPTER 04 // MEASURABLE PERFORMANCE",
-    headlineTop: "91.67% RECALL.",
-    headlineAccent: "26× CACHE SPEEDUP.",
+    label: "RESEARCH & IP",
+    eyebrow: "SEJURNAL 2026 // PUBLISHED & REGISTERED IP",
+    headlineTop: "PUBLISHED RESEARCH.",
+    headlineAccent: "91.67% RECALL · 1 IP.",
     description:
-      "Peer-reviewed Weighted RRF (pgvector + BM25) and Redis caching cutting LLM latency from 18.3s to 694ms (SEJURNAL 2026), paired with a registered IP (HAKI / DJKI) healthcare PWA.",
+      "Peer-reviewed Hybrid RAG research (SEJURNAL 2026) cutting median response latency from 18.3s to 694ms, paired with an offline-first Digital Posyandu PWA registered as national IP (HAKI / DJKI).",
     image: "/images/redesign/proj-hybrid-rag.jpg",
-    metricBadge: "SEJURNAL 2026 · 2 PAPERS · 1 IP",
+    metricBadge: "2 JOURNALS · HAKI / DJKI · GPA 3.94",
     targetAnchor: "#publications",
   },
 ];
 
-/**
- * MotionCraft Paket A Hero — `chamfer-cinema-hero` + `flowmap-fluid-hero` (Zero-Parallax):
- * - 1px octagonal chamfered hairline perimeter with animated SVG draw entrance.
- * - Stationary architectural backdrop plates enhanced by MotionCraft's zero-dependency WebGL 2
- *   Dual-FBO Ping-Pong Flowmap (`webgl2-pingpong-flowmap`) for liquid chromatic UV refraction
- *   under cursor/click wakes—zero background parallax translation.
- * - 4-scene left index rail with 400ms width-pinned A-Z decode labels & crossfading plates.
- * - 3-cell hairline bottom dock handing off seamlessly into the scrolling story.
- */
 export function HeroSection() {
   const { scrollTo } = useSmoothScroll();
   const [activeIdx, setActiveIdx] = useState(0);
@@ -99,10 +90,10 @@ export function HeroSection() {
     <section
       id="hero"
       ref={stageRef}
-      aria-label="M. Vicky Mosafan — Chamfered Architectural Cinema Hero"
+      aria-label="M. Vicky Mosafan — Overview and Highlights"
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-3 pt-24 pb-4 sm:px-6 sm:pt-28 sm:pb-6"
     >
-      {/* Layer 0: Stationary Architectural Plates + MotionCraft WebGL 2 Dual-FBO Flowmap Refraction (Zero Parallax) */}
+      {/* Stationary Backdrop Plates + Interactive Fluid Refraction (Zero Parallax) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {HERO_SCENES.map((scene, idx) => {
           const isCurrent = idx === activeIdx;
@@ -130,7 +121,6 @@ export function HeroSection() {
           );
         })}
 
-        {/* MotionCraft MCP `webgl2-pingpong-flowmap`: interactive liquid UV refraction without parallax */}
         <WebGLFlowmapBackdrop
           imageSrc={activeScene.image}
           focalPoint={activeScene.isMasterPlate ? [0.62, 0.52] : [0.5, 0.5]}
@@ -138,7 +128,7 @@ export function HeroSection() {
           opacityClassName={activeScene.isMasterPlate ? "opacity-90" : "opacity-42"}
         />
 
-        {/* Directional Solar-Obsidian Cinema Scrim: keeps architectural pavilion luminous while locking AAA text contrast */}
+        {/* Directional Contrast Scrim */}
         <div
           className="absolute inset-0 transition-opacity duration-500"
           style={{
@@ -157,10 +147,10 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Layer 1: Chamfered 1px Hairline Architectural Frame Container */}
+      {/* Framed Hero Container */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between">
         <div className="relative flex flex-1 flex-col justify-between p-5 sm:p-8 lg:p-10">
-          {/* Animated 45° Chamfer Octagonal SVG Hairline Frame */}
+          {/* Hairline Structural Frame */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1200 720"
@@ -175,7 +165,6 @@ export function HeroSection() {
               vectorEffect="non-scaling-stroke"
               className="mc-hairline-svg-path"
             />
-            {/* Top-left & bottom-right amber/cyan structural corner chamfers */}
             <path
               d="M 1 64 L 1 28 L 28 1 L 78 1"
               stroke="#f5a623"
@@ -190,7 +179,7 @@ export function HeroSection() {
             />
           </svg>
 
-          {/* Top Frame Telemetry Strip */}
+          {/* Top Identity Strip */}
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
             <div className="flex items-center gap-2.5">
               <span
@@ -219,16 +208,16 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Main Stage Grid: Left Chapter Rail + Center Editorial Copy + Right Identity Reticle */}
+          {/* Main Grid: Highlights Switcher + Primary Copy + Profile Card */}
           <div className="relative z-10 my-auto grid grid-cols-1 items-center gap-8 py-8 lg:grid-cols-12 lg:py-10">
-            {/* Left Vertical 4-Scene Chapter Switcher Rail (Stratum-class) */}
+            {/* Left Highlights Switcher */}
             <div className="order-3 lg:order-1 lg:col-span-3">
               <p className="mb-3 font-chamfer text-[11px] font-semibold tracking-[0.2em] uppercase text-muted">
-                SELECT STAGE // 01–04
+                HIGHLIGHTS // 01–04
               </p>
               <div
                 role="tablist"
-                aria-label="Hero showcase scenes"
+                aria-label="Portfolio highlights"
                 className="grid grid-cols-2 gap-2 lg:grid-cols-1"
               >
                 {HERO_SCENES.map((scene, idx) => {
@@ -264,16 +253,16 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Center Monumental Masked Display Copy */}
+            {/* Center Editorial Copy */}
             <div className="order-1 space-y-5 lg:order-2 lg:col-span-5">
-              <div className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-primary/35 bg-primary-soft px-3 py-1.5 font-mono text-[11px] font-semibold text-primary sm:rounded-full">
-                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {/* Availability Badge (Clean typography, no icon) */}
+              <div className="inline-flex max-w-full items-center rounded-2xl border border-primary/35 bg-primary-soft px-3.5 py-1.5 font-mono text-[11px] font-semibold text-primary sm:rounded-full">
                 <span className="leading-snug">{PROFILE.availability}</span>
               </div>
 
               <h1
                 key={`h1-${activeScene.id}`}
-                className="font-heading text-4xl font-bold leading-[0.98] tracking-[-0.03em] text-foreground sm:text-5xl xl:text-[3.5rem]"
+                className="font-heading text-4xl font-bold leading-[0.98] tracking-[-0.03em] text-foreground sm:text-5xl xl:text-[3.4rem]"
               >
                 <span className="block overflow-hidden">
                   <span className="mc-mask-rise-line block">{activeScene.headlineTop}</span>
@@ -302,7 +291,7 @@ export function HeroSection() {
                   onClick={() => scrollTo(activeScene.targetAnchor, -84)}
                   className="cta-glow mc-chamfer-btn group inline-flex min-h-12 cursor-pointer items-center gap-2.5 bg-primary px-6 py-3 font-chamfer text-xs font-bold tracking-[0.14em] uppercase text-primary-foreground hover:bg-primary-hover"
                 >
-                  <DecodeText text="Enter Scrolling Story" triggerOnHover />
+                  <DecodeText text="Explore Portfolio" triggerOnHover />
                   <ArrowDown
                     className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
                     aria-hidden="true"
@@ -321,14 +310,13 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Right Specular 3D Tilt Identity & Proof Reticle Card */}
+            {/* Right Profile Card */}
             <div className="order-2 lg:order-3 lg:col-span-4">
               <SpecularTiltCard
                 maxDeg={7}
                 className="mc-liquid-glass mc-chamfer-panel ml-auto w-full max-w-[360px] p-4 sm:p-5"
               >
                 <div className="space-y-4">
-                  {/* Portrait Frame with Corner Reticle */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border-strong/70 bg-background">
                     <Image
                       src="/profile.webp"
@@ -357,7 +345,7 @@ export function HeroSection() {
                     </div>
                   </div>
 
-                  {/* 3 Proof Telemetry Metrics */}
+                  {/* 3 Proof Metrics */}
                   <div className="grid grid-cols-3 gap-2">
                     {PROFILE.heroProofMetrics.map((metric) => (
                       <div
@@ -379,7 +367,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Bottom 3-Cell Chamfered Hairline Dock (Stratum-class) */}
+          {/* Bottom 3-Cell Dock */}
           <div className="relative z-10 grid grid-cols-1 divide-y divide-border/80 border-t border-border/80 pt-3 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <div className="flex items-center justify-between py-2 sm:justify-start sm:gap-3 sm:pr-4">
               <span className="font-chamfer text-[11px] font-semibold tracking-[0.18em] uppercase text-muted">
@@ -395,7 +383,7 @@ export function HeroSection() {
               onClick={() => scrollTo("#story", -84)}
               className="group flex min-h-10 cursor-pointer items-center justify-center gap-2 py-2 font-chamfer text-xs font-bold tracking-[0.18em] uppercase text-primary hover:text-primary-hover sm:px-4"
             >
-              <span>SCROLL TO EXPLORE STORY</span>
+              <span>SCROLL TO EXPLORE</span>
               <ArrowDown
                 className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
                 aria-hidden="true"

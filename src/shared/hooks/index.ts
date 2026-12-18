@@ -1,8 +1,4 @@
 export {
-  DESKTOP_FINE_POINTER_QUERY,
-  useDesktopFinePointer,
-} from "./useDesktopFinePointer";
-export {
   useNativeDialog,
   type UseNativeDialogOptions,
   type UseNativeDialogResult,

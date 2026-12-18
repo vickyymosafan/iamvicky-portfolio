@@ -31,7 +31,7 @@ interface CommandPaletteProps {
 
 interface PaletteAction {
   id: string;
-  group: "Story Chapters" | "Case Studies" | "Quick Actions";
+  group: "Portfolio Sections" | "Case Studies" | "Quick Actions";
   label: string;
   hint: string;
   keywords: string;
@@ -82,26 +82,26 @@ export function CommandPalette({
     return [
       {
         id: "sec-hero",
-        group: "Story Chapters",
-        label: "01 · Chamfered Cinema Intro",
-        hint: "Hero Stage",
-        keywords: "hero intro chamfer identity vicky mosafan",
+        group: "Portfolio Sections",
+        label: "01 · Home & Overview",
+        hint: "Highlights",
+        keywords: "home hero intro identity vicky mosafan",
         icon: ArrowRight,
         run: () => goTo("#hero"),
       },
       {
         id: "sec-story",
-        group: "Story Chapters",
-        label: "02 · Pinned Engineering Narrative",
-        hint: "4-Act Philosophy",
+        group: "Portfolio Sections",
+        label: "02 · About & Engineering Approach",
+        hint: "4 Principles",
         keywords: "about bio story philosophy structure craftrig",
         icon: ArrowRight,
         run: () => goTo("#story"),
       },
       {
         id: "sec-work",
-        group: "Story Chapters",
-        label: "03 · Flagship Systems Film Reel",
+        group: "Portfolio Sections",
+        label: "03 · Featured Case Studies",
         hint: `${FEATURED_PROJECTS.length} Flagship Systems`,
         keywords: "work projects portfolio rag mcp erp nexapip buildflow arven",
         icon: ArrowRight,
@@ -109,44 +109,44 @@ export function CommandPalette({
       },
       {
         id: "sec-archive",
-        group: "Story Chapters",
-        label: "03C · Scramble Archive Directory",
-        hint: "13 Archive Apps",
+        group: "Portfolio Sections",
+        label: "03C · Full Project Archive",
+        hint: "13 Projects",
         keywords: "archive vault shipped mql5 sim architect pos 3d cartoonverse commos laravel",
         icon: ArrowRight,
         run: () => goTo("#archive"),
       },
       {
         id: "sec-ai",
-        group: "Story Chapters",
-        label: "04 · Craftrig MCP Node Constellation",
-        hint: "Interactive Graph",
-        keywords: "ai workflow process claude antigravity prd craftrig dag bezier",
+        group: "Portfolio Sections",
+        label: "04 · AI-Assisted Workflow",
+        hint: "Craftrig MCP",
+        keywords: "ai workflow process claude antigravity prd craftrig dag",
         icon: ArrowRight,
         run: () => goTo("#workflow"),
       },
       {
         id: "sec-exp",
-        group: "Story Chapters",
-        label: "05 · Career Monograph Chronicle",
-        hint: "Milestone Ruler",
-        keywords: "experience destino mql5 posyandu antosa mandiri chronicle",
+        group: "Portfolio Sections",
+        label: "05 · Work Experience",
+        hint: "5 Roles",
+        keywords: "experience destino mql5 posyandu antosa mandiri career",
         icon: ArrowRight,
         run: () => goTo("#experience"),
       },
       {
         id: "sec-stack",
-        group: "Story Chapters",
-        label: "06 · Telemetry, Publications & Credentials",
+        group: "Portfolio Sections",
+        label: "06 · Stack, Publications & Credentials",
         hint: "2 Papers · 1 IP · 22 Certs",
-        keywords: "stack skills bento education publications sejurnal haki djki certifications leadership",
+        keywords: "stack skills education publications sejurnal haki djki certifications leadership",
         icon: ArrowRight,
         run: () => goTo("#stack"),
       },
       {
         id: "sec-contact",
-        group: "Story Chapters",
-        label: "07 · Magnetic Contact Stage",
+        group: "Portfolio Sections",
+        label: "07 · Contact & Profiles",
         hint: "Email · CV · Links",
         keywords: "contact hire email phone linkedin github",
         icon: ArrowRight,
@@ -308,7 +308,7 @@ export function CommandPalette({
               No matching chapters or projects for &ldquo;{query}&rdquo;.
             </p>
           ) : (
-            (["Story Chapters", "Case Studies", "Quick Actions"] as const).map((group) => {
+            (["Portfolio Sections", "Case Studies", "Quick Actions"] as const).map((group) => {
               const items = filtered.filter((item) => item.group === group);
               if (items.length === 0) return null;
 

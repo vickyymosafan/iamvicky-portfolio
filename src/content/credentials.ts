@@ -390,8 +390,6 @@ export const CERTIFICATIONS_LIST: readonly CertificationItem[] = [
   },
 ] as const;
 
-export const CERTIFICATIONS = CERTIFICATIONS_LIST.map((item) => item.title);
-
 export const LEADERSHIP: LeadershipItem[] = [
   {
     role: "Head of MediaTech Department",

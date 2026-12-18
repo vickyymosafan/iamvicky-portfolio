@@ -147,24 +147,6 @@ export function AnimatedSvgPath({
   );
 }
 
-export interface DividerRevealProps {
-  className?: string;
-}
-
-export function DividerReveal({ className }: DividerRevealProps) {
-  return (
-    <m.div
-      aria-hidden="true"
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={VIEWPORT_ONCE}
-      transition={{ duration: 0.72, ease: ARCHITECTURAL_EASE }}
-      style={{ transformOrigin: "left center" }}
-      className={className}
-    />
-  );
-}
-
 export interface KineticTextRevealProps {
   text: string;
   className?: string;

@@ -14,12 +14,12 @@ import { BrandLogo } from "@/shared/ui/BrandLogo";
 import { usePortfolioInteractions } from "@/shared/providers/PortfolioInteractionsContext";
 
 export const STORY_NAV_ITEMS = [
-  { id: "hero", index: "01", label: "Intro" },
-  { id: "story", index: "02", label: "Story" },
-  { id: "projects", index: "03", label: "Systems" },
-  { id: "workflow", index: "04", label: "Craftrig" },
-  { id: "experience", index: "05", label: "Chronicle" },
-  { id: "stack", index: "06", label: "Telemetry" },
+  { id: "hero", index: "01", label: "Home" },
+  { id: "story", index: "02", label: "About" },
+  { id: "projects", index: "03", label: "Projects" },
+  { id: "workflow", index: "04", label: "Workflow" },
+  { id: "experience", index: "05", label: "Experience" },
+  { id: "stack", index: "06", label: "Credentials" },
   { id: "contact", index: "07", label: "Contact" },
 ] as const;
 
@@ -91,7 +91,7 @@ export function Navbar() {
               {PROFILE.displayName}
             </span>
             <span className="hidden font-chamfer text-[11px] font-semibold tracking-[0.18em] uppercase text-primary/90 xl:block">
-              <DecodeText text="SYSTEMS · AI RIG" triggerOnHover />
+              <DecodeText text="FULL-STACK · AI" triggerOnHover />
             </span>
           </span>
         </a>

@@ -60,7 +60,7 @@ export function ScrambleArchiveDirectory() {
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
               <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>03C // SCRAMBLE PORTFOLIO DIRECTORY ({ADDITIONAL_PROJECTS.length} ARCHIVE APPS)</span>
+              <span>03C // PROJECT ARCHIVE ({ADDITIONAL_PROJECTS.length} PROJECTS)</span>
             </div>
             <h3 className="font-heading text-3xl font-bold leading-[1.06] tracking-[-0.025em] text-foreground sm:text-4xl">
               3D Worlds, MCP Tools &amp;{" "}

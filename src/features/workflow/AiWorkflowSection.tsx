@@ -105,12 +105,7 @@ const TOPOLOGY_PRESETS: Record<
  * - Mobile (`< 640px`): clean touch-friendly 5-step vertical interactive pipeline (zero overlap).
  * - Topology presets, WCAG 2.2.2 Pause/Play toggle, offscreen pause, DPR cap <= 1.5, and live telemetry.
  */
-export function AiWorkflowSection({
-  backdrops,
-}: {
-  backdrops?: Record<string, React.ReactNode>;
-}) {
-  void backdrops;
+export function AiWorkflowSection() {
   const [topology, setTopology] = useState<TopologyId>("craftrig");
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [inspectorTab, setInspectorTab] = useState<"console" | "artifact">("console");
@@ -322,24 +317,24 @@ export function AiWorkflowSection({
   return (
     <section
       id="workflow"
-      aria-label="Chapter 04 — Craftrig MCP Interactive Node Constellation"
+      aria-label="AI-Assisted Engineering Workflow"
       className="relative border-t border-border py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
-        {/* Header & Topology Preset Switcher */}
+        {/* Header & Workflow Mode Switcher */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-accent">
               <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>04 // INTERACTIVE AI NODE CONSTELLATION</span>
+              <span>04 // AI-ASSISTED ENGINEERING WORKFLOW</span>
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
               Craftrig MCP{" "}
-              <span className="text-primary">Deterministic Governance.</span>
+              <span className="text-primary">Structured Delivery Pipeline.</span>
             </h2>
             <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Select or drag any capability node to trace live cubic Bezier signal packets and
-              inspect the exact Craftrig MCP command, SHA-256 lock flow, and verification artifact.
+              Select or rearrange any stage below to inspect the exact Craftrig MCP commands,
+              file-lock checks, and verification outputs powering my engineering workflow.
             </p>
           </div>
 
@@ -401,7 +396,7 @@ export function AiWorkflowSection({
                   <Move className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                   <span>{activePreset.subtitle}</span>
                 </span>
-                <span className="hidden text-muted sm:inline">Drag nodes to reroute</span>
+                <span className="hidden text-muted sm:inline">Interactive pipeline · drag to rearrange</span>
               </div>
 
               {/* Mobile (< 640px): Zero-Overlap Vertical Signal Pipeline */}
@@ -532,7 +527,7 @@ export function AiWorkflowSection({
                 <div>
                   <span className="font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-primary">
                     <DecodeText
-                      text={`STAGE ${activeStage.step} // TELEMETRY`}
+                      text={`STAGE ${activeStage.step} // DETAILS`}
                       triggerKey={activeStage.id}
                     />
                   </span>

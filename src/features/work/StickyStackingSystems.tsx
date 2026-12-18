@@ -65,7 +65,7 @@ export function StickyStackingSystems({
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-accent">
               <span className="h-2 w-2 rotate-45 bg-accent" aria-hidden="true" />
-              <span>03B // STICKY STACKING DEPTH DECK</span>
+              <span>03B // LIVE PRODUCTION LAUNCHES</span>
             </div>
             <h3 className="font-heading text-3xl font-bold leading-[1.06] tracking-[-0.025em] text-foreground sm:text-4xl">
               Production AI, Healthcare PWA &amp;{" "}
@@ -73,8 +73,8 @@ export function StickyStackingSystems({
             </h3>
           </div>
           <p className="max-w-sm font-mono text-xs text-muted">
-            Scroll down to watch each live system layer smoothly over the previous card with
-            depth recession.
+            Additional shipped systems spanning peer-reviewed academic AI research, community
+            healthcare, and financial transparency.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export function StickyStackingSystems({
                 <div className="space-y-5 lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
                     <span className="rounded-md border border-primary/40 bg-primary-soft px-2.5 py-0.5 font-chamfer font-bold text-primary">
-                      STACK 0{idx + 1} / 0{projects.length}
+                      LIVE 0{idx + 1} / 0{projects.length}
                     </span>
                     <span className="text-muted">·</span>
                     <span className="text-accent">{project.category}</span>

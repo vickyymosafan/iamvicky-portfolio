@@ -29,7 +29,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      aria-label="Chapter 05 — Career Monograph Chronicle"
+      aria-label="Work Experience"
       className="relative border-t border-border py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
@@ -38,7 +38,7 @@ export function ExperienceSection() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>05 // CAREER MONOGRAPH CHRONICLE</span>
+              <span>05 // WORK EXPERIENCE</span>
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
               Shipped Across{" "}
@@ -46,7 +46,7 @@ export function ExperienceSection() {
             </h2>
           </div>
 
-          {/* Prev / Next Monograph Controls */}
+          {/* Prev / Next Controls */}
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -59,7 +59,7 @@ export function ExperienceSection() {
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
             <span className="min-w-[82px] text-center font-chamfer text-xs font-bold tracking-[0.16em] text-primary">
-              ERA 0{activeIdx + 1} / 0{EXPERIENCES.length}
+              ROLE 0{activeIdx + 1} / 0{EXPERIENCES.length}
             </span>
             <button
               type="button"
@@ -76,7 +76,7 @@ export function ExperienceSection() {
         <div className="mc-liquid-glass rounded-3xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
             <span>LATEST · DEC 2026</span>
-            <span className="hidden text-primary sm:inline">MILESTONE RULER SCRUBBER</span>
+            <span className="hidden text-primary sm:inline">CAREER TIMELINE</span>
             <span>FEB 2025 · ORIGIN</span>
           </div>
 

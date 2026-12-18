@@ -32,7 +32,7 @@ export function StackAndCredentialsSection() {
   return (
     <section
       id="stack"
-      aria-label="Chapter 06 — Technical Stack, Research Publications, IP, and Credentials"
+      aria-label="Technical Stack, Research Publications, IP, and Credentials"
       className="relative border-t border-border py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl space-y-8 px-5 sm:px-8">
@@ -41,7 +41,7 @@ export function StackAndCredentialsSection() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
               <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>06 // ASYMMETRIC TELEMETRY BENTO</span>
+              <span>06 // SKILLS, RESEARCH &amp; CREDENTIALS</span>
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
               Engineered Stack,{" "}
@@ -72,11 +72,11 @@ export function StackAndCredentialsSection() {
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-accent">
-                    02 // ENGINEER TELEMETRY PASS
+                    02 // ENGINEER PROFILE
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary-soft px-2.5 py-0.5 font-mono text-[11px] font-bold text-primary">
                     <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-                    LINKEDIN SYNCED
+                    VERIFIED RECORD
                   </span>
                 </div>
 
@@ -114,8 +114,8 @@ export function StackAndCredentialsSection() {
                 {/* Animated Luminous Telemetry Wave */}
                 <div className="rounded-2xl border border-border bg-background/70 p-4">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase text-muted">
-                    <span>QUALITY GATE SIGNAL</span>
-                    <span className="text-primary">60FPS · 0 ERRORS</span>
+                    <span>DELIVERY TRACK RECORD</span>
+                    <span className="text-primary">GPA 3.94 · 2 PAPERS · 1 IP</span>
                   </div>
                   <svg
                     aria-hidden="true"

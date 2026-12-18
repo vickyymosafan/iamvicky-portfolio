@@ -200,11 +200,3 @@ export interface CertificationItem {
   credentialId?: string;
   href: string;
 }
-
-export interface VoBeat {
-  id: string;
-  start: number;
-  end: number;
-  label: string;
-  text: string;
-}

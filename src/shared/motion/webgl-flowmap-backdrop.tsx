@@ -97,19 +97,13 @@ void main() {
 
   vec2 baseUv = computeCoverUv(vUv, uResolution, uTexSize, uFocal);
 
-  // Subtle Solar-Obsidian chromatic UV refraction without shifting the static plate
-  vec2 uvR = clamp(baseUv - vel * 0.022, 0.002, 0.998);
-  vec2 uvG = clamp(baseUv - vel * 0.015, 0.002, 0.998);
-  vec2 uvB = clamp(baseUv - vel * 0.009, 0.002, 0.998);
+  // Pure monochromatic optical refraction (zero magenta/purple RGB channel fringing)
+  vec2 displacedUv = clamp(baseUv - vel * 0.017, 0.002, 0.998);
+  vec3 color = texture(uTex, displacedUv).rgb;
 
-  float r = texture(uTex, uvR).r;
-  float g = texture(uTex, uvG).g;
-  float b = texture(uTex, uvB).b;
-  vec3 color = vec3(r, g, b);
-
-  // Delicate Solar Amber / Telemetry Cyan optical sheen along active liquid wakes
+  // Warm amber & crisp cyan optical sheen along active fluid wakes
   vec3 wakeTint = mix(vec3(0.96, 0.65, 0.14), vec3(0.22, 0.74, 0.97), clamp(vel.x * 0.5 + 0.5, 0.0, 1.0));
-  color += wakeTint * smoothstep(0.06, 0.85, energy) * 0.16;
+  color += wakeTint * smoothstep(0.08, 0.85, energy) * 0.14;
 
   outColor = vec4(color, 1.0);
 }

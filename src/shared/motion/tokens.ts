@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useDesktopFinePointer } from "@/shared/hooks/useDesktopFinePointer";
 
 export const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -16,12 +15,6 @@ export const SPRING_TACTILE = {
   type: "spring" as const,
   stiffness: 440,
   damping: 30,
-};
-
-export const SPRING_PARALLAX = {
-  stiffness: 120,
-  damping: 28,
-  restDelta: 0.001,
 };
 
 export const VIEWPORT_ONCE = {
@@ -58,5 +51,3 @@ export function useIsReducedMotionHydrated(): boolean {
     getServerReducedMotionSnapshot
   );
 }
-
-export { useDesktopFinePointer, useDesktopFinePointer as useIsDesktopFinePointer };

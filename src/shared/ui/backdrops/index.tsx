@@ -1,20 +1,9 @@
 import "server-only";
 import React from "react";
-import { StudioBackdrop } from "./global";
-import type {
-  BackdropSlotKey,
-  BackdropSlots,
-  SectionBackdropProps,
-  SectionBackdropVariant,
-} from "./types";
+import type { SectionBackdropProps, SectionBackdropVariant } from "./types";
 
 export { StudioBackdrop } from "./global";
-export type {
-  BackdropSlotKey,
-  BackdropSlots,
-  SectionBackdropProps,
-  SectionBackdropVariant,
-} from "./types";
+export type { SectionBackdropProps, SectionBackdropVariant } from "./types";
 
 const STATIC_SECTION_GLOWS: Record<SectionBackdropVariant, string> = {
   hero: "radial-gradient(60% 45% at 74% 18%, rgba(245, 166, 35, 0.08) 0%, transparent 65%)",
@@ -28,20 +17,7 @@ const STATIC_SECTION_GLOWS: Record<SectionBackdropVariant, string> = {
 };
 
 /**
- * Server-side helper returning non-parallax MotionCraft backdrop slots.
- */
-export function getBackdropSlots(keys: readonly BackdropSlotKey[]): BackdropSlots {
-  return Object.fromEntries(
-    keys.map((key) => [
-      key,
-      key === "global" ? <StudioBackdrop key={key} /> : <SectionBackdrop key={key} variant={key} />,
-    ])
-  );
-}
-
-/**
- * Zero-Parallax Ambient Section Atmospheric Tint:
- * - Static radial Solar-Obsidian depth layer with zero scroll transforms or SVG overhead.
+ * Static Ambient Section Tint (Zero Parallax).
  */
 export function SectionBackdrop({ variant, className }: SectionBackdropProps) {
   return (

@@ -25,20 +25,8 @@ const MARQUEE_BOTTOM = [
   "21 PROJECTS · 22 VERIFIED CERTS",
 ] as const;
 
-export interface WorkSectionProps {
-  backdrops?: Record<string, React.ReactNode>;
-}
-
-/**
- * Chapter 03 Composition — Flagship Systems Scrollytelling:
- * - 3A: GSAP Pinned Horizontal Film Reel for the 5 full `/projects/[slug]` technical case studies.
- * - 3B: Sticky Stacking Depth Cards for the 3 additional flagship live systems.
- * - 3C: Scramble Portfolio Directory wall for the 6 shipped archive utilities.
- * - Velocity-Skew Dual Editorial Marquee bridge into Chapter 04.
- */
-export function WorkSection({ backdrops }: WorkSectionProps) {
+export function WorkSection() {
   const { inspectProject } = usePortfolioInteractions();
-  void backdrops;
 
   const { deepDiveProjects, stackedProjects } = useMemo(() => {
     const deep = FEATURED_PROJECTS.filter((p) => hasCaseStudyPage(p.id));
@@ -49,7 +37,7 @@ export function WorkSection({ backdrops }: WorkSectionProps) {
   return (
     <section
       id="projects"
-      aria-label="Chapter 03 — Flagship Systems and Engineering Archive"
+      aria-label="Featured Systems and Project Archive"
       className="relative border-t border-border"
     >
       <HorizontalSystemsReel
@@ -67,7 +55,7 @@ export function WorkSection({ backdrops }: WorkSectionProps) {
       <VelocitySkewMarquee
         topItems={MARQUEE_TOP}
         bottomItems={MARQUEE_BOTTOM}
-        label="Shipped engineering systems kinetic velocity marquee"
+        label="Featured systems highlights"
       />
     </section>
   );

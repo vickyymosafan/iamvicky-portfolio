@@ -186,35 +186,6 @@ export function DecodeText({
   );
 }
 
-export interface LiquidGlassSurfaceProps {
-  children: React.ReactNode;
-  className?: string;
-  as?: "div" | "section" | "nav" | "article" | "aside";
-  chamfered?: boolean;
-}
-
-/**
- * MotionCraft GPU-Safe Liquid Glass container (<=14px blur cap + 1px directional specular rim).
- */
-export function LiquidGlassSurface({
-  children,
-  className,
-  as: Tag = "div",
-  chamfered = false,
-}: LiquidGlassSurfaceProps) {
-  return (
-    <Tag
-      className={cn(
-        "mc-liquid-glass",
-        chamfered ? "mc-chamfer-panel" : "rounded-3xl",
-        className
-      )}
-    >
-      {children}
-    </Tag>
-  );
-}
-
 export interface SpecularTiltCardProps {
   children: React.ReactNode;
   className?: string;

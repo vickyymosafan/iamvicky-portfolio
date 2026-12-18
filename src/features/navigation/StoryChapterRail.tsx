@@ -6,9 +6,10 @@ import { useScrollSpy } from "@/shared/hooks/useScrollSpy";
 import { STORY_NAV_ITEMS, STORY_SPY_MAP } from "./Navbar";
 
 /**
- * Fixed right-edge Scrollytelling Chapter Rail (desktop 2xl+):
- * Gives visitors persistent spatial orientation through all 7 story chapters
- * with zero per-frame layout reads (IntersectionObserver via useScrollSpy).
+ * Minimal Floating Section Overlay Indicator (Desktop xl+):
+ * - Replaces the old boxed middle-right sidebar with a clean, translucent floating marker
+ *   overlay (zero opaque card container, zero permanent text wall blocking the right edge).
+ * - Hovering or focusing any tick reveals a sleek frosted label overlay to the left.
  */
 export function StoryChapterRail() {
   const { scrollTo } = useSmoothScroll();
@@ -18,48 +19,56 @@ export function StoryChapterRail() {
     bottomSection: "contact",
   });
 
-  const activeIndex = Math.max(
-    0,
-    STORY_NAV_ITEMS.findIndex((item) => item.id === activeSection)
-  );
-
   return (
     <aside
-      aria-label="Story chapter indicator"
-      className="pointer-events-none fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 2xl:flex"
+      aria-label="Section quick-jump overlay"
+      className="pointer-events-none fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-center xl:flex"
     >
-      <div className="pointer-events-auto flex flex-col items-end gap-1.5 rounded-2xl border border-border/80 bg-surface/80 px-2.5 py-3 shadow-xl">
-        <span className="font-chamfer text-[11px] font-bold tracking-[0.18em] text-primary">
-          {String(activeIndex + 1).padStart(2, "0")} / 0{STORY_NAV_ITEMS.length}
-        </span>
-        <div className="my-1 h-px w-full bg-border" aria-hidden="true" />
-        <ul className="flex flex-col items-end gap-1">
+      <div className="relative flex flex-col items-center py-1">
+        {/* Whisper-thin vertical alignment hairline */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 bottom-4 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-border-strong/60 to-transparent"
+        />
+
+        <ul className="pointer-events-auto relative flex flex-col items-center gap-1">
           {STORY_NAV_ITEMS.map((item) => {
             const isActive = item.id === activeSection;
             return (
-              <li key={item.id}>
+              <li key={item.id} className="relative flex items-center">
                 <button
                   type="button"
                   onClick={() => scrollTo(`#${item.id}`, item.id === "hero" ? 0 : -84)}
                   aria-current={isActive ? "location" : undefined}
-                  aria-label={`Jump to chapter ${item.index}: ${item.label}`}
-                  className="group flex cursor-pointer items-center gap-2 py-1 text-right"
+                  aria-label={`Jump to ${item.label}`}
+                  className="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none"
                 >
-                  <span
-                    className={`font-mono text-[11px] tracking-[0.12em] uppercase transition-colors ${
-                      isActive
-                        ? "font-semibold text-primary"
-                        : "text-muted opacity-70 group-hover:text-foreground group-hover:opacity-100"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
+                  {/* Floating translucent label overlay revealed smoothly on hover/focus */}
                   <span
                     aria-hidden="true"
-                    className={`block transition-all duration-200 ${
+                    className="mc-liquid-glass pointer-events-none absolute right-10 whitespace-nowrap rounded-full px-3 py-1 font-mono text-[11px] font-semibold text-foreground opacity-0 translate-x-1.5 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                  >
+                    <span className="mr-1.5 text-primary">{item.index}</span>
+                    <span>{item.label}</span>
+                  </span>
+
+                  {/* Active Halo Ring */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute h-5 w-5 rounded-full border transition-all duration-200 ${
                       isActive
-                        ? "h-2.5 w-2.5 rotate-45 bg-primary shadow-[0_0_12px_var(--primary-glow)]"
-                        : "h-1.5 w-1.5 rounded-full bg-border-strong group-hover:bg-primary/70"
+                        ? "scale-100 border-primary/55 bg-primary/15"
+                        : "scale-75 border-transparent bg-transparent group-hover:scale-100 group-hover:border-border-strong"
+                    }`}
+                  />
+
+                  {/* Precision Center Marker */}
+                  <span
+                    aria-hidden="true"
+                    className={`relative block transition-all duration-200 ${
+                      isActive
+                        ? "h-2 w-2 rotate-45 bg-primary shadow-[0_0_12px_var(--primary-glow)]"
+                        : "h-1.5 w-1.5 rounded-full bg-muted/70 group-hover:scale-125 group-hover:bg-primary"
                     }`}
                   />
                 </button>
