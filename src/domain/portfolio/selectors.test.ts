@@ -3,6 +3,7 @@ import {
   filterArchiveProjects,
   filterCertifications,
   filterFeaturedProjects,
+  filterProjectsByDiscipline,
   filterSkillGroups,
   type AdditionalProject,
   type CertificationItem,
@@ -166,6 +167,15 @@ describe("filterFeaturedProjects", () => {
 
   it("returns an empty list when no project matches", () => {
     expect(filterFeaturedProjects([], "AI & RAG")).toEqual([]);
+  });
+});
+
+describe("filterProjectsByDiscipline", () => {
+  it("filters projects by discipline while preserving order", () => {
+    expect(filterProjectsByDiscipline(MOCK_FEATURED, "Mobile")).toEqual([]);
+    expect(filterProjectsByDiscipline(MOCK_FEATURED, "AI & data").map((p) => p.id)).toEqual([
+      "beyond-rag",
+    ]);
   });
 });
 

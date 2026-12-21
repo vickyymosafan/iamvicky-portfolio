@@ -29,9 +29,9 @@ export function BeyondRagChatUiScreen() {
           <Image
             src="/images/case-studies/beyond-rag-chat-ui.webp"
             alt="Beyond RAG Smartchat AI Assistant UI displaying chat history sidebar, Markdown table, LaTeX formula, clickable page citation badges, voice input, and live ASI reasoning trace"
-            width={1280}
+            width={1024}
             height={760}
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -87,9 +87,9 @@ export function BeyondRagAdminDashboardScreen() {
           <Image
             src="/images/case-studies/beyond-rag-admin-ui.webp"
             alt="Beyond RAG Admin Document Management Dashboard displaying 100/100 eval accuracy, 842 indexed chunks, 40 tables, 133 images, and PDF/DOCX document corpus table"
-            width={1280}
+            width={1024}
             height={760}
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -171,9 +171,9 @@ export function BeyondRagAsiPipelineScreen() {
           <Image
             src="/images/case-studies/beyond-rag-asi-pipeline.webp"
             alt="Beyond RAG 17-Module Cloudflare Workers Edge ASI Pipeline and 5-Layer Anti-Hallucination Shield architecture visual"
-            width={1280}
+            width={1024}
             height={760}
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -280,9 +280,9 @@ export function BeyondRagLlmCascadeScreen() {
           <Image
             src="/images/case-studies/beyond-rag-llm-cascade.webp"
             alt="Beyond RAG 4-Provider LLM Circuit Breaker and SQLite Durable Objects Edge Guard telemetry visual"
-            width={1280}
+            width={1024}
             height={760}
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
             className="h-auto w-full object-contain"
           />
         </div>

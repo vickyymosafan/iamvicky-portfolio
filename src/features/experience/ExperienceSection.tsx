@@ -29,7 +29,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      aria-label="Work Experience"
+      aria-label="Pengalaman kerja"
       className="relative border-t border-border py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
@@ -38,11 +38,11 @@ export function ExperienceSection() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>05 // WORK EXPERIENCE</span>
+              <span>05 // PENGALAMAN KERJA</span>
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
-              Shipped Across{" "}
-              <span className="text-primary">Fintech, Health &amp; Enterprise.</span>
+              Produk yang dikirim di{" "}
+              <span className="text-primary">fintech, health, dan enterprise.</span>
             </h2>
           </div>
 
@@ -53,18 +53,18 @@ export function ExperienceSection() {
               onClick={() =>
                 setActiveIdx((prev) => (prev - 1 + EXPERIENCES.length) % EXPERIENCES.length)
               }
-              aria-label="Previous career milestone"
+               aria-label="Tonggak karier sebelumnya"
               className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface text-foreground hover:border-primary hover:text-primary"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
             <span className="min-w-[82px] text-center font-chamfer text-xs font-bold tracking-[0.16em] text-primary">
-              ROLE 0{activeIdx + 1} / 0{EXPERIENCES.length}
+               PERAN 0{activeIdx + 1} / 0{EXPERIENCES.length}
             </span>
             <button
               type="button"
               onClick={() => setActiveIdx((prev) => (prev + 1) % EXPERIENCES.length)}
-              aria-label="Next career milestone"
+               aria-label="Tonggak karier berikutnya"
               className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface text-foreground hover:border-primary hover:text-primary"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -75,9 +75,9 @@ export function ExperienceSection() {
         {/* Tactile Horizontal Milestone Ruler Scrubber */}
         <div className="mc-liquid-glass rounded-3xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-            <span>LATEST · DEC 2026</span>
-            <span className="hidden text-primary sm:inline">CAREER TIMELINE</span>
-            <span>FEB 2025 · ORIGIN</span>
+             <span>TERBARU · DES 2026</span>
+             <span className="hidden text-primary sm:inline">LINIMASA KARIER</span>
+             <span>FEB 2025 · AWAL</span>
           </div>
 
           {/* Precision Ruler Track */}
@@ -107,7 +107,7 @@ export function ExperienceSection() {
           {/* Interactive Milestone Tabs */}
           <div
             role="tablist"
-            aria-label="Career chronicle milestones"
+             aria-label="Tonggak linimasa karier"
             className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"
           >
             {EXPERIENCES.map((exp, idx) => {
@@ -146,7 +146,7 @@ export function ExperienceSection() {
               <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
                 <span className="rounded-md border border-primary/40 bg-primary-soft px-2.5 py-0.5 font-chamfer font-bold text-primary">
                   <DecodeText
-                    text={`MILESTONE ${active.index} // ${active.period}`}
+                     text={`TONGGAK ${active.index} // ${active.period}`}
                     triggerKey={active.id}
                   />
                 </span>

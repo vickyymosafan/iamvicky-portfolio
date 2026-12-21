@@ -4,10 +4,10 @@ import React, { useId, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, CheckCircle2, ExternalLink, Github, X } from "lucide-react";
 import type { FeaturedProject } from "@/domain/portfolio";
-import { hasCaseStudyPage } from "@/domain/case-study";
 import { ProjectArchitectureDiagram } from "@/features/case-study/ProjectArchitectureDiagram";
 import { useSmoothScroll } from "@/shared/providers";
 import { useNativeDialog } from "@/shared/hooks/useNativeDialog";
+import { HOME_COPY } from "@/content";
 
 interface ProjectCaseStudyDialogProps {
   project: FeaturedProject | null;
@@ -35,6 +35,8 @@ export function ProjectCaseStudyDialog({
     onOpen: pauseScroll,
     onAfterClose: resumeScroll,
   });
+  const publicCaseStudyIds = new Set(["buildflow-erp", "arven-ecommerce", "nexapip-marketplace", "mcp-craftrig", "beyond-rag"]);
+  const hasPublicCaseStudy = Boolean(project && project.access !== "local-exploration" && publicCaseStudyIds.has(project.id));
 
   return (
     <dialog
@@ -49,7 +51,7 @@ export function ProjectCaseStudyDialog({
           <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-7 sm:py-5">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="font-bold text-primary">CASE STUDY {project.index}</span>
+                <span className="font-bold text-primary">STUDI KASUS {project.index}</span>
                 <span className="text-muted">·</span>
                 <span className="text-muted">{project.category}</span>
                 <span className="text-muted">·</span>
@@ -68,7 +70,7 @@ export function ProjectCaseStudyDialog({
               ref={closeBtnRef}
               type="button"
               onClick={close}
-              aria-label="Close case study dialog"
+               aria-label="Tutup dialog studi kasus"
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-elevated text-foreground hover:border-primary hover:text-primary cursor-pointer"
             >
               <X className="h-5 w-5" />
@@ -77,7 +79,7 @@ export function ProjectCaseStudyDialog({
 
           {/* Scrollable Content */}
           <div data-lenis-prevent className="space-y-6 overflow-y-auto px-5 py-6 sm:px-7">
-            {/* Key Metrics */}
+           {/* Key Metrics */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {project.metrics.map((metric) => (
                 <div
@@ -97,6 +99,16 @@ export function ProjectCaseStudyDialog({
               ))}
             </div>
 
+            {project.access === "local-exploration" ? (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/40 bg-accent-soft/40 p-4">
+                <div>
+                  <p className="font-mono text-xs font-bold tracking-[0.14em] text-accent">{HOME_COPY.work.localExploration}</p>
+                  <p className="mt-1 text-sm text-ink-secondary">{HOME_COPY.work.localExplorationDetail}</p>
+                </div>
+                <span className="rounded-full border border-accent/40 px-3 py-1 font-mono text-[10px] text-accent">MOBILE</span>
+              </div>
+            ) : null}
+
             {/* Architecture Flow */}
             <ProjectArchitectureDiagram nodes={project.architecture} />
 
@@ -104,7 +116,7 @@ export function ProjectCaseStudyDialog({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
                 <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-amber">
-                  Engineering Challenge
+                   Tantangan engineering
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                   {project.problem}
@@ -112,7 +124,7 @@ export function ProjectCaseStudyDialog({
               </div>
               <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
                 <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent">
-                  Architecture &amp; Delivery
+                   Arsitektur dan delivery
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                   {project.solution}
@@ -123,7 +135,7 @@ export function ProjectCaseStudyDialog({
             {/* Engineering Decisions */}
             <div className="space-y-3">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted">
-                Verified Engineering Decisions &amp; Outcomes
+                 Keputusan engineering dan hasil yang diverifikasi
               </h3>
               <ul className="space-y-2.5">
                 {project.engineeringDecisions.map((decision) => (
@@ -144,7 +156,7 @@ export function ProjectCaseStudyDialog({
             {/* Full Stack */}
             <div className="space-y-2.5">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted">
-                Technologies Used
+                 Teknologi yang digunakan
               </h3>
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((item) => (
@@ -162,14 +174,14 @@ export function ProjectCaseStudyDialog({
           {/* Footer Links */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface-elevated/60 px-5 py-4 sm:px-7">
             <div className="flex flex-wrap items-center gap-2.5">
-              {hasCaseStudyPage(project.id) ? (
+               {hasPublicCaseStudy ? (
                 <Link
                   href={`/projects/${project.id}`}
                   onClick={close}
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2 font-mono text-xs font-semibold text-primary-foreground hover:bg-primary-hover"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
-                  <span>Full UI/UX Case Study</span>
+                   <span>Buka studi kasus lengkap</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               ) : null}
@@ -180,7 +192,7 @@ export function ProjectCaseStudyDialog({
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-semibold ${
-                    hasCaseStudyPage(project.id)
+                     hasPublicCaseStudy
                       ? "border border-border-strong bg-surface text-foreground hover:border-primary hover:text-primary"
                       : "bg-primary text-primary-foreground hover:bg-primary-hover"
                   }`}
@@ -200,7 +212,7 @@ export function ProjectCaseStudyDialog({
               onClick={close}
               className="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface px-4 py-2 font-mono text-xs font-medium text-foreground hover:border-primary cursor-pointer"
             >
-              Close
+               Tutup
             </button>
           </div>
         </div>

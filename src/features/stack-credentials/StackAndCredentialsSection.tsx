@@ -32,7 +32,7 @@ export function StackAndCredentialsSection() {
   return (
     <section
       id="stack"
-      aria-label="Technical Stack, Research Publications, IP, and Credentials"
+      aria-label="Stack teknis, riset, kekayaan intelektual, dan kredensial"
       className="relative border-t border-border py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl space-y-8 px-5 sm:px-8">
@@ -41,11 +41,11 @@ export function StackAndCredentialsSection() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
               <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>06 // SKILLS, RESEARCH &amp; CREDENTIALS</span>
+               <span>06 // KOMPETENSI, RISET, DAN KREDENSIAL</span>
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
-              Engineered Stack,{" "}
-              <span className="text-primary">Publications &amp; Verified Proof.</span>
+               Stack engineering,{" "}
+               <span className="text-primary">riset, dan bukti terverifikasi.</span>
             </h2>
           </div>
 
@@ -56,7 +56,7 @@ export function StackAndCredentialsSection() {
             className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-border-strong bg-surface px-5 py-2 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
           >
             <FileDown className="h-4 w-4 text-primary" aria-hidden="true" />
-            <span>Download Full Resume (PDF)</span>
+             <span>Unduh CV lengkap (PDF)</span>
           </RippleLink>
         </div>
 
@@ -71,12 +71,12 @@ export function StackAndCredentialsSection() {
             >
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-accent">
-                    02 // ENGINEER PROFILE
+             <span className="font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-accent">
+                     02 // PROFIL ENGINEER
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary-soft px-2.5 py-0.5 font-mono text-[11px] font-bold text-primary">
                     <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-                    VERIFIED RECORD
+                     REKAM TERVERIFIKASI
                   </span>
                 </div>
 
@@ -114,7 +114,7 @@ export function StackAndCredentialsSection() {
                 {/* Animated Luminous Telemetry Wave */}
                 <div className="rounded-2xl border border-border bg-background/70 p-4">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase text-muted">
-                    <span>DELIVERY TRACK RECORD</span>
+                     <span>REKAM DELIVERY</span>
                     <span className="text-primary">GPA 3.94 · 2 PAPERS · 1 IP</span>
                   </div>
                   <svg
@@ -146,7 +146,7 @@ export function StackAndCredentialsSection() {
                   scrollOffset={-84}
                   className="cta-glow mc-chamfer-btn inline-flex min-h-11 w-full items-center justify-center bg-primary px-5 py-2.5 font-chamfer text-xs font-bold tracking-[0.14em] uppercase text-primary-foreground hover:bg-primary-hover"
                 >
-                  Start a Technical Conversation
+                   Mulai percakapan teknis
                 </SmoothScrollLink>
                 <p className="text-center font-mono text-[11px] text-muted">
                   &ldquo;{PROFILE.motto}&rdquo;
@@ -164,10 +164,10 @@ export function StackAndCredentialsSection() {
               <BookOpenCheck className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <div>
                 <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-primary">
-                  03 // PEER-REVIEWED RESEARCH
+                   03 // RISET PEER-REVIEW
                 </span>
                 <h3 className="font-heading text-xl font-bold text-foreground">
-                  Published Journal Papers ({PUBLICATIONS.length})
+                   Publikasi jurnal ({PUBLICATIONS.length})
                 </h3>
               </div>
             </div>
@@ -202,7 +202,7 @@ export function StackAndCredentialsSection() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-strong bg-surface px-4 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
                     >
-                      <span>Read Published Paper</span>
+                       <span>Baca publikasi</span>
                       <ExternalLink className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                     </a>
                   </div>
@@ -218,10 +218,10 @@ export function StackAndCredentialsSection() {
                 <Stamp className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                 <div>
                   <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-accent">
-                    04 // INTELLECTUAL PROPERTY
+                     04 // KEKAYAAN INTELEKTUAL
                   </span>
                   <h3 className="font-heading text-xl font-bold text-foreground">
-                    Registered Software Copyright
+                     Hak cipta perangkat lunak terdaftar
                   </h3>
                 </div>
               </div>
@@ -233,7 +233,7 @@ export function StackAndCredentialsSection() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[11px] font-semibold text-muted">
-                      ISSUED {award.date.toUpperCase()}
+                       DITERBITKAN {award.date.toUpperCase()}
                     </span>
                     <span className="rounded-full border border-accent/40 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
                       {award.registryBadge}
@@ -256,7 +256,7 @@ export function StackAndCredentialsSection() {
                       rel="noopener noreferrer"
                       className="mc-chamfer-btn inline-flex min-h-11 w-full items-center justify-center gap-2 bg-primary px-4 py-2 font-chamfer text-xs font-bold tracking-[0.1em] uppercase text-primary-foreground hover:bg-primary-hover"
                     >
-                      <span>Verify Official PDKI Record</span>
+                       <span>Verifikasi catatan resmi PDKI</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </RippleLink>
                   </div>
@@ -279,10 +279,10 @@ export function StackAndCredentialsSection() {
               <GraduationCap className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <div>
                 <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-primary">
-                  04B // ACADEMIC FOUNDATION
+                   04B // FONDASI AKADEMIK
                 </span>
                 <h3 className="font-heading text-xl font-bold text-foreground">
-                  Education &amp; Specialized Tracks
+                   Pendidikan dan jalur khusus
                 </h3>
               </div>
             </div>
@@ -320,10 +320,10 @@ export function StackAndCredentialsSection() {
               <Users className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <div>
                 <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-primary">
-                  06 // LEADERSHIP, SPEAKING &amp; VOLUNTEERING
+                   06 // KEPEMIMPINAN DAN KONTRIBUSI
                 </span>
                 <h3 className="font-heading text-xl font-bold text-foreground">
-                  Community Impact
+                   Dampak komunitas
                 </h3>
               </div>
             </div>
@@ -358,7 +358,7 @@ export function StackAndCredentialsSection() {
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex min-h-9 items-center gap-1.5 font-mono text-[11px] font-semibold text-primary hover:underline"
                   >
-                    <span>{item.linkLabel ?? "View Showcase"}</span>
+                     <span>{item.linkLabel ?? "Lihat dokumentasi"}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 ) : null}

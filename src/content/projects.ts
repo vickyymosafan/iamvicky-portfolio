@@ -2,6 +2,37 @@ import type { AdditionalProject, FeaturedProject } from "@/domain/portfolio";
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
+    id: "kora",
+    index: "01",
+    title: "Kora",
+    subtitle: "Pemutar musik Android dengan audio intelligence lokal",
+    category: "Mobile",
+    discipline: "Mobile",
+    access: "local-exploration",
+    year: "2026",
+    image: "/images/redesign/icon-mobile-kotlin.jpg",
+    featuredTag: "Kotlin · Compose · Rust Core",
+    summary:
+      "Aplikasi musik Android native yang memadukan playback, library offline, DSP audio, dan fitur eksplorasi musik dalam satu pengalaman.",
+    problem:
+      "Pengalaman pemutar musik sering memisahkan discovery, playback, library lokal, dan kontrol audio ke banyak alur yang tidak saling terhubung.",
+    solution:
+      "Membangun aplikasi Android berbasis Kotlin dan Jetpack Compose dengan Media3 ExoPlayer, Rust Core melalui UniFFI, serta modul playback, discovery, library, DSP, dan integrasi Android.",
+    engineeringDecisions: [
+      "Menggunakan Media3 ExoPlayer untuk playback audio/video, queue, chapters, dan Picture-in-Picture.",
+      "Memisahkan logika inti Rust melalui UniFFI untuk mendukung komponen pemrosesan yang dapat diuji.",
+      "Menyatukan Smart DJ lokal, AutoEQ, DSP, offline library, lirik, widget, dan Quick Settings tile dalam struktur modul yang terpisah.",
+    ],
+    metrics: [
+      { label: "Platform", value: "Android", detail: "Native Kotlin + Compose" },
+      { label: "Playback", value: "Media3", detail: "Audio dan video" },
+      { label: "Core", value: "Rust", detail: "Terhubung melalui UniFFI" },
+    ],
+    tech: ["Kotlin", "Jetpack Compose", "Media3 ExoPlayer", "Rust", "UniFFI"],
+    links: [],
+    architecture: [],
+  },
+  {
     id: "hybrid-rag-thesis",
     index: "01",
     title: "Hybrid Retrieval Academic Chatbot",

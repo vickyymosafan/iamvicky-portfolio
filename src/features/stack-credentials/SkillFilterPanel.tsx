@@ -15,10 +15,20 @@ export function SkillFilterPanel() {
   const panelRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
 
-  const visibleGroups = useMemo(
+const visibleGroups = useMemo(
     () => filterSkillGroups(SKILL_GROUPS, activeFilter),
     [activeFilter]
   );
+
+  const filterLabels: Record<SkillFilter, string> = {
+    All: "Semua",
+    "AI & Agents": "AI dan agen",
+    Frontend: "Frontend",
+    Backend: "Backend",
+    "Database & Cache": "Database dan cache",
+    Languages: "Bahasa pemrograman",
+    "Testing & DevOps": "Testing dan DevOps",
+  };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -53,17 +63,17 @@ export function SkillFilterPanel() {
             </span>
             <div>
               <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-primary">
-                01 // TECHNICAL STACK
+                 01 // STACK TEKNIS
               </span>
               <h3 className="font-heading text-xl font-bold text-foreground">
-                Production Tech Stack
+                 Stack teknologi produksi
               </h3>
             </div>
           </div>
 
           <div
             role="group"
-            aria-label="Filter technical skills"
+            aria-label="Filter kompetensi teknis"
             className="flex flex-wrap gap-1.5"
           >
             {SKILL_FILTERS.map((filter) => {
@@ -80,7 +90,7 @@ export function SkillFilterPanel() {
                       : "border-border bg-background/70 text-muted hover:border-primary/60 hover:text-foreground"
                   }`}
                 >
-                  {filter}
+                   {filterLabels[filter]}
                 </button>
               );
             })}

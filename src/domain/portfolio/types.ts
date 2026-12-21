@@ -23,7 +23,15 @@ export type FeaturedProjectCategory =
   | "AI & RAG"
   | "MCP & Agentic"
   | "Full-Stack"
-  | "Enterprise ERP";
+  | "Enterprise ERP"
+  | "Mobile";
+
+export type ProjectDiscipline =
+  | "AI & data"
+  | "AI systems"
+  | "Full-stack"
+  | "Enterprise"
+  | "Mobile";
 
 export const FEATURED_CATEGORIES = [
   "All",
@@ -41,6 +49,8 @@ export interface FeaturedProject {
   title: string;
   subtitle: string;
   category: FeaturedProjectCategory;
+  discipline?: ProjectDiscipline;
+  access?: "public" | "local-exploration";
   year: string;
   image: string;
   summary: string;

@@ -12,6 +12,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { AI_WORKFLOW_STAGES } from "@/content/workflow";
+import { HOME_COPY } from "@/content";
 import { DecodeText, sampleCubicBezier } from "@/shared/motion/motioncraft-primitives";
 
 type TopologyId = "craftrig" | "rag" | "outbox";
@@ -313,12 +314,13 @@ export function AiWorkflowSection() {
 
   const activeStage = AI_WORKFLOW_STAGES[selectedIdx] ?? AI_WORKFLOW_STAGES[0];
   const activePreset = useMemo(() => TOPOLOGY_PRESETS[topology], [topology]);
+  const localizedStageTitle = HOME_COPY.workflow.stages[selectedIdx] ?? activeStage.title;
 
   return (
     <section
       id="workflow"
-      aria-label="AI-Assisted Engineering Workflow"
-      className="relative border-t border-border py-20 sm:py-28"
+      aria-label="Workflow AI yang dapat diperiksa"
+      className="relative border-t border-border bg-paper py-20 text-background sm:py-28"
     >
       <div className="mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
         {/* Header & Workflow Mode Switcher */}
@@ -326,15 +328,14 @@ export function AiWorkflowSection() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-accent">
               <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>04 // AI-ASSISTED ENGINEERING WORKFLOW</span>
+              <span>04 // WORKFLOW AI YANG DAPAT DIPERIKSA</span>
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
-              Craftrig MCP{" "}
-              <span className="text-primary">Structured Delivery Pipeline.</span>
+              Workflow AI{" "}
+              <span className="text-primary">yang dapat diperiksa.</span>
             </h2>
             <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Select or rearrange any stage below to inspect the exact Craftrig MCP commands,
-              file-lock checks, and verification outputs powering my engineering workflow.
+              Setiap tahap memperlihatkan input, proses, dan bukti yang menjaga delivery tetap terarah.
             </p>
           </div>
 
@@ -362,8 +363,8 @@ export function AiWorkflowSection() {
             <button
               type="button"
               onClick={handleResetLayout}
-              aria-label="Reset node positions"
-              title="Reset node layout"
+                  aria-label="Atur ulang posisi node"
+                  title="Atur ulang posisi node"
               className="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-muted hover:border-primary hover:text-primary sm:inline-flex"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
@@ -372,8 +373,8 @@ export function AiWorkflowSection() {
             <button
               type="button"
               onClick={() => setPaused((prev) => !prev)}
-              aria-label={paused ? "Play signal packet animation" : "Pause signal packet animation"}
-              title={paused ? "Play packets" : "Pause packets"}
+              aria-label={paused ? "Putar animasi alur" : "Jeda animasi alur"}
+              title={paused ? "Putar alur" : "Jeda alur"}
               className="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-muted hover:border-primary hover:text-primary sm:inline-flex"
             >
               {paused ? (
@@ -421,7 +422,7 @@ export function AiWorkflowSection() {
                         </span>
                         <div className="min-w-0">
                           <div className="truncate font-heading text-sm font-bold text-foreground">
-                            {stage.shortTitle}
+                            {HOME_COPY.workflow.stages[idx] ?? stage.shortTitle}
                           </div>
                           <div className="truncate font-mono text-[11px] text-muted">
                             {stage.tools[0]}
@@ -486,7 +487,7 @@ export function AiWorkflowSection() {
                         />
                       </div>
                       <span className="mt-1 max-w-full truncate font-heading text-xs font-bold text-foreground md:text-sm">
-                        {stage.shortTitle}
+                        {HOME_COPY.workflow.stages[idx] ?? stage.shortTitle}
                       </span>
                       <span className="mt-0.5 max-w-full truncate font-mono text-[11px] text-muted">
                         {stage.tools[0]}
@@ -513,7 +514,7 @@ export function AiWorkflowSection() {
                     }`}
                   >
                     <span className="block font-bold text-primary">{stage.step}</span>
-                    <span className="block truncate">{stage.shortTitle}</span>
+                    <span className="block truncate">{HOME_COPY.workflow.stages[idx] ?? stage.shortTitle}</span>
                   </button>
                 );
               })}
@@ -532,7 +533,7 @@ export function AiWorkflowSection() {
                     />
                   </span>
                   <h3 className="mt-1 font-heading text-xl font-bold text-foreground">
-                    {activeStage.title}
+                    {localizedStageTitle}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
                     {activeStage.description}
@@ -544,19 +545,19 @@ export function AiWorkflowSection() {
               <div className="grid grid-cols-1 gap-2 text-xs">
                 <div className="rounded-xl border border-border bg-background/70 px-3.5 py-2.5">
                   <span className="font-mono text-[11px] font-bold uppercase text-primary">
-                    Input:
+                    Masuk:
                   </span>{" "}
                   <span className="text-ink-secondary">{activeStage.readableFlow.input}</span>
                 </div>
                 <div className="rounded-xl border border-border bg-background/70 px-3.5 py-2.5">
                   <span className="font-mono text-[11px] font-bold uppercase text-accent">
-                    Process:
+                    Proses:
                   </span>{" "}
                   <span className="text-ink-secondary">{activeStage.readableFlow.process}</span>
                 </div>
                 <div className="rounded-xl border border-primary/35 bg-primary-soft/50 px-3.5 py-2.5">
                   <span className="font-mono text-[11px] font-bold uppercase text-primary">
-                    Verified:
+                    Terverifikasi:
                   </span>{" "}
                   <span className="text-foreground">{activeStage.readableFlow.verified}</span>
                 </div>
@@ -576,7 +577,7 @@ export function AiWorkflowSection() {
                       }`}
                     >
                       <Terminal className="h-3 w-3" aria-hidden="true" />
-                      <span>Console</span>
+                      <span>Log proses</span>
                     </button>
                     <button
                       type="button"

@@ -2,45 +2,41 @@
 
 import React, { useEffect, useState } from "react";
 import * as m from "framer-motion/m";
-import { ArrowRight, ArrowUpRight, Command, FileDown, Menu, X } from "lucide-react";
-import { PROFILE } from "@/content/profile";
+import { ArrowRight, Command, FileDown, Menu, X } from "lucide-react";
+import { HOME_COPY, PROFILE } from "@/content";
 import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
 import { ARCHITECTURAL_EASE } from "@/shared/motion/tokens";
-import { SlidingPill } from "@/shared/motion/reveals";
-import { DecodeText } from "@/shared/motion/motioncraft-primitives";
 import { RippleButton, RippleLink } from "@/shared/motion/ripple";
 import { useScrollSpy, type ScrollSpyEntry } from "@/shared/hooks/useScrollSpy";
 import { BrandLogo } from "@/shared/ui/BrandLogo";
 import { usePortfolioInteractions } from "@/shared/providers/PortfolioInteractionsContext";
 
+export const SYSTEMS_NAV_ITEMS = [
+  { id: "projects", index: "01", label: HOME_COPY.navigation.work },
+  { id: "workflow", index: "02", label: HOME_COPY.navigation.process },
+  { id: "story", index: "03", label: HOME_COPY.navigation.about },
+  { id: "contact", index: "04", label: HOME_COPY.navigation.contact },
+] as const;
+
+/** Kept as an export for the legacy chapter rail while the page migrates. */
 export const STORY_NAV_ITEMS = [
-  { id: "hero", index: "01", label: "Home" },
-  { id: "story", index: "02", label: "About" },
-  { id: "projects", index: "03", label: "Projects" },
-  { id: "workflow", index: "04", label: "Workflow" },
-  { id: "experience", index: "05", label: "Experience" },
-  { id: "stack", index: "06", label: "Credentials" },
-  { id: "contact", index: "07", label: "Contact" },
+  { id: "hero", index: "00", label: "Beranda" },
+  ...SYSTEMS_NAV_ITEMS,
+  { id: "experience", index: "05", label: "Pengalaman" },
+  { id: "stack", index: "06", label: "Bukti" },
 ] as const;
 
 export const STORY_SPY_MAP: readonly ScrollSpyEntry[] = [
   { id: "hero", navId: "hero" },
-  { id: "story", navId: "story" },
   { id: "projects", navId: "projects" },
-  { id: "more-systems", navId: "projects" },
   { id: "archive", navId: "projects" },
   { id: "workflow", navId: "workflow" },
+  { id: "story", navId: "story" },
   { id: "experience", navId: "experience" },
   { id: "stack", navId: "stack" },
   { id: "contact", navId: "contact" },
 ];
 
-/**
- * MotionCraft Floating Liquid Glass Navigation Dock (`nav-liquid-glass-dock`):
- * - Single GPU-safe blurred capsule (<=14px blur cap) with 1px specular rim.
- * - Single Solar-Obsidian dark theme (no dual theme toggle).
- * - Width-pinned A-Z decode micro-labels & active spring pill indicator.
- */
 export function Navbar() {
   const { openCommand } = usePortfolioInteractions();
   const { scrollTo } = useSmoothScroll();
@@ -52,175 +48,126 @@ export function Navbar() {
   });
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileMenuOpen]);
+  }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
+  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault();
     setMobileMenuOpen(false);
-    scrollTo(`#${id}`, id === "hero" ? 0 : -84);
+    scrollTo(`#${id}`, id === "hero" ? 0 : -92);
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:px-6">
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
       <div
-        className={`pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full px-3 py-2 transition-all duration-300 sm:px-4 ${
+        className={`pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border px-3 py-2 transition-all duration-300 sm:px-4 ${
           scrolled
-            ? "mc-liquid-glass"
-            : "border border-border/70 bg-background/75 shadow-[0_14px_38px_-22px_rgba(0,0,0,0.7)]"
+            ? "mc-liquid-glass border-border-strong/70 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.9)]"
+            : "border-border/70 bg-background/80 shadow-[0_14px_38px_-22px_rgba(0,0,0,0.7)]"
         }`}
       >
-        {/* Brand Monogram */}
         <a
           href="#hero"
-          onClick={(e) => handleNavClick(e, "hero")}
+          onClick={(event) => handleNavClick(event, "hero")}
           className="group inline-flex min-h-10 shrink-0 items-center gap-2.5 rounded-full pr-1 text-foreground"
         >
-          <BrandLogo
-            size={34}
-            className="shrink-0 transition-transform duration-200 group-hover:scale-105"
-          />
-          <span className="flex flex-col leading-tight">
-            <span className="font-heading text-sm font-bold tracking-tight">
-              {PROFILE.displayName}
-            </span>
-            <span className="hidden font-chamfer text-[11px] font-semibold tracking-[0.18em] uppercase text-primary/90 xl:block">
-              <DecodeText text="FULL-STACK · AI" triggerOnHover />
-            </span>
+          <BrandLogo size={34} className="shrink-0 transition-transform duration-200 group-hover:rotate-6" />
+          <span className="hidden leading-tight sm:flex sm:flex-col">
+            <span className="font-heading text-sm font-bold tracking-tight">{PROFILE.displayName}</span>
+            <span className="font-mono text-[10px] tracking-[0.16em] text-primary">PRODUCT / AI</span>
           </span>
         </a>
 
-        {/* Desktop Scrollytelling Chapter Nav */}
-        <nav
-          aria-label="Primary story navigation"
-          className="hidden items-center gap-0.5 rounded-full border border-border/80 bg-background/60 p-1 lg:flex"
-        >
-          {STORY_NAV_ITEMS.map((item) => {
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 rounded-full bg-background/45 p-1 lg:flex">
+          {SYSTEMS_NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
+                onClick={(event) => handleNavClick(event, item.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors xl:gap-1.5 xl:px-3 ${
-                  isActive
-                    ? "bg-primary font-semibold text-primary-foreground"
-                    : "text-muted hover:text-foreground"
+                className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 font-mono text-[11px] font-semibold transition-colors ${
+                  isActive ? "bg-primary text-primary-foreground" : "text-muted hover:text-foreground"
                 }`}
               >
-                {isActive ? (
-                  <SlidingPill className="pointer-events-none absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--primary-glow)]" />
-                ) : null}
-                <span className="relative z-10 hidden opacity-75 xl:inline">{item.index}</span>
-                <span className="relative z-10">{item.label}</span>
+                <span className="opacity-60">{item.index}</span>
+                <span>{item.label}</span>
               </a>
             );
           })}
         </nav>
 
-        {/* Action Cluster */}
         <div className="flex shrink-0 items-center gap-2">
           <RippleButton
             onClick={openCommand}
-            aria-label="Search Ctrl K"
-            title="Search portfolio (Ctrl+K)"
-            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-border bg-surface/85 px-3 py-1.5 font-mono text-xs font-medium text-ink-secondary hover:border-primary hover:text-foreground"
+            aria-label={HOME_COPY.navigation.command}
+            title="Cari portofolio (Ctrl+K)"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface/85 px-3 font-mono text-xs font-semibold text-ink-secondary hover:border-primary hover:text-foreground"
           >
             <Command className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            <span className="hidden xl:inline">Index</span>
-            <kbd className="hidden rounded-full border border-border bg-surface-elevated px-1.5 py-0.5 text-[11px] text-muted sm:inline lg:hidden xl:inline">
-              Ctrl K
-            </kbd>
+            <span className="hidden xl:inline">Cari</span>
+            <kbd className="hidden rounded-full border border-border bg-surface-elevated px-1.5 py-0.5 text-[10px] text-muted sm:inline">Ctrl K</kbd>
           </RippleButton>
-
           <RippleLink
-            href="#contact"
-            onClick={(e) => handleNavClick(e, "contact")}
-            className="cta-glow mc-chamfer-btn group hidden min-h-10 items-center gap-1.5 bg-primary px-4 py-1.5 font-chamfer text-xs font-bold tracking-[0.08em] uppercase text-primary-foreground hover:bg-primary-hover md:inline-flex"
+            href="#projects"
+            onClick={(event) => handleNavClick(event, "projects")}
+            className="hidden min-h-10 items-center gap-2 rounded-full bg-primary px-4 font-mono text-xs font-bold text-primary-foreground hover:bg-primary-hover md:inline-flex"
           >
-            <DecodeText text="Let's Talk" triggerOnHover />
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
+            {HOME_COPY.navigation.explore}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </RippleLink>
-
           <RippleButton
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            onClick={() => setMobileMenuOpen((value) => !value)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-foreground hover:border-primary lg:hidden"
+            aria-label={mobileMenuOpen ? HOME_COPY.navigation.closeMenu : HOME_COPY.navigation.openMenu}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground hover:border-primary lg:hidden"
           >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
+            {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </RippleButton>
         </div>
       </div>
 
-      {/* Mobile Chamfered Glass Drawer */}
       {mobileMenuOpen ? (
         <m.nav
           id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
+          aria-label="Navigasi mobile"
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
-          className="pointer-events-auto mc-liquid-glass mx-auto mt-3 max-w-6xl rounded-3xl p-4 shadow-2xl lg:hidden"
+          className="pointer-events-auto mc-liquid-glass mx-auto mt-3 max-w-6xl rounded-3xl border-border-strong/70 p-4 shadow-2xl lg:hidden"
         >
-            <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-              {STORY_NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      onClick={(e) => handleNavClick(e, item.id)}
-                      className={`flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 font-mono text-xs font-medium ${
-                        isActive
-                          ? "bg-primary font-semibold text-primary-foreground"
-                          : "text-foreground hover:bg-surface-elevated"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="opacity-70">{item.index}</span>
-                        <span>{item.label}</span>
-                      </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-3 grid grid-cols-1 gap-2 border-t border-border pt-3 sm:grid-cols-2">
-              <a
-                href={PROFILE.cvPdfPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface-elevated px-4 py-2.5 font-mono text-xs font-semibold text-foreground hover:border-primary"
-              >
-                <FileDown className="h-4 w-4 text-primary" aria-hidden="true" />
-                <span>Download Resume</span>
-              </a>
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, "contact")}
-                className="mc-chamfer-btn flex min-h-11 items-center justify-center gap-2 bg-primary px-4 py-2.5 font-chamfer text-xs font-bold tracking-[0.08em] uppercase text-primary-foreground hover:bg-primary-hover"
-              >
-                <span>Let&apos;s Talk</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
+          <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            {SYSTEMS_NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={(event) => handleNavClick(event, item.id)}
+                  className={`flex min-h-12 items-center justify-between rounded-2xl px-4 font-mono text-xs font-semibold ${
+                    activeSection === item.id ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-surface-elevated"
+                  }`}
+                >
+                  <span className="flex items-center gap-3"><span className="opacity-60">{item.index}</span>{item.label}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 grid gap-2 border-t border-border pt-3 sm:grid-cols-2">
+            <a href={PROFILE.cvPdfPath} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface-elevated px-4 font-mono text-xs font-semibold text-foreground hover:border-primary">
+              <FileDown className="h-4 w-4 text-primary" aria-hidden="true" />
+              {HOME_COPY.navigation.downloadCv}
+            </a>
+            <a href="#projects" onClick={(event) => handleNavClick(event, "projects")} className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 font-mono text-xs font-bold text-primary-foreground hover:bg-primary-hover">
+              {HOME_COPY.navigation.explore}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </m.nav>
       ) : null}
     </header>

@@ -31,7 +31,7 @@ interface CommandPaletteProps {
 
 interface PaletteAction {
   id: string;
-  group: "Portfolio Sections" | "Case Studies" | "Quick Actions";
+  group: "Bagian portofolio" | "Studi kasus" | "Aksi cepat";
   label: string;
   hint: string;
   keywords: string;
@@ -82,44 +82,44 @@ export function CommandPalette({
     return [
       {
         id: "sec-hero",
-        group: "Portfolio Sections",
-        label: "01 · Home & Overview",
-        hint: "Highlights",
+        group: "Bagian portofolio",
+        label: "01 · Beranda dan ringkasan",
+        hint: "Sorotan",
         keywords: "home hero intro identity vicky mosafan",
         icon: ArrowRight,
         run: () => goTo("#hero"),
       },
       {
         id: "sec-story",
-        group: "Portfolio Sections",
-        label: "02 · About & Engineering Approach",
-        hint: "4 Principles",
+        group: "Bagian portofolio",
+        label: "02 · Pendekatan engineering",
+        hint: "4 prinsip",
         keywords: "about bio story philosophy structure craftrig",
         icon: ArrowRight,
         run: () => goTo("#story"),
       },
       {
         id: "sec-work",
-        group: "Portfolio Sections",
-        label: "03 · Featured Case Studies",
-        hint: `${FEATURED_PROJECTS.length} Flagship Systems`,
+        group: "Bagian portofolio",
+        label: "03 · Studi kasus terpilih",
+        hint: `${FEATURED_PROJECTS.length} sistem utama`,
         keywords: "work projects portfolio rag mcp erp nexapip buildflow arven",
         icon: ArrowRight,
         run: () => goTo("#projects"),
       },
       {
         id: "sec-archive",
-        group: "Portfolio Sections",
-        label: "03C · Full Project Archive",
-        hint: "13 Projects",
+        group: "Bagian portofolio",
+        label: "03C · Arsip seluruh proyek",
+        hint: "13 proyek",
         keywords: "archive vault shipped mql5 sim architect pos 3d cartoonverse commos laravel",
         icon: ArrowRight,
         run: () => goTo("#archive"),
       },
       {
         id: "sec-ai",
-        group: "Portfolio Sections",
-        label: "04 · AI-Assisted Workflow",
+        group: "Bagian portofolio",
+        label: "04 · Workflow AI",
         hint: "Craftrig MCP",
         keywords: "ai workflow process claude antigravity prd craftrig dag",
         icon: ArrowRight,
@@ -127,34 +127,34 @@ export function CommandPalette({
       },
       {
         id: "sec-exp",
-        group: "Portfolio Sections",
-        label: "05 · Work Experience",
-        hint: "5 Roles",
+        group: "Bagian portofolio",
+        label: "05 · Pengalaman kerja",
+        hint: "5 peran",
         keywords: "experience destino mql5 posyandu antosa mandiri career",
         icon: ArrowRight,
         run: () => goTo("#experience"),
       },
       {
         id: "sec-stack",
-        group: "Portfolio Sections",
-        label: "06 · Stack, Publications & Credentials",
-        hint: "2 Papers · 1 IP · 22 Certs",
+        group: "Bagian portofolio",
+        label: "06 · Stack, riset, dan kredensial",
+        hint: "2 riset · 1 IP · 22 sertifikat",
         keywords: "stack skills education publications sejurnal haki djki certifications leadership",
         icon: ArrowRight,
         run: () => goTo("#stack"),
       },
       {
         id: "sec-contact",
-        group: "Portfolio Sections",
-        label: "07 · Contact & Profiles",
-        hint: "Email · CV · Links",
+        group: "Bagian portofolio",
+        label: "07 · Kontak dan profil",
+        hint: "Email · CV · tautan",
         keywords: "contact hire email phone linkedin github",
         icon: ArrowRight,
         run: () => goTo("#contact"),
       },
       ...FEATURED_PROJECTS.map<PaletteAction>((project) => ({
         id: `proj-${project.id}`,
-        group: "Case Studies",
+        group: "Studi kasus",
         label: project.title,
         hint: project.featuredTag,
         keywords: `${project.title} ${project.category} ${project.tech.join(" ")}`,
@@ -166,9 +166,9 @@ export function CommandPalette({
       })),
       {
         id: "act-copy-email",
-        group: "Quick Actions",
-        label: copiedEmail ? "Email Copied!" : `Copy Email (${PROFILE.email})`,
-        hint: "Clipboard",
+        group: "Aksi cepat",
+        label: copiedEmail ? "Email tersalin" : `Salin email (${PROFILE.email})`,
+        hint: "Papan klip",
         keywords: "email copy contact gmail",
         icon: copiedEmail ? Check : Copy,
         run: () => {
@@ -177,9 +177,9 @@ export function CommandPalette({
       },
       {
         id: "act-cv",
-        group: "Quick Actions",
-        label: "Open Full CV PDF",
-        hint: "New Tab",
+        group: "Aksi cepat",
+        label: "Buka CV lengkap (PDF)",
+        hint: "Tab baru",
         keywords: "cv resume pdf download",
         icon: FileDown,
         run: () => {
@@ -189,9 +189,9 @@ export function CommandPalette({
       },
       {
         id: "act-github",
-        group: "Quick Actions",
-        label: "Open GitHub (@vickyymosafan)",
-        hint: "External",
+        group: "Aksi cepat",
+        label: "Buka GitHub (@vickyymosafan)",
+        hint: "Eksternal",
         keywords: "github repos code open source",
         icon: Github,
         run: () => {
@@ -201,9 +201,9 @@ export function CommandPalette({
       },
       {
         id: "act-craftrig",
-        group: "Quick Actions",
-        label: "Open Craftrig MCP Repository",
-        hint: "Open Source",
+        group: "Aksi cepat",
+        label: "Buka repositori Craftrig MCP",
+        hint: "Open source",
         keywords: "craftrig mcp server typescript agent orchestration",
         icon: Cpu,
         run: () => {
@@ -213,9 +213,9 @@ export function CommandPalette({
       },
       {
         id: "act-portfolio-3d",
-        group: "Quick Actions",
-        label: "Open 3D Portfolio (iamvicky.vercel.app)",
-        hint: "3D Showcase",
+        group: "Aksi cepat",
+        label: "Buka portofolio 3D (iamvicky.vercel.app)",
+        hint: "Showcase 3D",
         keywords: "3d portfolio iamvicky showcase external",
         icon: Globe,
         run: () => {
@@ -225,9 +225,9 @@ export function CommandPalette({
       },
       {
         id: "act-linkedin",
-        group: "Quick Actions",
-        label: "Open LinkedIn Profile",
-        hint: "External",
+        group: "Aksi cepat",
+        label: "Buka profil LinkedIn",
+        hint: "Eksternal",
         keywords: "linkedin profile connect",
         icon: Linkedin,
         run: () => {
@@ -277,7 +277,7 @@ export function CommandPalette({
         <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
           <Search className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <h2 id={titleId} className="sr-only">
-            Quick navigation and portfolio commands
+             Navigasi cepat dan perintah portofolio
           </h2>
           <input
             ref={inputRef}
@@ -288,14 +288,14 @@ export function CommandPalette({
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Jump to chapter, inspect case study, or run action..."
-            aria-label="Search portfolio chapters, case studies, and actions"
+             placeholder="Cari bagian, studi kasus, atau aksi..."
+             aria-label="Cari bagian portofolio, studi kasus, dan aksi"
             className="w-full bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={close}
-            aria-label="Close command palette"
+             aria-label="Tutup pencarian portofolio"
             className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border text-muted hover:border-primary hover:text-foreground"
           >
             <X className="h-4 w-4" />
@@ -305,10 +305,10 @@ export function CommandPalette({
         <div data-lenis-prevent className="overflow-y-auto p-2.5">
           {filtered.length === 0 ? (
             <p className="py-10 text-center font-mono text-xs text-muted">
-              No matching chapters or projects for &ldquo;{query}&rdquo;.
+               Tidak ada bagian atau proyek yang cocok dengan &ldquo;{query}&rdquo;.
             </p>
           ) : (
-            (["Portfolio Sections", "Case Studies", "Quick Actions"] as const).map((group) => {
+             (["Bagian portofolio", "Studi kasus", "Aksi cepat"] as const).map((group) => {
               const items = filtered.filter((item) => item.group === group);
               if (items.length === 0) return null;
 
@@ -362,10 +362,10 @@ export function CommandPalette({
             <span className="inline-flex items-center gap-1">
               <ArrowUp className="h-3 w-3" aria-hidden="true" />
               <ArrowDown className="h-3 w-3" aria-hidden="true" />
-              <span>Navigate · Enter Open</span>
+               <span>Navigasi · Enter buka</span>
             </span>
           </span>
-          <span>Esc Close</span>
+           <span>Esc tutup</span>
         </div>
       </div>
     </dialog>

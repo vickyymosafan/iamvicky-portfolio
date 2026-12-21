@@ -1,59 +1,56 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Obsidian & Molten Amber Theme (Single Dark · High-Contrast WCAG AAA)
-   Warm Obsidian + Molten Amber + Glacier Cyan
+   Systems in Motion — Emerald Studio Zine
+   Deep forest canvas, ivory editorial paper, signal lime, electric blue.
    ========================================================================== */
 :root {
   color-scheme: dark;
 
-  /* Core Obsidian Surface Hierarchy */
-  --bg: #07090e;
-  --surface: #0d111a;
-  --surface-elevated: #141a26;
-  --surface-glass: oklch(0.18 0.006 210 / 0.62);
+  --bg: #07110F;
+  --surface: #0E1C18;
+  --surface-elevated: #163028;
+  --surface-glass: rgba(14, 28, 24, 0.78);
+  --paper: #F1EEE5;
 
-  /* Typography & Ink Hierarchy (WCAG AAA on Obsidian) */
-  --ink: #f5f6f8;
-  --ink-secondary: #cfd6e1;
-  --ink-muted: #93a1b5;
+  --ink: #F7F6EF;
+  --ink-secondary: #D4DED7;
+  --ink-muted: #AEBDB5;
 
-  /* Hairlines & Architectural Specular Borders */
-  --border: rgba(245, 246, 248, 0.10);
-  --border-strong: rgba(245, 246, 248, 0.22);
-  --rim-highlight: oklch(0.86 0.12 65 / 0.28);
+  --border: rgba(247, 246, 239, 0.13);
+  --border-strong: rgba(247, 246, 239, 0.25);
+  --rim-highlight: rgba(200, 241, 105, 0.34);
 
-  /* Molten Amber Primary + Glacier Cyan Secondary */
-  --primary: #f5a623;
-  --primary-hover: #ffbe4d;
-  --primary-ink: #07090e;
-  --primary-soft: rgba(245, 166, 35, 0.14);
-  --primary-glow: rgba(245, 166, 35, 0.34);
+  --primary: #C8F169;
+  --primary-hover: #D8F995;
+  --primary-ink: #07110F;
+  --primary-soft: rgba(200, 241, 105, 0.14);
+  --primary-glow: rgba(200, 241, 105, 0.34);
 
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent: #7DD3FC;
+  --accent-soft: rgba(125, 211, 252, 0.14);
 
-  --warm: #fb923c;
-  --warm-soft: rgba(251, 146, 60, 0.14);
+  --warm: #FF8A72;
+  --warm-soft: rgba(255, 138, 114, 0.14);
 
-  --focus-ring: #f5a623;
-  --grid-line: rgba(245, 246, 248, 0.045);
+  --focus-ring: #C8F169;
+  --grid-line: rgba(247, 246, 239, 0.055);
 
-  /* Translucent Obsidian Card Surfaces */
+  /* Tactile forest surfaces with restrained glass use. */
   --glass-card-bg: linear-gradient(
     152deg,
-    rgba(20, 26, 38, 0.80) 0%,
-    rgba(10, 13, 20, 0.90) 100%
+    rgba(28, 57, 47, 0.88) 0%,
+    rgba(7, 17, 15, 0.94) 100%
   );
   --glass-featured-bg:
-    radial-gradient(280px circle at 14% 10%, rgba(245, 166, 35, 0.16), transparent 68%),
-    radial-gradient(240px circle at 88% 92%, rgba(56, 189, 248, 0.09), transparent 68%),
-    linear-gradient(155deg, rgba(22, 28, 41, 0.86) 0%, rgba(10, 13, 20, 0.94) 100%);
-  --glass-specular: inset 0 1px 0 rgba(255, 232, 186, 0.12);
+    radial-gradient(280px circle at 14% 10%, rgba(200, 241, 105, 0.16), transparent 68%),
+    radial-gradient(240px circle at 88% 92%, rgba(125, 211, 252, 0.10), transparent 68%),
+    linear-gradient(155deg, rgba(28, 57, 47, 0.92) 0%, rgba(7, 17, 15, 0.96) 100%);
+  --glass-specular: inset 0 1px 0 rgba(247, 246, 239, 0.14);
   --glass-featured-shadow:
-    inset 0 1px 0 rgba(255, 227, 158, 0.24),
+    inset 0 1px 0 rgba(200, 241, 105, 0.24),
     0 20px 52px -22px rgba(0, 0, 0, 0.78),
-    0 0 42px -14px rgba(245, 166, 35, 0.34);
+    0 0 42px -14px rgba(200, 241, 105, 0.24);
 }
 
 @theme inline {
@@ -83,11 +80,11 @@
   --color-rim-highlight: var(--rim-highlight);
   --color-border-subtle: var(--border);
 
-  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-chamfer: var(--font-chakra-petch), var(--font-jetbrains-mono), ui-sans-serif, sans-serif;
+  --font-chamfer: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 /* ==========================================================================
@@ -116,13 +113,13 @@ body {
     position: relative;
     background: linear-gradient(
       145deg,
-      rgba(255, 224, 166, 0.08) 0%,
-      rgba(16, 21, 30, 0.74) 48%,
-      rgba(10, 14, 20, 0.88) 100%
+      rgba(200, 241, 105, 0.08) 0%,
+      rgba(14, 28, 24, 0.78) 48%,
+      rgba(7, 17, 15, 0.92) 100%
     );
     border: 1px solid rgba(245, 246, 248, 0.14);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 232, 186, 0.22),
+      inset 0 1px 0 0 rgba(247, 246, 239, 0.18),
       inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
       0 20px 48px -22px rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(14px) saturate(130%);
@@ -133,12 +130,12 @@ body {
     position: relative;
     background: linear-gradient(
       152deg,
-      rgba(20, 26, 36, 0.82) 0%,
-      rgba(10, 13, 20, 0.92) 100%
+       rgba(22, 48, 40, 0.86) 0%,
+       rgba(7, 17, 15, 0.94) 100%
     );
     border: 1px solid rgba(245, 246, 248, 0.11);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 232, 186, 0.14),
+       inset 0 1px 0 0 rgba(247, 246, 239, 0.12),
       0 18px 42px -22px rgba(0, 0, 0, 0.65);
   }
 
@@ -171,6 +168,68 @@ body {
   .mc-below-fold {
     content-visibility: auto;
     contain-intrinsic-size: auto 760px;
+  }
+
+  .project-orbit-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .project-orbit-track {
+      position: relative;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+      perspective: 1200px;
+    }
+
+    .project-orbit-track > article:nth-child(1) {
+      transform: translateY(2.5rem) rotate(-2deg);
+    }
+
+    .project-orbit-track > article:nth-child(2) {
+      transform: translateY(-1rem) rotate(1deg);
+    }
+
+    .project-orbit-track > article:nth-child(3) {
+      transform: translateY(2rem) rotate(-1deg);
+    }
+
+    .project-orbit-track > article:nth-child(4) {
+      transform: translateY(-1.5rem) rotate(2deg);
+    }
+
+    .project-orbit-track > article:nth-child(5) {
+      transform: translateY(1.5rem) rotate(-1deg);
+    }
+
+    .project-orbit-track > article:hover {
+      z-index: 2;
+      transform: translateY(-0.5rem) rotate(0deg) scale(1.025);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .project-orbit-track,
+    .project-orbit-track.is-coarse {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      padding-inline: 0.25rem 12vw;
+      scrollbar-width: none;
+    }
+
+    .project-orbit-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .project-orbit-track > article {
+      flex: 0 0 min(86vw, 460px);
+      scroll-snap-align: center;
+    }
   }
 
   /* Obsidian glass cards for case-study routes & dialogs */

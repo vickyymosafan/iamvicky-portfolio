@@ -1,365 +1,70 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { ArrowRight, CheckCircle2, Cpu, Database, Layers, ShieldCheck } from "lucide-react";
-import { PROFILE } from "@/content/profile";
-import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
-import { DecodeText } from "@/shared/motion/motioncraft-primitives";
+import React, { useState } from "react";
+import { ArrowRight, Check, FileText, GitBranch, ShieldCheck, Sparkles } from "lucide-react";
+import { HOME_COPY } from "@/content";
+import { SystemObject } from "@/shared/motion/SystemObject";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+const CHAPTER_ICONS = [FileText, GitBranch, Sparkles, ShieldCheck] as const;
 
-interface NarrativeBeat {
-  id: string;
-  index: string;
-  eyebrow: string;
-  title: string;
-  metric: string;
-  metricLabel: string;
-  body: string;
-  proofs: readonly string[];
-  image: string;
-  imageAlt: string;
-  accentTone: "primary" | "accent";
-  icon: React.ElementType;
-}
-
-const NARRATIVE_BEATS: readonly NarrativeBeat[] = [
-  {
-    id: "structure",
-    index: "01",
-    eyebrow: "01 // STRUCTURE FIRST",
-    title: "Classic Software Fundamentals Before Any Prompt",
-    metric: "PRD + ERD",
-    metricLabel: "Locked Contracts Up Front",
-    body: PROFILE.aboutParagraphs[0],
-    proofs: [
-      "Clean Architecture layer isolation with automated Vitest boundary tests",
-      "Relational PostgreSQL 16 schemas, OpenAPI specs & RBAC matrices",
-      "Zero blind prompting—every build starts from verifiable specifications",
-    ],
-    image: "/assets/img/background.webp",
-    imageAlt: "Modern dark architectural workspace overlooking calm reflective water",
-    accentTone: "primary",
-    icon: Layers,
-  },
-  {
-    id: "craftrig",
-    index: "02",
-    eyebrow: "02 // DETERMINISTIC GOVERNANCE",
-    title: "Built Craftrig MCP to Keep AI Agents Disciplined",
-    metric: "40 Tools",
-    metricLabel: "88/88 Strict TS Tests PASS",
-    body: PROFILE.aboutParagraphs[1],
-    proofs: [
-      "Kahn critical-path DAG scheduler compiles blueprint phases cleanly",
-      "Case-insensitive SHA-256 file write locks prevent agent overwrite collisions",
-      "Zero-token 13-viewport Playwright + axe-core WCAG 2.2 AA verification",
-    ],
-    image: "/images/redesign/proj-mcp-craftrig.jpg",
-    imageAlt: "Craftrig MCP autonomous governance and orchestration console",
-    accentTone: "accent",
-    icon: Cpu,
-  },
-  {
-    id: "enterprise",
-    index: "03",
-    eyebrow: "03 // PRODUCTION SYSTEMS",
-    title: "From 12-Module Construction ERP to Atomic Marketplaces",
-    metric: "12 Slices",
-    metricLabel: "Outbox & Atomic Locking",
-    body: PROFILE.aboutParagraphs[2],
-    proofs: [
-      "BuildFlow ERP: BOQ costing, 3-way procurement, Redis + BullMQ outbox, double-entry GL",
-      "Arven Luxury D2C: atomic stock reservations + idempotent Midtrans webhooks",
-      "NexaPip MT5 Store: SHA-256 verified .ex5 binary vault outside public/",
-    ],
-    image: "/images/redesign/proj-buildflow-erp.jpg",
-    imageAlt: "BuildFlow Construction ERP enterprise modular architecture",
-    accentTone: "primary",
-    icon: Database,
-  },
-  {
-    id: "proof",
-    index: "04",
-    eyebrow: "04 // MEASURABLE VELOCITY",
-    title: "Academic Rigor Paired with Sub-Second Engineering Proof",
-    metric: "26× Faster",
-    metricLabel: "18.3s → 694ms Cached RAG",
-    body: `${PROFILE.aboutShortBio} Motto: "${PROFILE.motto}"`,
-    proofs: [
-      "Peer-reviewed SEJURNAL 2026 Hybrid wRRF RAG: 91.67% Recall & 1.00 MRR score",
-      "Registered National Software Copyright (HAKI / DJKI) for Digital Posyandu PWA",
-      "5.0 / 5.0 global trader rating across 11 commercial MetaTrader 5 products",
-    ],
-    image: "/images/redesign/proj-hybrid-rag.jpg",
-    imageAlt: "Hybrid retrieval academic AI chatbot and latency telemetry",
-    accentTone: "accent",
-    icon: ShieldCheck,
-  },
-];
-
-/**
- * MotionCraft Paket A Chapter 02 — `scrollytelling-pinned-chapters`:
- * - Multi-chapter narrative spine powered by `@gsap/react` `useGSAP` + `ScrollTrigger`.
- * - Scrubbed top progress bar (`scaleX: 0 -> 1`) + sticky liquid-glass architectural stage on desktop.
- * - Strictly gated via `gsap.matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 768px)')`
- *   so mobile & reduced-motion degrade seamlessly into readable narrative cards.
- */
 export function PinnedNarrativeStory() {
-  const scopeRef = useRef<HTMLElement>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const { scrollTo } = useSmoothScroll();
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
-        gsap.to(".mc-story-progress-bar", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: scopeRef.current,
-            start: "top 15%",
-            end: "bottom 80%",
-            scrub: 0.35,
-            fastScrollEnd: true,
-          },
-        });
-
-        NARRATIVE_BEATS.forEach((_, idx) => {
-          ScrollTrigger.create({
-            trigger: `.mc-story-beat-${idx}`,
-            start: "top 52%",
-            end: "bottom 48%",
-            fastScrollEnd: true,
-            onEnter: () => setActiveIdx(idx),
-            onEnterBack: () => setActiveIdx(idx),
-          });
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: scopeRef }
-  );
-
-  const active = NARRATIVE_BEATS[activeIdx] ?? NARRATIVE_BEATS[0];
-  const ActiveIcon = active.icon;
+  const [activeChapter, setActiveChapter] = useState(0);
+  const active = HOME_COPY.story.chapters[activeChapter] ?? HOME_COPY.story.chapters[0];
+  const ActiveIcon = CHAPTER_ICONS[activeChapter] ?? FileText;
 
   return (
-    <section
-      id="story"
-      ref={scopeRef}
-      aria-label="About and Engineering Philosophy"
-      className="mc-story-container relative border-t border-border py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Section Intro Header */}
-        <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
-              <span className="h-2 w-2 rotate-45 bg-primary" aria-hidden="true" />
-              <span>02 // ABOUT &amp; ENGINEERING APPROACH</span>
-            </div>
-            <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
-              {PROFILE.aboutHeadline.split(",")[0]},{" "}
-              <span className="text-primary">Paired with Craftrig MCP.</span>
-            </h2>
-          </div>
+    <section id="story" aria-label="Cara kerja dan pendekatan engineering" className="relative border-y border-border bg-surface/45 px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+          <div>
+            <p className="font-mono text-xs font-semibold tracking-[0.2em] text-primary">{HOME_COPY.story.eyebrow}</p>
+            <h2 className="mt-4 max-w-xl font-display text-[clamp(2.8rem,6vw,5.8rem)] font-semibold leading-[0.9] tracking-[-0.06em] text-foreground">{HOME_COPY.story.title}</h2>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-ink-secondary">{HOME_COPY.story.intro}</p>
 
-          <p className="max-w-md font-mono text-xs leading-relaxed text-muted">
-            How I structure, verify, and ship dependable software—from specification and
-            relational modeling to production delivery.
-          </p>
-        </div>
-
-        {/* Sticky Progress Track */}
-        <div className="sticky top-[5rem] z-20 mb-10 rounded-full border border-border/80 bg-background/90 px-4 py-2.5 shadow-lg">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-primary">
-              <span>PRINCIPLE {active.index} / 0{NARRATIVE_BEATS.length}</span>
-              <span className="hidden text-muted sm:inline">·</span>
-              <span className="hidden text-foreground sm:inline">{active.eyebrow.split("//")[1]}</span>
-            </div>
-
-            <div className="flex items-center gap-1">
-              {NARRATIVE_BEATS.map((beat, idx) => (
-                <button
-                  key={beat.id}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  aria-label={`Inspect Act ${beat.index}: ${beat.title}`}
-                  aria-pressed={idx === activeIdx}
-                  className="inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-1.5 transition-colors hover:bg-surface-elevated"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`block h-2 rounded-full transition-all ${
-                      idx === activeIdx
-                        ? "w-6 bg-primary"
-                        : "w-2 bg-border-strong"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-border">
-            <div className="mc-story-progress-bar h-full w-full origin-left scale-x-0 bg-gradient-to-r from-primary via-primary-hover to-accent" />
-          </div>
-        </div>
-
-        {/* 12-Col Scrollytelling Layout: Left Scrolling Beats + Right Sticky Visual Stage */}
-        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 lg:gap-12">
-          {/* Left 5-Col Narrative Beats */}
-          <div className="space-y-8 md:col-span-5 md:space-y-16 md:py-6">
-            {NARRATIVE_BEATS.map((beat, idx) => {
-              const isCurrent = idx === activeIdx;
-              return (
-                <article
-                  key={beat.id}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  onClick={() => setActiveIdx(idx)}
-                  className={`mc-story-beat-${idx} cursor-pointer rounded-3xl border p-6 transition-all duration-300 md:min-h-[44vh] md:flex md:flex-col md:justify-center ${
-                    isCurrent
-                      ? "border-primary/75 bg-surface shadow-[0_0_38px_-14px_var(--primary-glow)]"
-                      : "border-border bg-surface/85 hover:border-border-strong"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-chamfer text-xs font-bold tracking-[0.18em] uppercase text-primary">
-                      {beat.eyebrow}
+            <div className="mt-10 space-y-2">
+              {HOME_COPY.story.chapters.map((chapter, index) => {
+                const isActive = index === activeChapter;
+                return (
+                  <button key={chapter.eyebrow} type="button" onClick={() => setActiveChapter(index)} aria-pressed={isActive} className={`group flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors ${isActive ? "border-primary/60 bg-primary-soft" : "border-border bg-background/30 hover:border-border-strong"}`}>
+                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border font-mono text-[10px] ${isActive ? "border-primary bg-primary text-primary-foreground" : "border-border-strong text-muted"}`}>{String(index + 1).padStart(2, "0")}</span>
+                    <span className="min-w-0">
+                      <span className={`block font-mono text-[10px] tracking-[0.15em] ${isActive ? "text-primary" : "text-muted"}`}>{chapter.eyebrow}</span>
+                      <span className="mt-1 block font-display text-lg font-semibold text-foreground">{chapter.title}</span>
                     </span>
-                    <span className="rounded-full border border-border-strong bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
-                      {beat.metric}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 font-heading text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-[1.75rem]">
-                    {beat.title}
-                  </h3>
-
-                  <p className="mt-3.5 text-sm leading-relaxed text-ink-secondary">
-                    {beat.body}
-                  </p>
-
-                  <ul className="mt-5 space-y-2 border-t border-border/80 pt-4">
-                    {beat.proofs.map((proof) => (
-                      <li
-                        key={proof}
-                        className="flex items-start gap-2.5 text-xs leading-relaxed text-ink-secondary"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"
-                          aria-hidden="true"
-                        />
-                        <span>{proof}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
+                    <ArrowRight className={`ml-auto mt-2 h-4 w-4 shrink-0 transition-transform ${isActive ? "text-primary" : "text-muted group-hover:translate-x-1"}`} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Right 7-Col Sticky Liquid Glass Architectural Stage */}
-          <div className="md:sticky md:top-[10.5rem] md:col-span-7">
-            <div className="mc-liquid-glass mc-chamfer-panel overflow-hidden p-5 sm:p-7">
-              {/* Top Stage Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/40 bg-primary-soft text-primary">
-                    <ActiveIcon className="h-4 w-4" aria-hidden="true" />
-                  </span>
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-[2rem] border border-border-strong bg-background/55 p-4 shadow-[0_28px_80px_-42px_rgba(0,0,0,.95)] sm:p-6">
+              <div className="flex items-center justify-between border-b border-border pb-4">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 place-items-center rounded-2xl border border-primary/40 bg-primary-soft text-primary"><ActiveIcon className="h-4 w-4" aria-hidden="true" /></span>
                   <div>
-                    <div className="font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-primary">
-                      <DecodeText text={active.eyebrow} triggerKey={active.id} />
-                    </div>
-                    <div className="font-mono text-xs text-muted">{active.metricLabel}</div>
+                    <p className="font-mono text-[10px] tracking-[0.16em] text-primary">BAB {String(activeChapter + 1).padStart(2, "0")} / 04</p>
+                    <p className="font-display text-lg font-semibold text-foreground">{active.title}</p>
                   </div>
                 </div>
+                <span className="hidden rounded-full border border-border px-3 py-1 font-mono text-[10px] text-muted sm:inline-flex">{active.proof}</span>
+              </div>
 
-                <div className="font-heading text-2xl font-bold tabular-nums text-foreground sm:text-3xl">
-                  <span className={active.accentTone === "primary" ? "text-primary" : "text-accent"}>
-                    {active.metric}
-                  </span>
+              <div className="relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-4 sm:p-8">
+                <SystemObject activeChapter={activeChapter} interactive={false} className="mx-auto max-w-[420px]" />
+                <div className="absolute inset-x-4 bottom-4 rounded-xl border border-border bg-background/80 p-3 backdrop-blur-sm sm:inset-x-8">
+                  <p className="text-sm leading-relaxed text-ink-secondary">{active.body}</p>
                 </div>
               </div>
 
-              {/* Crossfading Architectural Visual Plate */}
-              <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border-strong/70 bg-background">
-                {NARRATIVE_BEATS.map((beat, idx) => (
-                  <div
-                    key={beat.id}
-                    className={`absolute inset-0 transition-all duration-500 ease-out ${
-                      idx === activeIdx
-                        ? "scale-100 opacity-100"
-                        : "pointer-events-none scale-[1.04] opacity-0"
-                    }`}
-                  >
-                    <Image
-                      src={beat.image}
-                      alt={beat.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 92vw, 680px"
-                      className="object-cover"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent"
-                    />
+              <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                {HOME_COPY.story.chapters.map((chapter, index) => (
+                  <div key={`${chapter.proof}-${index}`} className={`flex items-center gap-2 rounded-xl border px-3 py-2 font-mono text-[10px] ${index === activeChapter ? "border-primary/40 text-primary" : "border-border text-muted"}`}>
+                    <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {chapter.proof}
                   </div>
                 ))}
-
-                {/* Corner Viewfinder Reticles */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-3 left-3 h-4 w-4 border-t-2 border-l-2 border-primary/80"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-3 bottom-3 h-4 w-4 border-r-2 border-b-2 border-accent/80"
-                />
-
-                {/* Bottom Overlay Telemetry Caption */}
-                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-2">
-                  <div>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
-                      FOCUS {active.index}
-                    </span>
-                    <p className="font-heading text-lg font-bold text-foreground sm:text-xl">
-                      {active.title}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Stage Footer Metrics + Jump to Flagship Reel */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
-                <div className="flex flex-wrap items-center gap-4">
-                  {PROFILE.journeyHighlights.map((item) => (
-                    <div key={item.label} className="flex items-baseline gap-1.5">
-                      <span className="font-heading text-lg font-bold text-primary tabular-nums">
-                        {item.value}
-                      </span>
-                      <span className="font-mono text-[11px] text-muted">{item.label}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => scrollTo("#projects", -84)}
-                  className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-border-strong bg-surface-elevated px-4 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
-                >
-                  <span>Explore Featured Projects</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                </button>
               </div>
             </div>
           </div>

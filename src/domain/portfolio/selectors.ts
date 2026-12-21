@@ -4,10 +4,31 @@ import type {
   CertificationFilter,
   CertificationItem,
   FeaturedCategoryFilter,
+  FeaturedProjectCategory,
   FeaturedProject,
+  ProjectDiscipline,
   SkillFilter,
   SkillGroup,
 } from "./types";
+
+export const PROJECT_DISCIPLINES = [
+  "All",
+  "AI & data",
+  "AI systems",
+  "Full-stack",
+  "Enterprise",
+  "Mobile",
+] as const;
+
+export type ProjectDisciplineFilter = (typeof PROJECT_DISCIPLINES)[number];
+
+const DISCIPLINE_BY_CATEGORY: Partial<Record<FeaturedProjectCategory, ProjectDiscipline>> = {
+  "AI & RAG": "AI & data",
+  "MCP & Agentic": "AI systems",
+  "Full-Stack": "Full-stack",
+  "Enterprise ERP": "Enterprise",
+  Mobile: "Mobile",
+};
 
 /**
  * Filters flagship portfolio projects by category while preserving order.
@@ -18,6 +39,16 @@ export function filterFeaturedProjects(
 ): readonly FeaturedProject[] {
   if (category === "All") return projects;
   return projects.filter((project) => project.category === category);
+}
+
+export function filterProjectsByDiscipline(
+  projects: readonly FeaturedProject[],
+  discipline: ProjectDisciplineFilter
+): readonly FeaturedProject[] {
+  if (discipline === "All") return projects;
+  return projects.filter(
+    (project) => (project.discipline ?? DISCIPLINE_BY_CATEGORY[project.category]) === discipline
+  );
 }
 
 /**

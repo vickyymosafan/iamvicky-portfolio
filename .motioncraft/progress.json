@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "projectDir": "D:\\Project\\transparent-portfolio",
+  "brandName": "Vicky Mosafan",
+  "domain": "product engineering dan AI systems portfolio",
+  "createdAt": "2026-12-21T03:09:41.594Z",
+  "updatedAt": "2026-12-21T04:41:14.469Z",
+  "resumeFrom": "discovery",
+  "stages": {
+    "discovery": {
+      "status": "running",
+      "updatedAt": "2026-12-21T03:09:41.596Z",
+      "note": "Positioning disepakati: Product Engineer + AI Systems Engineer. Menambahkan satu proyek mobile dari D:\\portfolio-project-2026\\my yt player."
+    },
+    "blueprint": {
+      "status": "done",
+      "updatedAt": "2026-12-21T03:32:07.116Z",
+      "note": "Blueprint MotionCraft dipilih: studio-dive-portfolio + project orbit, preset emerald-studio-zine. Spesifikasi redesign disetujui dan di-commit."
+    },
+    "spec": {
+      "status": "pending",
+      "updatedAt": "2026-12-21T03:09:41.594Z"
+    },
+    "assets": {
+      "status": "pending",
+      "updatedAt": "2026-12-21T03:09:41.594Z"
+    },
+    "starter": {
+      "status": "pending",
+      "updatedAt": "2026-12-21T03:09:41.594Z"
+    },
+    "audit": {
+      "status": "done",
+      "updatedAt": "2026-12-21T04:41:14.469Z",
+      "note": "Final copy audit lulus 109 key; MotionCraft performance audit A+ 100/100 dengan 0 error dan 0 warning. Generated Nano Banana asset slots tetap pending dan fallback CSS/SVG aktif."
+    },
+    "verification": {
+      "status": "running",
+      "updatedAt": "2026-12-21T04:39:52.064Z",
+      "note": "Redesign Systems in Motion terimplementasi; copy audit lulus, motion audit A+ 100/100. Menjalankan verifikasi final setelah localization pass terakhir."
+    }
+  }
+}

@@ -51,10 +51,10 @@ export function CertificationFilterPanel() {
           <Award className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <div>
             <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-accent">
-              05 // LICENSES &amp; CERTIFICATIONS
+               05 // LISENSI DAN SERTIFIKASI
             </span>
             <h3 className="font-heading text-xl font-bold text-foreground">
-              {CERTIFICATIONS_LIST.length} Verified Credentials
+               {CERTIFICATIONS_LIST.length} kredensial terverifikasi
             </h3>
           </div>
         </div>
@@ -65,7 +65,7 @@ export function CertificationFilterPanel() {
           rel="noopener noreferrer"
           className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-strong bg-background/80 px-4 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
         >
-          <span>Google Skills Profile</span>
+           <span>Profil Google Skills</span>
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
         </RippleLink>
       </div>
@@ -73,7 +73,7 @@ export function CertificationFilterPanel() {
       {/* Category Filter Pills */}
       <div
         role="group"
-        aria-label="Filter verified certifications by category"
+         aria-label="Filter sertifikasi terverifikasi berdasarkan kategori"
         className="mb-5 flex flex-wrap gap-1.5"
       >
         {CERTIFICATION_CATEGORIES.map((category) => {
@@ -128,7 +128,7 @@ export function CertificationFilterPanel() {
                 {cert.credentialId ? ` · ID ${cert.credentialId}` : ""}
               </span>
               <span className="inline-flex items-center gap-1 font-semibold text-primary">
-                <span>Verify</span>
+                 <span>Verifikasi</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </span>
             </div>
@@ -147,12 +147,12 @@ export function CertificationFilterPanel() {
           >
             {expandedAll ? (
               <>
-                <span>Show Fewer Credentials</span>
+                 <span>Tampilkan lebih ringkas</span>
                 <ChevronUp className="h-4 w-4 text-primary" aria-hidden="true" />
               </>
             ) : (
               <>
-                <span>Show All {filtered.length} Verified Credentials</span>
+                 <span>Tampilkan semua {filtered.length} kredensial terverifikasi</span>
                 <ChevronDown className="h-4 w-4 text-primary" aria-hidden="true" />
               </>
             )}

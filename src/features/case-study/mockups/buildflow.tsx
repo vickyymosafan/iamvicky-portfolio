@@ -50,9 +50,9 @@ export function BuildFlowExecDashboardScreen() {
           <Image
             src="/images/case-studies/buildflow-dashboard.webp"
             alt="BuildFlow Construction ERP Executive Dashboard UI showing 12 active projects, IDR 32.0B contract value, 68% budget utilization, cash flow chart, and pending approvals"
-            width={1200}
+            width={1024}
             height={760}
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -435,18 +435,18 @@ export function BuildFlowProcessErdScreen() {
             <Image
               src="/images/case-studies/buildflow-process.webp"
               alt="BuildFlow Construction ERP 6-stage business lifecycle diagram from Acquire and Plan through Procure, Execute, Control, and Close"
-              width={1200}
+              width={1024}
               height={680}
-              sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+              sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
               className="h-auto w-full object-contain"
             />
           ) : (
             <Image
               src="/images/case-studies/buildflow-erd.webp"
               alt="BuildFlow Construction ERP PostgreSQL 16 multi-tenant conceptual Entity Relationship Diagram"
-              width={1200}
+              width={1024}
               height={760}
-              sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+              sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
               className="h-auto w-full object-contain"
             />
           )}

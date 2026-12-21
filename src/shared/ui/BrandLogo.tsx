@@ -13,7 +13,7 @@ interface BrandLogoProps {
  * Bespoke Architectural Geometric Brand Logo for M. Vicky Mosafan (VM):
  * - Chamfered 45° architectural frame echoing cut-corner blueprint geometry.
  * - Interlocking precision V + M monogram with shared diagonal structural spine.
- * - Elevated Cyan Deterministic AI Node representing AI-Augmented Engineering & Craftrig MCP.
+ * - Elevated electric-blue system node representing AI systems and Craftrig MCP.
  * - Zero-pink policy, >= 3:1 WCAG graphic contrast across Dark Obsidian & Light Editorial themes.
  */
 export function BrandLogo({
@@ -27,21 +27,21 @@ export function BrandLogo({
   const palette =
     tone === "dark"
       ? {
-          bg: "#080a0f",
-          border: "rgba(245, 246, 248, 0.22)",
-          innerLine: "rgba(245, 246, 248, 0.08)",
-          primary: "#f5a623",
-          ink: "#f5f6f8",
-          accent: "#38bdf8",
+           bg: "#07110F",
+           border: "rgba(245, 246, 248, 0.22)",
+           innerLine: "rgba(245, 246, 248, 0.08)",
+           primary: "#C8F169",
+           ink: "#F7F6EF",
+           accent: "#7DD3FC",
         }
       : tone === "light"
       ? {
-          bg: "#ffffff",
+           bg: "#F1EEE5",
           border: "rgba(14, 19, 27, 0.24)",
           innerLine: "rgba(14, 19, 27, 0.08)",
-          primary: "#b45309",
-          ink: "#0e131b",
-          accent: "#0369a1",
+           primary: "#40651D",
+           ink: "#07110F",
+           accent: "#166A8A",
         }
       : {
           bg: "var(--surface)",

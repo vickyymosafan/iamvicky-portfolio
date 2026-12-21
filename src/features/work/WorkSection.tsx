@@ -1,62 +1,29 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React from "react";
 import { FEATURED_PROJECTS } from "@/content/projects";
-import { hasCaseStudyPage } from "@/domain/case-study";
+import { HOME_COPY } from "@/content";
 import { usePortfolioInteractions } from "@/shared/providers/PortfolioInteractionsContext";
-import { VelocitySkewMarquee } from "@/shared/motion/velocity-skew-marquee";
-import { HorizontalSystemsReel } from "./HorizontalSystemsReel";
-import { StickyStackingSystems } from "./StickyStackingSystems";
+import { ProjectOrbit } from "./ProjectOrbit";
 import { ScrambleArchiveDirectory } from "./ScrambleArchiveDirectory";
-
-const MARQUEE_TOP = [
-  "BUILDFLOW 12-MODULE ERP",
-  "CRAFTRIG MCP 40 TOOLS",
-  "BEYOND-RAG EDGE WORKERS",
-  "ARVEN ATOMIC COMMERCE",
-  "NEXAPIP SHA-256 VAULT",
-] as const;
-
-const MARQUEE_BOTTOM = [
-  "SEJURNAL 2026 · 91.67% RECALL",
-  "REGISTERED IP (HAKI / DJKI)",
-  "ZERO-TOKEN PLAYWRIGHT QA",
-  "MQL5 5.0★ · 11 PRODUCTS",
-  "21 PROJECTS · 22 VERIFIED CERTS",
-] as const;
 
 export function WorkSection() {
   const { inspectProject } = usePortfolioInteractions();
 
-  const { deepDiveProjects, stackedProjects } = useMemo(() => {
-    const deep = FEATURED_PROJECTS.filter((p) => hasCaseStudyPage(p.id));
-    const stacked = FEATURED_PROJECTS.filter((p) => !hasCaseStudyPage(p.id));
-    return { deepDiveProjects: deep, stackedProjects: stacked };
-  }, []);
-
   return (
-    <section
-      id="projects"
-      aria-label="Featured Systems and Project Archive"
-      className="relative border-t border-border"
-    >
-      <HorizontalSystemsReel
-        projects={deepDiveProjects}
-        onInspectProject={inspectProject}
-      />
-
-      <StickyStackingSystems
-        projects={stackedProjects}
-        onInspectProject={inspectProject}
-      />
-
-      <ScrambleArchiveDirectory />
-
-      <VelocitySkewMarquee
-        topItems={MARQUEE_TOP}
-        bottomItems={MARQUEE_BOTTOM}
-        label="Featured systems highlights"
-      />
+    <section id="projects" aria-label="Karya dan arsip proyek" className="relative border-t border-border bg-background px-5 py-24 sm:px-8 sm:py-32">
+      <div className="mx-auto max-w-7xl">
+        <ProjectOrbit projects={FEATURED_PROJECTS} onInspectProject={inspectProject} />
+        <div className="mt-24 border-t border-border pt-20 sm:mt-32 sm:pt-28">
+          <ScrambleArchiveDirectory />
+        </div>
+        <div className="mt-16 grid gap-2 border-y border-border py-4 font-mono text-[10px] tracking-[0.14em] text-muted sm:grid-cols-3">
+          <span>21 PROYEK DIKIRIM</span>
+          <span className="text-primary">CRAFT RIG / 40 TOOLS</span>
+          <span className="sm:text-right">MOBILE / AI / FULL-STACK</span>
+        </div>
+        <p className="sr-only">{HOME_COPY.archive.intro}</p>
+      </div>
     </section>
   );
 }

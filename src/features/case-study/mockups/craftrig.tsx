@@ -84,9 +84,9 @@ export function CraftrigDagLocksScreen() {
           <Image
             src="/images/case-studies/craftrig-dag-studio.webp"
             alt="Craftrig MCP Studio visual showing the deterministic Autopilot Control Loop (verify, dispatch, repair, needs_human, done), 40 MCP tools, 88/88 tests PASS, 5 connected MCP hosts, and case-insensitive SHA-256 file locks"
-            width={1280}
+            width={1024}
             height={760}
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -185,10 +185,10 @@ export function CraftrigPlaywrightQaScreen() {
         <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#243045" }}>
           <Image
             src="/images/case-studies/craftrig-playwright-qa.webp"
-            alt="Craftrig MCP Zero-Token Deterministic 13-Viewport Dual-Theme Playwright, Axe WCAG 2.2 AA, and WebGL QA Console showing Dark 1440px, Light 1440px, and Mobile 390px frames with 0 violations"
-            width={1280}
+            alt="Craftrig MCP Zero-Token Deterministic 13-Viewport Dual-Theme Playwright, Axe WCAG 2.2 AA, and WebGL QA Console showing dark, light, and mobile responsive frames with 0 violations"
+            width={1024}
             height={760}
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
             className="h-auto w-full object-contain"
           />
         </div>
@@ -231,9 +231,9 @@ export function CraftrigBlueprintSqliteScreen() {
         <Image
           src="/images/case-studies/craftrig-blueprint-sqlite.webp"
           alt="Craftrig MCP Blueprint Architect Interview, deterministic rule/regex SkillRouter, <= 2500-token task packets, and Lean node:sqlite WAL 50 MB Evidence Diet visual dashboard"
-          width={1280}
+          width={1024}
           height={760}
-          sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+          sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
           className="h-auto w-full object-contain"
         />
       </div>
@@ -279,9 +279,9 @@ export function CraftrigQualityGateScreen() {
         <Image
           src="/images/case-studies/craftrig-architecture-gate.webp"
           alt="Craftrig MCP 5-layer Clean Architecture (Domain, Application, Infrastructure, Interfaces Zod v4 40 tools, Skills and Catalogs) and Anti-Gaming Quality Gate with fileSyncAudit and noPush Conventional Commits 1.0.0"
-          width={1280}
+          width={1024}
           height={760}
-          sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+          sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
           className="h-auto w-full object-contain"
         />
       </div>

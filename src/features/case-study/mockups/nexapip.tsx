@@ -63,7 +63,7 @@ export function NexaPipCatalogTesterScreen() {
       >
         <div className="flex items-center gap-2 font-mono text-xs font-bold">
           <TrendingUp className="h-4 w-4" style={{ color: "#C8F970" }} aria-hidden="true" />
-          <span>NEXAPIP /market · REAL 1440px LIVE APP SCREENSHOT</span>
+          <span>NEXAPIP /market · LIVE APP SCREENSHOT</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {NEXAPIP_PRODUCTS.map((prod) => {
@@ -97,13 +97,13 @@ export function NexaPipCatalogTesterScreen() {
               className="flex items-center justify-between border-b px-3 py-2 font-mono text-[11px]"
               style={{ borderColor: "#1F231F", color: "#A9B4A8" }}
             >
-              <span>Live Capture · nexapip.id/market (Desktop 1440px)</span>
+              <span>Live Capture · nexapip.id/market (responsive desktop view)</span>
               <span style={{ color: "#C8F970" }}>Orvyn Charcoal + Lime</span>
             </div>
             <Image
               src="/images/case-studies/nexapip-market-ui.jpg"
               alt="Live desktop screenshot of NexaPip Marketplace /market catalog displaying ScalpZone EA v5.10 and QuantGridPro v6.0 cards with Lifetime IDR pricing and strategy filters"
-              width={1440}
+              width={1024}
               height={1780}
               sizes="(max-width: 1024px) 90vw, 760px"
               className="h-auto max-h-[460px] w-full object-cover object-top"
@@ -273,7 +273,7 @@ export function NexaPipEx5VaultScreen() {
             <Image
               src="/images/case-studies/nexapip-product-detail-ui.jpg"
               alt="Live desktop screenshot of NexaPip QuantGridPro v6.0 detail page showing Lifetime IDR Rp 890.000 checkout card, technical specifications, and strategy architecture"
-              width={1440}
+              width={1024}
               height={2200}
               sizes="(max-width: 1024px) 90vw, 660px"
               className="h-auto max-h-[380px] w-full object-cover object-top"
@@ -551,9 +551,9 @@ export function NexaPipMayarCircuitScreen() {
           <Image
             src="/images/case-studies/nexapip-home-full.webp"
             alt="Full-page live desktop screenshot of NexaPip Marketplace homepage showing 3D mascot hero, 4-stage neon-lime circuit, .EX5 security shield, featured EA cards, and Developer Studio"
-            width={1280}
+            width={1024}
             height={4583}
-            sizes="(max-width: 768px) 92vw, (max-width: 1280px) 86vw, 1140px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 86vw, 100vw"
             className="h-auto w-full object-contain"
           />
         </div>

@@ -1,6 +1,7 @@
 export { PROFILE } from "./profile";
 export { ADDITIONAL_PROJECTS, FEATURED_PROJECTS } from "./projects";
 export { AI_WORKFLOW_STAGES } from "./workflow";
+export { HOME_COPY } from "./home";
 export { EXPERIENCES } from "./experiences";
 export {
   CERTIFICATIONS_LIST,
