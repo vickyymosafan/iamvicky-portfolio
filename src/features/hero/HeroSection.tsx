@@ -70,7 +70,7 @@ export function HeroSection() {
 
       <div className="mx-auto mt-14 flex max-w-7xl items-center justify-between border-t border-border pt-4 font-mono text-[10px] tracking-[0.16em] text-muted sm:mt-20">
         <span>SCROLL UNTUK MENJELAJAHI</span>
-        <button type="button" onClick={() => scrollTo("#story", -92)} className="inline-flex items-center gap-2 text-primary hover:text-primary-hover">
+      <button type="button" onClick={() => scrollTo("#workflow", -92)} className="inline-flex items-center gap-2 text-primary hover:text-primary-hover">
           CARA KERJA <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>

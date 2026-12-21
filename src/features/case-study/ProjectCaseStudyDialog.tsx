@@ -7,7 +7,8 @@ import type { FeaturedProject } from "@/domain/portfolio";
 import { ProjectArchitectureDiagram } from "@/features/case-study/ProjectArchitectureDiagram";
 import { useSmoothScroll } from "@/shared/providers";
 import { useNativeDialog } from "@/shared/hooks/useNativeDialog";
-import { HOME_COPY } from "@/content";
+import { HOME_COPY, PROJECT_COPY } from "@/content";
+import { hasCaseStudyPage } from "@/domain/case-study";
 
 interface ProjectCaseStudyDialogProps {
   project: FeaturedProject | null;
@@ -35,8 +36,8 @@ export function ProjectCaseStudyDialog({
     onOpen: pauseScroll,
     onAfterClose: resumeScroll,
   });
-  const publicCaseStudyIds = new Set(["buildflow-erp", "arven-ecommerce", "nexapip-marketplace", "mcp-craftrig", "beyond-rag"]);
-  const hasPublicCaseStudy = Boolean(project && project.access !== "local-exploration" && publicCaseStudyIds.has(project.id));
+  const hasPublicCaseStudy = Boolean(project && project.access !== "local-exploration" && hasCaseStudyPage(project.id));
+  const copy = project ? PROJECT_COPY[project.id] : null;
 
   return (
     <dialog
@@ -110,16 +111,16 @@ export function ProjectCaseStudyDialog({
             ) : null}
 
             {/* Architecture Flow */}
-            <ProjectArchitectureDiagram nodes={project.architecture} />
+            {project.architecture.length > 0 ? <ProjectArchitectureDiagram nodes={project.architecture} /> : null}
 
             {/* Problem & Solution */}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-amber">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-primary">
                    Tantangan engineering
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                  {project.problem}
+                  {copy?.problem ?? project.problem}
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
@@ -127,7 +128,7 @@ export function ProjectCaseStudyDialog({
                    Arsitektur dan delivery
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                  {project.solution}
+                  {copy?.solution ?? project.solution}
                 </p>
               </div>
             </div>
@@ -138,7 +139,7 @@ export function ProjectCaseStudyDialog({
                  Keputusan engineering dan hasil yang diverifikasi
               </h3>
               <ul className="space-y-2.5">
-                {project.engineeringDecisions.map((decision) => (
+                 {(copy?.decisions ?? project.engineeringDecisions).map((decision) => (
                   <li
                     key={decision}
                     className="flex items-start gap-3 rounded-xl border border-border bg-surface-elevated/50 p-3.5 text-sm leading-relaxed text-ink-secondary"

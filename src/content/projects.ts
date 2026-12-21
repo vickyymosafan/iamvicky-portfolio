@@ -34,7 +34,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "hybrid-rag-thesis",
-    index: "01",
+    index: "02",
     title: "Hybrid Retrieval Academic Chatbot",
     subtitle: "Published Peer-Reviewed Research (SEJURNAL 2026) · Weighted RRF RAG",
     category: "AI & RAG",
@@ -80,7 +80,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "beyond-rag",
-    index: "02",
+    index: "03",
     title: "Beyond RAG: Agentic Search Platform",
     subtitle: "Multi-Hop Retrieval & Self-Critic Verification on Edge",
     category: "AI & RAG",
@@ -125,7 +125,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "mcp-craftrig",
-    index: "03",
+    index: "04",
     title: "Craftrig MCP Governance Rig",
     subtitle: "vickyymosafan/mcp-craftrig · Autonomous Multi-Agent Rig",
     category: "MCP & Agentic",
@@ -170,7 +170,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "buildflow-erp",
-    index: "04",
+    index: "05",
     title: "BuildFlow Construction ERP",
     subtitle: "vickyymosafan/fullstack_buildflow-erp · 12-Module Platform",
     category: "Enterprise ERP",
@@ -210,7 +210,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "arven-ecommerce",
-    index: "05",
+    index: "06",
     title: "Arven Luxury E-Commerce",
     subtitle: "D2C Fashion Storefront & Atomic Checkout Engine",
     category: "Full-Stack",

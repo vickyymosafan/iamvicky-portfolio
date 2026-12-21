@@ -35,9 +35,9 @@ const TOPOLOGY_PRESETS: Record<
 > = {
   craftrig: {
     label: "CRAFTRIG DAG",
-    subtitle: "Deterministic Kahn critical-path pipeline · 40 MCP tools · 88/88 tests",
-    packetColor: "#f5a623",
-    edgeColor: "rgba(245, 166, 35, 0.34)",
+     subtitle: "Pipeline jalur kritis Kahn · 40 tools MCP · 88/88 tes",
+     packetColor: "#C8F169",
+     edgeColor: "rgba(200, 241, 105, 0.34)",
     positions: [
       { x: 0.14, y: 0.24 },
       { x: 0.33, y: 0.74 },
@@ -57,9 +57,9 @@ const TOPOLOGY_PRESETS: Record<
   },
   rag: {
     label: "HYBRID RAG",
-    subtitle: "pgvector + BM25 wRRF + Redis 694ms fast-path + Self-Critic loop",
-    packetColor: "#38bdf8",
-    edgeColor: "rgba(56, 189, 248, 0.34)",
+     subtitle: "pgvector + BM25 wRRF + jalur cepat Redis 694ms + loop Self-Critic",
+     packetColor: "#7DD3FC",
+     edgeColor: "rgba(125, 211, 252, 0.34)",
     positions: [
       { x: 0.14, y: 0.50 },
       { x: 0.38, y: 0.22 },
@@ -77,9 +77,9 @@ const TOPOLOGY_PRESETS: Record<
   },
   outbox: {
     label: "ERP OUTBOX",
-    subtitle: "NestJS CQRS → Redis 7 BullMQ Outbox → Double-Entry Ledger & QA",
-    packetColor: "#fb923c",
-    edgeColor: "rgba(251, 146, 60, 0.34)",
+     subtitle: "NestJS CQRS → Redis 7 BullMQ Outbox → ledger double-entry dan QA",
+     packetColor: "#FF8A72",
+     edgeColor: "rgba(255, 138, 114, 0.34)",
     positions: [
       { x: 0.14, y: 0.22 },
       { x: 0.33, y: 0.76 },

@@ -10,9 +10,12 @@ import { ARCHIVE_CATEGORIES, filterArchiveProjects, type ArchiveCategoryFilter }
 const INITIAL_ARCHIVE_ROWS = 6;
 const DISPLAY_CATEGORY: Record<ArchiveCategoryFilter, string> = {
   All: "Semua",
-  "Full-Stack": "Full-stack",
-  "Trading & Data": "Trading & data",
-  Utilities: "Utilities",
+  "AI & data": "AI & data",
+  "Full-stack": "Full-stack",
+  Mobile: "Mobile",
+  Fintech: "Fintech",
+  Research: "Riset",
+  "Open source": "Open source",
 };
 
 export function ScrambleArchiveDirectory() {
@@ -20,12 +23,7 @@ export function ScrambleArchiveDirectory() {
   const [showAllRows, setShowAllRows] = useState(false);
   const filteredProjects = useMemo(() => filterArchiveProjects(ADDITIONAL_PROJECTS, activeCategory), [activeCategory]);
   const visibleProjects = activeCategory === "All" && !showAllRows ? filteredProjects.slice(0, INITIAL_ARCHIVE_ROWS) : filteredProjects;
-  const counts = useMemo(() => ({
-    All: ADDITIONAL_PROJECTS.length,
-    "Full-Stack": ADDITIONAL_PROJECTS.filter((item) => item.category === "Full-Stack").length,
-    "Trading & Data": ADDITIONAL_PROJECTS.filter((item) => item.category === "Trading & Data").length,
-    Utilities: ADDITIONAL_PROJECTS.filter((item) => item.category === "Utilities").length,
-  }), []);
+  const counts = useMemo(() => Object.fromEntries(ARCHIVE_CATEGORIES.map((category) => [category, filterArchiveProjects(ADDITIONAL_PROJECTS, category).length])) as Record<ArchiveCategoryFilter, number>, []);
 
   return (
     <div id="archive" className="relative">

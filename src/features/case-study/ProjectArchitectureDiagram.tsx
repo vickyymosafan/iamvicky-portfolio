@@ -23,8 +23,8 @@ const LAYER_STYLES: Record<
     Icon: Layers,
   },
   ai: {
-    badgeBg: "bg-amber-soft",
-    badgeText: "text-amber",
+    badgeBg: "bg-accent-soft",
+    badgeText: "text-accent",
     label: "AI",
     Icon: Cpu,
   },
@@ -48,9 +48,9 @@ export function ProjectArchitectureDiagram({ nodes }: ProjectArchitectureDiagram
     >
       <div className="mb-2.5 flex items-center justify-between gap-2">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-          System Pipeline
+          Alur sistem
         </span>
-        <span className="font-mono text-[11px] text-muted">{nodes.length} stages</span>
+        <span className="font-mono text-[11px] text-muted">{nodes.length} tahap</span>
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">

@@ -186,12 +186,10 @@ describe("filterArchiveProjects", () => {
   });
 
   it("filters by category alone", () => {
-    expect(filterArchiveProjects(MOCK_ARCHIVE, "Trading & Data").map((p) => p.fileCode)).toEqual([
+    expect(filterArchiveProjects(MOCK_ARCHIVE, "Fintech").map((p) => p.fileCode)).toEqual([
       "ARC-01",
     ]);
-    expect(filterArchiveProjects(MOCK_ARCHIVE, "Utilities").map((p) => p.fileCode)).toEqual([
-      "ARC-03",
-    ]);
+    expect(filterArchiveProjects(MOCK_ARCHIVE, "AI & data").map((p) => p.fileCode)).toEqual([]);
   });
 
   it("matches case-insensitive trimmed queries across name, focus, and tags", () => {
@@ -213,9 +211,9 @@ describe("filterArchiveProjects", () => {
   });
 
   it("applies category and search query with AND semantics", () => {
-    expect(filterArchiveProjects(MOCK_ARCHIVE, "Full-Stack", "MQL5")).toEqual([]);
+    expect(filterArchiveProjects(MOCK_ARCHIVE, "Full-stack", "MQL5")).toEqual([]);
     expect(
-      filterArchiveProjects(MOCK_ARCHIVE, "Trading & Data", "websocket").map((p) => p.fileCode)
+      filterArchiveProjects(MOCK_ARCHIVE, "Fintech", "websocket").map((p) => p.fileCode)
     ).toEqual(["ARC-01"]);
   });
 });

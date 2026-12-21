@@ -5,8 +5,9 @@ import { HeroSection } from "@/features/hero";
 import { Navbar } from "@/features/navigation";
 import { StackAndCredentialsSection } from "@/features/stack-credentials";
 import { PinnedNarrativeStory } from "@/features/story";
-import { WorkSection } from "@/features/work";
+import { ProjectArchiveSection, WorkSection } from "@/features/work";
 import { AiWorkflowSection } from "@/features/workflow";
+import { AboutSection } from "@/features/about/AboutSection";
 import { ScrollProgressBar } from "@/shared/motion/scroll-progress-bar";
 
 /**
@@ -26,8 +27,10 @@ export default function Home() {
           <PinnedNarrativeStory />
           <WorkSection />
           <AiWorkflowSection />
+          <ProjectArchiveSection />
           <ExperienceSection />
           <StackAndCredentialsSection />
+          <AboutSection />
         </main>
 
         <ContactFooter />

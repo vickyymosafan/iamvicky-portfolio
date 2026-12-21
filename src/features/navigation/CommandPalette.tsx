@@ -152,6 +152,15 @@ export function CommandPalette({
         icon: ArrowRight,
         run: () => goTo("#contact"),
       },
+      {
+        id: "sec-about",
+        group: "Bagian portofolio",
+        label: "08 · Tentang",
+        hint: "Profil dan prinsip kerja",
+        keywords: "about bio profile principles vicky",
+        icon: ArrowRight,
+        run: () => goTo("#about"),
+      },
       ...FEATURED_PROJECTS.map<PaletteAction>((project) => ({
         id: `proj-${project.id}`,
         group: "Studi kasus",

@@ -62,7 +62,14 @@ export function filterArchiveProjects(
 ): AdditionalProject[] {
   const normalizedQuery = query.trim().toLowerCase();
   return projects.filter((item) => {
-    const categoryMatch = category === "All" || item.category === category;
+    const searchText = `${item.name} ${item.focus} ${item.tags.join(" ")} ${item.href}`.toLowerCase();
+    const categoryMatch = category === "All" ||
+      (category === "AI & data" && /\b(ai|rag|mcp|gemini|three\.js|webgl)\b/.test(searchText)) ||
+      (category === "Full-stack" && item.category === "Full-Stack") ||
+      (category === "Mobile" && /mobile|flutter|android|kotlin|dart/.test(searchText)) ||
+      (category === "Fintech" && /trading|mql5|market|finance|pos|payment/.test(searchText)) ||
+      (category === "Research" && /research|academic|paper|analysis/.test(searchText)) ||
+      (category === "Open source" && item.href.includes("github.com"));
     if (!categoryMatch) return false;
     if (!normalizedQuery) return true;
     return (

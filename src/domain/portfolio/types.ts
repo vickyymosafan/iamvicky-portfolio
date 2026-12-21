@@ -68,9 +68,12 @@ export type ArchiveProjectCategory = "Full-Stack" | "Trading & Data" | "Utilitie
 
 export const ARCHIVE_CATEGORIES = [
   "All",
-  "Full-Stack",
-  "Trading & Data",
-  "Utilities",
+  "AI & data",
+  "Full-stack",
+  "Mobile",
+  "Fintech",
+  "Research",
+  "Open source",
 ] as const;
 
 export type ArchiveCategoryFilter = (typeof ARCHIVE_CATEGORIES)[number];

@@ -55,6 +55,7 @@
 
 @theme inline {
   --color-background: var(--bg);
+  --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--ink);
@@ -185,23 +186,23 @@ body {
     }
 
     .project-orbit-track > article:nth-child(1) {
-      transform: translateY(2.5rem) rotate(-2deg);
+      transform: translate3d(0, calc(2.5rem - (var(--orbit-progress, 0) * 3rem)), 0) rotate(calc(-2deg + (var(--orbit-progress, 0) * 3deg)));
     }
 
     .project-orbit-track > article:nth-child(2) {
-      transform: translateY(-1rem) rotate(1deg);
+      transform: translate3d(0, calc(-1rem + (var(--orbit-progress, 0) * 2rem)), 0) rotate(calc(1deg - (var(--orbit-progress, 0) * 2deg)));
     }
 
     .project-orbit-track > article:nth-child(3) {
-      transform: translateY(2rem) rotate(-1deg);
+      transform: translate3d(0, calc(2rem - (var(--orbit-progress, 0) * 4rem)), 0) rotate(calc(-1deg + (var(--orbit-progress, 0) * 2deg)));
     }
 
     .project-orbit-track > article:nth-child(4) {
-      transform: translateY(-1.5rem) rotate(2deg);
+      transform: translate3d(0, calc(-1.5rem + (var(--orbit-progress, 0) * 3rem)), 0) rotate(calc(2deg - (var(--orbit-progress, 0) * 3deg)));
     }
 
     .project-orbit-track > article:nth-child(5) {
-      transform: translateY(1.5rem) rotate(-1deg);
+      transform: translate3d(0, calc(1.5rem - (var(--orbit-progress, 0) * 2rem)), 0) rotate(calc(-1deg + (var(--orbit-progress, 0) * 2deg)));
     }
 
     .project-orbit-track > article:hover {
@@ -230,6 +231,19 @@ body {
       flex: 0 0 min(86vw, 460px);
       scroll-snap-align: center;
     }
+  }
+
+  @media (min-width: 1024px) and (pointer: coarse) {
+    .project-orbit-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .project-orbit-track::-webkit-scrollbar { display: none; }
+    .project-orbit-track > article { flex: 0 0 min(72vw, 520px); scroll-snap-align: center; }
   }
 
   /* Obsidian glass cards for case-study routes & dialogs */

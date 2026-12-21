@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as m from "framer-motion/m";
 import { ArrowRight, Command, FileDown, Menu, X } from "lucide-react";
 import { HOME_COPY, PROFILE } from "@/content";
@@ -14,7 +14,7 @@ import { usePortfolioInteractions } from "@/shared/providers/PortfolioInteractio
 export const SYSTEMS_NAV_ITEMS = [
   { id: "projects", index: "01", label: HOME_COPY.navigation.work },
   { id: "workflow", index: "02", label: HOME_COPY.navigation.process },
-  { id: "story", index: "03", label: HOME_COPY.navigation.about },
+  { id: "about", index: "03", label: HOME_COPY.navigation.about },
   { id: "contact", index: "04", label: HOME_COPY.navigation.contact },
 ] as const;
 
@@ -31,7 +31,7 @@ export const STORY_SPY_MAP: readonly ScrollSpyEntry[] = [
   { id: "projects", navId: "projects" },
   { id: "archive", navId: "projects" },
   { id: "workflow", navId: "workflow" },
-  { id: "story", navId: "story" },
+  { id: "about", navId: "about" },
   { id: "experience", navId: "experience" },
   { id: "stack", navId: "stack" },
   { id: "contact", navId: "contact" },
@@ -41,23 +41,52 @@ export function Navbar() {
   const { openCommand } = usePortfolioInteractions();
   const { scrollTo } = useSmoothScroll();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
   const { activeSection, scrolled } = useScrollSpy({
     entries: STORY_SPY_MAP,
     defaultSection: "hero",
     bottomSection: "contact",
   });
 
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    menuTriggerRef.current?.focus();
+  };
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileMenuOpen(false);
+      if (event.key === "Escape") {
+        closeMobileMenu();
+        return;
+      }
+      if (event.key === "Tab" && mobileMenuOpen && drawerRef.current) {
+        const focusable = Array.from(drawerRef.current.querySelectorAll<HTMLElement>("a, button, [tabindex]:not([tabindex='-1'])"));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const first = drawerRef.current?.querySelector<HTMLElement>("a, button");
+    first?.focus();
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
-    setMobileMenuOpen(false);
+    closeMobileMenu();
     scrollTo(`#${id}`, id === "hero" ? 0 : -92);
   };
 
@@ -103,7 +132,8 @@ export function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <RippleButton
+          <button
+            ref={menuTriggerRef}
             onClick={openCommand}
             aria-label={HOME_COPY.navigation.command}
             title="Cari portofolio (Ctrl+K)"
@@ -112,7 +142,7 @@ export function Navbar() {
             <Command className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             <span className="hidden xl:inline">Cari</span>
             <kbd className="hidden rounded-full border border-border bg-surface-elevated px-1.5 py-0.5 text-[10px] text-muted sm:inline">Ctrl K</kbd>
-          </RippleButton>
+          </button>
           <RippleLink
             href="#projects"
             onClick={(event) => handleNavClick(event, "projects")}
@@ -135,8 +165,11 @@ export function Navbar() {
 
       {mobileMenuOpen ? (
         <m.nav
+          ref={drawerRef}
           id="mobile-nav-drawer"
           aria-label="Navigasi mobile"
+          aria-modal="true"
+          role="dialog"
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}

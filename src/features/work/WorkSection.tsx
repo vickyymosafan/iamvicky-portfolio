@@ -14,9 +14,6 @@ export function WorkSection() {
     <section id="projects" aria-label="Karya dan arsip proyek" className="relative border-t border-border bg-background px-5 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-7xl">
         <ProjectOrbit projects={FEATURED_PROJECTS} onInspectProject={inspectProject} />
-        <div className="mt-24 border-t border-border pt-20 sm:mt-32 sm:pt-28">
-          <ScrambleArchiveDirectory />
-        </div>
         <div className="mt-16 grid gap-2 border-y border-border py-4 font-mono text-[10px] tracking-[0.14em] text-muted sm:grid-cols-3">
           <span>21 PROYEK DIKIRIM</span>
           <span className="text-primary">CRAFT RIG / 40 TOOLS</span>
@@ -24,6 +21,14 @@ export function WorkSection() {
         </div>
         <p className="sr-only">{HOME_COPY.archive.intro}</p>
       </div>
+    </section>
+  );
+}
+
+export function ProjectArchiveSection() {
+  return (
+    <section className="relative border-t border-border bg-background px-5 py-20 sm:px-8 sm:py-28">
+      <div className="mx-auto max-w-7xl"><ScrambleArchiveDirectory /></div>
     </section>
   );
 }
