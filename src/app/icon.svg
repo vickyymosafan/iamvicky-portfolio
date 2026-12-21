@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <style>
-    .bg { fill: #080a0f; stroke: #2c3544; }
-    .inner { stroke: rgba(245, 246, 248, 0.12); }
-    .primary { fill: #f5a623; }
-    .primary-stroke { stroke: #f5a623; }
-    .ink { fill: #f5f6f8; }
-    .accent { fill: #38bdf8; }
+    .bg { fill: #07110F; stroke: #27463B; }
+    .inner { stroke: rgba(247, 246, 239, 0.12); }
+    .primary { fill: #C8F169; }
+    .primary-stroke { stroke: #C8F169; }
+    .ink { fill: #F7F6EF; }
+    .accent { fill: #7DD3FC; }
     @media (prefers-color-scheme: light) {
-      .bg { fill: #f8f6f0; stroke: #b8c0cc; }
-      .inner { stroke: rgba(14, 19, 27, 0.12); }
-      .primary { fill: #b45309; }
-      .primary-stroke { stroke: #b45309; }
-      .ink { fill: #0e131b; }
-      .accent { fill: #0369a1; }
+      .bg { fill: #F1EEE5; stroke: #C4C0B4; }
+      .inner { stroke: rgba(7, 17, 15, 0.12); }
+      .primary { fill: #4D7C0F; }
+      .primary-stroke { stroke: #4D7C0F; }
+      .ink { fill: #07110F; }
+      .accent { fill: #0369A1; }
     }
   </style>
   <path class="bg" d="M12 3H52L61 12V52L52 61H12L3 52V12L12 3Z" stroke-width="2.5"/>

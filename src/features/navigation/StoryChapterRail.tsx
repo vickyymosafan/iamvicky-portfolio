@@ -21,7 +21,7 @@ export function StoryChapterRail() {
 
   return (
     <aside
-      aria-label="Section quick-jump overlay"
+      aria-label="Overlay lompat cepat antar bagian"
       className="pointer-events-none fixed top-1/2 right-4 z-40 hidden -translate-y-1/2 flex-col items-center xl:flex"
     >
       <div className="relative flex flex-col items-center py-1">
@@ -40,7 +40,7 @@ export function StoryChapterRail() {
                   type="button"
                   onClick={() => scrollTo(`#${item.id}`, item.id === "hero" ? 0 : -84)}
                   aria-current={isActive ? "location" : undefined}
-                  aria-label={`Jump to ${item.label}`}
+                  aria-label={`Lompat ke bagian ${item.label}`}
                   className="group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus-visible:outline-none"
                 >
                   {/* Floating translucent label overlay revealed smoothly on hover/focus */}

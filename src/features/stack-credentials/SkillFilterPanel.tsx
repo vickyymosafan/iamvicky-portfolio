@@ -5,6 +5,8 @@ import { Layers } from "lucide-react";
 import { SKILL_GROUPS } from "@/content/credentials";
 import { SKILL_FILTERS, filterSkillGroups, type SkillFilter } from "@/domain/portfolio";
 
+const TOTAL_SKILLS = SKILL_GROUPS.reduce((total, group) => total + group.items.length, 0);
+
 /**
  * MotionCraft Focal Bento Tile — Filterable Technical Stack Matrix:
  * - Zero-rerender rAF CSS-variable (`--mx`, `--my`) radial spotlight.
@@ -15,10 +17,11 @@ export function SkillFilterPanel() {
   const panelRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
 
-const visibleGroups = useMemo(
+  const visibleGroups = useMemo(
     () => filterSkillGroups(SKILL_GROUPS, activeFilter),
     [activeFilter]
   );
+  const visibleSkillCount = visibleGroups.reduce((total, group) => total + group.items.length, 0);
 
   const filterLabels: Record<SkillFilter, string> = {
     All: "Semua",
@@ -48,34 +51,41 @@ const visibleGroups = useMemo(
     <div
       ref={panelRef}
       onPointerMove={handlePointerMove}
-      className="@container relative overflow-hidden rounded-3xl border border-border-strong/70 bg-surface/95 p-6 sm:p-8 lg:col-span-7"
+      className="@container relative flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border-strong/70 bg-surface/95 p-5 sm:p-7"
       style={{
         backgroundImage:
-          "radial-gradient(460px circle at var(--mx, 50%) var(--my, 30%), rgba(245, 166, 35, 0.14), transparent 68%)",
+          "radial-gradient(480px circle at var(--mx, 20%) var(--my, 0%), rgba(200, 241, 105, 0.13), rgba(125, 211, 252, 0.06) 46%, transparent 70%)",
       }}
     >
-      <div className="space-y-6">
-        {/* Header + Filter Pills */}
-        <div className="flex flex-col gap-4 @lg:flex-row @lg:items-center @lg:justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/35 bg-primary-soft text-primary">
+      <div className="relative flex flex-col gap-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary-soft text-primary">
               <Layers className="h-4 w-4" aria-hidden="true" />
             </span>
-            <div>
-              <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-primary">
-                 01 // STACK TEKNIS
+            <div className="min-w-0">
+              <span className="block font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-primary">
+                01 // STACK TEKNIS
               </span>
-              <h3 className="font-heading text-xl font-bold text-foreground">
-                 Stack teknologi produksi
+              <h3 className="mt-0.5 font-heading text-xl font-bold leading-tight text-foreground sm:text-2xl">
+                Stack teknologi produksi
               </h3>
             </div>
           </div>
+          <span className="rounded-full border border-border bg-background/70 px-3 py-1 font-mono text-[11px] font-semibold text-ink-secondary">
+            {visibleGroups.length} kelompok · {visibleSkillCount} dari {TOTAL_SKILLS} tools
+          </span>
+        </div>
 
-          <div
-            role="group"
-            aria-label="Filter kompetensi teknis"
-            className="flex flex-wrap gap-1.5"
-          >
+        <div
+          role="group"
+          aria-label="Filter kompetensi teknis"
+          className="flex flex-col gap-2 border-y border-border/70 py-4 md:flex-row md:items-center md:justify-between md:gap-4"
+        >
+          <span className="shrink-0 font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-muted">
+            Filter kompetensi
+          </span>
+          <div className="flex flex-wrap gap-1.5 md:justify-end">
             {SKILL_FILTERS.map((filter) => {
               const selected = filter === activeFilter;
               return (
@@ -87,45 +97,47 @@ const visibleGroups = useMemo(
                   className={`min-h-9 cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
                     selected
                       ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background/70 text-muted hover:border-primary/60 hover:text-foreground"
+                      : "border-border bg-background/70 text-ink-secondary hover:border-primary/60 hover:text-foreground"
                   }`}
                 >
-                   {filterLabels[filter]}
+                  {filterLabels[filter]}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Filtered Skill Groups Grid */}
-        <div className="grid grid-cols-1 gap-4 @md:grid-cols-2">
-          {visibleGroups.map((group) => (
-            <div
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {visibleGroups.map((group, index) => (
+            <article
               key={group.id}
-              className="rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/50"
+              className="flex h-full min-w-0 flex-col rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/50"
             >
               <div className="flex items-center justify-between gap-2">
-                <h4 className="font-heading text-sm font-bold text-foreground">
-                  {group.label}
-                </h4>
+                <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-primary">
+                  {String(index + 1).padStart(2, "0")} / {group.badge}
+                </span>
                 <span className="rounded-full bg-primary-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-primary">
                   {group.items.length}
                 </span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+              <h4 className="mt-2 font-heading text-base font-bold leading-snug text-foreground">
+                {group.label}
+              </h4>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
                 {group.description}
               </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
+              <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-ink-secondary"
+                    className="rounded-md border border-border bg-surface-elevated/80 px-2 py-1 font-mono text-[11px] leading-none text-ink-secondary"
                   >
                     {item}
                   </span>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

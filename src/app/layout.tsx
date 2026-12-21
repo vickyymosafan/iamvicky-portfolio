@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import {
+  Anton,
+  Caveat_Brush,
   JetBrains_Mono,
   Bricolage_Grotesque,
   Inter_Tight,
@@ -25,6 +27,22 @@ const bodyFont = Inter_Tight({
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+});
+
+const anton = Anton({
+  variable: "--font-anton",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+});
+
+const caveatBrush = Caveat_Brush({
+  variable: "--font-caveat-brush",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
   preload: true,
@@ -71,7 +89,7 @@ export default function RootLayout({
       lang="id"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${displayFont.variable} ${bodyFont.variable} ${jetbrainsMono.variable}`}
+      className={`${displayFont.variable} ${bodyFont.variable} ${jetbrainsMono.variable} ${anton.variable} ${caveatBrush.variable}`}
     >
       <head>
         <meta name="color-scheme" content="dark" />

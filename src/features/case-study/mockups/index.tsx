@@ -80,7 +80,7 @@ export function ProjectVisualMockups({ screenId }: { screenId: MockupScreenId })
       return (
         <div className="flex items-center gap-2 rounded-xl border border-border bg-surface p-6 font-mono text-xs text-muted">
           <AlertTriangle className="h-4 w-4 text-primary" aria-hidden="true" />
-          <span>Visual preview unavailable.</span>
+          <span>Pratinjau visual tidak tersedia.</span>
         </div>
       );
   }

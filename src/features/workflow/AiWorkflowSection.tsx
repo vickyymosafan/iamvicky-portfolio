@@ -197,7 +197,7 @@ export function AiWorkflowSection() {
       ctx.clearRect(0, 0, width, height);
 
       // Subtle architectural coordinate dot matrix inside constellation canvas
-      ctx.fillStyle = "rgba(245, 246, 248, 0.08)";
+      ctx.fillStyle = "rgba(247, 246, 239, 0.08)";
       const gridStep = 36;
       for (let gx = 18; gx < width; gx += gridStep) {
         for (let gy = 18; gy < height; gy += gridStep) {
@@ -320,9 +320,17 @@ export function AiWorkflowSection() {
     <section
       id="workflow"
       aria-label="Workflow AI yang dapat diperiksa"
-      className="relative border-t border-border bg-paper py-20 text-background sm:py-28"
+      className="relative overflow-hidden border-t border-border bg-background py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_6%,rgba(200,241,105,0.12),transparent_28%),radial-gradient(circle_at_6%_88%,rgba(125,211,252,0.09),transparent_30%),linear-gradient(180deg,#07110F_0%,#0B1A16_50%,#07110F_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(var(--grid-line)_1px,transparent_1px),linear-gradient(90deg,var(--grid-line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_76%)]"
+      />
+      <div className="relative mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
         {/* Header & Workflow Mode Switcher */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-3">
@@ -397,7 +405,7 @@ export function AiWorkflowSection() {
                   <Move className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                   <span>{activePreset.subtitle}</span>
                 </span>
-                <span className="hidden text-muted sm:inline">Interactive pipeline · drag to rearrange</span>
+                <span className="hidden text-muted sm:inline">Pipeline interaktif · seret node untuk mengatur ulang</span>
               </div>
 
               {/* Mobile (< 640px): Zero-Overlap Vertical Signal Pipeline */}
@@ -471,7 +479,7 @@ export function AiWorkflowSection() {
                         top: `${(pos.y * 100).toFixed(2)}%`,
                         transform: "translate3d(-50%, -50%, 0)",
                       }}
-                      className={`absolute z-10 flex w-[116px] cursor-grab flex-col items-start rounded-2xl border px-3 py-2 text-left transition-colors active:cursor-grabbing md:w-[132px] md:px-3.5 md:py-2.5 ${
+                      className={`absolute z-10 flex w-[128px] cursor-grab flex-col items-start rounded-2xl border px-3 py-2 text-left transition-colors active:cursor-grabbing md:w-[156px] md:px-3.5 md:py-2.5 ${
                         isSelected
                           ? "border-primary bg-background/95 text-foreground shadow-[0_0_28px_-4px_var(--primary-glow)]"
                           : "border-border-strong/75 bg-surface/90 text-ink-secondary hover:border-primary/60"
@@ -486,10 +494,10 @@ export function AiWorkflowSection() {
                           }`}
                         />
                       </div>
-                      <span className="mt-1 max-w-full truncate font-heading text-xs font-bold text-foreground md:text-sm">
+                      <span className="mt-1 line-clamp-2 max-w-full font-heading text-[13px] font-bold leading-tight text-foreground md:text-sm">
                         {HOME_COPY.workflow.stages[idx] ?? stage.shortTitle}
                       </span>
-                      <span className="mt-0.5 max-w-full truncate font-mono text-[11px] text-muted">
+                      <span className="mt-1 block max-w-full truncate font-mono text-[10px] leading-tight text-muted">
                         {stage.tools[0]}
                       </span>
                     </button>
@@ -507,14 +515,14 @@ export function AiWorkflowSection() {
                     key={stage.id}
                     type="button"
                     onClick={() => setSelectedIdx(idx)}
-                    className={`min-h-11 cursor-pointer rounded-xl border px-3 py-2 text-left font-mono text-[11px] transition-colors ${
+                    className={`flex min-h-11 cursor-pointer items-start gap-1.5 rounded-xl border px-3 py-2 text-left font-mono text-[11px] leading-snug transition-colors ${
                       isCurrent
                         ? "border-primary bg-primary-soft text-foreground"
                         : "border-border bg-surface/75 text-muted hover:border-border-strong hover:text-foreground"
                     }`}
                   >
-                    <span className="block font-bold text-primary">{stage.step}</span>
-                    <span className="block truncate">{HOME_COPY.workflow.stages[idx] ?? stage.shortTitle}</span>
+                    <span className="shrink-0 font-bold text-primary">{stage.step}</span>
+                    <span className="min-w-0">{HOME_COPY.workflow.stages[idx] ?? stage.shortTitle}</span>
                   </button>
                 );
               })}
@@ -528,7 +536,7 @@ export function AiWorkflowSection() {
                 <div>
                   <span className="font-chamfer text-[11px] font-bold tracking-[0.18em] uppercase text-primary">
                     <DecodeText
-                      text={`STAGE ${activeStage.step} // DETAILS`}
+                      text={`TAHAP ${activeStage.step} // DETAIL`}
                       triggerKey={activeStage.id}
                     />
                   </span>
@@ -601,7 +609,7 @@ export function AiWorkflowSection() {
 
                 <div
                   tabIndex={0}
-                  aria-label="Craftrig stage telemetry console output"
+                  aria-label={`Keluaran konsol telemetri tahap ${activeStage.step}`}
                   className="max-h-48 overflow-y-auto overflow-x-hidden p-3.5 font-mono text-[11px] leading-relaxed [overflow-wrap:anywhere]"
                 >
                   {inspectorTab === "console" ? (
@@ -641,9 +649,9 @@ export function AiWorkflowSection() {
             </div>
 
             {/* Bottom Verified Status */}
-            <div className="mt-4 flex items-center gap-2 border-t border-border pt-3.5 font-mono text-[11px] text-primary">
-              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{activeStage.statusLine}</span>
+            <div className="mt-4 flex items-start gap-2 border-t border-border pt-3.5 font-mono text-[11px] leading-relaxed text-primary">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{activeStage.statusLine}</span>
             </div>
           </aside>
         </div>

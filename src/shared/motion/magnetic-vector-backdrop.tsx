@@ -14,7 +14,7 @@ interface VectorNeedle {
 /**
  * MotionCraft MCP `magnetic-dot-matrix-field` (Zero-Parallax Precision Backdrop):
  * - Stationary full-viewport compass vector grid reacting smoothly (`Math.atan2` + radial repulsion)
- *   to pointer proximity in Solar Obsidian Amber (#f5a623) and Telemetry Cyan (#38bdf8).
+ *   to pointer proximity in Signal Lime (#C8F169) and Electric Sky (#7DD3FC).
  * - Zero scroll parallax, strict DPR <= 1.5 cap, 0% idle CPU sleep when needles settle,
  *   static single-frame fallback on touch & prefers-reduced-motion, and clean unmount teardown.
  */
@@ -134,12 +134,12 @@ export function MagneticVectorBackdrop() {
         ctx.lineTo(cx + cos * halfLen, cy + sin * halfLen);
 
         if (n.glow > 0.05) {
-          // Blend neutral hairline -> Solar Amber (#f5a623) near core / Telemetry Cyan (#38bdf8) on outer ring
+          // Blend neutral hairline -> Signal Lime (#C8F169) near core / Electric Sky (#7DD3FC) on outer ring
           const alpha = 0.09 + n.glow * 0.42;
           ctx.strokeStyle =
             n.glow > 0.45
-              ? `rgba(245, 166, 35, ${alpha.toFixed(3)})`
-              : `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+              ? `rgba(200, 241, 105, ${alpha.toFixed(3)})`
+              : `rgba(125, 211, 252, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 1 + n.glow * 0.55;
         } else {
           ctx.strokeStyle = "rgba(245, 246, 248, 0.075)";
@@ -220,12 +220,12 @@ export function MagneticVectorBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Subtle static Solar-Obsidian radial atmospheric depth (zero parallax) */}
+      {/* Subtle static emerald radial atmospheric depth (zero parallax) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(62% 48% at 18% 12%, rgba(245, 166, 35, 0.055) 0%, transparent 64%), radial-gradient(54% 46% at 84% 72%, rgba(56, 189, 248, 0.05) 0%, transparent 66%)",
+            "radial-gradient(62% 48% at 18% 12%, rgba(200, 241, 105, 0.06) 0%, transparent 64%), radial-gradient(54% 46% at 84% 72%, rgba(125, 211, 252, 0.055) 0%, transparent 66%)",
         }}
       />
       <canvas ref={canvasRef} className="h-full w-full" />

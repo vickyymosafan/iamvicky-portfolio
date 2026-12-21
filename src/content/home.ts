@@ -2,6 +2,8 @@ export const HOME_COPY = {
   navigation: {
     work: "Karya",
     process: "Cara kerja",
+    experience: "Pengalaman",
+    stack: "Bukti",
     about: "Tentang",
     contact: "Kontak",
     explore: "Jelajahi karya",
@@ -19,6 +21,10 @@ export const HOME_COPY = {
     downloadCv: "Unduh CV",
     objectLabel:
       "Objek sistem modular yang menggambarkan alur produk, data, dan verifikasi.",
+    stageTag: "SYSTEM / 001",
+    scriptAccent: "tahan diuji.",
+    stageCaption: "Studio / produk yang diuji sebelum rilis",
+    scrollHint: "Gulir untuk menjelajahi",
     metrics: [
       { value: "21", label: "proyek dikirim" },
       { value: "40", label: "tools Craftrig MCP" },
@@ -140,5 +146,33 @@ export const PROJECT_COPY: Record<string, {
     problem: "Data konstruksi sering tersebar antara pengadaan, stok, proyek, dan pembukuan.",
     solution: "Membangun sistem modular dengan kontrak data, event propagation, dan ledger yang menjaga konsistensi lintas domain.",
     decisions: ["ERD dan kontrak API dikunci sebelum implementasi.", "RBAC memisahkan tanggung jawab operasional.", "Outbox dan ledger menjaga event serta transaksi tetap dapat ditelusuri."],
+  },
+  "arven-ecommerce": {
+    subtitle: "Storefront fashion D2C & mesin checkout atomik",
+    summary: "Platform fashion D2C premium ujung-ke-ujung dengan reservasi inventaris atomik dan webhook pembayaran Midtrans idempoten untuk menangani drop produk bervolume tinggi.",
+    problem: "Peluncuran produk fashion terbatas berisiko overselling saat checkout bersamaan dan menimbulkan transisi order duplikat ketika webhook pembayaran melakukan retry.",
+    solution: "Membangun monorepo pnpm + Turborepo yang memadukan storefront Next.js dan konsol admin, API commerce NestJS, PostgreSQL + Prisma, antrean Redis/BullMQ, adapter Midtrans, serta kontrol keamanan RBAC.",
+    decisions: ["Merancang jendela reservasi stok atomik agar checkout bersamaan tidak pernah oversell inventaris SKU terbatas.", "Menambahkan idempotency key pada webhook Midtrans yang dipadukan dengan transactional outbox untuk fulfillment order yang andal.", "Menyusun PRD bisnis dan teknis lengkap, kebijakan keamanan RBAC, serta pemeriksaan CI otomatis di seluruh monorepo."],
+  },
+  "digital-posyandu": {
+    subtitle: "Pemantauan kesehatan lansia offline-first · HAKI terdaftar (HAKI / DJKI)",
+    summary: "PWA layanan kesehatan komunitas dengan hak cipta nasional terdaftar (HAKI / DJKI) yang memungkinkan petugas lapangan mencatat biometrik lansia secara offline lewat QR ID pasien dengan klasifikasi risiko klinis otomatis.",
+    problem: "Petugas kesehatan komunitas sering bekerja di lingkungan minim koneksi sambil menghitung risiko tekanan darah, glukosa, asam urat, dan kolesterol secara manual di kertas.",
+    solution: "Menghadirkan PWA offline-first Next.js + Dexie.js IndexedDB dengan pemindaian QR pasien dan dashboard tren klinis Recharts yang terhubung ke REST API Express.js + TypeScript + Prisma + PostgreSQL yang diperkuat.",
+    decisions: ["Memperkuat backend dengan autentikasi JWT cookie httpOnly, RBAC Admin & Petugas Kesehatan, validasi skema Zod, dan rate limiting request.", "Mencakup endpoint API klinis dan autentikasi kritis dengan suite integration test Jest dan Supertest otomatis.", "Menerapkan persistensi lokal Dexie.js IndexedDB agar pemeriksaan tetap berjalan offline dan tersinkron dengan andal saat koneksi kembali."],
+  },
+  "destino-copytrade": {
+    subtitle: "Portal transparansi keuangan & simulator risiko",
+    summary: "Portal klien 5 halaman untuk mitra copytrading TMGM—dikembangkan bersama founder Al Fikri—yang menyajikan ticker pasar langsung, ledger performa Myfxbook terverifikasi, dan simulator lot-sizing interaktif.",
+    problem: "Calon investor membutuhkan laporan PnL historis yang dapat diverifikasi dan simulasi drawdown yang tetap online meski API pasar pihak ketiga mengalami lonjakan latensi.",
+    solution: "Merilis 5 rute responsif (Beranda, Strategi Trading, Ledger Kinerja Terverifikasi, Kalkulator Risiko Interaktif, Testimoni Klien) dengan Next.js 16, React 19, dan Tailwind CSS 4 yang didukung API route tangguh dengan fallback deterministik.",
+    decisions: ["Membangun API route Next.js untuk ticker pasar langsung dan feed performa Myfxbook dengan snapshot fallback deterministik demi uptime 100%.", "Membuat kalkulator risiko, lot-sizing, dan multiplier interaktif yang menyajikan simulasi drawdown instan.", "Menata tabel ledger keuangan yang siap mobile dengan tipografi tabular yang tajam di kelima rute."],
+  },
+  "nexapip-marketplace": {
+    subtitle: "Marketplace Expert Advisor MT5 dengan checkout IDR seumur hidup",
+    summary: "Marketplace Expert Advisor MetaTrader 5 full-stack dengan Next.js 16, Prisma 7, dan PostgreSQL, memadukan checkout IDR sekali bayar seumur hidup via Mayar dengan vault biner .ex5 terverifikasi SHA-256.",
+    problem: "Trader ritel sering membeli EA melalui obrolan informal dan skema sewa berulang tanpa checkout Rupiah yang tepercaya, verifikasi integritas biner, atau pustaka unduhan permanen.",
+    solution: "Membangun storefront Clean Architecture Next.js 16 + Prisma 7 + PostgreSQL dengan checkout IDR Mayar (QRIS, e-wallet, virtual account), vault biner .ex5 privat tervalidasi SHA-256, pustaka pembeli permanen, dan studio rilis admin.",
+    decisions: ["Menyimpan biner .ex5 di luar public/ dan memverifikasi ekstensi file, header biner, batas ukuran file, serta checksum SHA-256 sambil menolak unggahan .ex4 dan .mq5.", "Memisahkan lapisan domain, application, infrastructure, dan app agar aturan harga, checkout, dan pustaka tetap independen framework dan dapat diuji unit.", "Mengamankan akses dengan cookie sesi httpOnly, hashing password scrypt, dan route guard, ditambah studio admin untuk menerbitkan update versi langsung ke pembeli."],
   },
 };

@@ -18,7 +18,7 @@ function ProjectImage({ project }: { project: FeaturedProject }) {
       <div className="grid h-full min-h-56 place-items-center bg-[radial-gradient(circle_at_50%_40%,rgba(200,241,105,.18),transparent_38%),#07110F] p-8">
         <div className="text-center">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-primary/50 bg-primary-soft text-primary"><Smartphone className="h-6 w-6" aria-hidden="true" /></div>
-          <p className="mt-3 font-mono text-xs text-muted">Visual preview / {project.title}</p>
+          <p className="mt-3 font-mono text-xs text-muted">Pratinjau visual / {project.title}</p>
         </div>
       </div>
     );
@@ -113,7 +113,7 @@ export function ProjectOrbit({ projects, onInspectProject }: ProjectOrbitProps) 
           {visibleProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onInspectProject={onInspectProject} />)}
         </div>
       </div>
-      <div className="mt-5 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-muted"><span>{coarsePointer ? "GESER UNTUK MENJELAJAHI" : "ORBIT / PRODUCT SYSTEMS"}</span><div className="flex gap-1.5">{visibleProjects.map((project, index) => <button key={project.id} type="button" aria-label={`Pilih proyek ${project.title}`} onClick={() => { setActiveIndex(index); document.querySelectorAll<HTMLElement>(".project-orbit-track > article")[index]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); }} className={`h-2 rounded-full transition-all ${activeIndex === index ? "w-8 bg-primary" : "w-2 bg-border-strong"}`} />)}</div></div>
+      <div className="mt-5 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-muted"><span>{coarsePointer ? "GESER UNTUK MENJELAJAHI" : "ORBIT / SISTEM PRODUK"}</span><div className="flex gap-1.5">{visibleProjects.map((project, index) => <button key={project.id} type="button" aria-label={`Pilih proyek ${project.title}`} onClick={() => { setActiveIndex(index); document.querySelectorAll<HTMLElement>(".project-orbit-track > article")[index]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); }} className={`h-2 rounded-full transition-all ${activeIndex === index ? "w-8 bg-primary" : "w-2 bg-border-strong"}`} />)}</div></div>
     </div>
   );
 }

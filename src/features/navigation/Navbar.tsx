@@ -6,62 +6,77 @@ import { ArrowRight, Command, FileDown, Menu, X } from "lucide-react";
 import { HOME_COPY, PROFILE } from "@/content";
 import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
 import { ARCHITECTURAL_EASE } from "@/shared/motion/tokens";
-import { RippleButton, RippleLink } from "@/shared/motion/ripple";
+import { RippleLink } from "@/shared/motion/ripple";
 import { useScrollSpy, type ScrollSpyEntry } from "@/shared/hooks/useScrollSpy";
 import { BrandLogo } from "@/shared/ui/BrandLogo";
 import { usePortfolioInteractions } from "@/shared/providers/PortfolioInteractionsContext";
 
 export const SYSTEMS_NAV_ITEMS = [
-  { id: "projects", index: "01", label: HOME_COPY.navigation.work },
-  { id: "workflow", index: "02", label: HOME_COPY.navigation.process },
-  { id: "about", index: "03", label: HOME_COPY.navigation.about },
-  { id: "contact", index: "04", label: HOME_COPY.navigation.contact },
+  { id: "projects", index: "02", label: HOME_COPY.navigation.work },
+  { id: "workflow", index: "04", label: HOME_COPY.navigation.process },
+  { id: "experience", index: "05", label: HOME_COPY.navigation.experience },
+  { id: "stack", index: "06", label: HOME_COPY.navigation.stack },
+  { id: "about", index: "07", label: HOME_COPY.navigation.about },
+  { id: "contact", index: "08", label: HOME_COPY.navigation.contact },
 ] as const;
 
 /** Kept as an export for the legacy chapter rail while the page migrates. */
 export const STORY_NAV_ITEMS = [
   { id: "hero", index: "00", label: "Beranda" },
   ...SYSTEMS_NAV_ITEMS,
-  { id: "experience", index: "05", label: "Pengalaman" },
-  { id: "stack", index: "06", label: "Bukti" },
 ] as const;
 
 export const STORY_SPY_MAP: readonly ScrollSpyEntry[] = [
   { id: "hero", navId: "hero" },
+  { id: "story", navId: "workflow" },
   { id: "projects", navId: "projects" },
   { id: "archive", navId: "projects" },
   { id: "workflow", navId: "workflow" },
-  { id: "about", navId: "about" },
   { id: "experience", navId: "experience" },
   { id: "stack", navId: "stack" },
+  { id: "about", navId: "about" },
   { id: "contact", navId: "contact" },
 ];
+
+/** Lands sections just below the floating bar so the spy can activate immediately. */
+const NAV_SCROLL_OFFSET = -84;
 
 export function Navbar() {
   const { openCommand } = usePortfolioInteractions();
   const { scrollTo } = useSmoothScroll();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [pendingSection, setPendingSection] = useState<string | null>(null);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
+  const pendingTimerRef = useRef<number | null>(null);
   const { activeSection, scrolled } = useScrollSpy({
     entries: STORY_SPY_MAP,
     defaultSection: "hero",
     bottomSection: "contact",
+    triggerOffset: 200,
   });
 
-  const closeMobileMenu = () => {
-    setMobileMenuOpen(false);
-    menuTriggerRef.current?.focus();
-  };
+  const currentSection = pendingSection ?? activeSection;
+
+  useEffect(() => {
+    return () => {
+      if (pendingTimerRef.current) window.clearTimeout(pendingTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeMobileMenu();
+      if (event.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        menuTriggerRef.current?.focus();
         return;
       }
       if (event.key === "Tab" && mobileMenuOpen && drawerRef.current) {
-        const focusable = Array.from(drawerRef.current.querySelectorAll<HTMLElement>("a, button, [tabindex]:not([tabindex='-1'])"));
+        const focusable = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>(
+            "a, button, [tabindex]:not([tabindex='-1'])"
+          )
+        );
         if (!focusable.length) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
@@ -86,8 +101,14 @@ export function Navbar() {
 
   const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
-    closeMobileMenu();
-    scrollTo(`#${id}`, id === "hero" ? 0 : -92);
+    if (mobileMenuOpen) {
+      setMobileMenuOpen(false);
+      menuTriggerRef.current?.focus();
+    }
+    setPendingSection(id);
+    if (pendingTimerRef.current) window.clearTimeout(pendingTimerRef.current);
+    pendingTimerRef.current = window.setTimeout(() => setPendingSection(null), 1400);
+    scrollTo(`#${id}`, id === "hero" ? 0 : NAV_SCROLL_OFFSET);
   };
 
   return (
@@ -111,20 +132,22 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 rounded-full bg-background/45 p-1 lg:flex">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 rounded-full bg-background/45 p-1 xl:flex">
           {SYSTEMS_NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isActive = currentSection === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(event) => handleNavClick(event, item.id)}
                 aria-current={isActive ? "location" : undefined}
-                className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 font-mono text-[11px] font-semibold transition-colors ${
-                  isActive ? "bg-primary text-primary-foreground" : "text-muted hover:text-foreground"
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5 font-mono text-[11px] font-semibold transition-colors ${
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-[0_0_20px_-6px_var(--primary-glow)]"
+                    : "text-ink-secondary hover:bg-surface-elevated/70 hover:text-foreground"
                 }`}
               >
-                <span className="opacity-60">{item.index}</span>
+                <span className={isActive ? "text-primary-foreground/70" : "text-muted"}>{item.index}</span>
                 <span>{item.label}</span>
               </a>
             );
@@ -133,7 +156,7 @@ export function Navbar() {
 
         <div className="flex shrink-0 items-center gap-2">
           <button
-            ref={menuTriggerRef}
+            type="button"
             onClick={openCommand}
             aria-label={HOME_COPY.navigation.command}
             title="Cari portofolio (Ctrl+K)"
@@ -146,20 +169,22 @@ export function Navbar() {
           <RippleLink
             href="#projects"
             onClick={(event) => handleNavClick(event, "projects")}
-            className="hidden min-h-10 items-center gap-2 rounded-full bg-primary px-4 font-mono text-xs font-bold text-primary-foreground hover:bg-primary-hover md:inline-flex"
+            className="hidden min-h-10 items-center gap-2 rounded-full bg-primary px-4 font-mono text-xs font-bold text-primary-foreground hover:bg-primary-hover md:inline-flex xl:hidden"
           >
             {HOME_COPY.navigation.explore}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </RippleLink>
-          <RippleButton
+          <button
+            ref={menuTriggerRef}
+            type="button"
             onClick={() => setMobileMenuOpen((value) => !value)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileMenuOpen ? HOME_COPY.navigation.closeMenu : HOME_COPY.navigation.openMenu}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground hover:border-primary lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground hover:border-primary xl:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-          </RippleButton>
+          </button>
         </div>
       </div>
 
@@ -173,19 +198,23 @@ export function Navbar() {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
-          className="pointer-events-auto mc-liquid-glass mx-auto mt-3 max-w-6xl rounded-3xl border-border-strong/70 p-4 shadow-2xl lg:hidden"
+          className="pointer-events-auto mc-liquid-glass mx-auto mt-3 max-w-6xl rounded-3xl border-border-strong/70 p-4 shadow-2xl xl:hidden"
         >
-          <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
             {SYSTEMS_NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   onClick={(event) => handleNavClick(event, item.id)}
+                  aria-current={currentSection === item.id ? "location" : undefined}
                   className={`flex min-h-12 items-center justify-between rounded-2xl px-4 font-mono text-xs font-semibold ${
-                    activeSection === item.id ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-surface-elevated"
+                    currentSection === item.id ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-surface-elevated"
                   }`}
                 >
-                  <span className="flex items-center gap-3"><span className="opacity-60">{item.index}</span>{item.label}</span>
+                  <span className="flex items-center gap-3">
+                    <span className={currentSection === item.id ? "text-primary-foreground/70" : "text-muted"}>{item.index}</span>
+                    {item.label}
+                  </span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </li>

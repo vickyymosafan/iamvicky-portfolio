@@ -13,6 +13,13 @@ import { RippleLink } from "@/shared/motion";
 
 const INITIAL_ALL_COUNT = 8;
 
+const CERTIFICATION_LABELS: Record<CertificationFilter, string> = {
+  All: "Semua",
+  "Google Cloud & AI": "Google Cloud & AI",
+  "Full-Stack & Backend": "Full-stack & Backend",
+  "AI & Mobile": "AI & Mobile",
+};
+
 /**
  * Interactive Verified Credentials Panel:
  * - Filters all 22 LinkedIn-verified certifications across Google, CODEPOLITAN,
@@ -45,16 +52,18 @@ export function CertificationFilterPanel() {
   const visibleItems = shouldTruncate ? filtered.slice(0, INITIAL_ALL_COUNT) : filtered;
 
   return (
-    <div className="@container rounded-3xl border border-border bg-surface/90 p-6 sm:p-7 lg:col-span-7">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <Award className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-          <div>
-            <span className="font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-accent">
-               05 // LISENSI DAN SERTIFIKASI
+    <div className="@container flex min-w-0 flex-col rounded-3xl border border-border bg-surface/90 p-5 sm:p-7 lg:col-span-12">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/35 bg-accent-soft text-accent">
+            <Award className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <span className="block font-chamfer text-[11px] font-bold tracking-[0.16em] uppercase text-accent">
+              05 // LISENSI DAN SERTIFIKASI
             </span>
-            <h3 className="font-heading text-xl font-bold text-foreground">
-               {CERTIFICATIONS_LIST.length} kredensial terverifikasi
+            <h3 className="mt-0.5 font-heading text-xl font-bold leading-tight text-foreground sm:text-2xl">
+              {CERTIFICATIONS_LIST.length} kredensial terverifikasi
             </h3>
           </div>
         </div>
@@ -65,70 +74,81 @@ export function CertificationFilterPanel() {
           rel="noopener noreferrer"
           className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-strong bg-background/80 px-4 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
         >
-           <span>Profil Google Skills</span>
+          <span>Profil Google Skills</span>
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
         </RippleLink>
       </div>
 
       {/* Category Filter Pills */}
-      <div
-        role="group"
-         aria-label="Filter sertifikasi terverifikasi berdasarkan kategori"
-        className="mb-5 flex flex-wrap gap-1.5"
-      >
-        {CERTIFICATION_CATEGORIES.map((category) => {
-          const selected = category === activeCategory;
-          return (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => {
-                setActiveCategory(category);
-                setExpandedAll(false);
-              }}
-              className={`min-h-9 cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
-                selected
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background/70 text-muted hover:border-primary/60 hover:text-foreground"
-              }`}
-            >
-              {category} ({counts[category]})
-            </button>
-          );
-        })}
+      <div className="mt-5 flex flex-col gap-2 border-y border-border/70 py-4">
+        <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-muted">
+          Filter kategori
+        </span>
+        <div
+          role="group"
+          aria-label="Filter sertifikasi terverifikasi berdasarkan kategori"
+          className="flex flex-wrap gap-1.5"
+        >
+          {CERTIFICATION_CATEGORIES.map((category) => {
+            const selected = category === activeCategory;
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => {
+                  setActiveCategory(category);
+                  setExpandedAll(false);
+                }}
+                className={`min-h-9 cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                  selected
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background/70 text-ink-secondary hover:border-primary/60 hover:text-foreground"
+                }`}
+              >
+                {CERTIFICATION_LABELS[category]} ({counts[category]})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="mb-3 mt-4 flex items-center justify-between font-mono text-[11px] text-muted">
+        <span>
+          Menampilkan {visibleItems.length} dari {filtered.length} kredensial
+        </span>
       </div>
 
       {/* Certification Cards Grid */}
-      <div className="grid grid-cols-1 gap-3 @md:grid-cols-2">
+      <div className="grid auto-rows-fr grid-cols-1 gap-3 @md:grid-cols-2 @4xl:grid-cols-3">
         {visibleItems.map((cert, i) => (
           <a
             key={cert.id}
             href={cert.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex min-h-24 flex-col justify-between gap-2.5 rounded-2xl border border-border bg-background/70 p-3.5 transition-colors hover:border-primary/60 hover:bg-background/90"
+            className="group flex h-full min-w-0 flex-col justify-between gap-3 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/60 hover:bg-background/90"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-chamfer text-xs font-bold text-primary">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+              <span className="max-w-full truncate rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
                 {cert.issuer}
               </span>
             </div>
 
-            <p className="font-heading text-sm font-bold leading-snug text-foreground group-hover:text-primary">
+            <p className="break-words font-heading text-sm font-bold leading-snug text-foreground group-hover:text-primary">
               {cert.title}
             </p>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2 font-mono text-[11px] text-muted">
-              <span>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3 font-mono text-[11px] text-muted">
+              <span className="min-w-0 break-words">
                 {cert.issued}
                 {cert.credentialId ? ` · ID ${cert.credentialId}` : ""}
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-primary">
-                 <span>Verifikasi</span>
+              <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
+                <span>Verifikasi</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </span>
             </div>
@@ -147,12 +167,12 @@ export function CertificationFilterPanel() {
           >
             {expandedAll ? (
               <>
-                 <span>Tampilkan lebih ringkas</span>
+                <span>Tampilkan lebih ringkas</span>
                 <ChevronUp className="h-4 w-4 text-primary" aria-hidden="true" />
               </>
             ) : (
               <>
-                 <span>Tampilkan semua {filtered.length} kredensial terverifikasi</span>
+                <span>Tampilkan semua {filtered.length} kredensial terverifikasi</span>
                 <ChevronDown className="h-4 w-4 text-primary" aria-hidden="true" />
               </>
             )}

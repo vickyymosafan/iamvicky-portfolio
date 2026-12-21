@@ -59,7 +59,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     };
   }, []);
 
-  const scrollTo = useCallback((target: string | number | HTMLElement, offset = -76) => {
+  const scrollTo = useCallback((target: string | number | HTMLElement, offset = -84) => {
     const lenis = lenisRef.current?.lenis;
 
     if (lenis) {
@@ -115,7 +115,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
               touchMultiplier: 1.0,
               respectReducedMotion: true,
               stopInertiaOnNavigate: true,
-              anchors: { offset: -76 },
+              anchors: { offset: -84 },
             }}
           >
             <ScrollTriggerSync />

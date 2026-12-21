@@ -3,8 +3,8 @@ export const PROFILE = {
   displayName: "Vicky Mosafan",
   roleTitle: "Full-Stack Developer & AI-Augmented Engineer",
   shortRole: "Full-Stack Developer",
-  location: "Jember, East Java, Indonesia",
-  availability: "Open to Full-Stack, Frontend & Backend Roles · Remote / Hybrid / On-site",
+  location: "Jember, Jawa Timur, Indonesia",
+  availability: "Terbuka untuk peran Full-Stack, Frontend & Backend · Remote / Hybrid / On-site",
   email: "mvickymosafan@gmail.com",
   phone: "+62 851-7955-6798",
   phoneHref: "tel:+6285179556798",
@@ -13,19 +13,19 @@ export const PROFILE = {
   heroHeadlineMid: "AI-Assisted & MCP.",
   heroHeadlineAccent: "Reliable Production.",
   summary:
-    "Writing code faster with AI is easy; keeping it clean, secure, and reliable in production is the real engineering challenge. I am M. Vicky Mosafan, a Full-Stack Developer pairing Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, and Redis—complemented by Kotlin and Rust—with deterministic AI workflows.",
-  aboutEyebrow: "ABOUT ME",
-  aboutHeadline: "Classic Software Fundamentals, Paired with Craftrig MCP",
+    "Menulis kode lebih cepat dengan AI itu mudah; menjaganya tetap bersih, aman, dan andal di produksi adalah tantangan engineering yang sesungguhnya. Saya M. Vicky Mosafan, Full-Stack Developer yang memadukan Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, dan Redis—didukung Kotlin dan Rust—dengan workflow AI yang deterministik.",
+  aboutEyebrow: "TENTANG SAYA",
+  aboutHeadline: "Fondasi Software Klasik, Dipadukan dengan Craftrig MCP",
   aboutStory:
-    "I am a Full-Stack Developer specializing in Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, and Redis—complemented by Kotlin and Rust—who pairs classic software fundamentals with AI-assisted workflows. Every project starts with structured PRDs, relational ERDs, and clean module boundaries, never blind prompting.",
+    "Saya Full-Stack Developer yang berfokus pada Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, dan Redis—didukung Kotlin dan Rust—serta memadukan fondasi software klasik dengan workflow berbantuan AI. Setiap proyek dimulai dari PRD terstruktur, ERD relasional, dan batas modul yang bersih, bukan prompting buta.",
   aboutParagraphs: [
-    "I am a Full-Stack Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, Redis—complemented by Kotlin and Rust) who pairs classic software fundamentals with disciplined AI-assisted engineering. Every build begins with structured PRDs, normalized database ERDs, and explicit module boundaries rather than ad-hoc prompting.",
-    "To keep AI-assisted delivery dependable day to day, I created Craftrig MCP—an open-source TypeScript MCP server (40 tools, 21 portable Agent Skills, 88/88 passing tests) that aligns coding agents like Claude Code, Google Antigravity, and Cursor through dependency-ordered task plans, exclusive file write locks, and automated 13-viewport Playwright and accessibility audits.",
-    "That discipline powers production and research work across 21 shipped projects—from a 12-module construction ERP (BuildFlow) and an MT5 marketplace (NexaPip) to a peer-reviewed Hybrid RAG paper (SEJURNAL 2026: 91.67% Recall, 1.00 MRR, 26× Redis latency reduction), an offline-first Digital Posyandu PWA with registered IP copyright (HAKI / DJKI), and 11 MetaTrader 5 products rated 5.0 / 5.0.",
+    "Saya Full-Stack Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, Redis—didukung Kotlin dan Rust) yang memadukan fondasi software klasik dengan rekayasa berbantuan AI yang disiplin. Setiap build dimulai dari PRD terstruktur, ERD database ternormalisasi, dan batas modul yang eksplisit, bukan prompting ad-hoc.",
+    "Agar delivery berbantuan AI tetap andal sehari-hari, saya membuat Craftrig MCP—server MCP TypeScript open-source (40 tools, 21 Portable Agent Skills, 88/88 tes lulus) yang menyelaraskan coding agent seperti Claude Code, Google Antigravity, dan Cursor melalui rencana task berurutan dependensi, lock tulis file eksklusif, serta audit Playwright 13 viewport dan aksesibilitas otomatis.",
+    "Disiplin itu mendasari pekerjaan produksi dan riset di 21 proyek terkirim—dari ERP konstruksi 12 modul (BuildFlow) dan marketplace MT5 (NexaPip) hingga artikel Hybrid RAG yang ditinjau sejawat (SEJURNAL 2026: 91,67% Recall, 1,00 MRR, latensi Redis 26× lebih cepat), PWA Digital Posyandu offline-first dengan hak cipta terdaftar (HAKI / DJKI), dan 11 produk MetaTrader 5 dengan rating 5.0 / 5.0.",
   ],
   aboutShortBio:
-    "B.S. in Information Systems, Universitas Muhammadiyah Jember (GPA 3.94/4.00). Author of 2 peer-reviewed journal papers, 1 registered IP copyright (HAKI / DJKI), 21 shipped projects, and 22 verified credentials.",
-  motto: "Structure first. Verify everything. Ship cleanly.",
+    "S1 Sistem Informasi, Universitas Muhammadiyah Jember (IPK 3.94/4.00). Penulis 2 artikel jurnal tinjauan sejawat, 1 hak cipta perangkat lunak terdaftar (HAKI / DJKI), 21 proyek dikirim, dan 22 kredensial terverifikasi.",
+  motto: "Struktur dulu. Verifikasi semuanya. Rilis dengan bersih.",
   socials: {
     github: "https://github.com/vickyymosafan",
     linkedin: "https://www.linkedin.com/in/vickymosafan/",
@@ -41,24 +41,24 @@ export const PROFILE = {
   heroProofMetrics: [
     {
       value: "21",
-      label: "Shipped Projects",
+      label: "Proyek terkirim",
       sub: "Full-Stack, AI & 3D",
     },
     {
       value: "22",
-      label: "Verified Certs",
+      label: "Sertifikat terverifikasi",
       sub: "Google, AI & Web",
     },
     {
       value: "3.94",
-      label: "GPA / 4.00",
-      sub: "2 Papers · 1 IP",
+      label: "IPK / 4.00",
+      sub: "2 Artikel · 1 HAKI",
     },
   ],
   journeyHighlights: [
-    { value: "21", label: "Shipped Projects" },
-    { value: "40", label: "Craftrig MCP Tools" },
-    { value: "88/88", label: "Craftrig Tests" },
+    { value: "21", label: "Proyek terkirim" },
+    { value: "40", label: "Tools Craftrig MCP" },
+    { value: "88/88", label: "Tes Craftrig" },
   ],
   coreStackPills: [
     "Next.js",
@@ -74,7 +74,7 @@ export const PROFILE = {
     "Playwright",
   ],
   educationSummary:
-    "B.S. in Information Systems, Universitas Muhammadiyah Jember (GPA 3.94/4.00) · 2 Peer-Reviewed Papers · 1 Registered IP (HAKI / DJKI)",
+    "S1 Sistem Informasi, Universitas Muhammadiyah Jember (IPK 3.94/4.00) · 2 Artikel Tinjauan Sejawat · 1 HAKI Terdaftar (HAKI / DJKI)",
   metrics: {
     gpa: "3.94",
     gpaBadge: "GPA 3.94",
@@ -86,8 +86,8 @@ export const PROFILE = {
     craftrigSummaryBadge: "40 Tools · 88/88 tests",
   },
   careerHighlights: [
-    { value: "21", label: "Shipped Projects", tone: "primary" },
-    { value: "22", label: "Verified Certs", tone: "foreground" },
-    { value: "5.0★", label: "11 MQL5 Apps", tone: "accent" },
+    { value: "21", label: "Proyek terkirim", tone: "primary" },
+    { value: "22", label: "Sertifikat terverifikasi", tone: "foreground" },
+    { value: "5.0★", label: "11 aplikasi MQL5", tone: "accent" },
   ],
 } as const;

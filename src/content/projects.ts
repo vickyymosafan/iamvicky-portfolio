@@ -24,9 +24,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Menyatukan Smart DJ lokal, AutoEQ, DSP, offline library, lirik, widget, dan Quick Settings tile dalam struktur modul yang terpisah.",
     ],
     metrics: [
-      { label: "Platform", value: "Android", detail: "Native Kotlin + Compose" },
+      { label: "Platform", value: "Android", detail: "Kotlin native + Compose" },
       { label: "Playback", value: "Media3", detail: "Audio dan video" },
-      { label: "Core", value: "Rust", detail: "Terhubung melalui UniFFI" },
+      { label: "Core", value: "Rust", detail: "Terhubung via UniFFI" },
     ],
     tech: ["Kotlin", "Jetpack Compose", "Media3 ExoPlayer", "Rust", "UniFFI"],
     links: [],
@@ -36,11 +36,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "hybrid-rag-thesis",
     index: "02",
     title: "Hybrid Retrieval Academic Chatbot",
-    subtitle: "Published Peer-Reviewed Research (SEJURNAL 2026) · Weighted RRF RAG",
+    subtitle: "Riset Tinjauan Sejawat Terbit (SEJURNAL 2026) · Weighted RRF RAG",
     category: "AI & RAG",
     year: "2026",
     image: "/images/redesign/proj-hybrid-rag.jpg",
-    featuredTag: "SEJURNAL 2026 · 91.67% Recall · 26× Faster",
+    featuredTag: "SEJURNAL 2026 · 91,67% Recall · 26× Lebih Cepat",
     summary:
       "Academic assistant PWA combining semantic vector search with BM25 keyword reranking and Redis caching so university students receive cited answers in under a second.",
     problem:
@@ -53,15 +53,15 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Delivered an installable Next.js 16 PWA with Supabase conversation history, speech-to-text input, and guided student onboarding.",
     ],
     metrics: [
-      { label: "Recall", value: "91.67%", detail: "up from 75.0%" },
-      { label: "MRR Score", value: "1.00", detail: "up from 0.71" },
-      { label: "Cached Latency", value: "694ms", detail: "26× vs 18.3s" },
+      { label: "Recall", value: "91,67%", detail: "naik dari 75,0%" },
+      { label: "Skor MRR", value: "1,00", detail: "naik dari 0,71" },
+      { label: "Latensi Cache", value: "694 ms", detail: "26× vs 18,3 dtk" },
     ],
     tech: ["Next.js 16", "Supabase pgvector", "BM25 + wRRF", "Redis", "n8n", "Cohere Aya 32B"],
     links: [
-      { label: "Live Demo", href: "https://ai-smartchat.vercel.app/", kind: "live" },
+      { label: "Demo langsung", href: "https://ai-smartchat.vercel.app/", kind: "live" },
       {
-        label: "Journal Paper",
+        label: "Artikel jurnal",
         href: "https://sejurnal.com/pub/index.php/jikm/article/view/9451",
         kind: "live",
       },
@@ -100,18 +100,18 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     metrics: [
       { label: "Runtime", value: "Edge", detail: "Cloudflare Workers" },
-      { label: "LLM Providers", value: "4×", detail: "Automatic failover" },
-      { label: "Ingestion", value: "PDF/DOCX", detail: "Admin pipeline" },
+      { label: "Penyedia LLM", value: "4×", detail: "Failover otomatis" },
+      { label: "Ingesti", value: "PDF/DOCX", detail: "Pipeline admin" },
     ],
     tech: ["Cloudflare Workers", "Hono", "Neon Postgres", "Next.js", "Multi-LLM", "LaTeX"],
     links: [
       {
-        label: "Backend Repo",
+        label: "Repo backend",
         href: "https://github.com/vickyymosafan/BE_Beyond-RAG-Artificial-Super-Intelligence",
         kind: "github",
       },
       {
-        label: "Frontend Repo",
+        label: "Repo frontend",
         href: "https://github.com/vickyymosafan/FE_Beyond-RAG-Artificial-Super-Intelligence",
         kind: "github",
       },
@@ -131,7 +131,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "MCP & Agentic",
     year: "2026",
     image: "/images/redesign/proj-mcp-craftrig.jpg",
-    featuredTag: "MCP SDK v2 · 40 Tools · 88/88 Tests",
+    featuredTag: "MCP SDK v2 · 40 Tools · 88/88 Tes",
     summary:
       "Open-source Strict TypeScript MCP server designed as a deterministic control, state, and verification layer—with zero hidden LLMs—keeping Antigravity, Claude Code, Cursor, VS Code Copilot, and Windsurf aligned via Kahn DAG autopilot, SHA-256 file locks, and zero-token Playwright QA.",
     problem:
@@ -144,9 +144,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Zero-token deterministic QA runs first (13-viewport Playwright, dual-theme @axe-core/playwright, WebGL guard) before QA subagents; anti-gaming gates synthesize Conventional Commits 1.0.0 with noPush: true.",
     ],
     metrics: [
-      { label: "MCP Surface", value: "40 Tools", detail: "SDK v2 · 6 tool groups" },
-      { label: "Test Suite", value: "88/88", detail: "Strict TypeScript PASS" },
-      { label: "QA Matrix", value: "13 VPs", detail: "Zero-token Playwright" },
+      { label: "Permukaan MCP", value: "40 Tools", detail: "SDK v2 · 6 grup tool" },
+      { label: "Suite Tes", value: "88/88", detail: "Strict TypeScript LULUS" },
+      { label: "Matriks QA", value: "13 VP", detail: "Playwright zero-token" },
     ],
     tech: ["TypeScript", "MCP SDK v2", "Playwright + Axe", "SQLite WAL", "Kahn DAG", "Node 22"],
     links: [
@@ -176,7 +176,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "Enterprise ERP",
     year: "2026",
     image: "/images/redesign/proj-buildflow-erp.jpg",
-    featuredTag: "12 Vertical Slices · Outbox Pattern",
+    featuredTag: "12 Irisan Vertikal · Outbox Pattern",
     summary:
       "Modular monolith ERP built for mid-size contractors (50–300 staff) unifying Bill of Quantities (BOQ) cost baselines, 3-way procurement matching, warehouse stock ledgers, and double-entry accounting.",
     problem:
@@ -189,9 +189,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Locked architectural contracts up front: relational ERD, OpenAPI 3.1 spec, vertical slice boundaries, and RBAC Segregation of Duties matrix.",
     ],
     metrics: [
-      { label: "Domain Modules", value: "12", detail: "Vertical Slices" },
-      { label: "Procurement", value: "3-Way", detail: "PO · GR · Invoice" },
-      { label: "Async Engine", value: "Outbox", detail: "Redis 7 + BullMQ" },
+      { label: "Modul Domain", value: "12", detail: "Irisan vertikal" },
+      { label: "Pengadaan", value: "3-Arah", detail: "PO · GR · Invoice" },
+      { label: "Mesin Async", value: "Outbox", detail: "Redis 7 + BullMQ" },
     ],
     tech: ["Next.js 15", "NestJS CQRS", "PostgreSQL 16", "Redis + BullMQ", "Prisma", "Turborepo"],
     links: [
@@ -212,7 +212,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "arven-ecommerce",
     index: "06",
     title: "Arven Luxury E-Commerce",
-    subtitle: "D2C Fashion Storefront & Atomic Checkout Engine",
+    subtitle: "Storefront Fashion D2C & Mesin Checkout Atomik",
     category: "Full-Stack",
     year: "2026",
     image: "/images/redesign/proj-arven-ecommerce.jpg",
@@ -229,8 +229,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Authored complete business and technical PRDs, RBAC security policies, and automated CI checks across the monorepo.",
     ],
     metrics: [
-      { label: "Checkout Safety", value: "Atomic", detail: "Stock reservation" },
-      { label: "Payments", value: "Midtrans", detail: "Idempotent webhook" },
+      { label: "Keamanan Checkout", value: "Atomik", detail: "Reservasi stok" },
+      { label: "Pembayaran", value: "Midtrans", detail: "Webhook idempoten" },
       { label: "Monorepo", value: "Turbo", detail: "Storefront + Admin" },
     ],
     tech: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Redis / BullMQ", "Midtrans"],
@@ -250,9 +250,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "digital-posyandu",
-    index: "06",
+    index: "07",
     title: "Digital Posyandu Healthcare PWA",
-    subtitle: "Offline-First Elderly Health Monitoring · Registered IP (HAKI / DJKI)",
+    subtitle: "Pemantauan Kesehatan Lansia Offline-First · HAKI Terdaftar (HAKI / DJKI)",
     category: "Full-Stack",
     year: "2026",
     image: "/images/redesign/proj-digital-posyandu.jpg",
@@ -269,19 +269,19 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Implemented Dexie.js IndexedDB local persistence so checkups continue smoothly offline and synchronize reliably once connectivity returns.",
     ],
     metrics: [
-      { label: "IP Status", value: "HAKI", detail: "Registered DJKI Copyright" },
-      { label: "Offline Sync", value: "Dexie", detail: "IndexedDB + QR IDs" },
-      { label: "API QA", value: "Jest", detail: "+ Supertest + Zod" },
+      { label: "Status HAKI", value: "HAKI", detail: "Hak cipta terdaftar DJKI" },
+      { label: "Sinkron Offline", value: "Dexie", detail: "IndexedDB + QR ID" },
+      { label: "QA API", value: "Jest", detail: "+ Supertest + Zod" },
     ],
     tech: ["Next.js", "Express.js", "TypeScript", "Prisma", "PostgreSQL", "Dexie PWA"],
     links: [
       {
-        label: "Live Demo",
+        label: "Demo langsung",
         href: "https://posyandu-digital.vercel.app",
         kind: "live",
       },
       {
-        label: "IP Registry (PDKI)",
+        label: "Catatan IP (PDKI)",
         href: "https://pdki-indonesia.dgip.go.id/detail/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         kind: "profile",
       },
@@ -305,9 +305,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "destino-copytrade",
-    index: "07",
+    index: "08",
     title: "Destino Copytrade Portal",
-    subtitle: "Financial Transparency Platform & Risk Simulator",
+    subtitle: "Portal Transparansi Keuangan & Simulator Risiko",
     category: "Full-Stack",
     year: "2026",
     image: "/images/redesign/proj-destino-copytrade.jpg",
@@ -324,14 +324,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Structured mobile-ready financial ledger tables with crisp tabular typography across all 5 routes.",
     ],
     metrics: [
-      { label: "Routes", value: "5", detail: "Responsive pages" },
-      { label: "Data Feed", value: "Live", detail: "Myfxbook + fallback" },
+      { label: "Rute", value: "5", detail: "Halaman responsif" },
+      { label: "Feed Data", value: "Langsung", detail: "Myfxbook + fallback" },
       { label: "Stack", value: "Next 16", detail: "React 19 + TW 4" },
     ],
     tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "API Routes", "Myfxbook"],
     links: [
       {
-        label: "Live Website",
+        label: "Situs langsung",
         href: "https://destinocopytrade.com/",
         kind: "live",
       },
@@ -345,9 +345,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "nexapip-marketplace",
-    index: "08",
+    index: "09",
     title: "NexaPip Marketplace",
-    subtitle: "vickyymosafan/nexapip-marketplace · MT5 Expert Advisor Store",
+    subtitle: "vickyymosafan/nexapip-marketplace · Toko Expert Advisor MT5",
     category: "Full-Stack",
     year: "2026",
     image: "/images/redesign/proj-nexapip-marketplace.jpg",
@@ -364,9 +364,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Secured access with HTTP-only session cookies, scrypt password hashing, and route guards, plus an admin studio for publishing version updates straight to buyers.",
     ],
     metrics: [
-      { label: "License", value: "Lifetime", detail: "One-time IDR price" },
-      { label: "Binary Check", value: "SHA-256", detail: ".ex5 only vault" },
-      { label: "Payments", value: "Mayar", detail: "QRIS · E-Wallet · VA" },
+      { label: "Lisensi", value: "Seumur hidup", detail: "Harga IDR sekali bayar" },
+      { label: "Cek Biner", value: "SHA-256", detail: "Vault khusus .ex5" },
+      { label: "Pembayaran", value: "Mayar", detail: "QRIS · E-Wallet · VA" },
     ],
     tech: ["Next.js 16", "React 19", "Prisma 7", "PostgreSQL", "Zod", "Tailwind CSS 4"],
     links: [
@@ -393,7 +393,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["Three.js", "Rapier Physics", "WebGL"],
     image: "/images/redesign/hero-stack-laptop.jpg",
     focus:
-      "Explorable 3D stylized universe powered by Three.js and Rapier rigid-body physics with interactive camera navigation, character physics, and custom lighting.",
+      "Alam 3D bergaya kartun yang dapat dijelajahi, ditenagai Three.js dan fisika rigid-body Rapier dengan navigasi kamera interaktif, fisika karakter, dan pencahayaan kustom.",
     href: "https://iamvicky.vercel.app/",
     featured: true,
   },
@@ -404,7 +404,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["MCP Server", "Three.js", "Playwright"],
     image: "/images/redesign/proj-mcp-craftrig.jpg",
     focus:
-      "Specialized Model Context Protocol server exposing 20+ WebGL and 3D scene diagnostic tools including Box3 collision auditing, multi-angle snapshots, and visual pixel diffing.",
+      "Server Model Context Protocol khusus yang menyediakan 20+ tools diagnostik WebGL dan scene 3D, termasuk audit tabrakan Box3, snapshot multi-sudut, dan visual pixel diffing.",
     href: "https://github.com/vickyymosafan/mcp_threejs-visual-qa",
     featured: true,
   },
@@ -412,10 +412,10 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     name: "MQL5 Algorithmic Trading Suite",
     fileCode: "MQL5-SUITE.mq5",
     category: "Trading & Data",
-    tags: ["MQL5", "MetaTrader 5", "11 Apps · 5.0★"],
+    tags: ["MQL5", "MetaTrader 5", "11 Aplikasi · 5.0★"],
     image: "/images/redesign/proj-destino-copytrade.jpg",
     focus:
-      "Eleven commercial MetaTrader 5 products (2 automated Expert Advisors and 9 custom technical indicators) engineered in C++/MQL5 with a 5.0 / 5.0 global trader rating.",
+      "Sebelas produk MetaTrader 5 komersial (2 Expert Advisor otomatis dan 9 indikator teknis kustom) yang dibangun dengan C++/MQL5 dan meraih rating trader global 5.0 / 5.0.",
     href: "https://www.mql5.com/en/users/vickymosafan",
     featured: true,
   },
@@ -426,7 +426,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["Flutter", "Riverpod", "Hono + WS"],
     image: "/images/redesign/icon-mobile-kotlin.jpg",
     focus:
-      "Cross-platform community operating system pairing a Flutter/Dart Riverpod mobile client with a Hono TypeScript backend, Better Auth sessions, and WebSockets.",
+      "Sistem operasi komunitas lintas platform yang memadukan klien mobile Flutter/Dart Riverpod dengan backend Hono TypeScript, sesi Better Auth, dan WebSockets.",
     href: "https://github.com/vickyymosafan/BE_commOS",
   },
   {
@@ -436,7 +436,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["NestJS 11", "Redis + Bull", "Socket.IO"],
     image: "/images/redesign/icon-pos-terminal.jpg",
     focus:
-      "Enterprise retail point-of-sale API built for PT IndoAugust featuring dual-database synchronization, Redis/Bull async job queues, Socket.IO events, and OpenAPI Swagger docs.",
+      "API point-of-sale ritel enterprise untuk PT IndoAugust dengan sinkronisasi dual-database, antrean job asinkron Redis/Bull, event Socket.IO, dan dokumentasi OpenAPI Swagger.",
     href: "https://github.com/vickyymosafan/BE_POS-PT.IndoAugust",
   },
   {
@@ -446,7 +446,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["Laravel 12", "Inertia.js", "React + TS"],
     image: "/images/redesign/icon-civic-platform.jpg",
     focus:
-      "Public administration and citizen service platform (155+ commits) built with Laravel 12, Inertia.js, React, TypeScript, Sanctum auth, MySQL, and automated DomPDF certificates.",
+      "Platform administrasi publik dan layanan warga (155+ commit) dengan Laravel 12, Inertia.js, React, TypeScript, autentikasi Sanctum, MySQL, dan sertifikat DomPDF otomatis.",
     href: "https://github.com/vickyymosafan/system-pemerintahan",
   },
   {
@@ -456,7 +456,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["PHP MVC", "MySQL", "Railway CI/CD"],
     image: "/images/redesign/icon-architecture-building.jpg",
     focus:
-      "Three-role architecture project management system (Admin, Staff, Client) with Bill of Quantities verification logs, 10-table MySQL schema, and GitHub-to-Railway CI/CD.",
+      "Sistem manajemen proyek arsitektur 3 peran (Admin, Staf, Klien) dengan log verifikasi Bill of Quantities, skema MySQL 10 tabel, dan CI/CD GitHub-to-Railway.",
     href: "https://github.com/vickyymosafan/antosa-architect",
   },
   {
@@ -466,7 +466,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["React", "TypeScript", "Gemini Vision"],
     image: "/images/redesign/icon-coffee-analytics.jpg",
     focus:
-      "Visual technical-analysis assistant for XAUUSD gold charts leveraging Google Gemini Vision API to detect market structure, liquidity zones, and risk-reward setups.",
+      "Asisten analisis teknis visual untuk grafik emas XAUUSD yang memanfaatkan Google Gemini Vision API untuk mendeteksi struktur pasar, zona likuiditas, dan setup risk-reward.",
     href: "https://github.com/vickyymosafan/auto-analysis-market",
   },
   {
@@ -476,7 +476,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["Next.js 16", "NestJS 11", "OpenStreetMap"],
     image: "/images/redesign/icon-coffee-analytics.jpg",
     focus:
-      "Specialty coffee and workspace discovery web application integrating Next.js 16, NestJS 11, Supabase storage, and interactive OpenStreetMap geospatial filtering.",
+      "Aplikasi web penemuan kedai kopi spesialti dan workspace yang memadukan Next.js 16, NestJS 11, penyimpanan Supabase, dan filter geospasial OpenStreetMap interaktif.",
     href: "https://github.com/vickyymosafan/FE_NgopiJember",
   },
   {
@@ -486,7 +486,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["Next.js", "Client-Side", "Privacy-First"],
     image: "/images/redesign/hero-archive-vault.jpg",
     focus:
-      "Zero-backend Next.js privacy utility that parses official Instagram data export ZIP/JSON files entirely in the browser to compare followers without storing credentials.",
+      "Utilitas privasi Next.js tanpa backend yang mem-parsing file ekspor ZIP/JSON resmi Instagram sepenuhnya di browser untuk membandingkan follower tanpa menyimpan kredensial.",
     href: "https://unfollowig.vercel.app/",
   },
   {
@@ -496,7 +496,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["Next.js 15", "Express", "yt-dlp · FFmpeg"],
     image: "/images/redesign/hero-work-monolith.jpg",
     focus:
-      "Full-stack batch media extraction suite combining a Next.js 15 dashboard with an Express streaming worker wrapping yt-dlp and FFmpeg transcoding.",
+      "Suite ekstraksi media batch full-stack yang menggabungkan dashboard Next.js 15 dengan worker streaming Express yang membungkus yt-dlp dan transcoding FFmpeg.",
     href: "https://github.com/vickyymosafan/FE_playlist-downloader",
   },
   {
@@ -506,7 +506,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["React", "HTML5 Canvas", "Offline PWA"],
     image: "/images/redesign/hero-stack-laptop.jpg",
     focus:
-      "Offline-capable browser image conversion tool leveraging HTML5 Canvas to batch-convert PNG, WebP, and JPEG assets locally with quality presets and zero server uploads.",
+      "Alat konversi gambar browser yang dapat bekerja offline dengan HTML5 Canvas untuk mengonversi batch aset PNG, WebP, dan JPEG secara lokal dengan preset kualitas tanpa upload ke server.",
     href: "https://github.com/vickyymosafan/imageconverter",
   },
   {
@@ -516,7 +516,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["C#", ".NET 6", "WPF MVVM"],
     image: "/images/redesign/hero-archive-vault.jpg",
     focus:
-      "Native Windows desktop alarm and timer utility architected in C# and .NET 6 using the WPF MVVM pattern with audio scheduling and clean system-tray controls.",
+      "Utilitas alarm dan timer desktop Windows native yang dirancang dengan C# dan .NET 6 menggunakan pola WPF MVVM, penjadwalan audio, dan kontrol system tray yang bersih.",
     href: "https://github.com/vickyymosafan/aplikasi-alarm-windows-WPF",
   },
 ];

@@ -225,7 +225,7 @@ export function ExperienceSection() {
                 <Image
                   key={active.id}
                   src={active.image}
-                  alt={`${active.company} engineering milestone showcase`}
+                  alt={`Pratinjau milestone engineering ${active.company}`}
                   fill
                   sizes="(max-width: 1024px) 92vw, 480px"
                   className="object-cover"

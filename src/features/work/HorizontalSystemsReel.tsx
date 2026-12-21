@@ -142,7 +142,7 @@ export function HorizontalSystemsReel({
                   key={proj.id}
                   type="button"
                   onClick={() => jumpToSlide(idx)}
-                  aria-label={`Jump to reel slide 0${idx + 1}: ${proj.title}`}
+                  aria-label={`Lompat ke slide ${String(idx + 1).padStart(2, "0")}: ${proj.title}`}
                   className={`min-h-7 min-w-8 cursor-pointer rounded-full border px-2 font-mono text-[11px] font-semibold transition-colors ${
                     idx === activeSlide
                       ? "border-primary bg-primary text-primary-foreground"

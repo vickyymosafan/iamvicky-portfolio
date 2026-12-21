@@ -73,7 +73,7 @@ export function useScrollSpy({
         if (!el) continue;
         next.push({ navId: entry.navId, top: el.getBoundingClientRect().top + y });
       }
-      cachedOffsets = next;
+      cachedOffsets = next.sort((a, b) => a.top - b.top);
       maxScrollBottom = document.documentElement.scrollHeight - window.innerHeight;
       updateFromScroll();
     };

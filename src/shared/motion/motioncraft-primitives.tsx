@@ -228,7 +228,7 @@ export function SpecularTiltCard({
         el.style.transform = `perspective(920px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0,0,0)`;
         if (sheenRef.current) {
           sheenRef.current.style.opacity = "1";
-          sheenRef.current.style.background = `radial-gradient(280px circle at ${gx.toFixed(1)}% ${gy.toFixed(1)}%, rgba(255, 224, 166, 0.20), rgba(56, 189, 248, 0.08) 42%, transparent 72%)`;
+          sheenRef.current.style.background = `radial-gradient(280px circle at ${gx.toFixed(1)}% ${gy.toFixed(1)}%, rgba(200, 241, 105, 0.18), rgba(125, 211, 252, 0.08) 42%, transparent 72%)`;
         }
       });
     },

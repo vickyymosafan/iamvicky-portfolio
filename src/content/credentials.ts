@@ -11,10 +11,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "ai-augmented",
     filterKey: "AI & Agents",
-    badge: "AI & Agents",
-    label: "AI-Augmented & MCP Engineering",
+    badge: "AI & Agen",
+    label: "Engineering AI & MCP",
     description:
-      "Structured Blueprint PRDs, Craftrig MCP autopilot governance, hybrid RAG pipelines, file-sync locking, and zero-token Playwright QA.",
+      "PRD terstruktur, tata kelola autopilot Craftrig MCP, pipeline hybrid RAG, file-sync locking, dan QA Playwright tanpa token.",
     items: [
       "Craftrig MCP (40 Tools)",
       "Three.js Visual QA MCP",
@@ -29,9 +29,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "frontend",
     filterKey: "Frontend",
     badge: "Frontend",
-    label: "Frontend, 3D & Mobile UI",
+    label: "Frontend, 3D & UI Mobile",
     description:
-      "Accessible, 60fps motion-crafted web platforms, interactive 3D WebGL worlds, offline-first PWAs, and cross-platform mobile interfaces.",
+      "Web motion-craft 60fps yang aksesibel, dunia 3D WebGL interaktif, PWA offline-first, dan antarmuka mobile lintas platform.",
     items: [
       "React 19",
       "Next.js 16",
@@ -46,9 +46,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "backend",
     filterKey: "Backend",
     badge: "Backend",
-    label: "Backend, Realtime & Edge APIs",
+    label: "Backend, Realtime & Edge API",
     description:
-      "Clean-boundary REST APIs, edge workers, real-time WebSockets, transactional queues, and modular enterprise services.",
+      "REST API berbatas jelas, edge worker, WebSocket real-time, antrean transaksional, dan layanan enterprise modular.",
     items: [
       "Node.js",
       "NestJS (CQRS)",
@@ -63,9 +63,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: "database",
     filterKey: "Database & Cache",
     badge: "Database & Cache",
-    label: "Databases, Vector Search & Cache",
+    label: "Database, Vector Search & Cache",
     description:
-      "Normalized relational schemas, pgvector semantic indexing, local SQLite WAL / IndexedDB persistence, and sub-second Redis caching.",
+      "Skema relasional ternormalisasi, indeks semantik pgvector, persistensi SQLite WAL / IndexedDB lokal, dan cache Redis sub-detik.",
     items: [
       "PostgreSQL 16",
       "MySQL",
@@ -79,10 +79,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "languages",
     filterKey: "Languages",
-    badge: "Languages",
-    label: "Programming Languages",
+    badge: "Bahasa",
+    label: "Bahasa Pemrograman",
     description:
-      "Polyglot engineering spanning full-stack TypeScript, mobile Kotlin/Dart, algorithmic C++/MQL5, desktop C#, and systems-level Rust.",
+      "Engineering poliglot: TypeScript full-stack, Kotlin/Dart mobile, C++/MQL5 algoritmik, C# desktop, dan Rust sistem.",
     items: [
       "TypeScript",
       "JavaScript",
@@ -101,7 +101,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     badge: "Testing & DevOps",
     label: "Testing, Cloud & Deployment",
     description:
-      "Automated API/unit test suites, 13-viewport Playwright visual and WCAG 2.2 AA accessibility audits, Google Cloud analytics, and CI/CD pipelines.",
+      "Suite tes API/unit otomatis, audit visual Playwright 13 viewport & WCAG 2.2 AA, analitik Google Cloud, dan pipeline CI/CD.",
     items: [
       "Vitest, Jest & Supertest",
       "Playwright + Axe-Core",
@@ -117,35 +117,34 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const EDUCATION: readonly EducationItem[] = [
   {
     institution: "Universitas Muhammadiyah Jember",
-    degree: "B.S. in Information Systems (Information Security & Assurance)",
+    degree: "S1 Sistem Informasi (Keamanan Informasi & Assurance)",
     period: "Sep 2022 – Jul 2026",
-    highlight: "GPA 3.94 / 4.00",
+    highlight: "IPK 3.94 / 4.00",
     detail:
-      "Undergraduate thesis on Weighted Reciprocal Rank Fusion Hybrid RAG (published in SEJURNAL 2026), 2 peer-reviewed journal articles, and 1 nationally registered IP copyright (HAKI / DJKI).",
+      "Skripsi tentang Weighted Reciprocal Rank Fusion Hybrid RAG (terbit di SEJURNAL 2026), 2 artikel jurnal tinjauan sejawat, dan 1 hak cipta perangkat lunak terdaftar (HAKI / DJKI).",
   },
   {
     institution: "Dicoding Academy",
-    degree: "Artificial Intelligence Fundamentals Track",
-    period: "Aug 2025 – Jan 2026",
+    degree: "Jalur Dasar Artificial Intelligence",
+    period: "Agu 2025 – Jan 2026",
     highlight: "ID: NVP7J648OXR0",
     detail:
-      "Completed foundational coursework in machine learning pipelines, data modeling, and applied generative AI engineering.",
+      "Menyelesaikan pembelajaran dasar pipeline machine learning, pemodelan data, dan penerapan generative AI.",
   },
   {
     institution: "Great Learning",
-    degree: "Android Application Development Track",
+    degree: "Jalur Pengembangan Aplikasi Android",
     period: "Sep 2024 – Feb 2025",
     highlight: "ID: GDJTZFQT",
-    detail:
-      "Built native Android mobile applications focusing on component lifecycle, REST API integration, and clean UI architecture.",
+    detail: "Membangun aplikasi Android native dengan fokus pada lifecycle komponen, integrasi REST API, dan arsitektur UI yang bersih.",
   },
   {
     institution: "SMAN 1 Situbondo",
-    degree: "Natural Sciences Major",
+    degree: "Jurusan Ilmu Pengetahuan Alam (IPA)",
     period: "Jul 2018 – Jun 2020",
-    highlight: "SCaNIT Designer · 3 Years",
+    highlight: "SCaNIT Designer · 3 Tahun",
     detail:
-      "Technical Designer at Smasa Computer and Networking IT (SCaNIT) student technology organization.",
+      "Desainer teknis di Smasa Computer and Networking IT (SCaNIT), organisasi teknologi siswa.",
   },
 ] as const;
 
@@ -156,9 +155,9 @@ export const PUBLICATIONS: readonly PublicationItem[] = [
     title: "Hybrid Retrieval Using Reciprocal Rank Fusion (RRF) for Academic Service Chatbots",
     publisher: "SEJURNAL · Jurnal Ilmiah Kajian Multidisipliner",
     date: "Jul 2026",
-    metricsBadge: "91.67% Recall · 1.00 MRR · 26× Speedup",
+    metricsBadge: "91,67% Recall · 1,00 MRR · 26× Lebih Cepat",
     summary:
-      "Peer-reviewed evaluation combining Google Gemini embeddings, Supabase pgvector, BM25 keyword scoring, weighted RRF, Cohere Aya Expanse 32B, and Redis caching—cutting latency from 18.3s to 694ms.",
+      "Evaluasi tinjauan sejawat yang menggabungkan embedding Google Gemini, Supabase pgvector, skor kata kunci BM25, weighted RRF, Cohere Aya Expanse 32B, dan cache Redis—menurunkan latensi dari 18,3 detik menjadi 694 ms.",
     href: "https://sejurnal.com/pub/index.php/jikm/article/view/9451",
   },
   {
@@ -167,9 +166,9 @@ export const PUBLICATIONS: readonly PublicationItem[] = [
     title: "Digital Marketing Management & Strategy for Institutional School Outreach",
     publisher: "Jurnal Abdimas PHB · Vol. 7 No. 3 (Garuda & ResearchGate Indexed)",
     date: "Jul 2024",
-    metricsBadge: "Peer-Reviewed · Vol. 7 No. 3",
+    metricsBadge: "Tinjauan Sejawat · Vol. 7 No. 3",
     summary:
-      "Community engineering and digital strategy publication detailing structured web outreach, brand communication systems, and measurable institutional engagement.",
+      "Publikasi strategi komunitas dan digital yang merinci outreach web terstruktur, sistem komunikasi merek, dan keterlibatan institusional yang terukur.",
     href: "https://ejournal.poltekharber.ac.id/index.php/abdimas/article/view/6751",
   },
 ] as const;
@@ -177,12 +176,12 @@ export const PUBLICATIONS: readonly PublicationItem[] = [
 export const HONORS_AWARDS: readonly HonorAwardItem[] = [
   {
     id: "haki-posyandu-2025",
-    title: "Registered Intellectual Property Copyright (HAKI / DJKI)",
-    issuer: "Directorate General of Intellectual Property (DJKI), Indonesia",
+    title: "Hak Cipta Perangkat Lunak Terdaftar (HAKI / DJKI)",
+    issuer: "Direktorat Jenderal Kekayaan Intelektual (DJKI), Indonesia",
     date: "Sep 2025",
-    registryBadge: "Official PDKI · SINTA Indexed",
+    registryBadge: "PDKI Resmi · Terindeks SINTA",
     summary:
-      "National software copyright granted for the Digital Elderly Posyandu Health Module—an offline-first community healthcare PWA featuring patient QR IDs and automated clinical biometric classification.",
+      "Hak cipta perangkat lunak nasional untuk Modul Kesehatan Posyandu Lansia Digital—PWA layanan kesehatan komunitas offline-first dengan QR ID pasien dan klasifikasi biometrik klinis otomatis.",
     href: "https://pdki-indonesia.dgip.go.id/detail/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   },
 ] as const;
@@ -331,7 +330,7 @@ export const CERTIFICATIONS_LIST: readonly CertificationItem[] = [
     title: "Next.js Full-Stack with Headless CMS",
     issuer: "CODEPOLITAN",
     category: "Full-Stack & Backend",
-    issued: "Dec 2025",
+    issued: "Des 2025",
     credentialId: "ZBKJO0R",
     href: "https://codepolitan.com/c/ZBKJO0R",
   },
@@ -340,7 +339,7 @@ export const CERTIFICATIONS_LIST: readonly CertificationItem[] = [
     title: "Nest.js Backend Development",
     issuer: "CODEPOLITAN",
     category: "Full-Stack & Backend",
-    issued: "Dec 2025",
+    issued: "Des 2025",
     credentialId: "BC8A9DL",
     href: "https://codepolitan.com/c/BC8A9DL",
   },
@@ -349,7 +348,7 @@ export const CERTIFICATIONS_LIST: readonly CertificationItem[] = [
     title: "React.js with Hooks & Data Fetching",
     issuer: "CODEPOLITAN",
     category: "Full-Stack & Backend",
-    issued: "Dec 2025",
+    issued: "Des 2025",
     credentialId: "BAYPF51",
     href: "https://codepolitan.com/c/BAYPF51",
   },
@@ -358,7 +357,7 @@ export const CERTIFICATIONS_LIST: readonly CertificationItem[] = [
     title: "RESTful APIs with Express.js",
     issuer: "CODEPOLITAN",
     category: "Full-Stack & Backend",
-    issued: "Dec 2025",
+    issued: "Des 2025",
     credentialId: "GET3PNC",
     href: "https://codepolitan.com/c/GET3PNC",
   },
@@ -392,36 +391,36 @@ export const CERTIFICATIONS_LIST: readonly CertificationItem[] = [
 
 export const LEADERSHIP: LeadershipItem[] = [
   {
-    role: "Head of MediaTech Department",
+    role: "Kepala Departemen MediaTech",
     organization: "HIMAFORSI · Universitas Muhammadiyah Jember",
-    period: "Aug 2022 – Oct 2024",
+    period: "Agu 2022 – Okt 2024",
     summary:
-      "Directed digital media platforms, visual brand identity standards, and technical communication campaigns for Information Systems students.",
+      "Memimpin platform media digital, standar identitas visual merek, dan kampanye komunikasi teknis untuk mahasiswa Sistem Informasi.",
     link: "https://www.instagram.com/himaforsi_umjember/",
     linkLabel: "@himaforsi_umjember",
   },
   {
-    role: "Guest Speaker & Technical Session Leader",
-    organization: "Information Systems Training Program, UMJ",
+    role: "Pembicara Tamu & Pemimpin Sesi Teknis",
+    organization: "Program Pelatihan Sistem Informasi, UMJ",
     period: "2024",
     summary:
-      "Delivered workshops on UI design and programming fundamentals while sharing practical software engineering workflows with incoming undergraduates.",
+      "Menyampaikan workshop desain UI dan dasar pemrograman sambil berbagi alur kerja rekayasa perangkat lunak praktis kepada mahasiswa baru.",
   },
   {
-    role: "Event Coordinator",
-    organization: "Sisfo Insinco Cybersecurity Design Competition",
+    role: "Koordinator Acara",
+    organization: "Kompetisi Desain Keamanan Siber Sisfo Insinco",
     period: "2024",
     summary:
-      "Led planning and execution for a cybersecurity-themed design competition, managing logistics, judging rubrics, outreach, and participant operations.",
+      "Memimpin perencanaan dan eksekusi kompetisi desain bertema keamanan siber, termasuk logistik, rubrik penilaian, outreach, dan operasional peserta.",
     link: "https://www.instagram.com/himaforsi_umjember/p/C7dkTyEOkvQ/",
-    linkLabel: "Event Highlight",
+    linkLabel: "Sorotan acara",
   },
   {
-    role: "Volunteer & Scratch Programming Tutor",
+    role: "Relawan & Tutor Pemrograman Scratch",
     organization: "Relawan TIK (RTIK) Jember",
     period: "2024",
     summary:
-      "Mentored elementary school students in building interactive Scratch games and championed foundational digital literacy at SDN 2 Plalangan.",
+      "Membimbing siswa sekolah dasar membangun gim Scratch interaktif dan mendorong literasi digital dasar di SDN 2 Plalangan.",
     link: "https://www.instagram.com/rtikjember/p/DBDqEn5SpfI/",
     linkLabel: "@rtikjember",
   },

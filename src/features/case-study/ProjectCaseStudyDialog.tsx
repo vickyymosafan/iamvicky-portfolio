@@ -64,7 +64,7 @@ export function ProjectCaseStudyDialog({
               >
                 {project.title}
               </h2>
-              <p className="font-mono text-xs text-muted">{project.subtitle}</p>
+              <p className="font-mono text-xs text-muted">{copy?.subtitle ?? project.subtitle}</p>
             </div>
 
             <button
