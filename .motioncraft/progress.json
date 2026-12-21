@@ -4,7 +4,7 @@
   "brandName": "Vicky Mosafan",
   "domain": "product engineering dan AI systems portfolio",
   "createdAt": "2026-12-21T03:09:41.594Z",
-  "updatedAt": "2026-12-21T06:40:12.719Z",
+  "updatedAt": "2026-12-21T07:32:00.000Z",
   "resumeFrom": "discovery",
   "stages": {
     "discovery": {
@@ -32,13 +32,13 @@
     },
     "audit": {
       "status": "done",
-      "updatedAt": "2026-12-21T06:40:12.719Z",
-      "note": "MotionCraft audit_ui_copy: 0 temuan pada 110 key (locale id-ID, register konsultatif, strictFacts). audit_motion_performance: skor 100/100 grade A+, 0 error 0 warning; HeroSection dipindah dari impor langsung framer-motion ke parallax rAF/CSS yang dimatikan saat prefers-reduced-motion. Keempat asset Nano Banana tervalidasi ok (23.9KB / 26.9KB / 18.2KB / 29.4KB)."
+      "updatedAt": "2026-12-21T07:32:00.000Z",
+      "note": "MotionCraft audit_ui_copy: 0 temuan pada 110 key (locale id-ID, register konsultatif, strictFacts). audit_motion_performance: skor 100/100 grade A+, 0 error 0 warning; HeroSection film-still tanpa impor langsung framer-motion, parallax rAF/CSS dimatikan saat prefers-reduced-motion. Keempat asset Nano Banana tervalidasi ok (23.9KB / 26.9KB / 18.2KB / 29.4KB)."
     },
     "verification": {
       "status": "done",
-      "updatedAt": "2026-12-21T06:40:12.719Z",
-      "note": "Final polish: double scroll offset dihapus (scroll-padding-top dihapus, offset diseragamkan ke -84) sehingga 6 item nav mendarat di top 84px dan active state konsisten. Bento 06 dirombak tanpa ruang kosong (Skill full-width 3 kolom, Publications 8 + Profil 4 seimbang 658px, HAKI 4 + Pendidikan 8 seimbang 697px, Sertifikasi full-width, Kepemimpinan strip). Copy workflow, pengalaman kerja, proyek arsip, dialog studi kasus, dan label kredensial dilokalkan ke Bahasa Indonesia; caption hero mobile membungkus tanpa truncate. Verifikasi: typecheck, lint, vitest 16 file/50 test, next build lulus; Playwright desktop 1440/tablet 768/mobile 390 tanpa console error, tanpa overflowX, sectionTop 84 di semua nav, parallax aktif dan nonaktif pada reduced-motion."
+      "updatedAt": "2026-12-21T07:32:00.000Z",
+      "note": "Hero dirombak ke film-still full-bleed: stage 100svh edge-to-edge, plate + cutout terkunci satu wrapper (tanpa duplikasi sosok) dengan parallax hanya pada wrapper, wordmark Mosafan horizontal di belakang subjek, lanyard menggantung dari tepi atas, scrim kiri + grade emerald/teal + grain + vignette + viewfinder frame, lower-third tipis menggantikan glass caption; mobile memakai crop stage di atas copy tanpa card. Offset nav tetap -84 dan semua 6 item mendarat di top 84px. Verifikasi: typecheck, lint, vitest 16 file/50 test, next build lulus; Playwright desktop 1440/tablet 768/mobile 390 tanpa console error, tanpa overflowX, reduced-motion statis."
     }
   }
 }

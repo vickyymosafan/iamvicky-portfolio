@@ -13,7 +13,7 @@ export const HOME_COPY = {
     command: "Cari portofolio",
   },
   hero: {
-    eyebrow: "PRODUCT ENGINEER / AI SYSTEMS / JEMBER, INDONESIA",
+    eyebrow: "PRODUCT ENGINEER / AI SYSTEMS",
     title: "Saya membangun produk digital yang tahan diuji.",
     body:
       "Product Engineer yang merancang, membangun, dan memverifikasi aplikasi production-grade dengan fondasi full-stack yang kuat dan AI workflow yang disiplin.",
