@@ -4,7 +4,7 @@
   "brandName": "Vicky Mosafan",
   "domain": "product engineering dan AI systems portfolio",
   "createdAt": "2026-12-21T03:09:41.594Z",
-  "updatedAt": "2026-12-21T05:11:05.016Z",
+  "updatedAt": "2026-12-21T05:27:49.656Z",
   "resumeFrom": "discovery",
   "stages": {
     "discovery": {
@@ -22,8 +22,9 @@
       "updatedAt": "2026-12-21T03:09:41.594Z"
     },
     "assets": {
-      "status": "pending",
-      "updatedAt": "2026-12-21T03:09:41.594Z"
+      "status": "done",
+      "updatedAt": "2026-12-21T05:27:49.656Z",
+      "note": "Keempat asset Nano Banana dari Gemini Web tersedia, dioptimalkan ke WebP, dipakai di HeroSection, dan cocok dengan manifest: studio-plate.webp 23.9KB, studio-cutout.webp 26.9KB, case-plate.webp 18.2KB, lanyard-badge.webp 29.4KB. MotionCraft audit assets semuanya ok."
     },
     "starter": {
       "status": "pending",

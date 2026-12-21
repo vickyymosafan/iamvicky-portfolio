@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { ArrowDown, ArrowRight, FileDown, MapPin } from "lucide-react";
 import { HOME_COPY, PROFILE } from "@/content";
 import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
@@ -60,8 +61,14 @@ export function HeroSection() {
         </div>
 
         <div className="relative mx-auto w-full max-w-[620px] lg:justify-self-end">
+          <div className="absolute inset-6 overflow-hidden rounded-[2.5rem] border border-primary/20 bg-surface/50 shadow-[0_30px_90px_-50px_rgba(0,0,0,.95)]">
+            <Image src="/assets/studio-plate.webp" alt="Studio emerald untuk sistem produk Vicky Mosafan" className="absolute inset-0 h-full w-full object-cover opacity-45 mix-blend-screen" width={1600} height={1066} priority />
+            <Image src="/assets/studio-cutout.webp" alt="" aria-hidden="true" className="absolute bottom-0 left-1/2 z-10 h-[82%] w-auto max-w-none -translate-x-1/2 object-contain opacity-70 mix-blend-screen" width={1600} height={1066} priority />
+            <Image src="/assets/lanyard-badge.webp" alt="" aria-hidden="true" className="absolute right-5 top-5 z-20 h-32 w-auto rotate-3 opacity-75" width={900} height={1200} priority />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/20 to-transparent" aria-hidden="true" />
+          </div>
           <div className="absolute left-4 top-3 rounded-full border border-border bg-surface/80 px-3 py-1 font-mono text-[10px] tracking-[0.15em] text-muted">SYSTEM / 001</div>
-          <SystemObject />
+          <div className="relative z-10"><SystemObject /></div>
           <div className="pointer-events-none absolute bottom-2 right-0 max-w-[220px] rounded-2xl border border-border bg-surface/85 p-3 shadow-xl backdrop-blur-sm">
             <p className="font-mono text-[10px] leading-relaxed text-muted">{HOME_COPY.hero.objectLabel}</p>
           </div>
