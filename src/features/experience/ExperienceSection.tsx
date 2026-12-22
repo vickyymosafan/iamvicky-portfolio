@@ -26,6 +26,9 @@ export function ExperienceSection() {
   const progressPercent =
     EXPERIENCES.length > 1 ? (activeIdx / (EXPERIENCES.length - 1)) * 100 : 100;
 
+  const LEAD_CHRONICLE =
+    "Lima babak karier, dikerjakan secara end-to-end: dari riset dan arsitektur sampai rilis produk yang dipakai pengguna nyata.";
+
   return (
     <section
       id="experience"
@@ -44,6 +47,9 @@ export function ExperienceSection() {
               Produk yang dikirim di{" "}
               <span className="text-primary">fintech, health, dan enterprise.</span>
             </h2>
+            <p aria-label="Lead chronicle" className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+              {LEAD_CHRONICLE}
+            </p>
           </div>
 
           {/* Prev / Next Controls */}
@@ -88,19 +94,34 @@ export function ExperienceSection() {
               style={{ width: `${Math.max(8, progressPercent)}%` }}
             />
 
-            {/* Ruler Micro-Ticks */}
+            {/* Ruler Micro-Ticks: active chapter tick carries a readable period marker */}
             <div
               aria-hidden="true"
               className="mt-2 flex justify-between opacity-35"
             >
-              {Array.from({ length: 25 }).map((_, i) => (
-                <span
-                  key={i}
-                  className={`block w-px ${
-                    i % 6 === 0 ? "h-3 bg-primary" : "h-1.5 bg-foreground/50"
-                  }`}
-                />
-              ))}
+              {Array.from({ length: 25 }).map((_, i) => {
+                const isChapterTick = i % 6 === 0;
+                const chapterNo = i / 6;
+                const chapterExp = isChapterTick && chapterNo < EXPERIENCES.length ? EXPERIENCES[chapterNo] : null;
+                return (
+                  <span
+                    key={i}
+                    className={`block w-px ${
+                      isChapterTick ? "h-3 bg-primary" : "h-1.5 bg-foreground/50"
+                    }`}
+                  >
+                    {chapterExp ? (
+                      <span
+                        className={`absolute -top-5 -left-2 whitespace-nowrap font-chamfer text-[10px] font-bold tracking-[0.1em] ${
+                          chapterNo === activeIdx ? "text-primary opacity-100" : "opacity-0"
+                        }`}
+                      >
+                        {chapterExp.period}
+                      </span>
+                    ) : null}
+                  </span>
+                );
+              })}
             </div>
           </div>
 
@@ -138,20 +159,31 @@ export function ExperienceSection() {
           </div>
         </div>
 
-        {/* Active Monograph Stage */}
-        <article className="mc-liquid-glass-subtle mc-chamfer-panel overflow-hidden border border-border-strong/70 p-6 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Left Monograph Details */}
+        {/* Active Journal Sheet */}
+        <article
+          key={active.id}
+          aria-label={`${active.role} — ${active.company}`}
+          className="mc-liquid-glass-subtle mc-chamfer-panel exp-journal-sheet overflow-hidden border border-border-strong/70 p-6 sm:p-8 lg:p-10"
+        >
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            {/* Left Journal Details */}
             <div className="space-y-5 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                <span className="rounded-md border border-primary/40 bg-primary-soft px-2.5 py-0.5 font-chamfer font-bold text-primary">
-                  <DecodeText
-                     text={`TONGGAK ${active.index} // ${active.period}`}
-                    triggerKey={active.id}
-                  />
-                </span>
-                <span className="text-muted">·</span>
-                <span className="text-accent">{active.locationOrMode}</span>
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                  <span className="rounded-md border border-primary/40 bg-primary-soft px-2.5 py-0.5 font-chamfer font-bold text-primary">
+                    <DecodeText
+                      text={active.period}
+                      triggerKey={active.id}
+                    />
+                  </span>
+                  <span className="text-muted">·</span>
+                  <span className="text-accent">{active.locationOrMode}</span>
+                </div>
+                <div
+                  className="mc-chapter-number shrink-0 font-chamfer text-5xl font-black leading-none tracking-tight text-primary/25 sm:text-6xl"
+                >
+                  BABAK {active.index}
+                </div>
               </div>
 
               <div>
@@ -167,11 +199,11 @@ export function ExperienceSection() {
                 {active.summary}
               </p>
 
-              <ul className="space-y-2.5 border-t border-border pt-4">
+              <ul className="divide-y divide-border border-t border-border">
                 {active.highlights.map((bullet) => (
                   <li
                     key={bullet}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
+                    className="flex items-start gap-2.5 py-2.5 text-sm leading-relaxed text-ink-secondary"
                   >
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-primary"
@@ -219,7 +251,7 @@ export function ExperienceSection() {
               </div>
             </div>
 
-            {/* Right Visual Plate */}
+            {/* Right Visual Plate: film-strip frame */}
             <div className="lg:col-span-5">
               <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-border-strong/75 bg-background">
                 <Image
@@ -228,12 +260,19 @@ export function ExperienceSection() {
                   alt={`Pratinjau milestone engineering ${active.company}`}
                   fill
                   sizes="(max-width: 1024px) 92vw, 480px"
-                  className="object-cover"
+                  className="exp-chapter-plate object-cover"
                 />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between border-b border-foreground/10 bg-background/60 px-4 py-1.5 font-chamfer text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/70"
+                >
+                  <span>KARIR · FRAME {active.index}</span>
+                  <span className="text-primary">EXP-JOURNAL</span>
+                </div>
                 <div className="absolute inset-x-4 bottom-4 flex items-end justify-between font-mono text-xs">
                   <span className="text-primary">{active.period}</span>
                   <span className="text-foreground">{active.index} / 05</span>
