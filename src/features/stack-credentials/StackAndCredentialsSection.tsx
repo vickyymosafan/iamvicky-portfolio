@@ -20,6 +20,7 @@ import { AnimatedSvgPath, RippleLink, SmoothScrollLink } from "@/shared/motion";
 import { SpecularTiltCard } from "@/shared/motion/motioncraft-primitives";
 import { SkillFilterPanel } from "@/features/stack-credentials/SkillFilterPanel";
 import { CertificationFilterPanel } from "@/features/stack-credentials/CertificationFilterPanel";
+import { IssuerSeal } from "@/features/stack-credentials/IssuerSeal";
 
 /**
  * Chapter 06 — Competencies, research, and verified credentials:
@@ -55,6 +56,12 @@ export function StackAndCredentialsSection() {
               Stack engineering,{" "}
               <span className="text-primary">riset, dan bukti terverifikasi.</span>
             </h2>
+            <p
+              aria-label="Lead galeri"
+              className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base"
+            >
+              Setiap klaim di halaman ini bisa dilacak ke sumbernya.
+            </p>
             <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
               Kompetensi teknis, publikasi, kekayaan intelektual, dan kredensial yang dapat
               ditelusuri langsung ke sumber resminya.
@@ -195,7 +202,7 @@ export function StackAndCredentialsSection() {
               {PUBLICATIONS.map((pub) => (
                 <article
                   key={pub.id}
-                  className="flex flex-col gap-2.5 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/55 sm:p-5"
+                  className="gallery-reveal relative flex flex-col gap-2.5 overflow-hidden rounded-2xl border border-border bg-background/70 p-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-primary/55 hover:bg-background/85 hover:shadow-[0_12px_32px_-14px_rgba(200,241,105,0.2)] sm:p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[11px] font-semibold text-muted">
@@ -223,7 +230,7 @@ export function StackAndCredentialsSection() {
                       href={pub.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-strong bg-surface px-4 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-strong bg-surface px-4 py-1.5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                       <span>Baca publikasi</span>
                       <ExternalLink className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
@@ -258,16 +265,21 @@ export function StackAndCredentialsSection() {
               {HONORS_AWARDS.map((award) => (
                 <div
                   key={award.id}
-                  className="flex flex-col gap-4 rounded-2xl border border-border-strong/70 bg-background/75 p-4 sm:p-5"
+                  className="gallery-reveal flex flex-col gap-4 rounded-2xl border border-border-strong/70 bg-background/75 p-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-accent/55 hover:bg-background/90 hover:shadow-[0_12px_32px_-14px_rgba(255,138,114,0.22)] sm:p-5"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold text-muted">
-                      DITERBITKAN {award.date.toUpperCase()}
-                    </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <IssuerSeal
+                      issuer="DJKI"
+                      className="h-12 w-12 shrink-0 opacity-90 sm:h-14 sm:w-14"
+                    />
                     <span className="rounded-full border border-accent/40 bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
                       {award.registryBadge}
                     </span>
                   </div>
+
+                  <span className="font-mono text-[11px] font-semibold text-muted">
+                    DITERBITKAN {award.date.toUpperCase()}
+                  </span>
 
                   <div>
                     <h4 className="font-heading text-lg font-bold leading-snug text-foreground">
@@ -320,10 +332,12 @@ export function StackAndCredentialsSection() {
               {EDUCATION.map((edu) => (
                 <div
                   key={edu.institution}
-                  className="rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/50"
+                  className="gallery-reveal rounded-2xl border border-border bg-background/70 p-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-primary/50 hover:bg-background/85 hover:shadow-[0_10px_28px_-12px_rgba(125,211,252,0.2)]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-muted">{edu.period}</span>
+                    <span className="font-mono text-[11px] font-semibold text-muted">
+                      {edu.period}
+                    </span>
                     <span className="rounded-full bg-primary-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-primary">
                       {edu.highlight}
                     </span>
@@ -369,7 +383,7 @@ export function StackAndCredentialsSection() {
             {LEADERSHIP.map((item) => (
               <div
                 key={item.role}
-                className="flex min-w-0 flex-col justify-between rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/50"
+                className="gallery-reveal flex min-w-0 flex-col justify-between rounded-2xl border border-border bg-background/70 p-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-primary/50 hover:bg-background/85 hover:shadow-[0_10px_28px_-12px_rgba(200,241,105,0.18)]"
               >
                 <div className="space-y-1.5">
                   <span className="font-mono text-[11px] font-semibold text-primary">
@@ -391,7 +405,7 @@ export function StackAndCredentialsSection() {
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-9 items-center gap-1.5 font-mono text-[11px] font-semibold text-primary hover:underline"
+                    className="mt-3 inline-flex min-h-9 items-center gap-1.5 font-mono text-[11px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                   >
                     <span>{item.linkLabel ?? "Lihat dokumentasi"}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />

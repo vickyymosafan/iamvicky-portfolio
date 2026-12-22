@@ -111,17 +111,23 @@ export function SkillFilterPanel() {
           {visibleGroups.map((group, index) => (
             <article
               key={group.id}
-              className="flex h-full min-w-0 flex-col rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/50"
+              className="gallery-reveal group flex h-full min-w-0 flex-col rounded-2xl border border-border bg-background/70 p-5 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/55 hover:bg-background/85 hover:shadow-[0_12px_32px_-14px_rgba(125,211,252,0.25)] focus-within:border-primary/55"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-primary">
-                  {String(index + 1).padStart(2, "0")} / {group.badge}
+              <div className="flex items-start justify-between gap-3">
+                <span
+                  aria-hidden="true"
+                  className="font-chamfer text-4xl font-bold leading-none tracking-[-0.03em] text-primary/85 transition-colors duration-200 group-hover:text-primary sm:text-5xl"
+                >
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="rounded-full bg-primary-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-primary">
-                  {group.items.length}
+                  {group.items.length} tools
                 </span>
               </div>
-              <h4 className="mt-2 font-heading text-base font-bold leading-snug text-foreground">
+              <span className="mt-3 font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-accent">
+                {group.badge}
+              </span>
+              <h4 className="mt-1 font-heading text-base font-bold leading-snug text-foreground sm:text-lg">
                 {group.label}
               </h4>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
@@ -131,7 +137,7 @@ export function SkillFilterPanel() {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-border bg-surface-elevated/80 px-2 py-1 font-mono text-[11px] leading-none text-ink-secondary"
+                    className="rounded-md border border-border bg-surface-elevated/80 px-2 py-1 font-mono text-[11px] leading-none text-ink-secondary transition-colors duration-150 hover:border-primary/50 hover:text-foreground"
                   >
                     {item}
                   </span>

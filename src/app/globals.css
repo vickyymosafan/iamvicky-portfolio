@@ -777,3 +777,31 @@ dialog.native-modal::backdrop {
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   Evidence Gallery: short compositor-only reveal for credential/skill cards
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gallery-reveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .gallery-reveal {
+    animation: gallery-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-reveal {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Award, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { CERTIFICATIONS_LIST } from "@/content/credentials";
 import { PROFILE } from "@/content/profile";
+import { IssuerSeal } from "@/features/stack-credentials/IssuerSeal";
 import {
   CERTIFICATION_CATEGORIES,
   filterCertifications,
@@ -127,27 +128,33 @@ export function CertificationFilterPanel() {
             href={cert.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex h-full min-w-0 flex-col justify-between gap-3 rounded-2xl border border-border bg-background/70 p-4 transition-colors hover:border-primary/60 hover:bg-background/90"
+            className="gallery-reveal group flex h-full min-w-0 flex-col gap-3 rounded-2xl border border-border bg-background/70 p-4 transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-background/90 hover:shadow-[0_10px_30px_-12px_rgba(200,241,105,0.25)] focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-chamfer text-xs font-bold text-primary">
+            <div className="flex items-start justify-between gap-3">
+              <IssuerSeal
+                issuer={cert.issuer}
+                className="h-10 w-10 shrink-0 opacity-90 transition-opacity duration-200 group-hover:opacity-100"
+              />
+              <span className="font-chamfer text-xs font-bold tabular-nums text-primary">
                 {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="max-w-full truncate rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
-                {cert.issuer}
               </span>
             </div>
 
-            <p className="break-words font-heading text-sm font-bold leading-snug text-foreground group-hover:text-primary">
-              {cert.title}
-            </p>
+            <div className="min-w-0 flex-1">
+              <h4 className="break-words font-heading text-sm font-bold leading-snug text-foreground group-hover:text-primary">
+                {cert.title}
+              </h4>
+              <p className="mt-1 break-words font-mono text-[11px] font-semibold text-accent">
+                {cert.issuer}
+              </p>
+            </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3 font-mono text-[11px] text-muted">
-              <span className="min-w-0 break-words">
+            <div className="mt-auto space-y-2.5 border-t border-border/70 pt-3">
+              <p className="break-words font-mono text-[11px] leading-relaxed text-muted">
                 {cert.issued}
                 {cert.credentialId ? ` · ID ${cert.credentialId}` : ""}
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
+              </p>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-primary transition-colors group-hover:text-accent">
                 <span>Verifikasi</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </span>
