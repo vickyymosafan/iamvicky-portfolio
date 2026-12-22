@@ -45,7 +45,7 @@ describe("evidence timeline (kontrak: list bernama Jejak bukti)", () => {
   it("renders an ordered evidence trail list in the inspector", () => {
     render(<AiWorkflowSection />);
 
-    const timeline = screen.getByRole("list", { name: /jejak bukti/i });
+    const timeline = screen.getAllByRole("list", { name: /jejak bukti/i })[0];
     const moments = within(timeline).getAllByRole("listitem");
     expect(moments.length).toBeGreaterThanOrEqual(4);
     for (const moment of moments) {
@@ -60,7 +60,7 @@ describe("evidence timeline (kontrak: list bernama Jejak bukti)", () => {
       const stage = AI_WORKFLOW_STAGES[idx];
       selectStage(idx);
 
-      const timeline = screen.getByRole("list", { name: /jejak bukti/i });
+      const timeline = screen.getAllByRole("list", { name: /jejak bukti/i })[0];
       expect(timeline.getAttribute("aria-label")).toContain(stage.step);
       expect(timeline.textContent).toContain(stage.readableFlow.input);
       expect(timeline.textContent).toContain(stage.readableFlow.verified);
@@ -73,13 +73,13 @@ describe("evidence timeline (kontrak: list bernama Jejak bukti)", () => {
     const first = AI_WORKFLOW_STAGES[0];
     const second = AI_WORKFLOW_STAGES[1];
 
-    let timeline = screen.getByRole("list", { name: /jejak bukti/i });
+    let timeline = screen.getAllByRole("list", { name: /jejak bukti/i })[0];
     expect(timeline.textContent).toContain(first.readableFlow.input);
     expect(timeline.textContent).not.toContain(second.readableFlow.input);
 
     selectStage(1);
 
-    timeline = screen.getByRole("list", { name: /jejak bukti/i });
+    timeline = screen.getAllByRole("list", { name: /jejak bukti/i })[0];
     expect(timeline.getAttribute("aria-label")).toContain(second.step);
     expect(timeline.textContent).toContain(second.readableFlow.input);
     expect(timeline.textContent).not.toContain(first.readableFlow.input);

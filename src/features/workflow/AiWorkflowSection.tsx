@@ -27,7 +27,7 @@ const TOPOLOGY_NARRATIVES: Record<TopologyId, string> = {
   rag:
     "pgvector dan BM25 digabung lewat wRRF dengan jalur cepat Redis, lalu loop Self-Critic menolak jawaban yang belum lolos bukti.",
   outbox:
-    "Perubahan ledger dikirim lewat Outbox BullMQ dengan idempotensi, sehingga.double-entry tetap konsisten sampai ke QA akhir.",
+    "Perubahan ledger dikirim lewat Outbox BullMQ dengan idempotensi, sehingga double-entry tetap konsisten sampai ke QA akhir.",
 };
 
 interface TimelineMoment {
@@ -449,7 +449,7 @@ export function AiWorkflowSection() {
                       className={`overflow-hidden rounded-2xl border transition-colors ${
                         isSelected
                           ? "border-primary bg-primary-soft/75 shadow-[0_0_24px_-8px_var(--primary-glow)]"
-                          : "border-border bg-background/75"
+                          : "border-border bg-background/75 hover:border-border-strong"
                       }`}
                     >
                       <button
@@ -457,7 +457,7 @@ export function AiWorkflowSection() {
                         onClick={() => setSelectedIdx(idx)}
                         aria-pressed={isSelected}
                         className={`flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left ${
-                          isSelected ? "text-foreground" : "text-ink-secondary hover:border-border-strong"
+                          isSelected ? "text-foreground" : "text-ink-secondary"
                         }`}
                       >
                       <div className="flex min-w-0 items-center gap-3">
@@ -483,7 +483,7 @@ export function AiWorkflowSection() {
                       {isSelected && (
                         <div className="border-t border-primary/25 px-4 py-3">
                           <ol
-                            aria-label={`Alur bukti tahap ${stage.step}`}
+                            aria-label={`Jejak bukti tahap ${stage.step}`}
                             className="wf-evidence-timeline relative ml-1 space-y-3 border-l border-border pl-5"
                           >
                             {mobileMoments.map((moment, i) => (
@@ -531,7 +531,7 @@ export function AiWorkflowSection() {
                   aria-hidden="true"
                   className="wf-stage-vignette pointer-events-none absolute inset-0"
                 />
-                <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0" />
+                <div aria-hidden="true" className="wf-stage-grain pointer-events-none absolute inset-0" />
                 <div
                   aria-hidden="true"
                   className="wf-stage-scanline pointer-events-none absolute inset-0"
