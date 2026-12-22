@@ -39,13 +39,19 @@ describe("ProjectOrbit", () => {
     expect(koraControl.getAttribute("aria-pressed")).toBe("true");
     expect(nextControl.getAttribute("aria-pressed")).toBe("false");
 
+    // Pointer activation.
     fireEvent.click(nextControl);
+    expect(nextControl.getAttribute("aria-pressed")).toBe("true");
 
+    // Keyboard-actual activation (Enter and Space on the dot buttons).
+    fireEvent.keyDown(koraControl, { key: "Enter" });
+    expect(koraControl.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("heading", { name: "Kora", level: 3 })).toBeTruthy();
+    fireEvent.keyDown(nextControl, { key: " " });
+    expect(nextControl.getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("heading", { name: "Hybrid Retrieval Academic Chatbot", level: 3 })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Kora", level: 3 })).toBeNull();
     expect(screen.queryByRole("tab", { name: "Now Playing" })).toBeNull();
-    expect(nextControl.getAttribute("aria-pressed")).toBe("true");
-    expect(koraControl.getAttribute("aria-pressed")).toBe("false");
 
     // The case-study CTA follows the active project.
     fireEvent.click(screen.getByRole("button", { name: /Buka studi kasus Hybrid Retrieval Academic Chatbot/i }));
@@ -63,14 +69,38 @@ describe("KoraProductMockup", () => {
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
     expect(tabs[1].getAttribute("aria-selected")).toBe("false");
 
-    // Keyboard-actual activation for each tab.
+    // Keyboard-actual activation for each tab (Enter and Space).
     for (let i = 0; i < KORA_TAB_LABELS.length; i += 1) {
-      fireEvent.click(tabs[i]);
+      fireEvent.keyDown(tabs[i], { key: i % 2 === 0 ? "Enter" : " " });
       for (let j = 0; j < KORA_TAB_LABELS.length; j += 1) {
         const expected = j === i ? "true" : "false";
         expect(tabs[j].getAttribute("aria-selected")).toBe(expected);
       }
     }
+
+    // Pointer activation keeps working too.
+    fireEvent.click(tabs[2]);
+    expect(tabs[2].getAttribute("aria-selected")).toBe("true");
+  });
+
+  it("moves between tabs with arrow keys, Home, and End", () => {
+    render(<KoraProductMockup />);
+
+    const tabs = KORA_TAB_LABELS.map((label) => screen.getByRole("tab", { name: label }));
+    const selected = () => KORA_TAB_LABELS.map((_, i) => tabs[i].getAttribute("aria-selected"));
+
+    // ArrowRight wraps forward from the first tab.
+    fireEvent.keyDown(tabs[0], { key: "ArrowRight" });
+    expect(selected()).toEqual(["false", "true", "false"]);
+    // ArrowLeft wraps backward from the middle tab.
+    fireEvent.keyDown(tabs[1], { key: "ArrowLeft" });
+    expect(selected()).toEqual(["true", "false", "false"]);
+    // End jumps to the last tab.
+    fireEvent.keyDown(tabs[0], { key: "End" });
+    expect(selected()).toEqual(["false", "false", "true"]);
+    // Home jumps back to the first tab.
+    fireEvent.keyDown(tabs[2], { key: "Home" });
+    expect(selected()).toEqual(["true", "false", "false"]);
   });
 
   it("shows local exploration disclosure and no external links", () => {

@@ -12,6 +12,15 @@ interface ProjectOrbitProps {
   onInspectProject: (project: FeaturedProject) => void;
 }
 
+function activateOnKey(handler: () => void) {
+  return (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handler();
+    }
+  };
+}
+
 function ProjectImage({ project }: { project: FeaturedProject }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
@@ -27,13 +36,9 @@ function ProjectImage({ project }: { project: FeaturedProject }) {
   return <Image src={project.image} alt={`Pratinjau visual ${project.title}`} fill sizes="(max-width: 768px) 86vw, (max-width: 1024px) 42vw, 480px" className="object-cover transition-transform duration-500 group-hover:scale-[1.035]" onError={() => setFailed(true)} />;
 }
 
-function KoraVisual() {
-  return <KoraProductMockup />;
-}
-
 function ProjectVisual({ project }: { project: FeaturedProject }) {
   if (project.id === "kora" && project.access === "local-exploration") {
-    return <KoraVisual />;
+    return <KoraProductMockup />;
   }
   return (
     <div className="group relative aspect-[4/3] overflow-hidden border-b border-border bg-background">
@@ -98,7 +103,7 @@ export function ProjectOrbit({ projects, onInspectProject }: ProjectOrbitProps) 
         <span>INDEKS / SISTEM PRODUK</span>
         <div className="flex items-center gap-1.5">
           <button type="button" aria-label="Proyek sebelumnya" onClick={() => selectProject(activeIndex - 1)} disabled={activeIndex === 0} className="grid h-9 w-9 place-items-center rounded-full border border-border-strong text-muted transition-colors hover:border-primary hover:text-foreground disabled:opacity-40"><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
-          {visibleProjects.map((project, index) => <button key={project.id} type="button" aria-label={`Pilih proyek ${project.title}`} aria-pressed={activeIndex === index} onClick={() => selectProject(index)} className={`h-2 rounded-full transition-all ${activeIndex === index ? "w-8 bg-primary" : "w-2 bg-border-strong"}`} />)}
+          {visibleProjects.map((project, index) => <button key={project.id} type="button" aria-label={`Pilih proyek ${project.title}`} aria-pressed={activeIndex === index} onClick={() => selectProject(index)} onKeyDown={activateOnKey(() => selectProject(index))} className={`h-2 rounded-full transition-all ${activeIndex === index ? "w-8 bg-primary" : "w-2 bg-border-strong"}`} />)}
           <button type="button" aria-label="Proyek berikutnya" onClick={() => selectProject(activeIndex + 1)} disabled={activeIndex === visibleProjects.length - 1} className="grid h-9 w-9 place-items-center rounded-full border border-border-strong text-muted transition-colors hover:border-primary hover:text-foreground disabled:opacity-40"><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
         </div>
       </div>

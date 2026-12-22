@@ -11,6 +11,37 @@ const KORA_TABS = [
 
 type KoraTabId = (typeof KORA_TABS)[number]["id"];
 
+function tabKeyDown(
+  event: React.KeyboardEvent<HTMLButtonElement>,
+  index: number,
+  select: (index: number) => void
+) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    select(index);
+    return;
+  }
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+    event.preventDefault();
+    select((index + 1) % KORA_TABS.length);
+    return;
+  }
+  if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+    event.preventDefault();
+    select((index - 1 + KORA_TABS.length) % KORA_TABS.length);
+    return;
+  }
+  if (event.key === "Home") {
+    event.preventDefault();
+    select(0);
+    return;
+  }
+  if (event.key === "End") {
+    event.preventDefault();
+    select(KORA_TABS.length - 1);
+  }
+}
+
 interface PanelProps {
   eyebrow: string;
   title: string;
@@ -71,6 +102,12 @@ export function KoraProductMockup() {
   const [activeTab, setActiveTab] = useState<KoraTabId>("now-playing");
   const ActivePanel = PANELS[activeTab];
 
+  const selectTabIndex = (index: number) => {
+    const next = KORA_TABS[(index + KORA_TABS.length) % KORA_TABS.length];
+    setActiveTab(next.id);
+    document.getElementById(`kora-tab-${next.id}`)?.focus();
+  };
+
   return (
     <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(200,241,105,.16),transparent_55%),radial-gradient(circle_at_85%_85%,rgba(125,211,252,.14),transparent_55%),#07110F] px-4 py-8 sm:px-6">
       <div className="w-full max-w-[19rem]">
@@ -101,6 +138,7 @@ export function KoraProductMockup() {
                     aria-controls={`kora-panel-${tab.id}`}
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActiveTab(tab.id)}
+                    onKeyDown={(event) => tabKeyDown(event, KORA_TABS.indexOf(tab), selectTabIndex)}
                     className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 font-mono text-[9px] leading-tight transition-colors ${
                       selected
                         ? "bg-primary text-primary-foreground"
