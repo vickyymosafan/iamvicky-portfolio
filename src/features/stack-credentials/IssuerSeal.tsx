@@ -55,6 +55,12 @@ function sealMonogram(issuer: string): string {
   return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
 }
 
+function sealCoord(value: number): string {
+  // Round to 3 decimals and emit as string: keeps SSR and client markup
+  // byte-identical (avoids React hydration mismatches from float formatting).
+  return (Math.round(value * 1000) / 1000).toString();
+}
+
 function SealGeometry({ shape, accent, issuer }: { shape: SealShape; accent: string; issuer: string }) {
   const stroke = accent;
   switch (shape) {
@@ -66,10 +72,10 @@ function SealGeometry({ shape, accent, issuer }: { shape: SealShape; accent: str
           {[0, 60, 120, 180, 240, 300].map((angle) => (
             <line
               key={angle}
-              x1={24 + 12 * Math.cos((angle * Math.PI) / 180)}
-              y1={24 + 12 * Math.sin((angle * Math.PI) / 180)}
-              x2={24 + 19 * Math.cos((angle * Math.PI) / 180)}
-              y2={24 + 19 * Math.sin((angle * Math.PI) / 180)}
+              x1={sealCoord(24 + 12 * Math.cos((angle * Math.PI) / 180))}
+              y1={sealCoord(24 + 12 * Math.sin((angle * Math.PI) / 180))}
+              x2={sealCoord(24 + 19 * Math.cos((angle * Math.PI) / 180))}
+              y2={sealCoord(24 + 19 * Math.sin((angle * Math.PI) / 180))}
             />
           ))}
           <circle cx="24" cy="24" r="3" fill={stroke} stroke="none" />
