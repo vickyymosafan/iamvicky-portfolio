@@ -12,7 +12,10 @@ const SEAL_SHAPES = {
   "ASEAN Foundation": "concentric-curves",
   "Dicoding Indonesia": "stacked-diamonds",
   "Great Learning": "tiered-triangles",
+  "Direktorat Jenderal Kekayaan Intelektual (DJKI), Indonesia": "registry-shield",
 } as const;
+
+const FALLBACK_SHAPE = "hex-monogram";
 
 const SEAL_ACCENT = {
   Google: "#7DD3FC",
@@ -20,10 +23,11 @@ const SEAL_ACCENT = {
   "ASEAN Foundation": "#FF8A72",
   "Dicoding Indonesia": "#C8F169",
   "Great Learning": "#7DD3FC",
+  "Direktorat Jenderal Kekayaan Intelektual (DJKI), Indonesia": "#C8F169",
   fallback: "#F1EEE5",
 } as const;
 
-type SealShape = (typeof SEAL_SHAPES)[keyof typeof SEAL_SHAPES] | "hex-monogram";
+type SealShape = (typeof SEAL_SHAPES)[keyof typeof SEAL_SHAPES] | typeof FALLBACK_SHAPE;
 
 function resolveSeal(issuer: string): { shape: SealShape; accent: string; sealId: string } {
   const key = issuer.trim().toLowerCase();
@@ -32,11 +36,11 @@ function resolveSeal(issuer: string): { shape: SealShape; accent: string; sealId
       return {
         shape,
         accent: SEAL_ACCENT[name as keyof typeof SEAL_ACCENT],
-        sealId: `seal-${shape}`,
+        sealId: shape === "registry-shield" ? "seal-djki-registry" : `seal-${shape}`,
       };
     }
   }
-  return { shape: "hex-monogram", accent: SEAL_ACCENT.fallback, sealId: "seal-hex-monogram" };
+  return { shape: FALLBACK_SHAPE, accent: SEAL_ACCENT.fallback, sealId: "seal-hex-monogram" };
 }
 
 function sealMonogram(issuer: string): string {
@@ -106,6 +110,18 @@ function SealGeometry({ shape, accent, issuer }: { shape: SealShape; accent: str
           <path d="M5 12 L43 12 L24 44 Z" opacity="0.9" />
           <path d="M11 20 L37 20 L24 40 Z" opacity="0.65" />
           <path d="M17 27 L31 27 L24 38 Z" opacity="0.4" />
+        </g>
+      );
+    case "registry-shield":
+      return (
+        <g fill="none" stroke={stroke} strokeWidth="2.4">
+          <path
+            d="M24 4 L41 10 L41 26 C41 35.5 33.5 42 24 45 C14.5 42 7 35.5 7 26 L7 10 Z"
+            opacity="0.9"
+          />
+          <path d="M24 12 L33 16 L33 26 C33 31.5 29 35.5 24 37.5 C19 35.5 15 31.5 15 26 L15 16 Z" opacity="0.55" />
+          <circle cx="24" cy="24" r="3" opacity="0.9" />
+          <line x1="24" y1="27" x2="24" y2="33" opacity="0.7" />
         </g>
       );
     case "hex-monogram":

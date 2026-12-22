@@ -785,11 +785,9 @@ dialog.native-modal::backdrop {
   @keyframes gallery-reveal {
     from {
       opacity: 0;
-      transform: translate3d(0, 12px, 0);
     }
     to {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
     }
   }
 
@@ -801,7 +799,6 @@ dialog.native-modal::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .gallery-reveal {
     animation: none;
-    transform: none;
     opacity: 1;
   }
 }

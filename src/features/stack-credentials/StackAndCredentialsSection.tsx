@@ -269,7 +269,7 @@ export function StackAndCredentialsSection() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <IssuerSeal
-                      issuer="DJKI"
+                      issuer="Direktorat Jenderal Kekayaan Intelektual (DJKI), Indonesia"
                       className="h-12 w-12 shrink-0 opacity-90 sm:h-14 sm:w-14"
                     />
                     <span className="rounded-full border border-accent/40 bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent">

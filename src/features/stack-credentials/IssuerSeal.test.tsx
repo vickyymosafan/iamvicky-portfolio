@@ -44,4 +44,18 @@ describe("IssuerSeal", () => {
     const svg = container.querySelector("svg");
     expect(svg?.getAttribute("class")).toContain("h-10");
   });
+
+  it("renders a dedicated registry seal for the DJKI issuer", () => {
+    const { container } = render(
+      <IssuerSeal issuer="Direktorat Jenderal Kekayaan Intelektual (DJKI), Indonesia" />
+    );
+    const svg = container.querySelector("svg");
+    expect(svg?.getAttribute("data-seal")).toBe("seal-djki-registry");
+  });
+
+  it("still gives unknown issuers the hex-monogram fallback", () => {
+    const { container } = render(<IssuerSeal issuer="Totally Unknown Org" />);
+    const svg = container.querySelector("svg");
+    expect(svg?.getAttribute("data-seal")).toBe("seal-hex-monogram");
+  });
 });

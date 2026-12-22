@@ -144,7 +144,7 @@ export function CertificationFilterPanel() {
               <h4 className="break-words font-heading text-sm font-bold leading-snug text-foreground group-hover:text-primary">
                 {cert.title}
               </h4>
-              <p className="mt-1 break-words font-mono text-[11px] font-semibold text-accent">
+              <p className="mt-1 line-clamp-2 break-words font-mono text-[11px] font-semibold text-accent">
                 {cert.issuer}
               </p>
             </div>
