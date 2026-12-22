@@ -44,7 +44,7 @@ export function ProjectArchitectureDiagram({ nodes }: ProjectArchitectureDiagram
   return (
     <div
       className="rounded-xl border border-border bg-surface-elevated/70 p-3.5 sm:p-4"
-      aria-label="System architecture pipeline"
+      aria-label="Alur sistem"
     >
       <div className="mb-2.5 flex items-center justify-between gap-2">
         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">

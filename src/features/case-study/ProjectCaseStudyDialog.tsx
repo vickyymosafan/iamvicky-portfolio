@@ -78,68 +78,102 @@ export function ProjectCaseStudyDialog({
             </button>
           </div>
 
-          {/* Scrollable Content */}
-          <div data-lenis-prevent className="space-y-6 overflow-y-auto px-5 py-6 sm:px-7">
-           {/* Key Metrics */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {project.metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="rounded-xl border border-border bg-surface-elevated/80 p-4"
-                >
-                  <div className="font-heading text-2xl font-bold text-primary">
-                    {metric.value}
+          {/* Scrollable Dossier Content */}
+          <div data-lenis-prevent className="space-y-8 overflow-y-auto px-5 py-6 sm:px-7">
+            {/* Identity summary */}
+            <section aria-labelledby={`${titleId}-identity`} className="space-y-2">
+              <h3
+                id={`${titleId}-identity`}
+                className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted"
+              >
+                Ringkasan proyek
+              </h3>
+              <p className="text-sm leading-relaxed text-ink-secondary">{project.summary}</p>
+            </section>
+
+            {/* Key Metrics */}
+            <section aria-labelledby={`${titleId}-metrics`} className="space-y-3">
+              <h3
+                id={`${titleId}-metrics`}
+                className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted"
+              >
+                Metrik sumber
+              </h3>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {project.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-xl border border-border bg-surface-elevated/80 p-4"
+                  >
+                    <div className="font-heading text-2xl font-bold text-primary">
+                      {metric.value}
+                    </div>
+                    <div className="mt-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
+                      {metric.label}
+                    </div>
+                    {metric.detail ? (
+                      <div className="mt-1 text-xs text-muted">{metric.detail}</div>
+                    ) : null}
                   </div>
-                  <div className="mt-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
-                    {metric.label}
-                  </div>
-                  {metric.detail ? (
-                    <div className="mt-1 text-xs text-muted">{metric.detail}</div>
-                  ) : null}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </section>
 
             {project.access === "local-exploration" ? (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/40 bg-accent-soft/40 p-4">
+              <section
+                aria-labelledby={`${titleId}-access`}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/40 bg-accent-soft/40 p-4"
+              >
                 <div>
-                  <p className="font-mono text-xs font-bold tracking-[0.14em] text-accent">{HOME_COPY.work.localExploration}</p>
-                  <p className="mt-1 text-sm text-ink-secondary">{HOME_COPY.work.localExplorationDetail}</p>
+                  <p
+                    id={`${titleId}-access`}
+                    className="font-mono text-xs font-bold tracking-[0.14em] text-accent"
+                  >
+                    {HOME_COPY.work.localExploration}
+                  </p>
+                  <p className="mt-1 text-sm text-ink-secondary">
+                    {HOME_COPY.work.localExplorationDetail}
+                  </p>
                 </div>
-                <span className="rounded-full border border-accent/40 px-3 py-1 font-mono text-[10px] text-accent">MOBILE</span>
-              </div>
+                <span className="rounded-full border border-accent/40 px-3 py-1 font-mono text-[10px] text-accent">
+                  MOBILE
+                </span>
+              </section>
             ) : null}
 
-            {/* Architecture Flow */}
-            {project.architecture.length > 0 ? <ProjectArchitectureDiagram nodes={project.architecture} /> : null}
-
-            {/* Problem & Solution */}
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {/* Problem & Approach */}
+            <section aria-labelledby={`${titleId}-problem`} className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <h3 id={`${titleId}-problem`} className="sr-only">
+                Masalah dan pendekatan
+              </h3>
               <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                   Tantangan engineering
-                </h3>
+                <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-primary">
+                  Tantangan engineering
+                </h4>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                   {copy?.problem ?? project.problem}
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent">
-                   Arsitektur dan delivery
-                </h3>
+                <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+                  Arsitektur dan delivery
+                </h4>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                   {copy?.solution ?? project.solution}
                 </p>
               </div>
-            </div>
+            </section>
 
             {/* Engineering Decisions */}
-            <div className="space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted">
-                 Keputusan engineering dan hasil yang diverifikasi
+            <section aria-labelledby={`${titleId}-decisions`} className="space-y-3">
+              <h3
+                id={`${titleId}-decisions`}
+                className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted"
+              >
+                Keputusan engineering dan hasil yang diverifikasi
               </h3>
               <ul className="space-y-2.5">
-                 {(copy?.decisions ?? project.engineeringDecisions).map((decision) => (
+                {(copy?.decisions ?? project.engineeringDecisions).map((decision) => (
                   <li
                     key={decision}
                     className="flex items-start gap-3 rounded-xl border border-border bg-surface-elevated/50 p-3.5 text-sm leading-relaxed text-ink-secondary"
@@ -152,12 +186,28 @@ export function ProjectCaseStudyDialog({
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
 
-            {/* Full Stack */}
-            <div className="space-y-2.5">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted">
-                 Teknologi yang digunakan
+            {/* Architecture Flow */}
+            {project.architecture.length > 0 ? (
+              <section aria-labelledby={`${titleId}-architecture`} className="space-y-3">
+                <h3
+                  id={`${titleId}-architecture`}
+                  className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted"
+                >
+                  Arsitektur
+                </h3>
+                <ProjectArchitectureDiagram nodes={project.architecture} />
+              </section>
+            ) : null}
+
+            {/* Tech Stack */}
+            <section aria-labelledby={`${titleId}-tech`} className="space-y-2.5">
+              <h3
+                id={`${titleId}-tech`}
+                className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-muted"
+              >
+                Teknologi yang digunakan
               </h3>
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((item) => (
@@ -169,7 +219,7 @@ export function ProjectCaseStudyDialog({
                   </span>
                 ))}
               </div>
-            </div>
+            </section>
           </div>
 
           {/* Footer Links */}
