@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Cpu,
   FileCode2,
+  GitBranch,
   Move,
   Pause,
   Play,
@@ -16,6 +17,34 @@ import { HOME_COPY } from "@/content";
 import { DecodeText, sampleCubicBezier } from "@/shared/motion/motioncraft-primitives";
 
 type TopologyId = "craftrig" | "rag" | "outbox";
+
+type InspectorMode = "timeline" | "console" | "artifact";
+
+/** One Indonesian narrative sentence per topology preset (stage-header story mode). */
+const TOPOLOGY_NARRATIVES: Record<TopologyId, string> = {
+  craftrig:
+    "Blueprint yang sudah dilint dikompilasi menjadi DAG Kahn deterministik: setiap tahap punya skill, batas token, dan bukti yang bisa diaudit ulang.",
+  rag:
+    "pgvector dan BM25 digabung lewat wRRF dengan jalur cepat Redis, lalu loop Self-Critic menolak jawaban yang belum lolos bukti.",
+  outbox:
+    "Perubahan ledger dikirim lewat Outbox BullMQ dengan idempotensi, sehingga.double-entry tetap konsisten sampai ke QA akhir.",
+};
+
+interface TimelineMoment {
+  label: string;
+  content: string;
+}
+
+/** Evidence timeline moments derived only from existing stage data (no invented facts). */
+function buildEvidenceMoments(stage: (typeof AI_WORKFLOW_STAGES)[number]): TimelineMoment[] {
+  return [
+    { label: "Masuk", content: stage.readableFlow.input },
+    { label: "Proses", content: stage.readableFlow.process },
+    { label: "Tools", content: stage.tools.join(" · ") },
+    { label: "Terverifikasi", content: stage.readableFlow.verified },
+    { label: "Bukti keluaran", content: stage.statusLine },
+  ];
+}
 
 interface NodePoint {
   x: number; // normalized 0..1 inside stage
@@ -109,7 +138,7 @@ const TOPOLOGY_PRESETS: Record<
 export function AiWorkflowSection() {
   const [topology, setTopology] = useState<TopologyId>("craftrig");
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [inspectorTab, setInspectorTab] = useState<"console" | "artifact">("console");
+  const [inspectorTab, setInspectorTab] = useState<InspectorMode>("timeline");
   const [paused, setPaused] = useState(false);
   const [positions, setPositions] = useState<NodePoint[]>(() => [
     ...TOPOLOGY_PRESETS.craftrig.positions,
@@ -315,6 +344,7 @@ export function AiWorkflowSection() {
   const activeStage = AI_WORKFLOW_STAGES[selectedIdx] ?? AI_WORKFLOW_STAGES[0];
   const activePreset = useMemo(() => TOPOLOGY_PRESETS[topology], [topology]);
   const localizedStageTitle = HOME_COPY.workflow.stages[selectedIdx] ?? activeStage.title;
+  const evidenceMoments = useMemo(() => buildEvidenceMoments(activeStage), [activeStage]);
 
   return (
     <section
@@ -412,18 +442,24 @@ export function AiWorkflowSection() {
               <div className="space-y-2.5 p-4 sm:hidden">
                 {AI_WORKFLOW_STAGES.map((stage, idx) => {
                   const isSelected = idx === selectedIdx;
+                  const mobileMoments = isSelected ? buildEvidenceMoments(stage) : [];
                   return (
-                    <button
+                    <div
                       key={stage.id}
-                      type="button"
-                      onClick={() => setSelectedIdx(idx)}
-                      aria-pressed={isSelected}
-                      className={`flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
+                      className={`overflow-hidden rounded-2xl border transition-colors ${
                         isSelected
-                          ? "border-primary bg-primary-soft/75 text-foreground shadow-[0_0_24px_-8px_var(--primary-glow)]"
-                          : "border-border bg-background/75 text-ink-secondary hover:border-border-strong"
+                          ? "border-primary bg-primary-soft/75 shadow-[0_0_24px_-8px_var(--primary-glow)]"
+                          : "border-border bg-background/75"
                       }`}
                     >
+                      <button
+                        type="button"
+                        onClick={() => setSelectedIdx(idx)}
+                        aria-pressed={isSelected}
+                        className={`flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left ${
+                          isSelected ? "text-foreground" : "text-ink-secondary hover:border-border-strong"
+                        }`}
+                      >
                       <div className="flex min-w-0 items-center gap-3">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/40 bg-background font-chamfer text-xs font-bold text-primary">
                           {stage.step}
@@ -443,7 +479,35 @@ export function AiWorkflowSection() {
                           isSelected ? "bg-primary" : "bg-accent/60"
                         }`}
                       />
-                    </button>
+                      </button>
+                      {isSelected && (
+                        <div className="border-t border-primary/25 px-4 py-3">
+                          <ol
+                            aria-label={`Alur bukti tahap ${stage.step}`}
+                            className="wf-evidence-timeline relative ml-1 space-y-3 border-l border-border pl-5"
+                          >
+                            {mobileMoments.map((moment, i) => (
+                              <li key={moment.label} className="relative">
+                                <span
+                                  aria-hidden="true"
+                                  className={`absolute top-1 -left-[26px] h-2.5 w-2.5 rounded-full border-2 ${
+                                    i === mobileMoments.length - 1
+                                      ? "border-primary bg-primary shadow-[0_0_10px_var(--primary-glow)]"
+                                      : "border-primary/55 bg-background"
+                                  }`}
+                                />
+                                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                                  {moment.label}
+                                </div>
+                                <p className="mt-0.5 text-[11px] leading-relaxed text-ink-secondary [overflow-wrap:anywhere]">
+                                  {moment.content}
+                                </p>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
               </div>
@@ -460,6 +524,17 @@ export function AiWorkflowSection() {
                   ref={canvasRef}
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 h-full w-full"
+                />
+
+                {/* Cinematic atmosphere: vignette + grain + scanline (compositor-only, reduced-motion safe) */}
+                <div
+                  aria-hidden="true"
+                  className="wf-stage-vignette pointer-events-none absolute inset-0"
+                />
+                <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0" />
+                <div
+                  aria-hidden="true"
+                  className="wf-stage-scanline pointer-events-none absolute inset-0"
                 />
 
                 {/* 5 Draggable Glass Capability Nodes */}
@@ -479,10 +554,10 @@ export function AiWorkflowSection() {
                         top: `${(pos.y * 100).toFixed(2)}%`,
                         transform: "translate3d(-50%, -50%, 0)",
                       }}
-                      className={`absolute z-10 flex w-[128px] cursor-grab flex-col items-start rounded-2xl border px-3 py-2 text-left transition-colors active:cursor-grabbing md:w-[156px] md:px-3.5 md:py-2.5 ${
+                      className={`absolute z-10 flex w-[128px] cursor-grab flex-col items-start rounded-2xl border px-3 py-2 text-left transition-all active:cursor-grabbing md:w-[156px] md:px-3.5 md:py-2.5 ${
                         isSelected
                           ? "border-primary bg-background/95 text-foreground shadow-[0_0_28px_-4px_var(--primary-glow)]"
-                          : "border-border-strong/75 bg-surface/90 text-ink-secondary hover:border-primary/60"
+                          : "border-border-strong/75 bg-surface/90 text-ink-secondary opacity-65 hover:border-primary/60 hover:opacity-100"
                       }`}
                     >
                       <div className="flex w-full items-center justify-between gap-1.5 font-chamfer text-[11px] font-bold tracking-[0.12em] text-primary">
@@ -546,6 +621,14 @@ export function AiWorkflowSection() {
                   <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
                     {activeStage.description}
                   </p>
+                  <p
+                    role="note"
+                    aria-label="Narasi preset"
+                    className="wf-inspector-reveal mt-2 rounded-xl border border-primary/25 bg-primary-soft/40 px-3.5 py-2.5 text-xs leading-relaxed text-foreground"
+                    key={topology}
+                  >
+                    {TOPOLOGY_NARRATIVES[topology]}
+                  </p>
                 </div>
               </div>
 
@@ -577,7 +660,21 @@ export function AiWorkflowSection() {
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
+                      onClick={() => setInspectorTab("timeline")}
+                      aria-pressed={inspectorTab === "timeline"}
+                      className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                        inspectorTab === "timeline"
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted hover:text-foreground"
+                      }`}
+                    >
+                      <GitBranch className="h-3 w-3" aria-hidden="true" />
+                      <span>Jejak bukti</span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => setInspectorTab("console")}
+                      aria-pressed={inspectorTab === "console"}
                       className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
                         inspectorTab === "console"
                           ? "bg-primary text-primary-foreground"
@@ -590,6 +687,7 @@ export function AiWorkflowSection() {
                     <button
                       type="button"
                       onClick={() => setInspectorTab("artifact")}
+                      aria-pressed={inspectorTab === "artifact"}
                       className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold ${
                         inspectorTab === "artifact"
                           ? "bg-primary text-primary-foreground"
@@ -601,18 +699,44 @@ export function AiWorkflowSection() {
                     </button>
                   </div>
                   <span className="truncate font-mono text-[11px] text-muted">
-                    {inspectorTab === "console"
-                      ? activeStage.terminalTitle
-                      : activeStage.artifactTitle}
+                    {inspectorTab === "timeline"
+                      ? `Jejak bukti tahap ${activeStage.step}`
+                      : inspectorTab === "console"
+                        ? activeStage.terminalTitle
+                        : activeStage.artifactTitle}
                   </span>
                 </div>
 
                 <div
                   tabIndex={0}
                   aria-label={`Keluaran konsol telemetri tahap ${activeStage.step}`}
-                  className="max-h-48 overflow-y-auto overflow-x-hidden p-3.5 font-mono text-[11px] leading-relaxed [overflow-wrap:anywhere]"
+                  className="max-h-56 overflow-y-auto overflow-x-hidden p-3.5 font-mono text-[11px] leading-relaxed [overflow-wrap:anywhere]"
                 >
-                  {inspectorTab === "console" ? (
+                  {inspectorTab === "timeline" ? (
+                    <ol
+                      aria-label={`Jejak bukti tahap ${activeStage.step}`}
+                      className="wf-evidence-timeline relative ml-1 space-y-3 border-l border-border pl-5"
+                    >
+                      {evidenceMoments.map((moment, i) => (
+                        <li key={moment.label} className="relative">
+                          <span
+                            aria-hidden="true"
+                            className={`absolute top-1 -left-[26px] h-2.5 w-2.5 rounded-full border-2 ${
+                              i === evidenceMoments.length - 1
+                                ? "border-primary bg-primary shadow-[0_0_10px_var(--primary-glow)]"
+                                : "border-primary/55 bg-background"
+                            }`}
+                          />
+                          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
+                            {moment.label}
+                          </div>
+                          <p className="mt-0.5 text-ink-secondary [overflow-wrap:anywhere]">
+                            {moment.content}
+                          </p>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : inspectorTab === "console" ? (
                     <div className="space-y-1.5">
                       <div className="text-primary">$ {activeStage.command}</div>
                       {activeStage.consoleLines.map((line, i) => (
