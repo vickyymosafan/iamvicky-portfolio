@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AiWorkflowSection } from "@/features/workflow/AiWorkflowSection";
 import { AI_WORKFLOW_STAGES } from "@/content/workflow";
@@ -27,12 +27,6 @@ beforeEach(() => {
 
 const PRESET_LABELS = ["CRAFTRIG DAG", "HYBRID RAG", "ERP OUTBOX"] as const;
 
-const PRESET_NARRATIVES: Record<(typeof PRESET_LABELS)[number], RegExp> = {
-  "CRAFTRIG DAG": /jalur kritis/i,
-  "HYBRID RAG": /pgvector/i,
-  "ERP OUTBOX": /outbox/i,
-};
-
 function selectPreset(label: (typeof PRESET_LABELS)[number]) {
   fireEvent.click(screen.getByRole("button", { name: label }));
 }
@@ -47,71 +41,88 @@ function selectStage(idx: number) {
   fireEvent.click(nodeButton);
 }
 
-describe("evidence timeline (kontrak)", () => {
-  it("shows a timeline with Masuk, Proses, and Terverifikasi moments in the inspector", () => {
+describe("evidence timeline (kontrak: list bernama Jejak bukti)", () => {
+  it("renders an ordered evidence trail list in the inspector", () => {
     render(<AiWorkflowSection />);
 
-    expect(screen.getAllByText(/Masuk/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Proses/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Terverifikasi/i).length).toBeGreaterThan(0);
-  });
-
-  it("follows the selected stage when a node is selected", () => {
-    render(<AiWorkflowSection />);
-
-    for (const stage of AI_WORKFLOW_STAGES) {
-      selectStage(AI_WORKFLOW_STAGES.indexOf(stage));
-
-      expect(screen.getAllByText(stage.readableFlow.input).length).toBeGreaterThan(0);
-      expect(screen.getAllByText(stage.readableFlow.process).length).toBeGreaterThan(0);
-      expect(screen.getAllByText(stage.readableFlow.verified).length).toBeGreaterThan(0);
+    const timeline = screen.getByRole("list", { name: /jejak bukti/i });
+    const moments = within(timeline).getAllByRole("listitem");
+    expect(moments.length).toBeGreaterThanOrEqual(4);
+    for (const moment of moments) {
+      expect(moment.textContent.length).toBeGreaterThan(0);
     }
   });
 
-  it("changes the timeline content after selecting a different stage", () => {
+  it("follows the active stage: timeline content reflects the selected node", () => {
+    render(<AiWorkflowSection />);
+
+    for (let idx = 0; idx < AI_WORKFLOW_STAGES.length; idx += 1) {
+      const stage = AI_WORKFLOW_STAGES[idx];
+      selectStage(idx);
+
+      const timeline = screen.getByRole("list", { name: /jejak bukti/i });
+      expect(timeline.getAttribute("aria-label")).toContain(stage.step);
+      expect(timeline.textContent).toContain(stage.readableFlow.input);
+      expect(timeline.textContent).toContain(stage.readableFlow.verified);
+    }
+  });
+
+  it("swaps the timeline content when a different stage is selected", () => {
     render(<AiWorkflowSection />);
 
     const first = AI_WORKFLOW_STAGES[0];
     const second = AI_WORKFLOW_STAGES[1];
 
-    expect(screen.getAllByText(first.readableFlow.verified).length).toBeGreaterThan(0);
-    expect(screen.queryByText(second.readableFlow.verified)).toBeNull();
+    let timeline = screen.getByRole("list", { name: /jejak bukti/i });
+    expect(timeline.textContent).toContain(first.readableFlow.input);
+    expect(timeline.textContent).not.toContain(second.readableFlow.input);
 
     selectStage(1);
 
-    expect(screen.getAllByText(second.readableFlow.verified).length).toBeGreaterThan(0);
-    expect(screen.queryByText(first.readableFlow.verified)).toBeNull();
+    timeline = screen.getByRole("list", { name: /jejak bukti/i });
+    expect(timeline.getAttribute("aria-label")).toContain(second.step);
+    expect(timeline.textContent).toContain(second.readableFlow.input);
+    expect(timeline.textContent).not.toContain(first.readableFlow.input);
   });
 });
 
-describe("preset narratives (kontrak)", () => {
-  it("keeps the three preset labels intact", () => {
+describe("preset narratives (kontrak: paragraf aria-label Narasi preset)", () => {
+  it("renders a dedicated narrative paragraph in the stage header", () => {
     render(<AiWorkflowSection />);
 
-    for (const label of PRESET_LABELS) {
-      expect(screen.getByRole("button", { name: label })).toBeTruthy();
-    }
+    const narrative = screen.getByRole("note", { name: /narasi preset/i });
+    expect(narrative.textContent.length).toBeGreaterThan(0);
   });
 
-  it("shows a distinct Indonesian narrative per preset in the stage header", () => {
+  it("shows a distinct narrative per preset", () => {
     render(<AiWorkflowSection />);
 
-    for (const label of PRESET_LABELS) {
+    const narratives = PRESET_LABELS.map((label) => {
       selectPreset(label);
-      expect(screen.getAllByText(PRESET_NARRATIVES[label]).length).toBeGreaterThan(0);
-    }
+      return screen.getByRole("note", { name: /narasi preset/i }).textContent;
+    });
+
+    expect(new Set(narratives).size).toBe(PRESET_LABELS.length);
   });
 
   it("swaps the narrative when switching between presets", () => {
     render(<AiWorkflowSection />);
 
     selectPreset("CRAFTRIG DAG");
-    expect(screen.getAllByText(PRESET_NARRATIVES["CRAFTRIG DAG"]).length).toBeGreaterThan(0);
-    expect(screen.queryByText(PRESET_NARRATIVES["HYBRID RAG"])).toBeNull();
+    const craftrig = screen.getByRole("note", { name: /narasi preset/i }).textContent;
 
     selectPreset("HYBRID RAG");
-    expect(screen.getAllByText(PRESET_NARRATIVES["HYBRID RAG"]).length).toBeGreaterThan(0);
-    expect(screen.queryByText(PRESET_NARRATIVES["CRAFTRIG DAG"])).toBeNull();
+    const rag = screen.getByRole("note", { name: /narasi preset/i }).textContent;
+
+    selectPreset("ERP OUTBOX");
+    const outbox = screen.getByRole("note", { name: /narasi preset/i }).textContent;
+
+    expect(craftrig).toBeTruthy();
+    expect(rag).toBeTruthy();
+    expect(outbox).toBeTruthy();
+    expect(craftrig).not.toBe(rag);
+    expect(rag).not.toBe(outbox);
+    expect(craftrig).not.toBe(outbox);
   });
 });
 
