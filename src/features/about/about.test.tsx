@@ -1,7 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AboutSection } from "@/features/about/AboutSection";
-import { HOME_COPY } from "@/content/home";
 import { PROFILE } from "@/content/profile";
 
 vi.mock("@/shared/providers/SmoothScrollProvider", () => ({
@@ -30,10 +29,13 @@ describe("AboutSection closing epilog contract", () => {
   it("renders the section meta line with location and availability from PROFILE", () => {
     render(<AboutSection />);
     const meta = screen.getByText((_, element) => {
-      const text = element?.textContent ?? "";
+      if (element?.tagName !== "P") return false;
+      const text = element.textContent ?? "";
       return text.includes(PROFILE.location) && text.includes(PROFILE.availability);
     });
     expect(meta).toBeTruthy();
+    expect(meta.textContent).toContain(PROFILE.location);
+    expect(meta.textContent).toContain(PROFILE.availability);
   });
 
   it("renders the three pillars as an ordered list with visible numbers", () => {
