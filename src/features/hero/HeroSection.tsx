@@ -93,7 +93,7 @@ export function HeroSection() {
 
             {/* Giant wordmark behind the subject */}
             <div className="hero-wordmark-reveal pointer-events-none absolute inset-x-0 bottom-[10%] z-[1] overflow-hidden">
-              <span className="hero-wordmark block whitespace-nowrap text-center font-cinematic text-[clamp(5rem,22vw,15rem)] uppercase leading-[0.72] tracking-[-0.01em] text-foreground/[0.2] [mask-image:linear-gradient(to_bottom,transparent_2%,black_34%,black_100%)]">
+              <span className="hero-wordmark block whitespace-nowrap text-center font-cinematic text-[clamp(3.25rem,18vw,15rem)] uppercase leading-[0.72] tracking-[-0.01em] text-foreground/[0.2] [mask-image:linear-gradient(to_bottom,transparent_2%,black_34%,black_100%)]">
                 Mosafan
               </span>
             </div>
@@ -111,7 +111,7 @@ export function HeroSection() {
             </div>
 
             {/* Hanging lanyard badge */}
-            <div className="hero-lanyard-drop pointer-events-none absolute left-[3%] top-[-2%] z-[3] h-[36%] sm:left-[4%] sm:h-[40%] lg:left-auto lg:right-[18%] lg:h-[48%]">
+            <div className="hero-lanyard-drop pointer-events-none absolute left-[10%] top-0 z-[3] h-[36%] sm:left-[9%] sm:h-[40%] lg:left-auto lg:right-[18%] lg:h-[48%]">
               <div className="hero-lanyard-sway relative h-full origin-top">
                 <Image
                   src="/assets/lanyard-badge.webp"
@@ -192,7 +192,7 @@ export function HeroSection() {
         </div>
 
         {/* Film lower-third */}
-        <div className="hero-frame-draw pointer-events-none absolute bottom-8 left-7 right-7 z-[6] sm:bottom-9 sm:left-9 sm:right-9 lg:bottom-24 lg:left-auto lg:right-10 lg:max-w-xs lg:text-right">
+        <div className="hero-frame-draw pointer-events-none absolute bottom-10 left-6 right-6 z-[6] sm:bottom-9 sm:left-9 sm:right-9 lg:bottom-24 lg:left-auto lg:right-10 lg:max-w-xs lg:text-right">
           <span className="mb-2 block h-px w-10 bg-primary/70 lg:ml-auto" />
           <p className="font-mono text-[9px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-foreground/90 [text-shadow:0_1px_14px_rgba(7,17,15,0.9)] sm:text-[10px]">
             {HOME_COPY.hero.stageCaption}
@@ -226,7 +226,7 @@ export function HeroSection() {
         {/* Headline block */}
         <div className="mt-7 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
           <div className="min-w-0 lg:max-w-[46rem] xl:max-w-[48rem]">
-            <h1 className="hero-rise hero-rise-delay-1 font-cinematic text-[clamp(3.1rem,9vw,7.2rem)] uppercase leading-[0.86] tracking-[0.004em] text-foreground [text-shadow:0_2px_30px_rgba(7,17,15,0.45)] lg:text-[clamp(4.2rem,6.6vw,7.2rem)]">
+            <h1 className="hero-rise hero-rise-delay-1 font-cinematic text-[clamp(2.5rem,9vw,7.2rem)] uppercase leading-[0.86] tracking-[0.004em] text-foreground [text-shadow:0_2px_30px_rgba(7,17,15,0.45)] lg:text-[clamp(4.2rem,6.6vw,7.2rem)]">
               <span className="block">Saya membangun</span>{" "}
               <span className="block text-foreground/90">produk digital</span>{" "}
               <span className="mt-1.5 flex flex-wrap items-baseline gap-x-3 sm:mt-2">
