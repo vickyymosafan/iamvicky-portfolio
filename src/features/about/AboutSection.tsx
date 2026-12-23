@@ -31,7 +31,7 @@ export function AboutSection() {
         aria-hidden="true"
         className="about-reveal pointer-events-none absolute -right-6 -top-14 select-none font-display text-[clamp(11rem,26vw,22rem)] font-semibold leading-none tracking-[-0.08em] text-foreground/[0.04] sm:-top-20"
       >
-        05
+        07
       </span>
       <span
         aria-hidden="true"
