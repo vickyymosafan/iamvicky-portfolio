@@ -815,6 +815,210 @@ dialog.native-modal::backdrop {
 }
 
 /* ==========================================================================
+   Story Movie: "Cara Kerja" scroll-driven sequence (desktop, fine pointer,
+   motion-safe only). GSAP drives the timeline; CSS owns layout + ambient
+   animations for the hand-built act scenes.
+   ========================================================================== */
+.story-movie {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.story-track {
+  position: relative;
+}
+
+.story-stage {
+  position: relative;
+  padding-block: 4rem 3rem;
+}
+
+.story-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 241, 105, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 241, 105, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(120% 90% at 50% 40%, black 30%, transparent 78%);
+}
+
+.story-act {
+  position: relative;
+  padding-inline: 0;
+  padding-block: 2.5rem;
+}
+
+.story-hud {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.story-act-inner {
+  position: relative;
+  z-index: 10;
+  margin-inline: auto;
+  display: grid;
+  width: 100%;
+  max-width: 80rem;
+  gap: 2rem;
+  padding-inline: 1.25rem;
+}
+
+.story-act-copy {
+  order: 2;
+}
+
+.story-act-visual {
+  order: 1;
+}
+
+.story-visual-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.story-visual-image {
+  z-index: 2;
+}
+
+.story-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ---- Ambient scene animations (always on, cheap transforms/strokes) ---- */
+.story-aperture-ring {
+  transform-origin: 240px 170px;
+  animation: story-rotate 14s linear infinite;
+}
+
+.story-aperture-fragment {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: story-drift 6s ease-in-out infinite alternate;
+}
+
+.story-blueprint-block {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: story-pop 5s ease-in-out infinite alternate;
+}
+
+.story-packet {
+  stroke-dasharray: 14 120;
+  animation: story-flow 3.2s linear infinite;
+}
+
+.story-check {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.35;
+  animation: story-confirm 4s ease-in-out infinite;
+}
+
+.story-scanline {
+  animation: story-scan 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes story-rotate { to { transform: rotate(360deg); } }
+@keyframes story-drift { from { transform: translate(6px, 4px); opacity: 0.5; } to { transform: translate(-6px, -4px); opacity: 1; } }
+@keyframes story-pop { from { transform: translateY(6px) scale(0.985); opacity: 0.55; } to { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes story-flow { from { stroke-dashoffset: 134; } to { stroke-dashoffset: 0; } }
+@keyframes story-confirm { 0%, 35% { opacity: 0.2; } 60%, 100% { opacity: 1; } }
+@keyframes story-scan { from { transform: translateX(0); } to { transform: translateX(170px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .story-aperture-ring,
+  .story-aperture-fragment,
+  .story-blueprint-block,
+  .story-packet,
+  .story-check,
+  .story-scanline {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .story-act-inner {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+  .story-act-copy { order: 1; }
+  .story-act-visual { order: 2; }
+}
+
+/* ---- Cinematic gate: tall track + pinned stage + dolly acts ---- */
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .story-track {
+    height: 340svh;
+  }
+
+  .story-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    overflow: hidden;
+    padding-block: 0;
+  }
+
+  .story-header {
+    padding-top: 5.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .story-hud {
+    display: flex;
+  }
+
+  .story-act {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding-block: 0;
+    will-change: transform, clip-path;
+  }
+
+  .story-act-inner {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 3.5rem;
+    padding-inline: 2.5rem;
+  }
+
+  .story-act-copy { order: 1; }
+  .story-act-visual { order: 2; }
+
+  .story-visual-frame {
+    max-height: 62svh;
+    aspect-ratio: 4 / 3;
+    margin-inline: auto;
+    max-width: 100%;
+  }
+
+  .story-chapter-nav {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 1rem;
+    z-index: 20;
+    padding-bottom: 0;
+  }
+
+  .story-act-1 {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+/* ==========================================================================
    Hero Movie: scroll-driven cinematic sequence (desktop, fine pointer,
    motion-safe only). Layout mechanics live in CSS; GSAP drives the timeline.
    Mobile / reduced-motion renders the same layers stacked in normal flow.

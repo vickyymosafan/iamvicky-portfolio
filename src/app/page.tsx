@@ -4,7 +4,7 @@ import { ExperienceSection } from "@/features/experience";
 import { HeroSection } from "@/features/hero";
 import { Navbar } from "@/features/navigation";
 import { StackAndCredentialsSection } from "@/features/stack-credentials";
-import { PinnedNarrativeStory } from "@/features/story";
+import { StoryCinematic } from "@/features/story";
 import { ProjectArchiveSection, WorkSection } from "@/features/work";
 import { AiWorkflowSection } from "@/features/workflow";
 import { AboutSection } from "@/features/about/AboutSection";
@@ -24,7 +24,7 @@ export default function Home() {
 
         <main id="main-content" className="relative z-10">
           <HeroSection />
-          <PinnedNarrativeStory />
+          <StoryCinematic />
           <WorkSection />
           <AiWorkflowSection />
           <ProjectArchiveSection />
