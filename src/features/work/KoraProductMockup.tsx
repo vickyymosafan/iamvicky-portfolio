@@ -109,8 +109,8 @@ export function KoraProductMockup() {
   };
 
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(200,241,105,.16),transparent_55%),radial-gradient(circle_at_85%_85%,rgba(125,211,252,.14),transparent_55%),#07110F] px-4 py-8 sm:px-6">
-      <div className="w-full max-w-[19rem]">
+    <div className="relative flex aspect-[4/3] h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,rgba(200,241,105,.16),transparent_55%),radial-gradient(circle_at_85%_85%,rgba(125,211,252,.14),transparent_55%),#07110F] px-4 py-6 sm:px-6 lg:py-8">
+      <div className="w-full max-w-[20rem] origin-center scale-[0.82] sm:scale-[0.88] lg:scale-[0.92] xl:scale-[1]">
         {/* CSS device frame */}
         <div className="relative rounded-[2.4rem] border border-border-strong bg-[#0b1512] p-2.5 shadow-[0_36px_80px_-36px_rgba(0,0,0,.95),inset_0_1px_0_rgba(247,246,239,.12)]">
           <span aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-6 w-24 -translate-x-1/2 rounded-full bg-background" />
