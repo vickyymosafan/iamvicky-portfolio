@@ -85,7 +85,7 @@ export function ProjectOrbit({ projects, onInspectProject }: ProjectOrbitProps) 
           <h3 className="mt-2 font-display text-3xl font-semibold leading-none tracking-[-0.04em] text-foreground sm:text-4xl">{activeProject.title}</h3>
           <p className="mt-4 text-sm leading-relaxed text-ink-secondary">{copy.summary}</p>
           <div className="mt-5 grid grid-cols-3 gap-2">
-            {activeProject.metrics.map((metric) => <div key={metric.label} className="min-w-0 rounded-xl border border-border bg-background/55 p-2.5"><div className="truncate font-display text-lg font-semibold text-primary">{metric.value}</div><div className="truncate font-mono text-[9px] text-muted">{metric.label}</div></div>)}
+            {activeProject.metrics.map((metric) => <div key={metric.label} className="min-w-0 rounded-xl border border-border bg-background/55 p-2.5"><div className="truncate font-display text-base font-semibold leading-tight text-primary sm:text-lg">{metric.value}</div><div className="truncate font-mono text-[9px] text-muted">{metric.label}</div></div>)}
           </div>
           <div className="mt-5 flex flex-wrap gap-1.5">
             {activeProject.tech.map((item) => <span key={item} className="rounded-full border border-border bg-background/50 px-2.5 py-1 font-mono text-[9px] text-muted">{item}</span>)}

@@ -123,7 +123,7 @@ export function KoraProductMockup() {
             <div
               role="tablist"
               aria-label="Pratinjau modul Kora"
-              className="flex gap-1 border-b border-border px-2 py-2"
+              className="flex flex-wrap gap-0.5 border-b border-border px-2 py-2"
             >
               {KORA_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -139,14 +139,14 @@ export function KoraProductMockup() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActiveTab(tab.id)}
                     onKeyDown={(event) => tabKeyDown(event, KORA_TABS.indexOf(tab), selectTabIndex)}
-                    className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 font-mono text-[9px] leading-tight transition-colors ${
+                    className={`flex min-w-0 flex-none items-center justify-center gap-1 rounded-full px-1.5 py-2 font-mono text-[9px] leading-tight transition-colors sm:px-2 ${
                       selected
                         ? "bg-primary text-primary-foreground"
                         : "border border-transparent text-muted hover:border-border-strong hover:text-foreground"
                     }`}
                   >
                     <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{tab.label}</span>
+                    <span className="truncate sm:overflow-visible">{tab.label}</span>
                   </button>
                 );
               })}
