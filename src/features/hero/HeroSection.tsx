@@ -1,320 +1,170 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
-import { ArrowDown, ArrowRight, FileDown, MapPin } from "lucide-react";
-import { HOME_COPY, PROFILE } from "@/content";
-import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
-import { RippleLink } from "@/shared/motion/ripple";
-import { useIsReducedMotionHydrated } from "@/shared/motion/tokens";
+import React, { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { HeroFilmLayer } from "./HeroFilmLayer";
+import { HeroEditorial } from "./HeroEditorial";
+import { HeroDiveLayer } from "./HeroDiveLayer";
+import { HeroCaseStage } from "./HeroCaseStage";
+import { HeroHud } from "./HeroHud";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+/** Scroll progress landmarks shared by the timeline and the HUD. */
+export const HERO_BEATS = {
+  diveIn: 0.3,
+  diveOut: 0.66,
+  caseIn: 0.74,
+} as const;
 
 /**
- * Full-bleed cinematic hero:
- * - One continuous film frame: emerald studio plate, pixel-aligned cutout, giant
- *   horizontal wordmark behind the subject, and a lanyard badge hanging from the
- *   top edge of the frame.
- * - The left side is graded into ink so the editorial headline sits inside the
- *   photograph instead of beside it.
- * - Compositor-only scroll parallax (locked plate+subject frame, wordmark, copy)
- *   guarded by prefers-reduced-motion and disabled on coarse pointers / below lg.
+ * Scroll-driven cinematic hero ("movie by scrolling"):
+ * - 400svh scroll track on desktop (fine pointer, motion-safe) with a sticky
+ *   100svh stage; GSAP scrubs a three-act sequence:
+ *   01 studio film → 02 camera dive (scrubbed AI clip) → 03 case stage.
+ * - Same layers stack in normal flow on mobile / reduced motion: static film
+ *   hero + editorial copy, then the case stage as a regular block.
+ * - The dive video is Blob-preloaded and only seeks (never plays); one
+ *   scrubbed currentTime per scroll frame.
  */
 export function HeroSection() {
-  const { scrollTo } = useSmoothScroll();
-  const shouldReduceMotion = useIsReducedMotionHydrated();
   const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const motionQuery = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
-    let rafId = 0;
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-    const reset = () => {
-      section.style.setProperty("--hero-p", "0");
-    };
+      mm.add(
+        "(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (pointer: fine)",
+        () => {
+          const q = gsap.utils.selector(sectionRef);
+          const filmLayer = q(".hero-film-layer")[0];
+          const plate = q(".hero-cine-plate")[0];
+          const wordmark = q(".hero-wordmark")[0];
+          const copyShell = q(".hero-copy-shell")[0];
+          const diveLayer = q(".hero-dive-layer")[0];
+          const caseLayer = q(".hero-case-layer")[0];
+          const caseFrame = q(".hero-case-frame")[0];
+          const screenUi = q(".hero-screen-ui")[0];
+          const ticket = q(".hero-ticket-motion")[0];
+          const caseCopy = q(".hero-case-copy")[0];
+          const shutter = q(".hero-shutter")[0];
+          const video = q(".hero-dive-video")[0] as HTMLVideoElement | undefined;
+          const hudBar = q(".hero-hud-bar")[0];
+          const hudTime = q(".hero-hud-timecode")[0];
 
-    const update = () => {
-      rafId = 0;
-      if (shouldReduceMotion || !motionQuery.matches) {
-        reset();
-        return;
-      }
-      const rect = section.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const progress = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height, 1)));
-      section.style.setProperty("--hero-p", progress.toFixed(4));
-    };
+          if (!filmLayer || !diveLayer || !caseLayer) return;
 
-    const schedule = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    };
+          let lastProgress = 0;
+          const formatTime = (sec: number) => {
+            const s = Math.max(0, sec);
+            const mm2 = String(Math.floor(s / 60)).padStart(2, "0");
+            const ss = String(Math.floor(s % 60)).padStart(2, "0");
+            const ff = String(Math.floor((s % 1) * 24)).padStart(2, "0");
+            return `${mm2}:${ss}:${ff}`;
+          };
 
-    const handleQueryChange = () => {
-      if (motionQuery.matches) schedule();
-      else reset();
-    };
+          const applyVideoTime = (p: number) => {
+            if (!video || video.readyState < 1 || !Number.isFinite(video.duration)) return;
+            const local = gsap.utils.clamp(
+              0,
+              1,
+              (p - HERO_BEATS.diveIn) / (HERO_BEATS.diveOut - HERO_BEATS.diveIn)
+            );
+            const target = local * Math.max(0, video.duration - 0.05);
+            if (Math.abs(video.currentTime - target) > 0.004) {
+              video.currentTime = target;
+            }
+            if (hudTime) hudTime.textContent = formatTime(target);
+          };
 
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    motionQuery.addEventListener("change", handleQueryChange);
+          const onVideoMeta = () => applyVideoTime(lastProgress);
+          video?.addEventListener("loadedmetadata", onVideoMeta);
 
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      motionQuery.removeEventListener("change", handleQueryChange);
-    };
-  }, [shouldReduceMotion]);
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const p = self.progress;
+                lastProgress = p;
+
+                // Scrub the camera-dive clip between its two beats.
+                applyVideoTime(p);
+
+                if (hudBar) hudBar.style.transform = `scaleX(${p.toFixed(4)})`;
+              },
+            },
+          });
+
+          // Act 01: studio film breathes, copy exits.
+          if (plate) tl.fromTo(plate, { scale: 1.05, yPercent: 0 }, { scale: 1.16, yPercent: -2, duration: 0.34 }, 0);
+          if (wordmark) tl.to(wordmark, { yPercent: -14, opacity: 0, duration: 0.1 }, 0.2);
+          if (copyShell) tl.to(copyShell, { autoAlpha: 0, yPercent: -6, duration: 0.16 }, 0.12);
+
+          // Act 01 → 02: match cut into the dive layer. Until the AI clip is
+          // available the same layer holds a plate push-in fallback.
+          if (filmLayer) tl.to(filmLayer, { autoAlpha: 0, duration: 0.06 }, HERO_BEATS.diveIn);
+          tl.fromTo(diveLayer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, HERO_BEATS.diveIn);
+          const diveFallback = q(".hero-dive-fallback")[0];
+          if (diveFallback) tl.fromTo(diveFallback, { scale: 1.02 }, { scale: 1.24, duration: 0.36, ease: "power1.in" }, HERO_BEATS.diveIn);
+
+          // Act 02 → 03: dissolve to the case stage + shutter flash.
+          tl.to(diveLayer, { autoAlpha: 0, duration: 0.08 }, HERO_BEATS.diveOut);
+          tl.fromTo(caseLayer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, HERO_BEATS.diveOut);
+          if (caseLayer) tl.to(caseLayer, { pointerEvents: "auto", duration: 0.01 }, HERO_BEATS.diveOut);
+          if (shutter) {
+            tl.fromTo(shutter, { opacity: 0 }, { opacity: 0.8, duration: 0.02 }, HERO_BEATS.diveOut + 0.02);
+            tl.to(shutter, { opacity: 0, duration: 0.06 }, HERO_BEATS.diveOut + 0.04);
+          }
+          if (caseFrame) tl.fromTo(caseFrame, { scale: 1.05 }, { scale: 1, duration: 0.18 }, HERO_BEATS.diveOut);
+
+          // Act 03: stage UI reveals in place.
+          if (screenUi) tl.fromTo(screenUi, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.1 }, HERO_BEATS.caseIn);
+          if (ticket) tl.fromTo(ticket, { opacity: 0, y: 28, rotate: -4 }, { opacity: 1, y: 0, rotate: -1.5, duration: 0.12 }, HERO_BEATS.caseIn + 0.02);
+          if (caseCopy) tl.fromTo(caseCopy, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.12 }, HERO_BEATS.caseIn + 0.06);
+
+          // Letterbox opens for the dive, closes once the case stage lands.
+          const letterboxTop = q(".hero-letterbox-top")[0];
+          const letterboxBottom = q(".hero-letterbox-bottom")[0];
+          if (letterboxTop && letterboxBottom) {
+            tl.fromTo([letterboxTop, letterboxBottom], { height: "0svh" }, { height: "4svh", duration: 0.08 }, HERO_BEATS.diveIn);
+            tl.to([letterboxTop, letterboxBottom], { height: "0svh", duration: 0.08 }, HERO_BEATS.caseIn);
+          }
+
+          tl.to({}, { duration: 0.08 }, 0.92); // hold tail
+
+          return () => {
+            video?.removeEventListener("loadedmetadata", onVideoMeta);
+          };
+        }
+      );
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   return (
     <section
       ref={sectionRef}
       id="hero"
       aria-label="Vicky Mosafan — Product Engineer dan AI Systems Engineer"
-      className="hero-film relative isolate overflow-hidden bg-background lg:min-h-[100svh]"
+      className="hero-movie"
     >
-      {/* ------------------------------------------------------------------
-          Film stage: plate -> wordmark -> subject -> lanyard -> grade -> frame
-         ------------------------------------------------------------------ */}
-      <div className="relative z-0 h-[62svh] min-h-[430px] w-full overflow-hidden sm:h-[66svh] lg:absolute lg:inset-0 lg:h-full lg:min-h-0">
-        <div className="hero-film-reveal absolute inset-0">
-          <div className="hero-film-parallax absolute inset-y-0 right-0 w-full lg:right-[-7%] lg:w-[84%] xl:w-[80%]">
-            {/* Emerald studio plate */}
-            <Image
-              src="/assets/studio-plate.webp"
-              alt=""
-              aria-hidden="true"
-              fill
-              sizes="(min-width: 1024px) 84vw, 100vw"
-              className="object-cover object-center [filter:saturate(0.92)_contrast(1.05)_brightness(0.9)]"
-              priority
-            />
-
-            {/* Giant wordmark behind the subject */}
-            <div className="hero-wordmark-reveal pointer-events-none absolute inset-x-0 bottom-[10%] z-[1] overflow-hidden">
-              <span className="hero-wordmark block whitespace-nowrap text-center font-cinematic text-[clamp(3.25rem,18vw,15rem)] uppercase leading-[0.72] tracking-[-0.01em] text-foreground/[0.2] [mask-image:linear-gradient(to_bottom,transparent_2%,black_34%,black_100%)]">
-                Mosafan
-              </span>
-            </div>
-
-            {/* Pixel-aligned transparent subject */}
-            <div className="absolute inset-0 z-[2]">
-              <Image
-                src="/assets/studio-cutout.webp"
-                alt="Product Engineer memegang laptop di studio emerald"
-                fill
-                sizes="(min-width: 1024px) 84vw, 100vw"
-                className="object-cover object-center [filter:saturate(0.95)_contrast(1.03)_brightness(0.96)] drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
-                priority
-              />
-            </div>
-
-            {/* Hanging lanyard badge */}
-            <div className="hero-lanyard-drop pointer-events-none absolute left-[10%] top-0 z-[3] h-[36%] sm:left-[9%] sm:h-[40%] lg:left-auto lg:right-[18%] lg:h-[48%]">
-              <div className="hero-lanyard-sway relative h-full origin-top">
-                <Image
-                  src="/assets/lanyard-badge.webp"
-                  alt=""
-                  aria-hidden="true"
-                  width={900}
-                  height={1200}
-                  priority
-                  className="h-full w-auto object-contain object-top drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute left-1/2 top-[70%] w-[30%] -translate-x-1/2 -translate-y-1/2 -rotate-1 text-center text-[#12201b]"
-                >
-                  <span className="block font-mono text-[5px] font-bold uppercase tracking-[0.16em] opacity-70 sm:text-[6px] lg:text-[7px]">
-                    Product Engineer
-                  </span>
-                  <span className="mt-0.5 block font-heading text-[8px] font-extrabold uppercase leading-[1.02] sm:text-[10px] lg:text-[10px]">
-                    Vicky
-                    <br />
-                    Mosafan
-                  </span>
-                  <span className="mt-0.5 block font-mono text-[5px] font-bold uppercase tracking-[0.16em] opacity-70 sm:text-[6px] lg:text-[7px]">
-                    ID · 001
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Left ink scrim so the headline lives inside the photograph */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[4] hidden bg-[linear-gradient(90deg,#07110F_0%,rgba(7,17,15,0.96)_20%,rgba(7,17,15,0.62)_42%,rgba(7,17,15,0.12)_66%,transparent_100%)] lg:block"
-          />
-
-          {/* Mobile top / bottom fades */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-[4] h-[26%] bg-gradient-to-b from-background/85 via-background/25 to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[26%] bg-gradient-to-b from-transparent via-background/45 to-background lg:h-[22%]"
-          />
-
-          {/* Lens vignette + emerald / sky grade + light beam */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[4] bg-[radial-gradient(120%_90%_at_60%_38%,transparent_36%,rgba(7,17,15,0.42)_74%,rgba(7,17,15,0.86)_100%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(118deg,rgba(125,211,252,0.10)_0%,transparent_34%,rgba(200,241,105,0.10)_100%)] mix-blend-soft-light"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-[18%] right-[6%] z-[4] h-[72%] w-[40%] rotate-[16deg] bg-[linear-gradient(180deg,rgba(200,241,105,0.16),transparent_72%)] blur-3xl mix-blend-screen"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-[18%] top-[22%] z-[4] h-[34%] w-[28%] rounded-full bg-primary/10 blur-[90px]"
-          />
-
-          {/* Static 35mm grain */}
-          <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0 z-[5]" />
-        </div>
-
-        {/* Viewfinder frame */}
-        <div
-          aria-hidden="true"
-          className="hero-frame-draw pointer-events-none absolute inset-3 z-[6] border border-foreground/10 sm:inset-5"
-        >
-          <span className="absolute -left-px -top-px h-5 w-5 border-l border-t border-primary/60" />
-          <span className="absolute -right-px -top-px h-5 w-5 border-r border-t border-primary/60" />
-          <span className="absolute -bottom-px -left-px h-5 w-5 border-b border-l border-primary/60" />
-          <span className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-primary/60" />
-        </div>
-
-        {/* Film lower-third */}
-        <div className="hero-frame-draw pointer-events-none absolute bottom-10 left-6 right-6 z-[6] sm:bottom-9 sm:left-9 sm:right-9 lg:bottom-24 lg:left-auto lg:right-10 lg:max-w-xs lg:text-right">
-          <span className="mb-2 block h-px w-10 bg-primary/70 lg:ml-auto" />
-          <p className="font-mono text-[9px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-foreground/90 [text-shadow:0_1px_14px_rgba(7,17,15,0.9)] sm:text-[10px]">
-            {HOME_COPY.hero.stageCaption}
-          </p>
-          <p className="mt-1 hidden max-w-[34ch] font-mono text-[9px] leading-relaxed text-foreground/60 [text-shadow:0_1px_12px_rgba(7,17,15,0.9)] sm:text-[10px] lg:ml-auto lg:block">
-            {HOME_COPY.hero.objectLabel}
-          </p>
-        </div>
-      </div>
-
-      {/* ------------------------------------------------------------------
-          Editorial content: sits over the film on desktop, below it on mobile
-         ------------------------------------------------------------------ */}
-      <div className="hero-content-parallax relative z-20 mx-auto flex w-full max-w-[90rem] flex-col px-5 pb-10 pt-8 sm:px-8 lg:min-h-[100svh] lg:justify-between lg:px-10 lg:pb-7 lg:pt-28">
-        {/* Studio status strip */}
-        <div className="hero-rise flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-primary sm:text-[11px]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary-soft px-3 py-1.5 backdrop-blur-sm">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]"
-              aria-hidden="true"
-            />
-            TERSEDIA UNTUK KOLABORASI
-          </span>
-          <span className="text-muted">{HOME_COPY.hero.eyebrow}</span>
-          <span className="inline-flex items-center gap-1.5 text-muted">
-            <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            {PROFILE.location}
-          </span>
-        </div>
-
-        {/* Headline block */}
-        <div className="mt-7 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
-          <div className="min-w-0 lg:max-w-[46rem] xl:max-w-[48rem]">
-            <h1 className="hero-rise hero-rise-delay-1 font-cinematic text-[clamp(2.5rem,9vw,7.2rem)] uppercase leading-[0.86] tracking-[0.004em] text-foreground [text-shadow:0_2px_30px_rgba(7,17,15,0.45)] lg:text-[clamp(4.2rem,6.6vw,7.2rem)]">
-              <span className="block">Saya membangun</span>{" "}
-              <span className="block text-foreground/90">produk digital</span>{" "}
-              <span className="mt-1.5 flex flex-wrap items-baseline gap-x-3 sm:mt-2">
-                <span className="font-body text-[0.3em] font-semibold uppercase tracking-[0.22em] text-muted">
-                  yang
-                </span>
-                <span className="relative inline-block -rotate-2 font-script text-[1.14em] normal-case leading-[0.88] tracking-normal text-primary">
-                  {HOME_COPY.hero.scriptAccent}
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 240 12"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    className="absolute -bottom-2 left-0 h-2.5 w-full text-primary/70"
-                  >
-                    <path
-                      d="M3 8.5C48 2.5 96 10 144 5.5C178 2.8 210 6.5 237 3.5"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </span>
-            </h1>
-
-            <p className="hero-rise hero-rise-delay-2 mt-6 max-w-xl text-sm leading-relaxed text-ink-secondary [text-shadow:0_1px_18px_rgba(7,17,15,0.6)] sm:mt-7 sm:text-base lg:text-lg">
-              {HOME_COPY.hero.body}
-            </p>
-
-            <div className="hero-rise hero-rise-delay-2 mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
-              <button
-                type="button"
-                onClick={() => scrollTo("#projects", -84)}
-                className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-primary pl-5 pr-1.5 font-mono text-xs font-bold text-primary-foreground transition-colors hover:bg-primary-hover"
-              >
-                {HOME_COPY.hero.explore}
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-foreground/10 transition-transform duration-200 group-hover:translate-y-0.5">
-                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </button>
-              <RippleLink
-                href={PROFILE.cvPdfPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong bg-surface/70 px-5 font-mono text-xs font-semibold text-foreground backdrop-blur-sm hover:border-primary hover:text-primary"
-              >
-                <FileDown className="h-4 w-4" aria-hidden="true" />
-                {HOME_COPY.hero.downloadCv}
-              </RippleLink>
-            </div>
-
-            <dl className="hero-rise hero-rise-delay-3 mt-8 grid max-w-lg grid-cols-3 gap-3 border-y border-border py-4 sm:mt-10 sm:gap-5">
-              {HOME_COPY.hero.metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="flex min-w-0 flex-col border-l border-border/70 pl-3 first:border-l-0 first:pl-0 sm:pl-5"
-                >
-                  <dt className="order-2 mt-1.5 font-mono text-[10px] leading-tight text-muted sm:text-[11px]">
-                    {metric.label}
-                  </dt>
-                  <dd className="order-1 font-cinematic text-2xl leading-none tracking-wide text-primary sm:text-3xl">
-                    {metric.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-
-        {/* Bottom scroll rail */}
-        <div className="hero-rise hero-rise-delay-3 mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 font-mono text-[10px] tracking-[0.16em] text-muted sm:mt-10 lg:mt-0">
-          <span className="inline-flex items-center gap-2">
-            <span
-              className="hero-scroll-bead h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_10px_var(--primary)]"
-              aria-hidden="true"
-            />
-            {HOME_COPY.hero.scrollHint}
-          </span>
-          <button
-            type="button"
-            onClick={() => scrollTo("#workflow", -84)}
-            className="inline-flex min-h-9 items-center gap-2 rounded-full border border-border bg-surface/60 px-3.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-primary transition-colors hover:border-primary hover:text-primary-hover"
-          >
-            CARA KERJA
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
+      <div className="hero-movie-stage">
+        <HeroFilmLayer />
+        <HeroEditorial />
+        <HeroDiveLayer />
+        <HeroCaseStage />
+        <div className="hero-shutter" aria-hidden="true" />
+        <HeroHud />
       </div>
     </section>
   );

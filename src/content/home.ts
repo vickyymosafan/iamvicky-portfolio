@@ -25,6 +25,21 @@ export const HOME_COPY = {
     scriptAccent: "tahan diuji.",
     stageCaption: "Studio / produk yang diuji sebelum rilis",
     scrollHint: "Gulir untuk menjelajahi",
+    cinematic: {
+      diveCaption: "Kamera masuk ke layar laptop",
+      caseTitle: "Di balik layar setiap produk.",
+      caseBody:
+        "Setiap proyek dirakit, diuji, dan diverifikasi di studio yang sama — dari blueprint hingga rilis.",
+      ticketTitle: "VICKY MOSAFAN",
+      ticketRole: "PRODUCT ENGINEER",
+      ticketRows: [
+        { label: "Proyek dikirim", value: "21" },
+        { label: "Tools Craftrig", value: "40" },
+        { label: "Tes lulus", value: "88/88" },
+      ],
+      screenLabel: "vickylabs / production systems",
+      screenStatus: "ALL SYSTEMS VERIFIED",
+    },
     metrics: [
       { value: "21", label: "proyek dikirim" },
       { value: "40", label: "tools Craftrig MCP" },

@@ -302,28 +302,6 @@ body {
 /* ==========================================================================
    Cinematic Film-Still Hero (Rest states stay visible when motion is reduced)
    ========================================================================== */
-.hero-film-parallax {
-  transform: translate3d(0, calc(var(--hero-p, 0) * 5%), 0) scale(1.1);
-  will-change: transform;
-}
-
-.hero-wordmark {
-  transform: translate3d(0, calc(var(--hero-p, 0) * -4%), 0);
-}
-
-.hero-content-parallax {
-  transform: translate3d(0, calc(var(--hero-p, 0) * -1.5%), 0);
-}
-
-@media (max-width: 1023px), (pointer: coarse) {
-  .hero-film-parallax,
-  .hero-wordmark,
-  .hero-content-parallax {
-    transform: none;
-    will-change: auto;
-  }
-}
-
 .hero-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 160px 160px;
@@ -834,4 +812,257 @@ dialog.native-modal::backdrop {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   Hero Movie: scroll-driven cinematic sequence (desktop, fine pointer,
+   motion-safe only). Layout mechanics live in CSS; GSAP drives the timeline.
+   Mobile / reduced-motion renders the same layers stacked in normal flow.
+   ========================================================================== */
+.hero-movie {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: var(--bg);
+}
+
+.hero-movie-stage {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Layers that only exist in the cinematic desktop sequence */
+.hero-dive-layer,
+.hero-hud {
+  display: none;
+}
+
+/* Case stage in normal flow (mobile / reduced motion): exact-fit plate */
+.hero-case-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1600 / 1066;
+  overflow: hidden;
+}
+
+.hero-case-extras {
+  display: none;
+}
+
+.hero-case-mobile-copy {
+  display: block;
+}
+
+/* Stacked (non-cinematic) flow order: film → copy → case */
+.hero-movie-stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-copy-layer {
+  position: relative;
+  z-index: 20;
+  height: auto;
+}
+
+.hero-case-layer {
+  position: relative;
+  z-index: 10;
+}
+
+.hero-fit-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-fit-frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cinematic gate: tall scroll track + pinned viewport + stacked layers */
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-movie {
+    height: 400svh;
+  }
+
+  .hero-movie-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    overflow-x: clip;
+    display: block;
+  }
+
+  .hero-movie-stage .hero-cine-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-movie-stage .hero-case-layer {
+    z-index: 25;
+  }
+
+  /* Layers enter hidden and are revealed by the scrubbed timeline */
+  .hero-movie-stage .hero-dive-layer,
+  .hero-movie-stage .hero-case-layer,
+  .hero-movie-stage .hero-hud {
+    display: block;
+  }
+
+  .hero-movie-stage .hero-dive-layer,
+  .hero-movie-stage .hero-case-layer {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero-movie-stage .hero-film-layer {
+    will-change: opacity, transform;
+  }
+
+  .hero-movie-stage .hero-case-stage {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .hero-movie-stage .hero-case-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-movie-stage .hero-fit-frame {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: max(100%, calc(100svh * 1600 / 1066));
+    height: auto;
+    aspect-ratio: 1600 / 1066;
+    translate: -50% -50%;
+  }
+
+  .hero-movie-stage .hero-case-extras {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .hero-movie-stage .hero-case-extras a,
+  .hero-movie-stage .hero-case-extras button {
+    pointer-events: auto;
+  }
+
+  .hero-movie-stage .hero-case-mobile-copy {
+    display: none;
+  }
+
+  .hero-movie-stage .hero-copy-layer {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .hero-movie-stage .hero-copy-shell {
+    height: 100%;
+  }
+}
+
+.hero-case-screen {
+  position: absolute;
+  /* Measured from case-plate.webp (1600x1066): dark screen flood-fill bbox */
+  left: 25.56%;
+  top: 19.7%;
+  width: 48.82%;
+  height: 48.59%;
+  background: #020403;
+  overflow: hidden;
+  container-type: size;
+}
+
+.hero-case-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.45;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgba(247, 246, 239, 0.03) 46%,
+    rgba(247, 246, 239, 0.06) 50%,
+    rgba(247, 246, 239, 0.02) 54%,
+    transparent 64%
+  );
+}
+
+.hero-case-scanline {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(247, 246, 239, 0.035) 0px,
+    rgba(247, 246, 239, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.hero-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: #f1eee5;
+  opacity: 0;
+}
+
+.hero-ticket {
+  position: relative;
+  background: var(--paper);
+  color: #12201b;
+  border-radius: 2px;
+}
+
+.hero-ticket::before,
+.hero-ticket::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--bg);
+  top: -8px;
+}
+
+.hero-ticket::before {
+  left: -8px;
+}
+
+.hero-ticket::after {
+  right: -8px;
+}
+
+.hero-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hero-hud-bar {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.hero-hud-timecode {
+  font-variant-numeric: tabular-nums;
 }
