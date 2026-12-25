@@ -82,6 +82,102 @@
         "no muddy low-contrast shadows when transparent cutout is requested"
       ],
       "postSaveOptimizationTip": "Save directly to target path; keep file size <= 500KB."
+    },
+    {
+      "slotId": "wf-core",
+      "label": "Workflow Observatory Orbital AI Core Lens",
+      "model": "gemini-nano-banana-3",
+      "task": "ai-core-sculpture",
+      "background": "TRANSPARENT",
+      "aspectRatio": "1:1",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/wf-core.webp",
+      "geminiWebPrompt": "Floating obsidian and clear glass orbital AI lens with concentric rings, lime (#C8F169) and electric sky (#7DD3FC) light seams, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no text or logos",
+        "no muddy shadows"
+      ]
+    },
+    {
+      "slotId": "wf-01-blueprint",
+      "label": "Workflow Stage 01 Blueprint Diorama",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/wf-01-blueprint.webp",
+      "geminiWebPrompt": "Floating 3D isometric holographic blueprint desk: lime wireframe floor plans above a dark emerald glass slab, electric sky lint beam, obsidian base, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "wf-02-orchestration",
+      "label": "Workflow Stage 02 Orbital DAG Diorama",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/wf-02-orchestration.webp",
+      "geminiWebPrompt": "Floating 3D orbital task-graph machine: five frosted glass nodes linked by luminous lime and sky arcs, small obsidian gear hub, silver clamps, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "wf-03-implementation",
+      "label": "Workflow Stage 03 Modular Build Diorama",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/wf-03-implementation.webp",
+      "geminiWebPrompt": "Floating 3D modular architectural slabs: frosted emerald glass and dark aluminum monolith layers, glowing cyan lock clamps, lime seams, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "wf-04-qa",
+      "label": "Workflow Stage 04 QA Scanner Diorama",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/wf-04-qa.webp",
+      "geminiWebPrompt": "Floating 3D QA scanner ring with electric sky seam, fan of five translucent viewport slabs with faint grids, lime check indicators, obsidian hub, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "wf-05-gate",
+      "label": "Workflow Stage 05 Quality Gate Diorama",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/wf-05-gate.webp",
+      "geminiWebPrompt": "Floating 3D sealed release vault: obsidian hexagonal quality-gate frame, glowing lime ring, clear glass capsule with dark bundle and commit layers, brushed silver latch, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
     }
   ]
 }

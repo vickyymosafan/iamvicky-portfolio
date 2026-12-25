@@ -3,6 +3,25 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AiWorkflowSection } from "@/features/workflow/AiWorkflowSection";
 import { ContactFooter } from "@/features/contact/ContactFooter";
 
+// GSAP registers ScrollTrigger at module import time and reads window.matchMedia.
+vi.hoisted(() => {
+  if (typeof window !== "undefined" && !window.matchMedia) {
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+  }
+});
+
 vi.mock("@/shared/providers/SmoothScrollProvider", () => ({
   useSmoothScroll: () => ({ scrollTo: vi.fn(), pauseScroll: vi.fn(), resumeScroll: vi.fn() }),
 }));

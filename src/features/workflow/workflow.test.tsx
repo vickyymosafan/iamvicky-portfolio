@@ -1,7 +1,30 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AiWorkflowSection } from "@/features/workflow/AiWorkflowSection";
 import { AI_WORKFLOW_STAGES } from "@/content/workflow";
+import { WORKFLOW_CORE_VISUAL, WORKFLOW_VISUALS } from "./workflow-assets";
+
+// GSAP registers ScrollTrigger at module import time and reads window.matchMedia
+// right there, before any test body runs. vi.hoisted executes ahead of imports.
+vi.hoisted(() => {
+  if (typeof window !== "undefined" && !window.matchMedia) {
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+  }
+});
 
 vi.mock("@/shared/providers/SmoothScrollProvider", () => ({
   useSmoothScroll: () => ({ scrollTo: vi.fn(), pauseScroll: vi.fn(), resumeScroll: vi.fn() }),
@@ -123,6 +146,25 @@ describe("preset narratives (kontrak: paragraf aria-label Narasi preset)", () =>
     expect(craftrig).not.toBe(rag);
     expect(rag).not.toBe(outbox);
     expect(craftrig).not.toBe(outbox);
+  });
+});
+
+describe("workflow diorama artwork (Nano Banana 3)", () => {
+  it("keeps five stage assets plus one core lens on disk", () => {
+    const visuals = [...Object.values(WORKFLOW_VISUALS), WORKFLOW_CORE_VISUAL];
+    expect(visuals).toHaveLength(6);
+
+    for (const visual of visuals) {
+      const fullPath = path.join(process.cwd(), "public", visual.src.replace(/^\//, ""));
+      expect(fs.existsSync(fullPath), visual.src).toBe(true);
+      expect(fs.statSync(fullPath).size).toBeGreaterThan(20_000);
+      expect(visual.width).toBeGreaterThan(500);
+      expect(visual.height).toBeGreaterThan(500);
+    }
+
+    for (const stage of AI_WORKFLOW_STAGES) {
+      expect(WORKFLOW_VISUALS[stage.id], stage.id).toBeTruthy();
+    }
   });
 });
 
