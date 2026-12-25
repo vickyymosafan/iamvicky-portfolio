@@ -46,11 +46,12 @@ describe("HeroSection cinematic scroll sequence", () => {
     expect(sources.some((src) => src.includes("lanyard-badge"))).toBe(true);
   });
 
-  it("keeps the dive layer hidden from assistive tech and not focusable", () => {
+  it("keeps the dive layer hidden from assistive tech and renders the pre-rendered plate", () => {
     const { container } = render(<HeroSection />);
     const dive = container.querySelector(".hero-dive-layer");
     expect(dive?.getAttribute("aria-hidden")).toBe("true");
-    const video = container.querySelector(".hero-dive-video");
-    expect(video?.getAttribute("tabindex")).toBe("-1");
+    expect(container.querySelector(".hero-dive-video")).toBeNull();
+    const plate = container.querySelector(".hero-dive-plate img");
+    expect(plate?.getAttribute("src") ?? "").toContain("hero-dive-plate");
   });
 });

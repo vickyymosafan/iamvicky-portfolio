@@ -21,7 +21,7 @@ export function ContactFooter() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-10%] top-[-18%] h-[32rem] w-[32rem] rounded-full bg-primary/10 blur-3xl"
+        className="pointer-events-none absolute right-[-10%] top-[-18%] h-[32rem] w-[32rem] bg-[radial-gradient(circle,rgba(200,241,105,0.12),transparent_66%)]"
       />
       <div
         aria-hidden="true"

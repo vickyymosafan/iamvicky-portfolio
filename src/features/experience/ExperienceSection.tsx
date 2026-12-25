@@ -180,7 +180,8 @@ export function ExperienceSection() {
                 width={EXPERIENCE_ASSETS.folio.width}
                 height={EXPERIENCE_ASSETS.folio.height}
                 sizes="72vw"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="exp-totem-art">
@@ -190,7 +191,8 @@ export function ExperienceSection() {
                 width={EXPERIENCE_ASSETS.totem.width}
                 height={EXPERIENCE_ASSETS.totem.height}
                 sizes="140px"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="exp-hourglass-art">
@@ -201,7 +203,8 @@ export function ExperienceSection() {
                   width={EXPERIENCE_ASSETS.hourglass.width}
                   height={EXPERIENCE_ASSETS.hourglass.height}
                   sizes="120px"
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

@@ -252,7 +252,7 @@ export function ScrambleArchiveDirectory() {
                       width={ARCHIVE_ART.projector.width}
                       height={ARCHIVE_ART.projector.height}
                       sizes="180px"
-                      loading="eager"
+                      loading="lazy"
                     />
                   </div>
 
@@ -264,7 +264,7 @@ export function ScrambleArchiveDirectory() {
                         width={ARCHIVE_ART.reel.width}
                         height={ARCHIVE_ART.reel.height}
                         sizes="160px"
-                        loading="eager"
+                        loading="lazy"
                       />
                     </div>
                   </div>
@@ -276,7 +276,7 @@ export function ScrambleArchiveDirectory() {
                       width={ARCHIVE_ART.gate.width}
                       height={ARCHIVE_ART.gate.height}
                       sizes="46vw"
-                      loading="eager"
+                      loading="lazy"
                     />
                   </div>
 
@@ -288,7 +288,7 @@ export function ScrambleArchiveDirectory() {
                         width={ARCHIVE_ART.strip.width}
                         height={ARCHIVE_ART.strip.height}
                         sizes="34vw"
-                        loading="eager"
+                        loading="lazy"
                       />
                     </div>
                   </div>
@@ -319,7 +319,8 @@ export function ScrambleArchiveDirectory() {
                               alt=""
                               fill
                               sizes="(min-width: 1024px) 44vw, 84vw"
-                              loading={isActive ? "eager" : "lazy"}
+                              loading="lazy"
+                              decoding="async"
                               className="archive-frame-img"
                             />
                             <span className="archive-frame-shade" />
@@ -364,7 +365,8 @@ export function ScrambleArchiveDirectory() {
                         alt={`Pratinjau ${activeProject.name}`}
                         fill
                         sizes="(max-width: 1023px) 92vw, 440px"
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                         className="archive-preview-img"
                       />
                       <span className="archive-preview-shade" aria-hidden="true" />

@@ -18,11 +18,6 @@ export {
   type StaggerGroupProps,
   type StaggerItemProps,
 } from "./reveals";
-export { MagneticVectorBackdrop } from "./magnetic-vector-backdrop";
-export {
-  WebGLFlowmapBackdrop,
-  type WebGLFlowmapBackdropProps,
-} from "./webgl-flowmap-backdrop";
 export {
   RippleButton,
   RippleLayer,

@@ -307,7 +307,7 @@ export function AiWorkflowSection() {
                         height={WORKFLOW_CORE_VISUAL.height}
                         sizes="(min-width: 1024px) 22vw, 60vw"
                         className="wf-core-img"
-                        priority
+                        loading="lazy"
                       />
                       <span className="wf-core-ring wf-core-ring--a" />
                       <span className="wf-core-ring wf-core-ring--b" />

@@ -53,7 +53,7 @@ export function PinnedNarrativeStory() {
 
               <div className="relative mt-5 overflow-hidden rounded-2xl border border-border bg-surface p-4 sm:p-8">
                 <SystemObject activeChapter={activeChapter} interactive={false} className="mx-auto max-w-[420px]" />
-                <div className="absolute inset-x-4 bottom-4 rounded-xl border border-border bg-background/80 p-3 backdrop-blur-sm sm:inset-x-8">
+                <div className="absolute inset-x-4 bottom-4 rounded-xl border border-border bg-background/95 p-3 sm:inset-x-8">
                   <p className="text-sm leading-relaxed text-ink-secondary">{active.body}</p>
                 </div>
               </div>

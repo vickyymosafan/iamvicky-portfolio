@@ -13,7 +13,7 @@ export function HeroEditorial() {
       <div className="hero-copy-shell mx-auto flex w-full max-w-[90rem] flex-col px-5 pb-10 pt-8 sm:px-8 lg:px-10 lg:pb-7 lg:pt-28">
         {/* Studio status strip */}
         <div className="hero-rise flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-primary sm:text-[11px]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary-soft px-3 py-1.5 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary-soft px-3 py-1.5">
             <span
               className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]"
               aria-hidden="true"
@@ -72,7 +72,7 @@ export function HeroEditorial() {
                 href={PROFILE.cvPdfPath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong bg-surface/70 px-5 font-mono text-xs font-semibold text-foreground backdrop-blur-sm hover:border-primary hover:text-primary"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border-strong bg-surface/90 px-5 font-mono text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
               >
                 <FileDown className="h-4 w-4" aria-hidden="true" />
                 {HOME_COPY.hero.downloadCv}

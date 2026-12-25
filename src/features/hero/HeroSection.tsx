@@ -23,11 +23,11 @@ export const HERO_BEATS = {
  * Scroll-driven cinematic hero ("movie by scrolling"):
  * - 400svh scroll track on desktop (fine pointer, motion-safe) with a sticky
  *   100svh stage; GSAP scrubs a three-act sequence:
- *   01 studio film → 02 camera dive (scrubbed AI clip) → 03 case stage.
+ *   01 studio film → 02 camera dive (pre-rendered Nano Banana 3 plate pushed in
+ *   Z by transform) → 03 case stage.
  * - Same layers stack in normal flow on mobile / reduced motion: static film
  *   hero + editorial copy, then the case stage as a regular block.
- * - The dive video is Blob-preloaded and only seeks (never plays); one
- *   scrubbed currentTime per scroll frame.
+ * - No video or WebGL: every frame is a compositor-only transform.
  */
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -51,13 +51,12 @@ export function HeroSection() {
           const ticket = q(".hero-ticket-motion")[0];
           const caseCopy = q(".hero-case-copy")[0];
           const shutter = q(".hero-shutter")[0];
-          const video = q(".hero-dive-video")[0] as HTMLVideoElement | undefined;
+          const divePlate = q(".hero-dive-plate")[0];
           const hudBar = q(".hero-hud-bar")[0];
           const hudTime = q(".hero-hud-timecode")[0];
 
           if (!filmLayer || !diveLayer || !caseLayer) return;
 
-          let lastProgress = 0;
           const formatTime = (sec: number) => {
             const s = Math.max(0, sec);
             const mm2 = String(Math.floor(s / 60)).padStart(2, "0");
@@ -66,22 +65,17 @@ export function HeroSection() {
             return `${mm2}:${ss}:${ff}`;
           };
 
-          const applyVideoTime = (p: number) => {
-            if (!video || video.readyState < 1 || !Number.isFinite(video.duration)) return;
+          // The dive artwork is a still plate, so the timecode is a nominal
+          // 6s clip mapped across the dive beats — no video seek per frame.
+          const applyTimecode = (p: number) => {
+            if (!hudTime) return;
             const local = gsap.utils.clamp(
               0,
               1,
               (p - HERO_BEATS.diveIn) / (HERO_BEATS.diveOut - HERO_BEATS.diveIn)
             );
-            const target = local * Math.max(0, video.duration - 0.05);
-            if (Math.abs(video.currentTime - target) > 0.004) {
-              video.currentTime = target;
-            }
-            if (hudTime) hudTime.textContent = formatTime(target);
+            hudTime.textContent = formatTime(local * 6);
           };
-
-          const onVideoMeta = () => applyVideoTime(lastProgress);
-          video?.addEventListener("loadedmetadata", onVideoMeta);
 
           const tl = gsap.timeline({
             defaults: { ease: "none" },
@@ -93,10 +87,8 @@ export function HeroSection() {
               invalidateOnRefresh: true,
               onUpdate: (self) => {
                 const p = self.progress;
-                lastProgress = p;
 
-                // Scrub the camera-dive clip between its two beats.
-                applyVideoTime(p);
+                applyTimecode(p);
 
                 if (hudBar) hudBar.style.transform = `scaleX(${p.toFixed(4)})`;
               },
@@ -108,12 +100,18 @@ export function HeroSection() {
           if (wordmark) tl.to(wordmark, { yPercent: -14, opacity: 0, duration: 0.1 }, 0.2);
           if (copyShell) tl.to(copyShell, { autoAlpha: 0, yPercent: -6, duration: 0.16 }, 0.12);
 
-          // Act 01 → 02: match cut into the dive layer. Until the AI clip is
-          // available the same layer holds a plate push-in fallback.
+          // Act 01 → 02: match cut into the dive layer. The pre-rendered 3D
+          // plate pushes through in Z (scale + rise) — pure transform.
           if (filmLayer) tl.to(filmLayer, { autoAlpha: 0, duration: 0.06 }, HERO_BEATS.diveIn);
           tl.fromTo(diveLayer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, HERO_BEATS.diveIn);
-          const diveFallback = q(".hero-dive-fallback")[0];
-          if (diveFallback) tl.fromTo(diveFallback, { scale: 1.02 }, { scale: 1.24, duration: 0.36, ease: "power1.in" }, HERO_BEATS.diveIn);
+          if (divePlate) {
+            tl.fromTo(
+              divePlate,
+              { scale: 1.04, yPercent: 2 },
+              { scale: 1.36, yPercent: -3, duration: 0.37, ease: "power1.in" },
+              HERO_BEATS.diveIn
+            );
+          }
 
           // Act 02 → 03: dissolve to the case stage + shutter flash.
           tl.to(diveLayer, { autoAlpha: 0, duration: 0.08 }, HERO_BEATS.diveOut);
@@ -139,10 +137,6 @@ export function HeroSection() {
           }
 
           tl.to({}, { duration: 0.08 }, 0.92); // hold tail
-
-          return () => {
-            video?.removeEventListener("loadedmetadata", onVideoMeta);
-          };
         }
       );
 

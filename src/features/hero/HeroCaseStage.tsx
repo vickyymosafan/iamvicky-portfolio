@@ -131,7 +131,7 @@ export function HeroCaseStage() {
         </div>
 
         {/* Editorial copy */}
-        <div className="hero-case-copy absolute bottom-[11svh] right-4 z-10 w-[clamp(14rem,17vw,20rem)] rounded-2xl border border-white/10 bg-[#07110F]/85 p-4 text-right shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-md xl:right-6 xl:p-5">
+        <div className="hero-case-copy absolute bottom-[11svh] right-4 z-10 w-[clamp(14rem,17vw,20rem)] rounded-2xl border border-white/10 bg-[#07110F]/95 p-4 text-right shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] xl:right-6 xl:p-5">
           <span className="mb-3 ml-auto block h-px w-10 bg-primary/70" />
           <h2 className="font-cinematic text-[clamp(1.7rem,2.6vw,2.4rem)] uppercase leading-[0.9] text-foreground">
             {copy.caseTitle}

@@ -18,7 +18,7 @@ export function HeroFilmLayer() {
             aria-hidden="true"
             fill
             sizes="(min-width: 1024px) 84vw, 100vw"
-            className="object-cover object-center [filter:saturate(0.92)_contrast(1.05)_brightness(0.9)]"
+            className="object-cover object-center"
             priority
           />
 
@@ -36,7 +36,7 @@ export function HeroFilmLayer() {
               alt="Product Engineer memegang laptop di studio emerald"
               fill
               sizes="(min-width: 1024px) 84vw, 100vw"
-              className="object-cover object-center [filter:saturate(0.95)_contrast(1.03)_brightness(0.96)] drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
+              className="object-cover object-center"
               priority
             />
           </div>
@@ -51,7 +51,7 @@ export function HeroFilmLayer() {
                 width={900}
                 height={1200}
                 priority
-                className="h-full w-auto object-contain object-top drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)]"
+                className="h-full w-auto object-contain object-top"
               />
               <div
                 aria-hidden="true"
@@ -96,15 +96,16 @@ export function HeroFilmLayer() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(118deg,rgba(125,211,252,0.10)_0%,transparent_34%,rgba(200,241,105,0.10)_100%)] mix-blend-soft-light"
+          className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(118deg,rgba(125,211,252,0.10)_0%,transparent_34%,rgba(200,241,105,0.10)_100%)]"
+        />
+        {/* Soft light shafts are pre-blurred gradients: no filter/blend pass. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-[18%] right-0 z-[4] h-[72%] w-[34%] origin-top-right rotate-[16deg] bg-[radial-gradient(ellipse_at_top,rgba(200,241,105,0.2),transparent_68%)] sm:right-[6%] sm:w-[40%]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-[18%] right-0 z-[4] h-[72%] w-[34%] origin-top-right rotate-[16deg] bg-[linear-gradient(180deg,rgba(200,241,105,0.16),transparent_72%)] blur-3xl mix-blend-screen sm:right-[6%] sm:w-[40%]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[18%] top-[22%] z-[4] h-[34%] w-[28%] rounded-full bg-primary/10 blur-[90px]"
+          className="pointer-events-none absolute right-[10%] top-[14%] z-[4] h-[50%] w-[42%] bg-[radial-gradient(circle,rgba(200,241,105,0.12),transparent_66%)]"
         />
 
         {/* Static 35mm grain */}

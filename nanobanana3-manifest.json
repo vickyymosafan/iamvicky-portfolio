@@ -306,6 +306,22 @@
         "no readable text or logos",
         "no cropped edges"
       ]
+    },
+    {
+      "slotId": "hero-dive-plate",
+      "label": "Hero Camera Dive Corridor 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "opaque-scene",
+      "background": "OPAQUE",
+      "aspectRatio": "16:9",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/hero-dive-plate.webp",
+      "geminiWebPrompt": "Cinematic 3D render of a camera dive down a dark emerald glass studio corridor: obsidian pillars, a lime light seam down the reflective floor, electric sky rim light, soft mist, one-point perspective, palette #07110F #0E1C18 #F1EEE5, no text, no logos, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
     }
   ]
 }

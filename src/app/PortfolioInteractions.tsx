@@ -50,6 +50,25 @@ export function PortfolioInteractions({ children }: { children: React.ReactNode 
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Pause ambient CSS animations (ring spins, beams, scanlines, sails) in
+  // sections that are off-screen so the compositor only animates what is
+  // actually visible.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section, footer"));
+    if (sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.setAttribute("data-ambient", entry.isIntersecting ? "on" : "off");
+        }
+      },
+      { rootMargin: "12% 0px" }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const value = useMemo(() => ({ openCommand, inspectProject }), [openCommand, inspectProject]);
 
   return (
