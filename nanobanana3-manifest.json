@@ -178,6 +178,54 @@
         "no readable text or logos",
         "no cropped edges"
       ]
+    },
+    {
+      "slotId": "archive-vault",
+      "label": "Archive Vault Film Cabinet 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "1:1",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/archive-vault.webp",
+      "geminiWebPrompt": "Floating obsidian film archive cabinet: emerald glass canisters and reels inside dark metal frame, lime (#C8F169) and electric sky (#7DD3FC) light seams, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "archive-reel",
+      "label": "Archive Projector Film Reel 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "1:1",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/archive-reel.webp",
+      "geminiWebPrompt": "Floating 3D projector film reel disc: brushed dark metal with precision sprocket holes, emerald glass core, lime ring and electric sky accent, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "archive-projector",
+      "label": "Archive Cinema Projector 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/archive-projector.webp",
+      "geminiWebPrompt": "Floating 3D cinema film projector: obsidian metal body with emerald glass panel, glowing lime lens, thin electric sky beam, brushed silver levers, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
     }
   ]
 }

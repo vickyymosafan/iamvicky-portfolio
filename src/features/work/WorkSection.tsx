@@ -15,9 +15,5 @@ export function WorkSection() {
 }
 
 export function ProjectArchiveSection() {
-  return (
-    <section className="relative border-t border-border bg-background px-5 py-20 sm:px-8 sm:py-28">
-      <div className="mx-auto max-w-7xl"><ScrambleArchiveDirectory /></div>
-    </section>
-  );
+  return <ScrambleArchiveDirectory />;
 }

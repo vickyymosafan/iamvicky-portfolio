@@ -1,8 +1,31 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ADDITIONAL_PROJECTS } from "@/content/projects";
 import { filterArchiveProjects } from "@/domain/portfolio";
+import { ARCHIVE_ASSETS } from "./archive-assets";
 import { ScrambleArchiveDirectory } from "./ScrambleArchiveDirectory";
+
+// GSAP registers ScrollTrigger at module import time and reads window.matchMedia
+// right there, before any test body runs. vi.hoisted executes ahead of imports.
+vi.hoisted(() => {
+  if (typeof window !== "undefined" && !window.matchMedia) {
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+  }
+});
 
 const FIRST_PROJECT = ADDITIONAL_PROJECTS[0];
 const SECOND_PROJECT = ADDITIONAL_PROJECTS[1];
@@ -17,6 +40,18 @@ describe("ScrambleArchiveDirectory", () => {
     cleanup();
     vi.doUnmock("@/content/projects");
     vi.resetModules();
+  });
+
+  it("keeps the three Nano Banana 3 archive assets on disk", () => {
+    const visuals = Object.values(ARCHIVE_ASSETS);
+    expect(visuals).toHaveLength(3);
+    for (const visual of visuals) {
+      const fullPath = path.join(process.cwd(), "public", visual.src.replace(/^\//, ""));
+      expect(fs.existsSync(fullPath), visual.src).toBe(true);
+      expect(fs.statSync(fullPath).size).toBeGreaterThan(40_000);
+      expect(visual.width).toBeGreaterThan(500);
+      expect(visual.height).toBeGreaterThan(500);
+    }
   });
 
   it("shows the first archive item as the initial preview", () => {
