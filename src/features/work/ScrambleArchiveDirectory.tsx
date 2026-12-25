@@ -40,18 +40,19 @@ const DISPLAY_CATEGORY: Record<ArchiveCategoryFilter, string> = {
 };
 
 /**
- * MotionCraft "Archive Vault" — contact sheet screening room:
- * - Desktop (fine pointer, motion-safe): a tall scroll track pins a 100svh
- *   stage. GSAP ScrollTrigger scrubs a diagonal 2.5D crane across a tilted
- *   contact-sheet wall (translate X/Y + tilt/roll/scale), sweeps the projector
- *   beam and spins the film reel. This is a crane/contact-sheet motion —
- *   distinct from the hero camera dive, Cara Kerja vertical dolly, Karya
- *   horizontal reel, and Workflow orbital turntable.
- * - Mobile / tablet / coarse pointer / reduced motion: a flat responsive
- *   contact grid with the same single preview panel and no pinning.
- * - Framer Motion handles tile lift/layout, preview swaps and the active
- *   spotlight; Nano Banana 3 assets come from Gemini Web (archive-vault,
- *   archive-reel, archive-projector).
+ * MotionCraft "Archive Film Gate" — exploded depth stack:
+ * - Desktop (fine pointer, motion-safe): a 260svh track pins a 100svh
+ *   screening room. GSAP ScrollTrigger pushes the camera along Z and fans an
+ *   exploded stack of film frames (translate3d + rotateX + rotateZ) while the
+ *   gate, projector beam, film strip and reel react to scroll. This depth/stack
+ *   explosion is distinct from the hero camera dive, Cara Kerja vertical dolly,
+ *   Karya horizontal reel, Workflow orbital turntable, and the previous archive
+ *   contact-sheet crane.
+ * - Mobile / tablet / coarse pointer / reduced motion: the active frame sits
+ *   flat above its preview, with a touch-friendly selector grid; no pinning.
+ * - Framer Motion handles preview swaps, selector entry and active state;
+ *   Nano Banana 3 artwork comes from Gemini Web (gate, strip, projector, reel,
+ *   vault) and no Three.js is used.
  */
 export function ScrambleArchiveDirectory() {
   const [activeCategory, setActiveCategory] = useState<ArchiveCategoryFilter>("All");
@@ -59,9 +60,10 @@ export function ScrambleArchiveDirectory() {
   const [activeFileCode, setActiveFileCode] = useState<string | null>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const wallRef = useRef<HTMLDivElement>(null);
+  const deckRef = useRef<HTMLDivElement>(null);
   const reelRef = useRef<HTMLDivElement>(null);
   const beamRef = useRef<HTMLSpanElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
 
   const filteredProjects = useMemo(
@@ -86,10 +88,13 @@ export function ScrambleArchiveDirectory() {
   const activeProject =
     visibleProjects.find((item) => item.fileCode === activeFileCode) ?? visibleProjects[0];
   const activeIndex = activeProject
-    ? visibleProjects.findIndex((item) => item.fileCode === activeProject.fileCode)
+    ? Math.max(
+        0,
+        visibleProjects.findIndex((item) => item.fileCode === activeProject.fileCode)
+      )
     : 0;
   const selectedProgress =
-    visibleProjects.length > 1 ? Math.max(0, activeIndex) / (visibleProjects.length - 1) : 0;
+    visibleProjects.length > 1 ? activeIndex / (visibleProjects.length - 1) : 0;
 
   useGSAP(
     () => {
@@ -100,21 +105,22 @@ export function ScrambleArchiveDirectory() {
 
       mm.add(CINEMATIC_QUERY, () => {
         const track = section.querySelector<HTMLElement>(".archive-track");
-        const wall = wallRef.current;
+        const deck = deckRef.current;
         const reel = reelRef.current;
         const beam = beamRef.current;
+        const strip = stripRef.current;
         const bar = progressRef.current;
-        if (!track || !wall) return;
+        if (!track || !deck) return;
 
         const applyProgress = (raw: number) => {
           const p = Math.min(1, Math.max(0, raw));
-          wall.style.setProperty("--arch-x", `${((0.5 - p) * 8).toFixed(2)}%`);
-          wall.style.setProperty("--arch-y", `${((0.5 - p) * 7).toFixed(2)}%`);
-          wall.style.setProperty("--arch-roll", `${(-2.2 + p * 4.4).toFixed(2)}deg`);
-          wall.style.setProperty("--arch-tilt", `${(15 - p * 6).toFixed(2)}deg`);
-          wall.style.setProperty("--arch-scale", `${(1.05 - p * 0.08).toFixed(3)}`);
-          if (reel) reel.style.setProperty("--arch-reel-rot", `${(p * 220).toFixed(2)}deg`);
+          deck.style.setProperty("--arch-spread", `${(0.3 + p * 0.7).toFixed(3)}`);
+          deck.style.setProperty("--arch-tilt", `${(9 - p * 16).toFixed(2)}deg`);
+          deck.style.setProperty("--arch-z", `${(-70 + p * 120).toFixed(1)}px`);
+          deck.style.setProperty("--arch-roll", `${(-2.4 + p * 4.8).toFixed(2)}deg`);
+          if (reel) reel.style.setProperty("--arch-reel-rot", `${(p * 240).toFixed(2)}deg`);
           if (beam) beam.style.setProperty("--arch-beam-x", `${(p * 100).toFixed(2)}%`);
+          if (strip) strip.style.setProperty("--arch-strip-x", `${(-p * 120).toFixed(1)}px`);
           if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
         };
 
@@ -130,13 +136,13 @@ export function ScrambleArchiveDirectory() {
 
         return () => {
           trigger.kill();
-          wall.style.removeProperty("--arch-x");
-          wall.style.removeProperty("--arch-y");
-          wall.style.removeProperty("--arch-roll");
-          wall.style.removeProperty("--arch-tilt");
-          wall.style.removeProperty("--arch-scale");
+          deck.style.removeProperty("--arch-spread");
+          deck.style.removeProperty("--arch-tilt");
+          deck.style.removeProperty("--arch-z");
+          deck.style.removeProperty("--arch-roll");
           if (reel) reel.style.removeProperty("--arch-reel-rot");
           if (beam) beam.style.removeProperty("--arch-beam-x");
+          if (strip) strip.style.removeProperty("--arch-strip-x");
           if (bar) bar.style.transform = "";
         };
       });
@@ -156,7 +162,7 @@ export function ScrambleArchiveDirectory() {
     setActiveFileCode(fileCode);
   };
 
-  const handleTileKeyDown = (
+  const handleSelectorKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
     fileCode: string
   ) => {
@@ -185,16 +191,15 @@ export function ScrambleArchiveDirectory() {
             <span className="archive-scanline" />
             <span className="archive-vignette" />
             <span className="archive-frame-corners" />
-            <span className="archive-sprocket archive-sprocket--left" />
-            <span className="archive-sprocket archive-sprocket--right" />
+            <span className="archive-rail archive-rail--top" />
+            <span className="archive-rail archive-rail--bottom" />
             <div className="archive-vault-art">
               <Image
                 src={ARCHIVE_ART.vault.src}
                 alt=""
                 width={ARCHIVE_ART.vault.width}
                 height={ARCHIVE_ART.vault.height}
-                sizes="46vw"
-                loading="eager"
+                sizes="40vw"
               />
             </div>
           </div>
@@ -231,15 +236,16 @@ export function ScrambleArchiveDirectory() {
                 </div>
                 <p className="archive-hud" aria-hidden="true">
                   <Film />
-                  CONTACT SHEET · {String(visibleProjects.length).padStart(2, "0")} FRAMES
+                  SCREENING ROOM · {String(visibleProjects.length).padStart(2, "0")} FRAMES
                 </p>
               </div>
             </header>
 
             {activeProject ? (
               <div className="archive-body">
-                <div className="archive-visual">
-                  <div className="archive-projector-art" aria-hidden="true">
+                {/* Exploded film-gate stack (purely visual; selector + preview are accessible) */}
+                <div className="archive-visual" aria-hidden="true">
+                  <div className="archive-projector-art">
                     <Image
                       src={ARCHIVE_ART.projector.src}
                       alt=""
@@ -250,7 +256,7 @@ export function ScrambleArchiveDirectory() {
                     />
                   </div>
 
-                  <div className="archive-reel-art" aria-hidden="true">
+                  <div className="archive-reel-art">
                     <div ref={reelRef} className="archive-reel-spin">
                       <Image
                         src={ARCHIVE_ART.reel.src}
@@ -263,72 +269,76 @@ export function ScrambleArchiveDirectory() {
                     </div>
                   </div>
 
-                  <div className="archive-wall-viewport">
-                    <div
-                      ref={wallRef}
-                      className="archive-wall"
-                      data-density={visibleProjects.length > INITIAL_ARCHIVE_ROWS ? "dense" : "normal"}
-                    >
+                  <div className="archive-gate-art">
+                    <Image
+                      src={ARCHIVE_ART.gate.src}
+                      alt=""
+                      width={ARCHIVE_ART.gate.width}
+                      height={ARCHIVE_ART.gate.height}
+                      sizes="46vw"
+                      loading="eager"
+                    />
+                  </div>
+
+                  <div className="archive-strip-art">
+                    <div ref={stripRef} className="archive-strip-move">
+                      <Image
+                        src={ARCHIVE_ART.strip.src}
+                        alt=""
+                        width={ARCHIVE_ART.strip.width}
+                        height={ARCHIVE_ART.strip.height}
+                        sizes="34vw"
+                        loading="eager"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="archive-deck-viewport">
+                    <div ref={deckRef} className="archive-deck">
                       {visibleProjects.map((item, index) => {
                         const isActive = item.fileCode === activeProject.fileCode;
+                        const layer =
+                          (index - activeIndex + visibleProjects.length) %
+                          visibleProjects.length;
+                        const near = layer <= 4;
                         return (
-                          <m.button
+                          <figure
                             key={item.fileCode}
-                            layout
-                            type="button"
-                            aria-pressed={isActive}
-                            aria-label={`Pilih pratinjau ${item.name}`}
-                            onClick={() => selectProject(item.fileCode)}
-                            onKeyDown={(event) => handleTileKeyDown(event, item.fileCode)}
-                            initial={{ opacity: 0, y: 16, scale: 0.98 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{
-                              duration: 0.34,
-                              delay: Math.min(index * 0.028, 0.22),
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className="archive-tile"
+                            className="archive-frame-card"
                             data-active={isActive ? "true" : "false"}
+                            data-near={near ? "true" : "false"}
+                            style={
+                              {
+                                "--arch-k": layer,
+                                "--arch-dir": layer % 2 === 0 ? -1 : 1,
+                              } as React.CSSProperties
+                            }
                           >
-                            <m.span
-                              className="archive-tile-inner"
-                              animate={{
-                                scale: isActive ? 1.055 : 1,
-                                y: isActive ? -4 : 0,
-                              }}
-                              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                            >
-                              <span className="archive-tile-media">
-                                <Image
-                                  src={item.image}
-                                  alt=""
-                                  fill
-                                  sizes="(min-width: 1024px) 15vw, 44vw"
-                                  className="archive-tile-img"
-                                />
-                                <span className="archive-tile-shade" aria-hidden="true" />
-                                <span className="archive-tile-index" aria-hidden="true">
-                                  {String(index + 1).padStart(2, "0")}
-                                </span>
-                                {isActive ? (
-                                  <span className="archive-tile-spot" aria-hidden="true" />
-                                ) : null}
+                            <Image
+                              src={item.image}
+                              alt=""
+                              fill
+                              sizes="(min-width: 1024px) 44vw, 84vw"
+                              loading={isActive ? "eager" : "lazy"}
+                              className="archive-frame-img"
+                            />
+                            <span className="archive-frame-shade" />
+                            <figcaption className="archive-frame-caption">
+                              <span className="archive-frame-index">
+                                {String(index + 1).padStart(2, "0")}
                               </span>
-                              <span className="archive-tile-copy">
-                                <strong>{item.name}</strong>
-                                <small>
-                                  {item.fileCode} · {item.tags.slice(0, 2).join(" · ")}
-                                </small>
+                              <span className="archive-frame-label">
+                                {isActive ? "NOW SCREENING" : item.category}
                               </span>
-                            </m.span>
-                          </m.button>
+                            </figcaption>
+                          </figure>
                         );
                       })}
                     </div>
                   </div>
 
-                  <div className="archive-wall-hud" aria-hidden="true">
-                    <span>ARCHIVE REEL · 05</span>
+                  <div className="archive-deck-hud">
+                    <span>ARCHIVE FILM GATE · 05</span>
                     <span>
                       FRAME {String(activeIndex + 1).padStart(2, "0")} /{" "}
                       {String(visibleProjects.length).padStart(2, "0")}
@@ -400,6 +410,54 @@ export function ScrambleArchiveDirectory() {
                 </button>
               </div>
             )}
+
+            {activeProject ? (
+              <nav className="archive-selector" aria-label="Pilih proyek arsip">
+                <div className="archive-selector-strip">
+                  {visibleProjects.map((item, index) => {
+                    const isActive = item.fileCode === activeProject.fileCode;
+                    return (
+                      <m.button
+                        key={item.fileCode}
+                        type="button"
+                        aria-pressed={isActive}
+                        aria-label={`Pilih pratinjau ${item.name}`}
+                        onClick={() => selectProject(item.fileCode)}
+                        onKeyDown={(event) => handleSelectorKeyDown(event, item.fileCode)}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.3,
+                          delay: Math.min(index * 0.025, 0.18),
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="archive-selector-item"
+                        data-active={isActive ? "true" : "false"}
+                      >
+                        <span className="archive-selector-thumb">
+                          <Image
+                            src={item.image}
+                            alt=""
+                            fill
+                            sizes="96px"
+                            className="archive-selector-img"
+                          />
+                        </span>
+                        <span className="archive-selector-copy">
+                          <strong>{item.name}</strong>
+                          <small>
+                            {item.fileCode} · {item.tags.slice(0, 2).join(" · ")}
+                          </small>
+                        </span>
+                        <span className="archive-selector-index" aria-hidden="true">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </m.button>
+                    );
+                  })}
+                </div>
+              </nav>
+            ) : null}
 
             <footer className="archive-footer">
               <div className="archive-expand-wrap">

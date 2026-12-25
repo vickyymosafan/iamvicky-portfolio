@@ -42,9 +42,9 @@ describe("ScrambleArchiveDirectory", () => {
     vi.resetModules();
   });
 
-  it("keeps the three Nano Banana 3 archive assets on disk", () => {
+  it("keeps the five Nano Banana 3 archive assets on disk", () => {
     const visuals = Object.values(ARCHIVE_ASSETS);
-    expect(visuals).toHaveLength(3);
+    expect(visuals).toHaveLength(5);
     for (const visual of visuals) {
       const fullPath = path.join(process.cwd(), "public", visual.src.replace(/^\//, ""));
       expect(fs.existsSync(fullPath), visual.src).toBe(true);

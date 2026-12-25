@@ -226,6 +226,38 @@
         "no readable text or logos",
         "no cropped edges"
       ]
+    },
+    {
+      "slotId": "archive-gate",
+      "label": "Archive Film Gate Aperture 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/archive-gate.webp",
+      "geminiWebPrompt": "Floating 3D cinema film gate: obsidian rectangular aperture frame, emerald glass bezel, glowing lime inner rim, brushed silver sprocket rollers top and bottom, electric sky accent, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "archive-strip",
+      "label": "Archive Curved Film Strip 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/archive-strip.webp",
+      "geminiWebPrompt": "Floating 3D curved cinema film strip: glossy black film with precision sprocket perforations and blank emerald glass frames, lime rim and electric sky accent, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
     }
   ]
 }
