@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowLeft,
@@ -11,276 +11,385 @@ import {
   ExternalLink,
   Github,
 } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import * as m from "framer-motion/m";
 import { EXPERIENCES } from "@/content/experiences";
-import { DecodeText } from "@/shared/motion/motioncraft-primitives";
+import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
+import { EXPERIENCE_ASSETS } from "./experience-assets";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const CINEMATIC_QUERY =
+  "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+const LEAD_CHRONICLE =
+  "Lima fase karier yang saya jalani end-to-end: dari riset dan arsitektur sampai rilis produk yang dipakai pengguna nyata.";
 
 /**
- * MotionCraft Paket A Chapter 05 — `chronicle-career-monograph`:
- * - Editorial timeline stage driven by a tactile horizontal milestone ruler scrubber.
- * - Instant chapter switching via milestone ruler ticks, keyboard/prev/next buttons, or cards.
+ * MotionCraft Chapter 05 — "Career Monograph":
+ * - Desktop (fine pointer, motion-safe): a 420svh track pins a 100svh library
+ *   desk. GSAP ScrollTrigger scrubs a folio page-turn: each full experience
+ *   leaf rotates -180° around its left spine (rotateY, origin left) before the
+ *   next leaf underneath takes over. The hourglass turns and progress fills as
+ *   pages flip. This page-turn/rotation-origin motion is distinct from the hero
+ *   camera dive, Cara Kerja vertical dolly, Karya horizontal reel, Workflow
+ *   orbital turntable, and Archive Z-depth film gate.
+ * - Mobile / tablet / coarse pointer / reduced motion: the active leaf renders
+ *   flat above the tab list with no pinning or 3D rotation.
+ * - Framer Motion handles the active-tab indicator and micro-interactions;
+ *   Nano Banana 3 artwork (folio, hourglass, totem) comes from Gemini Web. No
+ *   Three.js is used.
  */
 export function ExperienceSection() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const active = EXPERIENCES[activeIdx] ?? EXPERIENCES[0];
 
-  const progressPercent =
-    EXPERIENCES.length > 1 ? (activeIdx / (EXPERIENCES.length - 1)) * 100 : 100;
+  const sectionRef = useRef<HTMLElement>(null);
+  const hourglassRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const activeRef = useRef(0);
+  const { scrollTo } = useSmoothScroll();
 
-  const LEAD_CHRONICLE =
-    "Lima babak karier, dikerjakan secara end-to-end: dari riset dan arsitektur sampai rilis produk yang dipakai pengguna nyata.";
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add(CINEMATIC_QUERY, () => {
+        const track = section.querySelector<HTMLElement>(".exp-track");
+        const leaves = Array.from(
+          section.querySelectorAll<HTMLElement>(".exp-leaf")
+        );
+        const hourglass = hourglassRef.current;
+        const bar = progressRef.current;
+        if (!track || leaves.length < 2) return;
+
+        const flippable = leaves.slice(0, -1);
+        const segment = 1 / flippable.length;
+        const pageSpan = Math.max(1, EXPERIENCES.length - 1);
+
+        const applyMeta = (progress: number) => {
+          const p = Math.min(1, Math.max(0, progress));
+          if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+          if (hourglass) {
+            hourglass.style.setProperty("--exp-hour-rot", `${(p * 360).toFixed(1)}deg`);
+          }
+          const next = Math.min(
+            EXPERIENCES.length - 1,
+            Math.max(0, Math.round(p * pageSpan))
+          );
+          if (activeRef.current !== next) {
+            activeRef.current = next;
+            setActiveIdx(next);
+          }
+        };
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: track,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.65,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => applyMeta(self.progress),
+            onRefresh: (self) => applyMeta(self.progress),
+          },
+        });
+
+        tl.to({}, { duration: 1 }, 0);
+        flippable.forEach((leaf, index) => {
+          tl.fromTo(
+            leaf,
+            { rotateY: 0 },
+            { rotateY: -180, duration: segment, ease: "power1.inOut" },
+            index * segment
+          );
+        });
+
+        applyMeta(tl.scrollTrigger?.progress ?? 0);
+
+        return () => {
+          gsap.set(leaves, { clearProps: "transform" });
+          if (bar) bar.style.transform = "";
+          if (hourglass) hourglass.style.removeProperty("--exp-hour-rot");
+          activeRef.current = 0;
+        };
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
+  const selectExperience = useCallback(
+    (index: number) => {
+      const total = EXPERIENCES.length;
+      const next = ((index % total) + total) % total;
+      activeRef.current = next;
+      setActiveIdx(next);
+
+      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+      if (!window.matchMedia(CINEMATIC_QUERY).matches) return;
+
+      const track = sectionRef.current?.querySelector<HTMLElement>(".exp-track");
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const distance = Math.max(0, rect.height - window.innerHeight);
+      const pageSpan = Math.max(1, total - 1);
+      scrollTo(Math.round(top + (next / pageSpan) * distance), 0);
+    },
+    [scrollTo]
+  );
+
+  const selectedProgress =
+    EXPERIENCES.length > 1 ? activeIdx / (EXPERIENCES.length - 1) : 0;
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
       aria-label="Pengalaman kerja"
-      className="relative border-t border-border py-20 sm:py-28"
+      className="exp-vault"
+      style={
+        {
+          "--exp-progress": selectedProgress.toFixed(4),
+        } as React.CSSProperties
+      }
     >
-      <div className="mx-auto max-w-7xl space-y-10 px-5 sm:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 font-chamfer text-xs font-semibold tracking-[0.2em] uppercase text-primary">
-              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>05 // PENGALAMAN KERJA</span>
+      <div className="exp-track">
+        <div className="exp-stage">
+          <div className="exp-atmosphere" aria-hidden="true">
+            <span className="exp-glow exp-glow--a" />
+            <span className="exp-glow exp-glow--b" />
+            <span className="exp-grid-lines" />
+            <span className="exp-beam" />
+            <span className="exp-grain" />
+            <span className="exp-scanline" />
+            <span className="exp-vignette" />
+            <span className="exp-frame-corners" />
+
+            <div className="exp-folio-art">
+              <Image
+                src={EXPERIENCE_ASSETS.folio.src}
+                alt=""
+                width={EXPERIENCE_ASSETS.folio.width}
+                height={EXPERIENCE_ASSETS.folio.height}
+                sizes="72vw"
+                loading="eager"
+              />
             </div>
-            <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
-              Produk yang dikirim di{" "}
-              <span className="text-primary">fintech, health, dan enterprise.</span>
-            </h2>
-            <p aria-label="Lead chronicle" className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-              {LEAD_CHRONICLE}
-            </p>
-          </div>
-
-          {/* Prev / Next Controls */}
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() =>
-                setActiveIdx((prev) => (prev - 1 + EXPERIENCES.length) % EXPERIENCES.length)
-              }
-               aria-label="Tonggak karier sebelumnya"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface text-foreground hover:border-primary hover:text-primary"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <span className="min-w-[82px] text-center font-chamfer text-xs font-bold tracking-[0.16em] text-primary">
-               PERAN 0{activeIdx + 1} / 0{EXPERIENCES.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => setActiveIdx((prev) => (prev + 1) % EXPERIENCES.length)}
-               aria-label="Tonggak karier berikutnya"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface text-foreground hover:border-primary hover:text-primary"
-            >
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        {/* Tactile Horizontal Milestone Ruler Scrubber */}
-        <div className="mc-liquid-glass rounded-3xl p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-             <span>TERBARU · DES 2026</span>
-             <span className="hidden text-primary sm:inline">LINIMASA KARIER</span>
-             <span>FEB 2025 · AWAL</span>
-          </div>
-
-          {/* Precision Ruler Track */}
-          <div className="relative mt-4 mb-5">
-            <div className="h-1 w-full rounded-full bg-border" />
-            <div
-              className="absolute top-0 left-0 h-1 rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-300"
-              style={{ width: `${Math.max(8, progressPercent)}%` }}
-            />
-
-            {/* Ruler Micro-Ticks: active chapter tick carries a readable period marker */}
-            <div
-              aria-hidden="true"
-              className="mt-2 flex justify-between opacity-35"
-            >
-              {Array.from({ length: 25 }).map((_, i) => {
-                const isChapterTick = i % 6 === 0;
-                const chapterNo = i / 6;
-                const chapterExp = isChapterTick && chapterNo < EXPERIENCES.length ? EXPERIENCES[chapterNo] : null;
-                return (
-                  <span
-                    key={i}
-                    className={`block w-px ${
-                      isChapterTick ? "h-3 bg-primary" : "h-1.5 bg-foreground/50"
-                    }`}
-                  >
-                    {chapterExp ? (
-                      <span
-                        className={`absolute -top-5 -left-2 whitespace-nowrap font-chamfer text-[10px] font-bold tracking-[0.1em] ${
-                          chapterNo === activeIdx ? "text-primary opacity-100" : "opacity-0"
-                        }`}
-                      >
-                        {chapterExp.period}
-                      </span>
-                    ) : null}
-                  </span>
-                );
-              })}
+            <div className="exp-totem-art">
+              <Image
+                src={EXPERIENCE_ASSETS.totem.src}
+                alt=""
+                width={EXPERIENCE_ASSETS.totem.width}
+                height={EXPERIENCE_ASSETS.totem.height}
+                sizes="140px"
+                loading="eager"
+              />
             </div>
-          </div>
-
-          {/* Interactive Milestone Tabs */}
-          <div
-            role="tablist"
-             aria-label="Tonggak linimasa karier"
-            className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5"
-          >
-            {EXPERIENCES.map((exp, idx) => {
-              const isSelected = idx === activeIdx;
-              return (
-                <button
-                  key={exp.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveIdx(idx)}
-                  className={`flex min-h-16 cursor-pointer flex-col justify-between rounded-2xl border p-3 text-left transition-all ${
-                    isSelected
-                      ? "border-primary bg-primary-soft/75 text-foreground shadow-[0_0_24px_-8px_var(--primary-glow)]"
-                      : "border-border bg-background/60 text-muted hover:border-border-strong hover:text-foreground"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 font-chamfer text-[11px] font-bold tracking-[0.12em]">
-                    <span className="shrink-0 text-primary">{exp.index}</span>
-                    <span className="truncate text-[11px] text-muted">{exp.period}</span>
-                  </div>
-                  <div className="mt-1.5 truncate font-heading text-xs font-bold text-foreground sm:text-sm">
-                    {exp.company.split("·")[0]?.trim()}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Active Journal Sheet */}
-        <article
-          key={active.id}
-          aria-label={`${active.role} — ${active.company}`}
-          className="mc-liquid-glass-subtle mc-chamfer-panel exp-journal-sheet overflow-hidden border border-border-strong/70 p-6 sm:p-8 lg:p-10"
-        >
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            {/* Left Journal Details */}
-            <div className="space-y-5 lg:col-span-7">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                  <span className="rounded-md border border-primary/40 bg-primary-soft px-2.5 py-0.5 font-chamfer font-bold text-primary">
-                    <DecodeText
-                      text={active.period}
-                      triggerKey={active.id}
-                    />
-                  </span>
-                  <span className="text-muted">·</span>
-                  <span className="text-accent">{active.locationOrMode}</span>
-                </div>
-                <div
-                  className="mc-chapter-number shrink-0 font-chamfer text-5xl font-black leading-none tracking-tight text-primary/25 sm:text-6xl"
-                >
-                  BABAK {active.index}
-                </div>
+            <div className="exp-hourglass-art">
+              <div ref={hourglassRef} className="exp-hourglass-spin">
+                <Image
+                  src={EXPERIENCE_ASSETS.hourglass.src}
+                  alt=""
+                  width={EXPERIENCE_ASSETS.hourglass.width}
+                  height={EXPERIENCE_ASSETS.hourglass.height}
+                  sizes="120px"
+                  loading="eager"
+                />
               </div>
+            </div>
+          </div>
 
-              <div>
-                <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  {active.role}
-                </h3>
-                <p className="mt-1 font-mono text-sm font-semibold text-primary">
-                  {active.company}
+          <div className="exp-stage-content">
+            <header className="exp-header">
+              <div className="exp-header-copy">
+                <p className="exp-kicker">
+                  <Calendar aria-hidden="true" />
+                  <span>05 // PENGALAMAN KERJA</span>
+                </p>
+                <h2 className="exp-title">
+                  Produk yang dikirim di{" "}
+                  <span>fintech, kesehatan, dan enterprise.</span>
+                </h2>
+                <p aria-label="Lead chronicle" className="exp-intro">
+                  {LEAD_CHRONICLE}
                 </p>
               </div>
 
-              <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
-                {active.summary}
-              </p>
-
-              <ul className="divide-y divide-border border-t border-border">
-                {active.highlights.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="flex items-start gap-2.5 py-2.5 text-sm leading-relaxed text-ink-secondary"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                      aria-hidden="true"
-                    />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {active.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[11px] text-foreground"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {active.links.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
-                    {active.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary/50 bg-primary-soft px-3.5 py-1.5 font-mono text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
-                      >
-                        {link.kind === "github" ? (
-                          <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : link.kind === "live" ? (
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                        <span>{link.label}</span>
-                      </a>
-                    ))}
-                  </div>
-                ) : null}
+              <div className="exp-controls">
+                <button
+                  type="button"
+                  onClick={() => selectExperience(activeIdx - 1)}
+                  aria-label="Tonggak karier sebelumnya"
+                  className="exp-arrow"
+                >
+                  <ArrowLeft aria-hidden="true" />
+                </button>
+                <span className="exp-counter" aria-hidden="true">
+                  FOLIO 0{activeIdx + 1} / 0{EXPERIENCES.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => selectExperience(activeIdx + 1)}
+                  aria-label="Tonggak karier berikutnya"
+                  className="exp-arrow"
+                >
+                  <ArrowRight aria-hidden="true" />
+                </button>
               </div>
+            </header>
+
+            <div className="exp-book">
+              {EXPERIENCES.map((exp, index) => {
+                const isActive = index === activeIdx;
+                return (
+                  <article
+                    key={exp.id}
+                    className="exp-leaf"
+                    data-active={isActive ? "true" : "false"}
+                    aria-hidden={isActive ? undefined : "true"}
+                    aria-label={`${exp.role} — ${exp.company}`}
+                    style={{ zIndex: EXPERIENCES.length - index }}
+                  >
+                    <div className="exp-leaf-page">
+                      <div className="exp-leaf-left">
+                        <div className="exp-leaf-meta">
+                          <span className="exp-leaf-chapter">BABAK {exp.index}</span>
+                          <span className="exp-leaf-period">{exp.period}</span>
+                          <span className="exp-leaf-mode">{exp.locationOrMode}</span>
+                        </div>
+
+                        <h3 className="exp-leaf-role">{exp.role}</h3>
+                        <p className="exp-leaf-company">{exp.company}</p>
+                        <p className="exp-leaf-summary">{exp.summary}</p>
+
+                        <ul className="exp-leaf-highlights">
+                          {exp.highlights.map((highlight) => (
+                            <li key={highlight}>
+                              <CheckCircle2 aria-hidden="true" />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="exp-leaf-bottom">
+                          <ul className="exp-leaf-stack" aria-label={`Stack ${exp.company}`}>
+                            {exp.stack.map((tech) => (
+                              <li key={tech}>{tech}</li>
+                            ))}
+                          </ul>
+
+                          {isActive && exp.links.length > 0 ? (
+                            <div className="exp-leaf-links">
+                              {exp.links.map((link) => (
+                                <a
+                                  key={link.href}
+                                  href={link.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="exp-link"
+                                >
+                                  {link.kind === "github" ? (
+                                    <Github aria-hidden="true" />
+                                  ) : link.kind === "live" ? (
+                                    <ExternalLink aria-hidden="true" />
+                                  ) : (
+                                    <ArrowUpRight aria-hidden="true" />
+                                  )}
+                                  <span>{link.label}</span>
+                                </a>
+                              ))}
+                            </div>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      <div className="exp-leaf-right">
+                        <figure className="exp-plate">
+                          <Image
+                            src={exp.image}
+                            alt={`Pratinjau milestone engineering ${exp.company}`}
+                            fill
+                            sizes="(min-width: 1024px) 34vw, 92vw"
+                            loading={isActive ? "eager" : "lazy"}
+                            className="exp-plate-img"
+                          />
+                          <span className="exp-plate-shade" aria-hidden="true" />
+                          <span className="exp-plate-code" aria-hidden="true">
+                            FOLIO · {exp.index}
+                          </span>
+                          <figcaption className="exp-plate-hud">
+                            <span>{exp.period}</span>
+                            <span>
+                              {exp.index} / {String(EXPERIENCES.length).padStart(2, "0")}
+                            </span>
+                          </figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                    <span className="exp-leaf-spine" aria-hidden="true" />
+                  </article>
+                );
+              })}
             </div>
 
-            {/* Right Visual Plate: film-strip frame */}
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-border-strong/75 bg-background">
-                <Image
-                  key={active.id}
-                  src={active.image}
-                  alt={`Pratinjau milestone engineering ${active.company}`}
-                  fill
-                  sizes="(max-width: 1024px) 92vw, 480px"
-                  className="exp-chapter-plate object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between border-b border-foreground/10 bg-background/60 px-4 py-1.5 font-chamfer text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/70"
-                >
-                  <span>KARIR · FRAME {active.index}</span>
-                  <span className="text-primary">EXP-JOURNAL</span>
-                </div>
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between font-mono text-xs">
-                  <span className="text-primary">{active.period}</span>
-                  <span className="text-foreground">{active.index} / 05</span>
-                </div>
+            <div className="exp-tabs-wrap">
+              <div
+                role="tablist"
+                aria-label="Tonggak linimasa karier"
+                className="exp-tabs"
+              >
+                {EXPERIENCES.map((exp, index) => {
+                  const isSelected = index === activeIdx;
+                  return (
+                    <m.button
+                      key={exp.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => selectExperience(index)}
+                      className="exp-tab"
+                      data-active={isSelected ? "true" : "false"}
+                    >
+                      {isSelected ? (
+                        <m.span
+                          layoutId="exp-tab-indicator"
+                          className="exp-tab-indicator"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                      <span className="exp-tab-index" aria-hidden="true">
+                        {exp.index}
+                      </span>
+                      <span className="exp-tab-copy">
+                        <strong>{exp.company.split("·")[0]?.trim()}</strong>
+                        <small>{exp.period}</small>
+                      </span>
+                    </m.button>
+                  );
+                })}
+              </div>
+
+              <div className="exp-progress-wrap" aria-hidden="true">
+                <span className="exp-progress-label">CAREER FOLIO</span>
+                <span className="exp-progress">
+                  <span ref={progressRef} />
+                </span>
+                <span className="exp-progress-count">
+                  {String(activeIdx + 1).padStart(2, "0")} /{" "}
+                  {String(EXPERIENCES.length).padStart(2, "0")}
+                </span>
               </div>
             </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>
   );

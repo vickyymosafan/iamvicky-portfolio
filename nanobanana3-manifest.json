@@ -258,6 +258,54 @@
         "no readable text or logos",
         "no cropped edges"
       ]
+    },
+    {
+      "slotId": "experience-folio",
+      "label": "Career Monograph Folio 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "1:1",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/experience-folio.webp",
+      "geminiWebPrompt": "Floating oversized open monograph book: emerald glass pages, obsidian cover, glowing lime spine seam, brushed silver corner guards, electric sky accent, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "experience-hourglass",
+      "label": "Career Hourglass 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/experience-hourglass.webp",
+      "geminiWebPrompt": "Floating 3D hourglass: obsidian end caps, clear emerald glass bulbs, luminous lime grains, brushed silver rods, electric sky rim light, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "experience-totem",
+      "label": "Career Milestone Totem 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "1:1",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/experience-totem.webp",
+      "geminiWebPrompt": "Floating 3D milestone totem: five stacked obsidian and emerald glass discs with glowing lime rings and brushed silver core pin, electric sky accent, transparent background, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
     }
   ]
 }

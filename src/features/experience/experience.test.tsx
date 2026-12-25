@@ -1,7 +1,30 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ExperienceSection } from "@/features/experience/ExperienceSection";
 import { EXPERIENCES } from "@/content/experiences";
+import { EXPERIENCE_ASSETS } from "./experience-assets";
+
+// GSAP registers ScrollTrigger at module import time and reads window.matchMedia
+// right there, before any test body runs. vi.hoisted executes ahead of imports.
+vi.hoisted(() => {
+  if (typeof window !== "undefined" && !window.matchMedia) {
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+  }
+});
 
 vi.mock("@/shared/providers/SmoothScrollProvider", () => ({
   useSmoothScroll: () => ({ scrollTo: vi.fn(), pauseScroll: vi.fn(), resumeScroll: vi.fn() }),
@@ -48,6 +71,20 @@ function openChapter(idx: number) {
   expect(tab).toBeTruthy();
   fireEvent.click(tab!);
 }
+
+describe("experience monograph artwork (Nano Banana 3)", () => {
+  it("keeps the three generated assets on disk", () => {
+    const visuals = Object.values(EXPERIENCE_ASSETS);
+    expect(visuals).toHaveLength(3);
+    for (const visual of visuals) {
+      const fullPath = path.join(process.cwd(), "public", visual.src.replace(/^\//, ""));
+      expect(fs.existsSync(fullPath), visual.src).toBe(true);
+      expect(fs.statSync(fullPath).size).toBeGreaterThan(40_000);
+      expect(visual.width).toBeGreaterThan(500);
+      expect(visual.height).toBeGreaterThan(500);
+    }
+  });
+});
 
 describe("experience chronicle: lead editorial di header section", () => {
   it("menyajikan paragraf lead naratif ber-label 'Lead chronicle' di header", () => {
