@@ -1,94 +1,61 @@
-import type { ArchitectureNode } from "@/domain/portfolio";
+import type { ArchitectureLayer, ArchitectureNode } from "@/domain/portfolio";
 import { ArrowRight, Cpu, Database, Layers, Monitor } from "lucide-react";
 
-const LAYER_STYLES: Record<
-  ArchitectureNode["layer"],
+const LAYER_META: Record<
+  ArchitectureLayer,
   {
-    badgeBg: string;
-    badgeText: string;
     label: string;
     Icon: typeof Monitor;
   }
 > = {
-  client: {
-    badgeBg: "bg-accent-soft",
-    badgeText: "text-accent",
-    label: "UI",
-    Icon: Monitor,
-  },
-  orchestration: {
-    badgeBg: "bg-primary-soft",
-    badgeText: "text-primary",
-    label: "API",
-    Icon: Layers,
-  },
-  ai: {
-    badgeBg: "bg-accent-soft",
-    badgeText: "text-accent",
-    label: "AI",
-    Icon: Cpu,
-  },
-  data: {
-    badgeBg: "bg-surface-elevated",
-    badgeText: "text-foreground",
-    label: "DATA",
-    Icon: Database,
-  },
+  client: { label: "UI", Icon: Monitor },
+  orchestration: { label: "API", Icon: Layers },
+  ai: { label: "AI", Icon: Cpu },
+  data: { label: "DATA", Icon: Database },
 };
 
 interface ProjectArchitectureDiagramProps {
   nodes: ArchitectureNode[];
 }
 
-export function ProjectArchitectureDiagram({ nodes }: ProjectArchitectureDiagramProps) {
+/**
+ * Numbered system-flow card shared by the case-study dialog and the full
+ * case-study page. Layer badges use the portfolio palette (sky, lime, coral,
+ * ivory) and long labels wrap instead of truncating.
+ */
+export function ProjectArchitectureDiagram({
+  nodes,
+}: ProjectArchitectureDiagramProps) {
   return (
-    <div
-      className="rounded-xl border border-border bg-surface-elevated/70 p-3.5 sm:p-4"
-      aria-label="Alur sistem"
-    >
-      <div className="mb-2.5 flex items-center justify-between gap-2">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-          Alur sistem
-        </span>
-        <span className="font-mono text-[11px] text-muted">{nodes.length} tahap</span>
+    <div className="sys-flow" role="group" aria-label="Alur sistem">
+      <div className="sys-flow-head" aria-hidden="true">
+        <span className="sys-flow-title">Alur sistem</span>
+        <span className="sys-flow-count">{nodes.length} tahap</span>
       </div>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <ol className="sys-flow-list">
         {nodes.map((node, idx) => {
-          const style = LAYER_STYLES[node.layer];
-          const Icon = style.Icon;
+          const layer = LAYER_META[node.layer];
+          const Icon = layer.Icon;
           return (
-            <div
-              key={node.id}
-              className="relative flex items-start gap-2.5 rounded-lg border border-border bg-surface/95 p-2.5"
-            >
-              <div
-                className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${style.badgeBg} ${style.badgeText}`}
-                aria-hidden="true"
-              >
-                <Icon className="h-3.5 w-3.5" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="truncate font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">
-                    0{idx + 1} · {style.label}
-                  </span>
-                  {idx < nodes.length - 1 ? (
-                    <ArrowRight
-                      className="h-3 w-3 shrink-0 text-muted/70"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                </div>
-                <p className="mt-0.5 truncate text-xs font-semibold text-foreground">
-                  {node.label}
-                </p>
-                <p className="truncate font-mono text-[11px] text-muted">{node.sublabel}</p>
-              </div>
-            </div>
+            <li key={node.id} className="sys-flow-node" data-layer={node.layer}>
+              <span className="sys-flow-badge" aria-hidden="true">
+                <Icon />
+              </span>
+              <span className="sys-flow-copy">
+                <span className="sys-flow-index">
+                  {String(idx + 1).padStart(2, "0")} · {layer.label}
+                </span>
+                <span className="sys-flow-label">{node.label}</span>
+                <span className="sys-flow-sub">{node.sublabel}</span>
+              </span>
+              {idx < nodes.length - 1 ? (
+                <ArrowRight className="sys-flow-arrow" aria-hidden="true" />
+              ) : null}
+            </li>
           );
         })}
-      </div>
+      </ol>
     </div>
   );
 }

@@ -56,6 +56,59 @@ describe("ProjectCaseStudyDialog", () => {
     expect(caseStudyLabel.closest("a")?.getAttribute("href")).toBe("/projects/buildflow-erp");
   });
 
+  it("renders a titled poster, artwork and labeled close control", () => {
+    render(<ProjectCaseStudyDialog project={FEATURED_PROJECTS[0]} onClose={vi.fn()} />);
+
+    const dialog = document.querySelector("dialog.case-modal");
+    const title = document.querySelector("dialog.case-modal h2");
+    expect(title?.textContent).toBe("Kora");
+    expect(dialog?.getAttribute("aria-labelledby")).toBe(title?.id);
+    expect(screen.getByLabelText("Tutup dialog studi kasus")).toBeTruthy();
+
+    const artwork = document.querySelector(".case-poster img");
+    expect(artwork).toBeTruthy();
+    expect(decodeURIComponent(artwork?.getAttribute("src") ?? "")).toContain(
+      "work-01-kora.webp"
+    );
+  });
+
+  it("falls back to the project cover image for projects outside the reel", () => {
+    const arven = FEATURED_PROJECTS.find((project) => project.id === "arven-ecommerce");
+    render(<ProjectCaseStudyDialog project={arven ?? null} onClose={vi.fn()} />);
+
+    const artwork = document.querySelector(".case-poster img");
+    expect(decodeURIComponent(artwork?.getAttribute("src") ?? "")).toContain(
+      "proj-arven-ecommerce.jpg"
+    );
+    const caseStudyLabel = screen.getByText("Buka studi kasus lengkap");
+    expect(caseStudyLabel.closest("a")?.getAttribute("href")).toBe("/projects/arven-ecommerce");
+  });
+
+  it("promotes one primary action and lists remaining links in the appendix", () => {
+    const hybrid = FEATURED_PROJECTS.find(
+      (project) => project.id === "hybrid-rag-thesis"
+    );
+    render(<ProjectCaseStudyDialog project={hybrid ?? null} onClose={vi.fn()} />);
+
+    const footer = document.querySelector(".case-footer");
+    const primary = footer?.querySelector("a.case-cta--primary");
+    expect(primary?.getAttribute("href")).toBe("https://ai-smartchat.vercel.app/");
+    expect(primary?.textContent).toContain("Demo langsung");
+
+    const appendixHrefs = Array.from(document.querySelectorAll(".case-link")).map(
+      (link) => link.getAttribute("href")
+    );
+    expect(appendixHrefs).toEqual([
+      "https://sejurnal.com/pub/index.php/jikm/article/view/9451",
+      "https://github.com/vickyymosafan/FullStack_ai-smartchat",
+    ]);
+
+    const allHrefs = Array.from(document.querySelectorAll("a")).map((link) =>
+      link.getAttribute("href")
+    );
+    expect(new Set(allHrefs).size).toBe(allHrefs.length);
+  });
+
   it("renders dossier sections with only valid project links", () => {
     const buildflow = FEATURED_PROJECTS.find((project) => project.id === "buildflow-erp");
     render(<ProjectCaseStudyDialog project={buildflow ?? null} onClose={vi.fn()} />);
