@@ -12,7 +12,7 @@ import { ScrollProgressBar } from "@/shared/motion/scroll-progress-bar";
 
 /**
  * Systems in Motion composition root:
- * studio-dive hero → pinned narrative → project orbit → AI workflow → evidence → contact.
+ * studio-dive hero → pinned narrative → horizontal work reel → AI workflow → archive → contact.
  */
 export default function Home() {
   return (

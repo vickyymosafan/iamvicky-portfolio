@@ -1,5 +1,4 @@
-export { WorkSection } from "./WorkSection";
-export { ProjectArchiveSection } from "./WorkSection";
-export { HorizontalSystemsReel } from "./HorizontalSystemsReel";
-export { StickyStackingSystems } from "./StickyStackingSystems";
+export { WorkSection, ProjectArchiveSection } from "./WorkSection";
+export { WorkCinema } from "./WorkCinema";
+export { WorkFrameVisual, WorkSceneFallback } from "./WorkFrameVisual";
 export { ScrambleArchiveDirectory } from "./ScrambleArchiveDirectory";
