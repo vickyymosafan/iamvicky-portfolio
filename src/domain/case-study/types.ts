@@ -46,13 +46,14 @@ export interface DesignSystemSpec {
   uxPrinciples: string[];
 }
 
-export type MockupScreenId =
+export type UiScreenId =
   | "buildflow-exec-dashboard"
   | "buildflow-mobile-pwa"
   | "buildflow-procurement-3way"
   | "buildflow-process-erd"
   | "arven-storefront-editorial"
   | "arven-outfit-studio"
+  | "arven-lookbook"
   | "arven-admin-ops"
   | "arven-worker-queues"
   | "nexapip-catalog-tester"
@@ -68,8 +69,21 @@ export type MockupScreenId =
   | "beyond-rag-asi-pipeline"
   | "beyond-rag-llm-cascade";
 
+/** How a real product capture should be framed in the showcase viewer. */
+export type UiScreenImageKind = "desktop" | "mobile" | "diagram" | "long";
+
+export interface UiScreenImage {
+  /** Public path to the real screenshot / product artifact. */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  kind: UiScreenImageKind;
+  caption: string;
+}
+
 export interface UiScreenShowcase {
-  id: MockupScreenId;
+  id: UiScreenId;
   tabLabel: string;
   title: string;
   routeBadge: string;

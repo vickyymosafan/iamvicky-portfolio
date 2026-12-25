@@ -27,7 +27,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${study.title} — UI/UX & Engineering Case Study | M. Vicky Mosafan`,
+    title: `${study.title} — Studi Kasus UI/UX & Engineering | M. Vicky Mosafan`,
     description: study.tagline,
     openGraph: {
       title: `${study.title} | M. Vicky Mosafan`,
