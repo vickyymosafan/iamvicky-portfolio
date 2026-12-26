@@ -105,7 +105,7 @@ describe("ScrambleArchiveDirectory", () => {
           fileCode: "ONLY-STACK.ts",
           category: "Full-Stack",
           tags: ["Test"],
-          image: "/images/redesign/hero-stack-laptop.jpg",
+          image: "/images/redesign/hero-stack-laptop.webp",
           focus: "Contoh proyek untuk menguji filter kosong.",
           href: "https://example.com",
         },

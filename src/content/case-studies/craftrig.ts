@@ -13,7 +13,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
   year: "2026",
   role: "Pembuat & Insinyur Sistem Utama",
   scopeBadge: "40 MCP Tools · 21 Skills · 88/88 Tests",
-  heroImage: "/images/redesign/proj-mcp-craftrig.jpg",
+  heroImage: "/images/redesign/proj-mcp-craftrig.webp",
   repoUrl: "https://github.com/vickyymosafan/mcp-craftrig",
   repoLabel: "Lihat repositori Craftrig MCP",
   secondaryLink: {

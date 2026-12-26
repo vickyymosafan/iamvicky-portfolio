@@ -10,7 +10,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     discipline: "Mobile",
     access: "local-exploration",
     year: "2026",
-    image: "/images/redesign/icon-mobile-kotlin.jpg",
+    image: "/images/redesign/icon-mobile-kotlin.webp",
     featuredTag: "Kotlin · Compose · Rust Core",
     summary:
       "Aplikasi musik Android native yang memadukan playback, library offline, DSP audio, dan fitur eksplorasi musik dalam satu pengalaman.",
@@ -130,7 +130,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     subtitle: "vickyymosafan/mcp-craftrig · Autonomous Multi-Agent Rig",
     category: "MCP & Agentic",
     year: "2026",
-    image: "/images/redesign/proj-mcp-craftrig.jpg",
+    image: "/images/redesign/proj-mcp-craftrig.webp",
     featuredTag: "MCP SDK v2 · 40 Tools · 88/88 Tes",
     summary:
       "Open-source Strict TypeScript MCP server designed as a deterministic control, state, and verification layer—with zero hidden LLMs—keeping Antigravity, Claude Code, Cursor, VS Code Copilot, and Windsurf aligned via Kahn DAG autopilot, SHA-256 file locks, and zero-token Playwright QA.",
@@ -255,7 +255,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     subtitle: "Pemantauan Kesehatan Lansia Offline-First · HAKI Terdaftar (HAKI / DJKI)",
     category: "Full-Stack",
     year: "2026",
-    image: "/images/redesign/proj-digital-posyandu.jpg",
+    image: "/images/redesign/proj-digital-posyandu.webp",
     featuredTag: "Registered IP (HAKI) · Offline PWA",
     summary:
       "Community healthcare PWA with national registered copyright (HAKI / DJKI) enabling field health officers to log elderly biometrics offline via patient QR IDs with automatic clinical risk classification.",
@@ -310,7 +310,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     subtitle: "Portal Transparansi Keuangan & Simulator Risiko",
     category: "Full-Stack",
     year: "2026",
-    image: "/images/redesign/proj-destino-copytrade.jpg",
+    image: "/images/redesign/proj-destino-copytrade.webp",
     featuredTag: "Next.js 16 · Live Feeds & Risk Calc",
     summary:
       "Five-page client portal for a TMGM copytrading partner—developed in collaboration with founder Al Fikri—delivering live market tickers, verified Myfxbook performance ledgers, and an interactive lot-sizing simulator.",
@@ -391,7 +391,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "CARTOON-3D.tsx",
     category: "Full-Stack",
     tags: ["Three.js", "Rapier Physics", "WebGL"],
-    image: "/images/redesign/hero-stack-laptop.jpg",
+    image: "/images/redesign/hero-stack-laptop.webp",
     focus:
       "Alam 3D bergaya kartun yang dapat dijelajahi, ditenagai Three.js dan fisika rigid-body Rapier dengan navigasi kamera interaktif, fisika karakter, dan pencahayaan kustom.",
     href: "https://iamvicky.vercel.app/",
@@ -402,7 +402,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "3D-QA.mcp",
     category: "Utilities",
     tags: ["MCP Server", "Three.js", "Playwright"],
-    image: "/images/redesign/proj-mcp-craftrig.jpg",
+    image: "/images/redesign/proj-mcp-craftrig.webp",
     focus:
       "Server Model Context Protocol khusus yang menyediakan 20+ tools diagnostik WebGL dan scene 3D, termasuk audit tabrakan Box3, snapshot multi-sudut, dan visual pixel diffing.",
     href: "https://github.com/vickyymosafan/mcp_threejs-visual-qa",
@@ -413,7 +413,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "MQL5-SUITE.mq5",
     category: "Trading & Data",
     tags: ["MQL5", "MetaTrader 5", "11 Aplikasi · 5.0★"],
-    image: "/images/redesign/proj-destino-copytrade.jpg",
+    image: "/images/redesign/proj-destino-copytrade.webp",
     focus:
       "Sebelas produk MetaTrader 5 komersial (2 Expert Advisor otomatis dan 9 indikator teknis kustom) yang dibangun dengan C++/MQL5 dan meraih rating trader global 5.0 / 5.0.",
     href: "https://www.mql5.com/en/users/vickymosafan",
@@ -424,7 +424,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "COMM-OS.dart",
     category: "Full-Stack",
     tags: ["Flutter", "Riverpod", "Hono + WS"],
-    image: "/images/redesign/icon-mobile-kotlin.jpg",
+    image: "/images/redesign/icon-mobile-kotlin.webp",
     focus:
       "Sistem operasi komunitas lintas platform yang memadukan klien mobile Flutter/Dart Riverpod dengan backend Hono TypeScript, sesi Better Auth, dan WebSockets.",
     href: "https://github.com/vickyymosafan/BE_commOS",
@@ -434,7 +434,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "POS-API.ts",
     category: "Full-Stack",
     tags: ["NestJS 11", "Redis + Bull", "Socket.IO"],
-    image: "/images/redesign/icon-pos-terminal.jpg",
+    image: "/images/redesign/icon-pos-terminal.webp",
     focus:
       "API point-of-sale ritel enterprise untuk PT IndoAugust dengan sinkronisasi dual-database, antrean job asinkron Redis/Bull, event Socket.IO, dan dokumentasi OpenAPI Swagger.",
     href: "https://github.com/vickyymosafan/BE_POS-PT.IndoAugust",
@@ -444,7 +444,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "CIVIC-GOV.php",
     category: "Full-Stack",
     tags: ["Laravel 12", "Inertia.js", "React + TS"],
-    image: "/images/redesign/icon-civic-platform.jpg",
+    image: "/images/redesign/icon-civic-platform.webp",
     focus:
       "Platform administrasi publik dan layanan warga (155+ commit) dengan Laravel 12, Inertia.js, React, TypeScript, autentikasi Sanctum, MySQL, dan sertifikat DomPDF otomatis.",
     href: "https://github.com/vickyymosafan/system-pemerintahan",
@@ -454,7 +454,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "SIM-ARCH.php",
     category: "Full-Stack",
     tags: ["PHP MVC", "MySQL", "Railway CI/CD"],
-    image: "/images/redesign/icon-architecture-building.jpg",
+    image: "/images/redesign/icon-architecture-building.webp",
     focus:
       "Sistem manajemen proyek arsitektur 3 peran (Admin, Staf, Klien) dengan log verifikasi Bill of Quantities, skema MySQL 10 tabel, dan CI/CD GitHub-to-Railway.",
     href: "https://github.com/vickyymosafan/antosa-architect",
@@ -464,7 +464,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "XAUUSD-AI.ts",
     category: "Trading & Data",
     tags: ["React", "TypeScript", "Gemini Vision"],
-    image: "/images/redesign/icon-coffee-analytics.jpg",
+    image: "/images/redesign/icon-coffee-analytics.webp",
     focus:
       "Asisten analisis teknis visual untuk grafik emas XAUUSD yang memanfaatkan Google Gemini Vision API untuk mendeteksi struktur pasar, zona likuiditas, dan setup risk-reward.",
     href: "https://github.com/vickyymosafan/auto-analysis-market",
@@ -474,7 +474,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "NGOPI-MAP.ts",
     category: "Full-Stack",
     tags: ["Next.js 16", "NestJS 11", "OpenStreetMap"],
-    image: "/images/redesign/icon-coffee-analytics.jpg",
+    image: "/images/redesign/icon-coffee-analytics.webp",
     focus:
       "Aplikasi web penemuan kedai kopi spesialti dan workspace yang memadukan Next.js 16, NestJS 11, penyimpanan Supabase, dan filter geospasial OpenStreetMap interaktif.",
     href: "https://github.com/vickyymosafan/FE_NgopiJember",
@@ -484,7 +484,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "PRIVACY-IG.ts",
     category: "Utilities",
     tags: ["Next.js", "Client-Side", "Privacy-First"],
-    image: "/images/redesign/hero-archive-vault.jpg",
+    image: "/images/redesign/hero-archive-vault.webp",
     focus:
       "Utilitas privasi Next.js tanpa backend yang mem-parsing file ekspor ZIP/JSON resmi Instagram sepenuhnya di browser untuk membandingkan follower tanpa menyimpan kredensial.",
     href: "https://unfollowig.vercel.app/",
@@ -494,7 +494,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "YT-PIPE.ts",
     category: "Utilities",
     tags: ["Next.js 15", "Express", "yt-dlp · FFmpeg"],
-    image: "/images/redesign/hero-work-monolith.jpg",
+    image: "/images/redesign/hero-work-monolith.webp",
     focus:
       "Suite ekstraksi media batch full-stack yang menggabungkan dashboard Next.js 15 dengan worker streaming Express yang membungkus yt-dlp dan transcoding FFmpeg.",
     href: "https://github.com/vickyymosafan/FE_playlist-downloader",
@@ -504,7 +504,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "IMG-CONV.pwa",
     category: "Utilities",
     tags: ["React", "HTML5 Canvas", "Offline PWA"],
-    image: "/images/redesign/hero-stack-laptop.jpg",
+    image: "/images/redesign/hero-stack-laptop.webp",
     focus:
       "Alat konversi gambar browser yang dapat bekerja offline dengan HTML5 Canvas untuk mengonversi batch aset PNG, WebP, dan JPEG secara lokal dengan preset kualitas tanpa upload ke server.",
     href: "https://github.com/vickyymosafan/imageconverter",
@@ -514,7 +514,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     fileCode: "ALARM-WPF.cs",
     category: "Utilities",
     tags: ["C#", ".NET 6", "WPF MVVM"],
-    image: "/images/redesign/hero-archive-vault.jpg",
+    image: "/images/redesign/hero-archive-vault.webp",
     focus:
       "Utilitas alarm dan timer desktop Windows native yang dirancang dengan C# dan .NET 6 menggunakan pola WPF MVVM, penjadwalan audio, dan kontrol system tray yang bersih.",
     href: "https://github.com/vickyymosafan/aplikasi-alarm-windows-WPF",

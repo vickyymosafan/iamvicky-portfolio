@@ -8,7 +8,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "Destino Copytrade",
     period: "Okt 2026 – Des 2026",
     locationOrMode: "Pekerja lepas · Remote · Web fintech",
-    image: "/images/redesign/proj-destino-copytrade.jpg",
+    image: "/images/redesign/proj-destino-copytrade.webp",
     summary:
       "Bekerja sama dengan founder Al Fikri untuk membangun company profile 5 halaman dan portal transparansi keuangan bagi operasi copytrading TMGM, dilengkapi ticker pasar langsung dan simulator risiko interaktif.",
     highlights: [
@@ -26,7 +26,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "MQL5 Algo Trading",
     period: "Jan 2026 – Des 2026",
     locationOrMode: "Pekerja lepas · Remote · Tooling kuantitatif",
-    image: "/images/redesign/proj-mcp-craftrig.jpg",
+    image: "/images/redesign/proj-mcp-craftrig.webp",
     summary:
       "Merancang, menerbitkan, dan memelihara 11 produk trading algoritmik MetaTrader 5 komersial untuk trader ritel internasional, dengan rating pelanggan 5.0 / 5.0.",
     highlights: [
@@ -50,7 +50,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "Universitas Muhammadiyah Jember · Digital Posyandu",
     period: "Jul 2025 – Agu 2026",
     locationOrMode: "Pekerja lepas · Jember, Jawa Timur · Hybrid · HAKI terdaftar",
-    image: "/images/redesign/proj-digital-posyandu.jpg",
+    image: "/images/redesign/proj-digital-posyandu.webp",
     summary:
       "Membangun PWA pemantauan kesehatan lansia offline-first—terdaftar resmi sebagai Hak Cipta Kekayaan Intelektual (HAKI / DJKI)—dengan QR ID pasien, klasifikasi risiko klinis, dan REST API yang teruji.",
     highlights: [
@@ -77,7 +77,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "PT Antosa Architect",
     period: "Apr 2025 – Jul 2025",
     locationOrMode: "Magang · Jember, Jawa Timur · Hybrid",
-    image: "/images/redesign/icon-architecture-building.jpg",
+    image: "/images/redesign/icon-architecture-building.webp",
     summary:
       "Membangun SIM Architect, platform manajemen proyek arsitektur dengan 3 peran, serta situs perusahaan berbasis PHP MVC kustom dengan deployment Railway otomatis.",
     highlights: [
@@ -97,7 +97,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "PT Bank Mandiri (Persero) Tbk. × Rakamin Academy",
     period: "Feb 2025 – Mar 2025",
     locationOrMode: "Magang virtual · Remote · Android / Kotlin",
-    image: "/images/redesign/icon-mobile-kotlin.jpg",
+    image: "/images/redesign/icon-mobile-kotlin.webp",
     summary:
       "Membangun klien Android native NewsApp dalam Kotlin yang terintegrasi dengan REST API berita eksternal, lengkap dengan unit testing otomatis dan alur merge GitLab terstruktur.",
     highlights: [
