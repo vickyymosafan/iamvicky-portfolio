@@ -33,10 +33,6 @@ export function AboutSection() {
       >
         07
       </span>
-      <span
-        aria-hidden="true"
-        className="hero-grain pointer-events-none absolute inset-0"
-      />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">

@@ -367,7 +367,6 @@ export function WorkCinema({ projects, onInspectProject }: WorkCinemaProps) {
                     <div aria-hidden="true" className="work-frame-bg">
                       <span className="work-glow-a" />
                       <span className="work-glow-b" />
-                      <span className="work-grid" />
                       <span className="work-ghost">
                         {String(index + 1).padStart(2, "0")}
                       </span>

@@ -32,7 +32,6 @@ export function HeroDiveLayer() {
 
       {/* Film grade over the dive so the seam to the case stage stays soft. */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_42%,transparent_42%,rgba(7,17,15,0.4)_78%,rgba(7,17,15,0.8)_100%)]" />
-      <div className="hero-grain pointer-events-none absolute inset-0" />
 
       <div className="pointer-events-none absolute bottom-24 left-10 z-[2] max-w-xs rounded-xl border border-white/10 bg-background/92 px-4 py-3">
         <span className="mb-2 block h-px w-10 bg-primary/70" />

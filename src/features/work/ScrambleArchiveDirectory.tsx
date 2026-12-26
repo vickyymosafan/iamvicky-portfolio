@@ -185,10 +185,7 @@ export function ScrambleArchiveDirectory() {
           <div className="archive-atmosphere" aria-hidden="true">
             <span className="archive-glow archive-glow--a" />
             <span className="archive-glow archive-glow--b" />
-            <span className="archive-grid-lines" />
             <span ref={beamRef} className="archive-beam" />
-            <span className="archive-grain" />
-            <span className="archive-scanline" />
             <span className="archive-vignette" />
             <span className="archive-frame-corners" />
             <span className="archive-rail archive-rail--top" />

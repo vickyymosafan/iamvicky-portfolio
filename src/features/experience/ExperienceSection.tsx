@@ -166,10 +166,6 @@ export function ExperienceSection() {
           <div className="exp-atmosphere" aria-hidden="true">
             <span className="exp-glow exp-glow--a" />
             <span className="exp-glow exp-glow--b" />
-            <span className="exp-grid-lines" />
-            <span className="exp-beam" />
-            <span className="exp-grain" />
-            <span className="exp-scanline" />
             <span className="exp-vignette" />
             <span className="exp-frame-corners" />
 

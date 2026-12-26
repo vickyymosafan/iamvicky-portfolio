@@ -39,10 +39,6 @@ export function StackAndCredentialsSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_4%,rgba(125,211,252,0.08),transparent_30%),radial-gradient(circle_at_6%_92%,rgba(200,241,105,0.07),transparent_32%)]"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(var(--grid-line)_1px,transparent_1px),linear-gradient(90deg,var(--grid-line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
-      />
 
       <div className="relative mx-auto max-w-7xl space-y-8 px-5 sm:px-8">
         {/* Section Header */}

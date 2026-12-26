@@ -23,10 +23,6 @@ export function ContactFooter() {
         aria-hidden="true"
         className="pointer-events-none absolute right-[-10%] top-[-18%] h-[32rem] w-[32rem] bg-[radial-gradient(circle,rgba(200,241,105,0.12),transparent_66%)]"
       />
-      <div
-        aria-hidden="true"
-        className="hero-grain pointer-events-none absolute inset-0"
-      />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="about-reveal grid gap-12 rounded-[2rem] border border-border-strong bg-surface p-7 shadow-[0_30px_90px_-48px_rgba(0,0,0,0.95)] sm:p-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:p-16">

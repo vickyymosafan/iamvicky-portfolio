@@ -108,8 +108,8 @@ export function HeroFilmLayer() {
           className="pointer-events-none absolute right-[10%] top-[14%] z-[4] h-[50%] w-[42%] bg-[radial-gradient(circle,rgba(200,241,105,0.12),transparent_66%)]"
         />
 
-        {/* Static 35mm grain */}
-        <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0 z-[5]" />
+        {/* Static 35mm grain removed: full-screen blend/noise layer cost more
+            GPU raster than it added at 3% opacity. */}
       </div>
 
       {/* Viewfinder frame */}

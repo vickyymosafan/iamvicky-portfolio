@@ -227,11 +227,8 @@ export function AiWorkflowSection() {
           <div className="wf-atmosphere" aria-hidden="true">
             <span className="wf-glow wf-glow--a" />
             <span className="wf-glow wf-glow--b" />
-            <span className="wf-grid-lines" />
             <span className="wf-orbit-floor" />
             <span className="wf-beam" />
-            <span className="wf-grain" />
-            <span className="wf-scanline" />
             <span className="wf-vignette" />
             <span className="wf-frame-corners" />
           </div>

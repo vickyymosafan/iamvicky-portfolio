@@ -69,7 +69,6 @@ export function StoryCinematic() {
           const q = gsap.utils.selector(scopeRef);
           const track = q(".story-track")[0];
           const acts = q(".story-act") as HTMLElement[];
-          const grids = q(".story-grid") as HTMLElement[];
           const hudIndex = q(".story-hud-index")[0];
           const hudBar = q(".story-hud-bar")[0];
           if (!track || acts.length === 0) return;
@@ -105,12 +104,10 @@ export function StoryCinematic() {
           const half = transition / 2;
           acts.forEach((act, index) => {
             if (index === 0) return;
-            const grid = grids[index];
             const boundary = index * step;
             const at = boundary - half;
             const exit = transition * 0.6;
             tl.to(acts[index - 1], { yPercent: -10, scale: 0.97, autoAlpha: 0, duration: exit }, at);
-            if (grid) tl.fromTo(grid, { yPercent: 12 }, { yPercent: -12, duration: step }, at - step * 0.5);
             tl.to(act, { clipPath: "inset(0% 0% 0% 0%)", duration: transition }, at);
             tl.fromTo(act, { yPercent: 8 }, { yPercent: 0, duration: transition }, at);
           });
@@ -178,7 +175,6 @@ export function StoryCinematic() {
               aria-label={chapter.eyebrow}
               className={`story-act story-act-${index + 1}`}
             >
-              <div aria-hidden="true" className="story-grid story-grid-act pointer-events-none absolute inset-0" />
               <div className="story-act-inner">
                 <div className="story-act-copy">
                   <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-primary">
