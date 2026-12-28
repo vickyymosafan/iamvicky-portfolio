@@ -308,15 +308,63 @@
       ]
     },
     {
-      "slotId": "hero-dive-plate",
-      "label": "Hero Camera Dive Corridor 3D",
+      "slotId": "hero-dive-portal",
+      "label": "Hero Screen Portal Approach 3D",
       "model": "gemini-nano-banana-3",
-      "task": "opaque-scene",
+      "task": "portal-hero-panorama",
       "background": "OPAQUE",
       "aspectRatio": "16:9",
       "recommendedSize": "2K",
-      "savePath": "public/assets/hero-dive-plate.webp",
-      "geminiWebPrompt": "Cinematic 3D render of a camera dive down a dark emerald glass studio corridor: obsidian pillars, a lime light seam down the reflective floor, electric sky rim light, soft mist, one-point perspective, palette #07110F #0E1C18 #F1EEE5, no text, no logos, no purple or pink.",
+      "savePath": "public/assets/hero-dive-portal.webp",
+      "geminiWebPrompt": "Cinematic 3D render from behind an obsidian laptop keyboard looking up at a giant glowing emerald glass screen portal; lime light seam along the bezel, ripples of electric sky light, studio cyclorama, one-point perspective, palette #07110F #0E1C18 #F1EEE5, no text, no logos, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "hero-dive-inside",
+      "label": "Inside The Interface World 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "stage-plate-16x9",
+      "background": "OPAQUE",
+      "aspectRatio": "16:9",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/hero-dive-inside.webp",
+      "geminiWebPrompt": "Cinematic 3D render flying through an emerald glass interface world: towering translucent app panels, floating rounded UI cards, glowing lime data paths and electric sky grid floor, obsidian monoliths, forward-motion corridor perspective, palette #07110F #0E1C18 #F1EEE5, blank panels without readable text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "hero-lens-ring",
+      "label": "Cinema Lens Iris Ring 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "1:1",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/hero-lens-ring.webp",
+      "geminiWebPrompt": "Floating front-view 3D cinema lens iris ring: obsidian and brushed silver aperture barrel with eight blade seams, glowing lime inner rim and thin electric sky highlight, empty transparent center, no glass, no text, no purple or pink.",
+      "negativeConstraints": [
+        "no purple or pink gradients",
+        "no readable text or logos",
+        "no cropped edges"
+      ]
+    },
+    {
+      "slotId": "hero-float-tiles",
+      "label": "Floating Glass UI Tiles 3D",
+      "model": "gemini-nano-banana-3",
+      "task": "transparent-png",
+      "background": "TRANSPARENT",
+      "aspectRatio": "4:3",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/hero-float-tiles.webp",
+      "geminiWebPrompt": "Floating isometric cluster of 3D emerald glass UI cards and rounded tiles with blank dark screens, lime edge glow and electric sky rim, small obsidian chips, transparent background, no readable text, no purple or pink.",
       "negativeConstraints": [
         "no purple or pink gradients",
         "no readable text or logos",

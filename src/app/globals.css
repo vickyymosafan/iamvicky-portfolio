@@ -4487,12 +4487,76 @@ dialog.native-modal.case-modal::backdrop {
 
 /* Layers that only exist in the cinematic desktop sequence */
 .hero-dive-layer,
+.hero-iris-wipe,
 .hero-hud {
   display: none;
 }
 
-.hero-dive-plate {
-  transform-origin: 50% 46%;
+/* ---- Act 02 screen-portal dive (Nano Banana 3 plates) ---- */
+.hero-dive-portal,
+.hero-dive-inside {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-dive-plane {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-dive-plane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-dive-inside {
+  opacity: 0;
+}
+
+.hero-dive-lens {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(96vmin, 76rem);
+  aspect-ratio: 1;
+  margin-left: calc(min(96vmin, 76rem) / -2);
+  margin-top: calc(min(96vmin, 76rem) / -2);
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  transform: scale(2.05) rotate(-64deg);
+}
+
+.hero-dive-tiles {
+  position: absolute;
+  right: 2%;
+  bottom: 4%;
+  width: min(46vw, 40rem);
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-iris-wipe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(120vmin, 96rem);
+  aspect-ratio: 1;
+  margin-left: calc(min(120vmin, 96rem) / -2);
+  margin-top: calc(min(120vmin, 96rem) / -2);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  z-index: 28;
+}
+
+.hero-iris-wipe img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* Case stage in normal flow (mobile / reduced motion): exact-fit plate */
@@ -4566,6 +4630,7 @@ dialog.native-modal.case-modal::backdrop {
   /* Layers enter hidden and are revealed by the scrubbed timeline */
   .hero-movie-stage .hero-dive-layer,
   .hero-movie-stage .hero-case-layer,
+  .hero-movie-stage .hero-iris-wipe,
   .hero-movie-stage .hero-hud {
     display: block;
   }

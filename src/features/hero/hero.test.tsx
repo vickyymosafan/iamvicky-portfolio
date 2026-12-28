@@ -1,4 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 // GSAP registers ScrollTrigger at module import time and reads window.matchMedia
@@ -29,6 +31,13 @@ import { HeroSection } from "@/features/hero/HeroSection";
 
 afterEach(() => cleanup());
 
+const DIVE_ASSETS = [
+  "hero-dive-portal.webp",
+  "hero-dive-inside.webp",
+  "hero-lens-ring.webp",
+  "hero-float-tiles.webp",
+];
+
 describe("HeroSection cinematic scroll sequence", () => {
   it("renders the three acts with a single h1 and the existing studio assets", () => {
     const { container } = render(<HeroSection />);
@@ -46,12 +55,38 @@ describe("HeroSection cinematic scroll sequence", () => {
     expect(sources.some((src) => src.includes("lanyard-badge"))).toBe(true);
   });
 
-  it("keeps the dive layer hidden from assistive tech and renders the pre-rendered plate", () => {
+  it("keeps the dive layer and iris wipe hidden from assistive tech and renders the Nano Banana 3 dive plates", () => {
     const { container } = render(<HeroSection />);
     const dive = container.querySelector(".hero-dive-layer");
     expect(dive?.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector(".hero-dive-video")).toBeNull();
-    const plate = container.querySelector(".hero-dive-plate img");
-    expect(plate?.getAttribute("src") ?? "").toContain("hero-dive-plate");
+    expect(container.querySelector(".hero-iris-wipe")?.getAttribute("aria-hidden")).toBe("true");
+
+    const diveSources = Array.from(dive?.querySelectorAll("img") ?? []).map(
+      (img) => img.getAttribute("src") ?? ""
+    );
+    for (const asset of DIVE_ASSETS) {
+      expect(diveSources.some((src) => src.includes(asset)), asset).toBe(true);
+    }
+    expect(
+      Array.from(container.querySelectorAll(".hero-iris-wipe img")).some((img) =>
+        (img.getAttribute("src") ?? "").includes("hero-lens-ring.webp")
+      )
+    ).toBe(true);
+    expect(
+      Array.from(container.querySelectorAll("img")).some((img) =>
+        (img.getAttribute("src") ?? "").includes("hero-dive-plate")
+      )
+    ).toBe(false);
+  });
+
+  it("keeps the four generated dive assets on disk and drops the old Flow-era dive plate", () => {
+    for (const asset of DIVE_ASSETS) {
+      const fullPath = path.join(process.cwd(), "public", "assets", asset);
+      expect(fs.existsSync(fullPath), asset).toBe(true);
+      expect(fs.statSync(fullPath).size).toBeGreaterThan(40_000);
+    }
+    expect(fs.existsSync(path.join(process.cwd(), "public", "assets", "hero-dive-scrub.mp4"))).toBe(false);
+    expect(fs.existsSync(path.join(process.cwd(), "public", "assets", "hero-dive-plate.webp"))).toBe(false);
   });
 });

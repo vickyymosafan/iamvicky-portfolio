@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -12,25 +13,37 @@ import { HeroHud } from "./HeroHud";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Scroll progress landmarks shared by the timeline and the HUD. */
+/** Scroll progress landmarks shared by the timeline, HUD and dive layer. */
 export const HERO_BEATS = {
   diveIn: 0.3,
+  insideIn: 0.44,
+  tilesIn: 0.47,
+  wipeStart: 0.62,
   diveOut: 0.66,
-  caseIn: 0.74,
+  caseIn: 0.72,
+  wipeEnd: 0.82,
 } as const;
 
 /**
  * Scroll-driven cinematic hero ("movie by scrolling"):
  * - 400svh scroll track on desktop (fine pointer, motion-safe) with a sticky
  *   100svh stage; GSAP scrubs a three-act sequence:
- *   01 studio film → 02 camera dive (pre-rendered Nano Banana 3 plate pushed in
- *   Z by transform) → 03 case stage.
+ *   01 studio film → 02 camera dive into the laptop screen portal (Nano Banana
+ *   3 portal → interface-world plates, rotating lens iris ring closing in,
+ *   glass UI tiles parallaxing past) → iris-wipe to 03 case stage.
+ * - Motion signature: rotating lens/aperture rack-focus + multi-plane portal
+ *   crossfade + scaling lens-barrel iris wipe. This differs from the Cara Kerja
+ *   vertical dolly, Karya horizontal reel, Workflow orbital turntable, Archive
+ *   exploded Z film gate and Experience folio page-turn.
+ * - Framer Motion animates the living inner planes (lens ring rotation, portal
+ *   breathing, tile float) only while the dive beat is active; GSAP scrubs the
+ *   outer wrappers plus the iris wipe. No video, no WebGL, no Three.js.
  * - Same layers stack in normal flow on mobile / reduced motion: static film
  *   hero + editorial copy, then the case stage as a regular block.
- * - No video or WebGL: every frame is a compositor-only transform.
  */
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [diveActive, setDiveActive] = useState(false);
 
   useGSAP(
     () => {
@@ -46,16 +59,21 @@ export function HeroSection() {
           const copyShell = q(".hero-copy-shell")[0];
           const diveLayer = q(".hero-dive-layer")[0];
           const caseLayer = q(".hero-case-layer")[0];
-          const caseFrame = q(".hero-case-frame")[0];
           const screenUi = q(".hero-screen-ui")[0];
           const ticket = q(".hero-ticket-motion")[0];
           const caseCopy = q(".hero-case-copy")[0];
           const shutter = q(".hero-shutter")[0];
-          const divePlate = q(".hero-dive-plate")[0];
+          const portal = q(".hero-dive-portal")[0];
+          const inside = q(".hero-dive-inside")[0];
+          const lens = q(".hero-dive-lens")[0];
+          const tiles = q(".hero-dive-tiles")[0];
+          const irisWipe = q(".hero-iris-wipe")[0];
           const hudBar = q(".hero-hud-bar")[0];
           const hudTime = q(".hero-hud-timecode")[0];
 
           if (!filmLayer || !diveLayer || !caseLayer) return;
+
+          if (irisWipe) gsap.set(irisWipe, { autoAlpha: 0, scale: 0.74, rotate: 0 });
 
           const formatTime = (sec: number) => {
             const s = Math.max(0, sec);
@@ -65,8 +83,8 @@ export function HeroSection() {
             return `${mm2}:${ss}:${ff}`;
           };
 
-          // The dive artwork is a still plate, so the timecode is a nominal
-          // 6s clip mapped across the dive beats — no video seek per frame.
+          // The dive is pre-rendered Nano Banana 3 plates, so the timecode is a
+          // nominal 8s clip mapped across the dive beats — no video seek.
           const applyTimecode = (p: number) => {
             if (!hudTime) return;
             const local = gsap.utils.clamp(
@@ -74,7 +92,7 @@ export function HeroSection() {
               1,
               (p - HERO_BEATS.diveIn) / (HERO_BEATS.diveOut - HERO_BEATS.diveIn)
             );
-            hudTime.textContent = formatTime(local * 6);
+            hudTime.textContent = formatTime(local * 8);
           };
 
           const tl = gsap.timeline({
@@ -89,7 +107,9 @@ export function HeroSection() {
                 const p = self.progress;
 
                 applyTimecode(p);
-
+                setDiveActive(
+                  p >= HERO_BEATS.diveIn && p < HERO_BEATS.diveOut + 0.04
+                );
                 if (hudBar) hudBar.style.transform = `scaleX(${p.toFixed(4)})`;
               },
             },
@@ -100,30 +120,72 @@ export function HeroSection() {
           if (wordmark) tl.to(wordmark, { yPercent: -14, opacity: 0, duration: 0.1 }, 0.2);
           if (copyShell) tl.to(copyShell, { autoAlpha: 0, yPercent: -6, duration: 0.16 }, 0.12);
 
-          // Act 01 → 02: match cut into the dive layer. The pre-rendered 3D
-          // plate pushes through in Z (scale + rise) — pure transform.
+          // Act 01 → 02: match cut into the screen-portal dive.
           if (filmLayer) tl.to(filmLayer, { autoAlpha: 0, duration: 0.06 }, HERO_BEATS.diveIn);
           tl.fromTo(diveLayer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, HERO_BEATS.diveIn);
-          if (divePlate) {
+
+          // Beat A: portal push with the lens iris ring closing toward the screen.
+          if (portal) {
             tl.fromTo(
-              divePlate,
-              { scale: 1.04, yPercent: 2 },
-              { scale: 1.36, yPercent: -3, duration: 0.37, ease: "power1.in" },
+              portal,
+              { scale: 1.06, yPercent: 1.5 },
+              { scale: 1.2, yPercent: -1, duration: 0.34, ease: "power1.out" },
               HERO_BEATS.diveIn
             );
           }
+          if (lens) {
+            tl.fromTo(
+              lens,
+              { scale: 2.05, rotate: -64, autoAlpha: 0 },
+              { scale: 0.92, rotate: 18, autoAlpha: 1, duration: 0.26, ease: "power1.inOut" },
+              HERO_BEATS.diveIn
+            );
+            tl.to(lens, { scale: 0.62, autoAlpha: 0, duration: 0.08 }, HERO_BEATS.insideIn + 0.12);
+          }
 
-          // Act 02 → 03: dissolve to the case stage + shutter flash.
-          tl.to(diveLayer, { autoAlpha: 0, duration: 0.08 }, HERO_BEATS.diveOut);
+          // Beat B: fly through the interface world; portal dissolves behind it.
+          if (inside) {
+            tl.fromTo(
+              inside,
+              { autoAlpha: 0, scale: 0.84 },
+              { autoAlpha: 1, scale: 1.14, duration: 0.2, ease: "power1.out" },
+              HERO_BEATS.insideIn
+            );
+          }
+          if (portal) tl.to(portal, { autoAlpha: 0, duration: 0.1 }, HERO_BEATS.insideIn + 0.08);
+          if (tiles) {
+            tl.fromTo(
+              tiles,
+              { autoAlpha: 0, scale: 0.86, xPercent: 10 },
+              { autoAlpha: 1, scale: 1.16, xPercent: -8, duration: 0.22, ease: "power1.out" },
+              HERO_BEATS.tilesIn
+            );
+            tl.to(tiles, { autoAlpha: 0, duration: 0.06 }, HERO_BEATS.wipeStart);
+          }
+
+          // Act 02 → 03: lens-barrel iris wipe opens over the case stage.
+          tl.to(diveLayer, { autoAlpha: 0, duration: 0.06 }, HERO_BEATS.diveOut);
           tl.fromTo(caseLayer, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, HERO_BEATS.diveOut);
-          if (caseLayer) tl.to(caseLayer, { pointerEvents: "auto", duration: 0.01 }, HERO_BEATS.diveOut);
+          if (caseLayer) tl.to(caseLayer, { pointerEvents: "auto", duration: 0.01 }, HERO_BEATS.caseIn);
+          if (irisWipe) {
+            tl.set(irisWipe, { autoAlpha: 1, scale: 0.74, rotate: 0 }, HERO_BEATS.wipeStart);
+            tl.to(
+              irisWipe,
+              { scale: 9.2, rotate: 150, duration: 0.16, ease: "power2.in" },
+              HERO_BEATS.wipeStart
+            );
+            tl.to(irisWipe, { autoAlpha: 0, duration: 0.04 }, HERO_BEATS.wipeEnd);
+          }
           if (shutter) {
-            tl.fromTo(shutter, { opacity: 0 }, { opacity: 0.8, duration: 0.02 }, HERO_BEATS.diveOut + 0.02);
+            tl.fromTo(shutter, { opacity: 0 }, { opacity: 0.75, duration: 0.02 }, HERO_BEATS.diveOut + 0.01);
             tl.to(shutter, { opacity: 0, duration: 0.06 }, HERO_BEATS.diveOut + 0.04);
           }
-          if (caseFrame) tl.fromTo(caseFrame, { scale: 1.05 }, { scale: 1, duration: 0.18 }, HERO_BEATS.diveOut);
+          const caseStage = q(".hero-case-stage")[0];
+          if (caseStage) {
+            tl.fromTo(caseStage, { scale: 1.05 }, { scale: 1, duration: 0.18 }, HERO_BEATS.diveOut);
+          }
 
-          // Act 03: stage UI reveals in place.
+          // Act 03: stage UI reveals in place as the iris opens.
           if (screenUi) tl.fromTo(screenUi, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.1 }, HERO_BEATS.caseIn);
           if (ticket) tl.fromTo(ticket, { opacity: 0, y: 28, rotate: -4 }, { opacity: 1, y: 0, rotate: -1.5, duration: 0.12 }, HERO_BEATS.caseIn + 0.02);
           if (caseCopy) tl.fromTo(caseCopy, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.12 }, HERO_BEATS.caseIn + 0.06);
@@ -137,6 +199,10 @@ export function HeroSection() {
           }
 
           tl.to({}, { duration: 0.08 }, 0.92); // hold tail
+
+          return () => {
+            setDiveActive(false);
+          };
         }
       );
 
@@ -155,8 +221,20 @@ export function HeroSection() {
       <div className="hero-movie-stage">
         <HeroFilmLayer />
         <HeroEditorial />
-        <HeroDiveLayer />
+        <HeroDiveLayer active={diveActive} />
         <HeroCaseStage />
+        {/* Lens-barrel iris wipe overlay: sits above the case stage, below HUD */}
+        <div className="hero-iris-wipe" aria-hidden="true">
+          <Image
+            src="/assets/hero-lens-ring.webp"
+            alt=""
+            width={1024}
+            height={1024}
+            sizes="140vmin"
+            className="h-full w-full object-contain"
+            loading="lazy"
+          />
+        </div>
         <div className="hero-shutter" aria-hidden="true" />
         <HeroHud />
       </div>
