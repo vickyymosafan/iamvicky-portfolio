@@ -6,16 +6,16 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
   index: "02",
   title: "Arven Luxury E-Commerce",
   shortTitle: "Arven E-Commerce",
-  subtitle: "Melampaui Tren, Melampaui Zaman — Storefront D2C Luxury Kontemporer, 3D Studio & Admin Ops",
+  subtitle: "Ngelewatin Tren, Ngelewatin Zaman — Storefront D2C Luxury Kontemporer, 3D Studio & Admin Ops",
   tagline:
-    "Monolit modular berisi 4 app untuk fashion luxury yang menyatukan storytelling editorial warm ivory, 3D Outfit Studio & Virtual Showroom yang commerce-first, atomic inventory lock bebas deadlock, sampai checkout Midtrans yang idempoten.",
+    "Monolit modular isinya 4 app buat fashion luxury yang nyatuin storytelling editorial warm ivory, 3D Outfit Studio & Virtual Showroom yang commerce-first, atomic inventory lock bebas deadlock, sampai checkout Midtrans yang idempoten.",
   category: "Platform D2C Commerce Luxury",
   year: "2026",
   role: "Arsitek Full-Stack & Insinyur Sistem Brand",
   scopeBadge: "4 Apps · 7 Packages · 17 Modul API",
   heroImage: "/images/redesign/proj-arven-ecommerce.jpg",
   repoUrl: "https://github.com/vickyymosafan/arven-ecommerce",
-  repoLabel: "Lihat repositori Arven",
+  repoLabel: "Buka repo Arven",
   stats: [
     {
       value: "4 Apps",
@@ -39,37 +39,37 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
     },
   ],
   storyIntro:
-    "Drop fashion luxury selalu memunculkan ketegangan teknis yang tajam: pembeli menuntut ketenangan editorial sekelas galeri plus styling 3D yang interaktif, tapi piece arsip yang terbatas memicu ledakan checkout bersamaan di mana satu race condition saja bisa berujung oversell yang memalukan atau duplikasi capture Midtrans.",
+    "Drop fashion luxury selalu bikin ketegangan teknis yang tajam: pembeli pengen ketenangan editorial sekelas galeri plus styling 3D yang interaktif, tapi piece arsip yang terbatas bikin checkout meledak barengan — satu race condition aja udah cukup buat oversell yang bikin malu atau capture Midtrans dobel.",
   storyChapters: [
     {
       index: "01",
       eyebrow: "PARADOKS COMMERCE-FIRST",
-      title: "Visual Luxury Kelas Editorial Tanpa Mengorbankan Keandalan Konversi",
-      body: "Banyak situs fashion 3D mengurung pembeli di balik preloader WebGL berat yang sering gagal di browser mobile. ARVEN membalik asumsi itu dengan invariant Commerce-First yang ketat: setiap halaman produk, lookbook editorial, cart, dan checkout Midtrans jalan kencang penuh tanpa WebGL sama sekali, sementara React Three Fiber 9 menghidupkan pengalaman 3D Showroom dan Outfit Studio yang lazy-load dengan fallback poster instan.",
+      title: "Visual Luxury Kelas Editorial Tanpa Ngorbanin Keandalan Konversi",
+      body: "Banyak situs fashion 3D ngurung pembeli di balik preloader WebGL berat yang sering gagal di browser mobile. ARVEN balik asumsi itu lewat invariant Commerce-First yang ketat: tiap halaman produk, lookbook editorial, cart, dan checkout Midtrans jalan kencang penuh tanpa WebGL sama sekali, sementara React Three Fiber 9 ngidupin pengalaman 3D Showroom dan Outfit Studio yang lazy-load dengan fallback poster instan.",
       calloutLabel: "Aturan Commerce-First",
-      calloutValue: "100% keandalan dari browsing sampai checkout tanpa WebGL; 3D menyusun sebagai peningkatan progresif.",
+      calloutValue: "100% keandalan dari browsing sampai checkout tanpa WebGL; 3D cuma numpang sebagai peningkatan progresif.",
     },
     {
       index: "02",
       eyebrow: "MODULAR MONOLITH 4-APP",
-      title: "Satu kontrak untuk storefront, admin, API & worker",
-      body: "Strukturnya diatur lewat Turborepo dalam 4 aplikasi deployable (apps/storefront, apps/admin, apps/api berbasis NestJS 12 ESM + Express 5, apps/worker berbasis BullMQ 6) dan 7 workspace package (@arven/database, @arven/contracts, @arven/validators, @arven/ui, @arven/three-engine, @arven/config, @arven/observability). PostgreSQL 18 lewat Prisma 7 (@prisma/adapter-pg) dan Redis 8 mengorkestrasi 17 modul domain serta 8 job queue yang terisolasi.",
+      title: "Satu kontrak buat storefront, admin, API & worker",
+      body: "Strukturnya diatur lewat Turborepo dalam 4 aplikasi deployable (apps/storefront, apps/admin, apps/api berbasis NestJS 12 ESM + Express 5, apps/worker berbasis BullMQ 6) dan 7 workspace package (@arven/database, @arven/contracts, @arven/validators, @arven/ui, @arven/three-engine, @arven/config, @arven/observability). PostgreSQL 18 lewat Prisma 7 (@prisma/adapter-pg) dan Redis 8 ngatur 17 modul domain plus 8 job queue yang kepisah.",
       calloutLabel: "Ketat Transaksional",
-      calloutValue: "Harga IDR otoritatif dari server · Idempotency-Key · 5 state machine terpisah.",
+      calloutValue: "Harga IDR otoritatif dari server · Idempotency-Key · 5 state machine kepisah.",
     },
     {
       index: "03",
       eyebrow: "KONTRAK DESAIN DUAL-SURFACE",
       title: "Storefront ivory yang hangat, console operasional charcoal",
-      body: "Storefront pelanggan bernapas dalam Warm Ivory (#F8F7F3) dan Archival Cream (#E9E4DA) yang dipadukan headline Cormorant Garamond serta bingkai foto arsitektural tajam 0px. Di seberangnya, apps/admin berubah jadi konsol Charcoal (#17191B) dan Graphite (#35383A) berkontras tinggi yang dijaga Argon2id + TOTP MFA, supaya merchandiser dan tim ops bisa memproses order, pergerakan stok, return, dan aset 3D dengan bersih.",
+      body: "Storefront pelanggan napas dalam Warm Ivory (#F8F7F3) dan Archival Cream (#E9E4DA) yang dipaduin headline Cormorant Garamond plus bingkai foto arsitektural tajam 0px. Di seberangnya, apps/admin berubah jadi konsol Charcoal (#17191B) dan Graphite (#35383A) berkontras tinggi yang dijaga Argon2id + TOTP MFA, biar merchandiser dan tim ops bisa proses order, pergerakan stok, return, dan aset 3D dengan bersih.",
       calloutLabel: "Identitas Brand",
-      calloutValue: "Galeri editorial terang untuk pembeli · Console gelap presisi untuk operasional.",
+      calloutValue: "Galeri editorial terang buat pembeli · Console gelap presisi buat operasional.",
     },
   ],
   designSystem: {
     themeLabel: "Kontrak Dual-Surface Editorial Ivory & Charcoal Ops",
     philosophy:
-      "Minimalisme luxury yang timeless, terinspirasi atelier fashion arsip: ruang negatif yang lega, crop foto tajam 0px, dan sinyal operasional cobalt/sage/ochre/terracotta yang tertahan.",
+      "Minimalisme luxury yang timeless, dapet inspirasi dari atelier fashion arsip: ruang negatif yang lega, crop foto tajam 0px, dan sinyal operasional cobalt/sage/ochre/terracotta yang nggak berisik.",
     geometryRule: "Sudut arsitektural yang tajam: frame editorial & tabel 0px, input 2px, tombol 4px, dialog 8px.",
     densityRule: "Grid magazine yang lapang di Storefront vs. tabel operasional berkontras tinggi di Admin Charcoal gelap.",
     swatches: [
@@ -103,10 +103,10 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       },
     ],
     uxPrinciples: [
-      "Jangan pernah memblokir gambar produk di balik spinner WebGL, aset 3D hidupkan lazily di atas poster editorial yang tajam.",
-      "Harga dan ketersediaan stok selalu diambil dari snapshot server yang otoritatif saat checkout dimulai.",
-      "Transisi state di Admin adalah aksi terjaga yang eksplisit, bukan override dropdown status mentah tanpa cek.",
-      "Semua timestamp disimpan dalam UTC secara internal lalu diformat rapi ke Asia/Jakarta (WIB) dan Rupiah (IDR).",
+      "Jangan pernah nahan gambar produk di balik spinner WebGL — aset 3D baru dimuat lazy di atas poster editorial yang tajam.",
+      "Harga dan ketersediaan stok selalu diambil dari snapshot server yang otoritatif pas checkout mulai.",
+      "Transisi state di Admin itu aksi terjaga yang eksplisit, bukan override dropdown status mentah tanpa cek.",
+      "Semua timestamp disimpan dalam UTC di internal, terus diformat rapi ke Asia/Jakarta (WIB) dan Rupiah (IDR).",
     ],
   },
   uiScreens: [
@@ -116,11 +116,11 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       title: "Storefront atelier: lookbook arsip dan detail varian",
       routeBadge: "/collections/atelier · Tangkapan asli",
       summary:
-        "Halaman koleksi asli Arven dengan fotografi arsip, tipografi serif Cormorant Garamond, harga IDR dari server, dan status stok per ukuran. Semua tetap bisa dibuka tanpa WebGL.",
+        "Halaman koleksi asli Arven dengan fotografi arsip, tipografi serif Cormorant Garamond, harga IDR dari server, dan status stok per ukuran. Semuanya tetap kebuka tanpa WebGL.",
       uxHighlights: [
-        "Bingkai editorial 0px membuat siluet dan tekstur kain jadi pusat perhatian.",
-        "Pil ukuran menampilkan stok nyata: tersedia, ditahan, atau habis.",
-        "Katalog, lookbook, cart, dan checkout tetap jalan penuh tanpa menunggu render 3D.",
+        "Bingkai editorial 0px bikin siluet dan tekstur kain jadi pusat perhatian.",
+        "Pil ukuran nampilin stok nyata: tersedia, ditahan, atau habis.",
+        "Katalog, lookbook, cart, dan checkout tetap jalan penuh tanpa nunggu render 3D.",
       ],
     },
     {
@@ -129,9 +129,9 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       title: "Lookbook potret dengan ritme editorial yang lapang",
       routeBadge: "/lookbook/archival-ss26 · Tangkapan asli",
       summary:
-        "Halaman lookbook asli Arven memperlihatkan komposisi potret, ruang negatif yang lega, dan tipografi besar khas arsip fashion. Foto editorial jadi bintangnya, bukan preloader 3D.",
+        "Halaman lookbook asli Arven nunjukin komposisi potret, ruang negatif yang lega, dan tipografi besar khas arsip fashion. Foto editorial jadi bintangnya, bukan preloader 3D.",
       uxHighlights: [
-        "Ritme potret dan ruang kosong menjaga fokus pada potongan dan material.",
+        "Ritme potret dan ruang kosong jaga fokus ke potongan dan material.",
         "Alur dari lookbook ke detail produk tetap pendek dan jelas.",
         "Aset 3D dimuat terpisah, jadi halaman ini tetap ringan di ponsel.",
       ],
@@ -139,7 +139,7 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
   ],
   workflowTitle: "Siklus belanja dan checkout luxury dari ujung ke ujung",
   workflowSubtitle:
-    "Bagaimana ARVEN menemani pembeli dari penemuan editorial dan styling 3D, melewati reservasi atomik bebas deadlock, sampai penyelesaian Midtrans yang terverifikasi.",
+    "Gimana ARVEN nemenin pembeli dari penemuan editorial dan styling 3D, lewat reservasi atomik bebas deadlock, sampai penyelesaian Midtrans yang terverifikasi.",
   workflowSteps: [
     {
       step: "01",
@@ -147,9 +147,9 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       title: "Koleksi Editorial, Lookbook & Browsing Kategori",
       actor: "Shopper",
       userAction:
-        "Menjelajahi koleksi musiman (/collections/[slug]), cerita lookbook arsip (/lookbook/[slug]), dan garment terfilter (/shop/[category]) dalam tata letak editorial Warm Ivory.",
+        "Jelajahin koleksi musiman (/collections/[slug]), cerita lookbook arsip (/lookbook/[slug]), dan garment terfilter (/shop/[category]) dalam tata letak editorial Warm Ivory.",
       systemAction:
-        "Menyajikan halaman katalog Next.js 16 yang teroptimasi statis, terhidrasi dengan jumlah stok live dan harga IDR dari NestJS 12.",
+        "Nyajiin halaman katalog Next.js 16 yang teroptimasi statis, terhidrasi dengan jumlah stok live dan harga IDR dari NestJS 12.",
       guarantee: "First Contentful Paint yang cepat dan browsing penuh bahkan di perangkat tanpa dukungan WebGL.",
     },
     {
@@ -158,10 +158,10 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       title: "3D Showroom Interaktif & Mannequin Outfit Studio",
       actor: "Shopper",
       userAction:
-        "Membuka /showroom atau /outfit-studio untuk mengamati garment dalam 3D, memadukan slot Outerwear/Top/Bottom/Footwear, dan menyimpan ensambel pilihan ke /account/outfits.",
+        "Buka /showroom atau /outfit-studio buat ngelihat garment dalam 3D, maduin slot Outerwear/Top/Bottom/Footwear, dan simpan ensambel pilihan ke /account/outfits.",
       systemAction:
-        "@arven/three-engine men-streaming model GLB berstatus AssetStatus yang disetujui dari MinIO/R2 dengan fallback poster 2D otomatis kalau konteks GPU tidak tersedia.",
-      guarantee: "Pipeline aset 3D tidak pernah memblokir atau merusak pengalaman cart inti.",
+        "@arven/three-engine nge-stream model GLB berstatus AssetStatus yang udah disetujui dari MinIO/R2 dengan fallback poster 2D otomatis kalau konteks GPU nggak tersedia.",
+      guarantee: "Pipeline aset 3D nggak pernah ngeblokir atau ngerusak pengalaman cart inti.",
     },
     {
       step: "03",
@@ -169,10 +169,10 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       title: "Cart Otoritatif Server & Reservasi Stok Atomik Terurut",
       actor: "Checkout Engine (apps/api)",
       userAction:
-        "Shopper mengirim detail pengiriman, kode kupon opsional, dan header Idempotency-Key di /checkout untuk memulai pembayaran.",
+        "Shopper ngirim detail pengiriman, kode kupon opsional, dan header Idempotency-Key di /checkout buat mulai pembayaran.",
       systemAction:
-        "Menghitung ulang harga setiap SKU, pajak, ongkir, dan diskon kupon murni di server; mengambil row lock yang diurutkan per variant_id lalu menulis record RESERVATION ke inventory_movements.",
-      guarantee: "Atomic locking bebas deadlock membuat oversell saat drop bersamaan mustahil terjadi secara matematis.",
+        "Ngitung ulang harga tiap SKU, pajak, ongkir, dan diskon kupon murni di server; ngambil row lock yang diurutkan per variant_id terus nulis record RESERVATION ke inventory_movements.",
+      guarantee: "Atomic locking bebas deadlock bikin oversell saat drop barengan mustahil terjadi secara matematis.",
     },
     {
       step: "04",
@@ -180,10 +180,10 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       title: "Verifikasi Pembayaran Midtrans & Deduplikasi Webhook",
       actor: "Midtrans Gateway & Payment Worker",
       userAction:
-        "Shopper menyelesaikan pembayaran IDR lewat Snap (Virtual Account, QRIS, Kartu, atau E-Wallet).",
+        "Shopper nyelesain pembayaran IDR lewat Snap (Virtual Account, QRIS, Kartu, atau E-Wallet).",
       systemAction:
-        "Memverifikasi signature webhook Midtrans SHA-512, mengecek ulang status transaksi otoritatif lewat API Midtrans getStatus, mencatat baris payment_events yang terdeduplikasi, lalu mentransisi PaymentStatus -> PAID & RESERVATION -> SALE.",
-      guarantee: "Webhook duplikat atau palsu tidak bisa menagih ganda, mengurangi stok dua kali, atau memalsukan order terbayar.",
+        "Ngecek signature webhook Midtrans SHA-512, ngecek ulang status transaksi otoritatif lewat API Midtrans getStatus, nyatet baris payment_events yang terdeduplikasi, lalu transisi PaymentStatus -> PAID & RESERVATION -> SALE.",
+      guarantee: "Webhook duplikat atau palsu nggak bisa nagih ganda, ngurangin stok dua kali, atau palsuin order terbayar.",
     },
     {
       step: "05",
@@ -191,10 +191,10 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       title: "Fulfillment Admin, Pelacakan Pengiriman & Return Terjaga",
       actor: "Admin Operasional (TOTP MFA)",
       userAction:
-        "Tim ops mengemas pengiriman di apps/admin (/orders), mendaftarkan resi kurir, dan memproses permintaan return pelanggan dari /account/returns.",
+        "Tim ops ngepak pengiriman di apps/admin (/orders), daftarin resi kurir, dan proses permintaan return pelanggan dari /account/returns.",
       systemAction:
-        "Menggeser ShipmentStatus & OrderStatus lewat transisi state machine yang tervalidasi; return yang disetujui menambah baris ledger RETURN_TO_STOCK dan mengantrikan notifikasi pelanggan.",
-      guarantee: "Setiap mutasi admin tercatat di audit_logs lengkap dengan identitas aktor, role, dan diff transisi penuh.",
+        "Nggeser ShipmentStatus & OrderStatus lewat transisi state machine yang tervalidasi; return yang disetujui nambah baris ledger RETURN_TO_STOCK dan ngantriin notifikasi pelanggan.",
+      guarantee: "Tiap mutasi admin kecatat di audit_logs lengkap sama identitas aktor, role, dan diff transisi penuh.",
     },
   ],
   moduleGroups: [
@@ -208,11 +208,11 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       code: "ST-01",
       name: "Storefront Editorial, Lookbook & Journal",
       group: "Storefront & Pengalaman 3D",
-      summary: "Storefront luxury Next.js 16 + React 19 yang mencakup koleksi, lookbook, halaman detail produk, dan journal editorial.",
+      summary: "Storefront luxury Next.js 16 + React 19 yang isinya koleksi, lookbook, halaman detail produk, dan journal editorial.",
       capabilities: [
-        "Route khusus untuk /shop, /products/[slug], /collections/[slug], /lookbook/[slug], /journal/[slug]",
-        "Indikator stok varian yang digerakkan server dan gambar arsip responsif",
-        "Pusat akun pelanggan untuk order, outfit tersimpan, return, dan manajemen sesi aktif",
+        "Route khusus buat /shop, /products/[slug], /collections/[slug], /lookbook/[slug], /journal/[slug]",
+        "Indikator stok varian yang datanya dari server plus gambar arsip responsif",
+        "Pusat akun pelanggan buat order, outfit tersimpan, return, dan manajemen sesi aktif",
       ],
     },
     {
@@ -221,7 +221,7 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       group: "Storefront & Pengalaman 3D",
       summary: "Showroom React Three Fiber 9 lazy-load dan engine styling mannequin rig dengan fallback Commerce-First yang terverifikasi.",
       capabilities: [
-        "Mannequin rig berbasis slot yang memadukan garment Outerwear, Top, Bottom, dan Footwear",
+        "Mannequin rig berbasis slot yang maduin garment Outerwear, Top, Bottom, dan Footwear",
         "AssetStatus dijaga ketat: cuma model GLB yang lolos QA yang dirender live",
         "Degradasi anggun ke poster editorial pilihan di GPU mobile yang terbatas",
       ],
@@ -233,8 +233,8 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       summary: "Katalog fashion terstruktur dengan matriks varian, koleksi musiman pilihan, dan aturan kupon yang divalidasi server.",
       capabilities: [
         "Varian garment multi-atribut (size, colorway, edisi arsip) dengan SKU unik",
-        "Engine harga otoritatif server yang mencegah manipulasi cart dari sisi klien",
-        "Kupon promo berbatas waktu dengan batas pemakaian dan pengawas minimum belanja IDR",
+        "Engine harga otoritatif server yang ngeblok manipulasi cart dari sisi klien",
+        "Kupon promo berbatas waktu dengan batas pemakaian dan minimal belanja IDR",
       ],
     },
     {
@@ -243,20 +243,20 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       group: "Commerce, Inventori & Pembayaran",
       summary: "Engine reservasi stok varian bebas deadlock yang ditopang ledger append-only inventory_movements.",
       capabilities: [
-        "Locking variant_id terurut menghilangkan deadlock database saat checkout bersamaan",
+        "Locking variant_id terurut ngilangin deadlock database pas checkout barengan",
         "Tipe movement yang immutable: RECEIPT, RESERVATION, RELEASE, SALE, ADJUSTMENT, RETURN_TO_STOCK",
-        "Worker kedaluwarsa BullMQ otomatis mengembalikan reservasi yang ditinggalkan ke stok",
+        "Worker kedaluwarsa BullMQ otomatis balikin reservasi yang ditinggal ke stok",
       ],
     },
     {
       code: "CM-03",
       name: "Checkout 4-Layer, Order & Pembayaran Midtrans",
       group: "Commerce, Inventori & Pembayaran",
-      summary: "Orkestrasi checkout idempoten dengan verifikasi kriptografis Midtrans dan state machine Order/Payment yang terpisah.",
+      summary: "Orkestrasi checkout idempoten dengan verifikasi kriptografis Midtrans dan state machine Order/Payment yang kepisah.",
       capabilities: [
-        "Pemberlakuan Idempotency-Key wajib di semua request inisiasi checkout",
+        "Idempotency-Key wajib di semua request inisiasi checkout",
         "Validasi signature Midtrans + verifikasi getStatus aktif + dedup payment_events",
-        "Machine OrderStatus dan PaymentStatus yang independen mencegah lompatan state ilegal",
+        "Machine OrderStatus dan PaymentStatus yang independen ngeblok lompatan state ilegal",
       ],
     },
     {
@@ -266,7 +266,7 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       summary: "Lifecycle pasca-beli menyeluruh yang mencakup tarif pengiriman Indonesia, return RMA, dan ulasan pelanggan terverifikasi.",
       capabilities: [
         "State machine ShipmentStatus dan ReturnStatus khusus dengan riwayat audit",
-        "Workflow inspeksi return yang secara opsional mengembalikan inventori lewat RETURN_TO_STOCK",
+        "Workflow inspeksi return yang opsional balikin inventori lewat RETURN_TO_STOCK",
         "Intake dan pelacakan return mandiri pelanggan lewat /account/returns",
       ],
     },
@@ -274,7 +274,7 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       code: "OP-01",
       name: "Console Admin Charcoal Gelap, RBAC & TOTP MFA",
       group: "Admin ops, RBAC & worker",
-      summary: "Portal operasional Next.js 16 khusus (apps/admin) yang melindungi katalog, CMS, pengalaman 3D, order, dan kesehatan runtime.",
+      summary: "Portal operasional Next.js 16 khusus (apps/admin) yang jagain katalog, CMS, pengalaman 3D, order, dan kesehatan runtime.",
       capabilities: [
         "Hashing kredensial Argon2id dengan TOTP MFA wajib (/mfa/setup & /mfa/verify)",
         "Role RBAC granular (/users, /roles) dan inspector /audit-logs yang immutable",
@@ -285,11 +285,11 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       code: "OP-02",
       name: "Armada Worker Async BullMQ 6 dengan 8 Queue",
       group: "Admin ops, RBAC & worker",
-      summary: "Processor apps/worker NestJS 12 + Redis 8 khusus yang mengisolasi job transaksional prioritas tinggi dari pipeline media.",
+      summary: "Processor apps/worker NestJS 12 + Redis 8 khusus yang ngisolin job transaksional prioritas tinggi dari pipeline media.",
       capabilities: [
         "8 queue terisolasi: payment, inventory, order, shipping, notification, media, 3d-assets, analytics",
-        "Exponential retry backoff dan visibilitas dead-letter untuk triase ops",
-        "Memisahkan email, optimasi GLB, dan analytics dari latensi API checkout",
+        "Exponential retry backoff dan visibilitas dead-letter buat triase ops",
+        "Mecahin email, optimasi GLB, dan analytics dari latensi API checkout",
       ],
     },
   ],
@@ -303,22 +303,22 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
     {
       title: "Reservasi Stok Atomik Bebas Deadlock",
       category: "Keamanan Konkurensi",
-      detail: "Checkout multi-item mengunci baris varian dalam urutan variant_id naik yang deterministik dan menambah baris RESERVATION sebelum pembayaran.",
+      detail: "Checkout multi-item ngunci baris varian dalam urutan variant_id naik yang deterministik dan nambah baris RESERVATION sebelum pembayaran.",
     },
     {
       title: "5 State Machine Independen",
       category: "Integritas Domain",
-      detail: "OrderStatus, PaymentStatus, ShipmentStatus, ReturnStatus, dan AssetStatus hanya bergerak lewat transition guard yang tervalidasi, bukan patch mentah.",
+      detail: "OrderStatus, PaymentStatus, ShipmentStatus, ReturnStatus, dan AssetStatus cuma gerak lewat transition guard yang tervalidasi, bukan patch mentah.",
     },
     {
       title: "Penyelesaian Midtrans Idempoten",
       category: "Keamanan Pembayaran",
-      detail: "Menggabungkan Idempotency-Key klien, verifikasi SHA-512 webhook, konfirmasi live Midtrans getStatus, dan deduplikasi payment_events.",
+      detail: "Nggabungin Idempotency-Key klien, verifikasi SHA-512 webhook, konfirmasi live Midtrans getStatus, dan deduplikasi payment_events.",
     },
     {
       title: "Progressive Enhancement 3D Commerce-First",
       category: "Resiliensi UX",
-      detail: "Penemuan katalog penuh, cart, dan checkout jalan tanpa dependensi WebGL sama sekali; 3D Showroom dan Outfit Studio terdegradasi anggun ke poster.",
+      detail: "Katalog, cart, dan checkout tetap jalan penuh tanpa dependensi WebGL; 3D Showroom dan Outfit Studio turun anggun ke poster.",
     },
   ],
   techStack: [

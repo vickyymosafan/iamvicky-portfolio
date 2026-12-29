@@ -95,7 +95,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       {
         role: "Payload Tool MCP & Audit Sinkronisasi",
         family: "JetBrains Mono",
-        usage: "Nama 40 tool MCP, REQ-ID, baseline SHA-256, Conventional Commits",
+        usage: "39 nama tool MCP, REQ-ID, baseline SHA-256, Conventional Commits",
         sample: "craftrig_autopilot_next -> state: done (fileSyncAudit PASS)",
       },
     ],
@@ -276,10 +276,10 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       code: "CT-04",
       name: "Penyimpanan Hemat & Katalog (5 Tool)",
       group: "Lock, Sinkronisasi & Penyimpanan (14 Tool)",
-      summary: "Perawatan SQLite WAL Node 22 tanpa dependensi, diet evidence LRU 50 MB, arsip Brotli, dan katalog 70 modul / 21 skill.",
+      summary: "Perawatan SQLite WAL Node 22 tanpa dependensi, diet evidence LRU 50 MB, arsip Brotli, dan katalog 70 modul / 16 skill.",
       capabilities: [
         "craftrig_archive_plan (Brotli .json.br + purge aktif + audit/commit) & craftrig_storage_maintenance (incremental vacuum + kuota LRU)",
-        "craftrig_list_modules (70 modul kapabilitas engineering & governance) & craftrig_list_skills (21 Agent Skills portabel)",
+        "craftrig_list_modules (70 modul kapabilitas engineering & governance) & craftrig_list_skills (16 Agent Skills portabel)",
         "craftrig_ensure_dev_server (alias namespace craftrig_ untuk memulai atau memakai ulang dev server lokal yang di-allowlist secara idempoten)",
       ],
     },
@@ -353,7 +353,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
     {
       title: "Kebersihan MCP SDK v2 & Jejak Ringkas <= 50 MB",
       category: "Keamanan Resource & Host",
-      detail: "Semua 40 nama tool memenuhi ^[a-zA-Z0-9_-]{1,50}$ (<= 64 karakter dengan prefix), node:sqlite native auto-close setelah idle 30 detik ke 0 RAM, screenshot di-dedup via SHA-256 hanya saat gagal, dan plan diarsipkan ke .json.br.",
+      detail: "Semua 39 nama tool memenuhi ^[a-zA-Z0-9_-]{1,50}$ (<= 64 karakter dengan prefix), node:sqlite native auto-close setelah idle 30 detik ke 0 RAM, screenshot di-dedup via SHA-256 hanya saat gagal, dan plan diarsipkan ke .json.br.",
     },
   ],
   techStack: [

@@ -82,7 +82,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Bangun SIM Architect, platform manajemen proyek arsitektur dengan 3 peran, dan situs perusahaan berbasis PHP MVC kustom dengan deployment Railway otomatis.",
     highlights: [
       "Kirim alur kerja 3 peran (Admin, Staf Proyek, Klien) yang mencakup pelacakan milestone, log audit verifikasi Bill of Quantities & Cost Estimate, vault desain, dan kuota revisi.",
-      "Rancang database MySQL 10 tabel ternormalisasi yang diperkuat dengan hashing password, regenerasi sesi, dan log audit login.",
+      "Rancang database MySQL 10 tabel ternormalisasi, plus hashing password, regenerasi sesi, dan log audit login.",
       "Rilis situs perusahaan pakai PHP MVC kustom dan Tailwind CSS dengan pipeline CI/CD GitHub-to-Railway otomatis.",
     ],
     stack: ["PHP", "Custom MVC", "MySQL", "Tailwind CSS", "Railway CI/CD"],

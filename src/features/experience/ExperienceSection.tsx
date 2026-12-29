@@ -217,7 +217,7 @@ export function ExperienceSection() {
                   Produk yang dikirim di{" "}
                   <span>fintech, kesehatan, dan enterprise.</span>
                 </h2>
-                <p aria-label="Lead chronicle" className="exp-intro">
+          <p className="exp-intro" aria-label="Lead chronicle">
                   {LEAD_CHRONICLE}
                 </p>
               </div>

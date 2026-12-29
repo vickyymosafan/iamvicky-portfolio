@@ -71,7 +71,7 @@ export function HeroCaseStage() {
 
               <div className="mt-[2.4cqw] flex items-center justify-between border-t border-white/10 pt-[2.2cqw] text-[1.35cqw] tracking-[0.16em] text-white/50">
                 <span>PROD / VERIFIED / SHIPPED</span>
-                <span className="text-primary">88/88 TES</span>
+                <span className="text-primary">125/125 TES</span>
               </div>
             </div>
 

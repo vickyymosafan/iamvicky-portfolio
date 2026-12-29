@@ -16,7 +16,7 @@ export const AI_WORKFLOW_STAGES: AiWorkflowStage[] = [
     artifactLanguage: "YAML",
     statusLine: "Blueprint Linter: 0 kontradiksi - REQ-001..N terkompilasi bersih",
     readableFlow: {
-      input: "Ide awal pengguna atau spesifikasi Markdown plus pemindaian langsung repositori workspace.",
+      input: "Ide awal pengguna atau spesifikasi Markdown plus pemindaian langsung repo workspace.",
       process: "Menjalankan 2-4 pertanyaan wawancara adaptif per putaran, melint kontradiksi, dan mengompilasi REQ-ID.",
       verified: "Menulis .craftrig/blueprints/<id>.md + .json sebagai satu kontrak untuk manusia dan agen.",
     },
@@ -86,7 +86,7 @@ export const AI_WORKFLOW_STAGES: AiWorkflowStage[] = [
     shortTitle: "Full-stack & lock",
     tagline: "Irisan vertikal Clean Architecture yang dijaga lock SHA-256 tidak peka huruf besar-kecil",
     description:
-      "Subagen host paralel mengimplementasikan modul vertikal yang bersih di Next.js 16, NestJS/Express, PostgreSQL, Prisma, dan Redis - dilindungi klaim batch atomik, lock path tidak peka huruf besar-kecil, baseline drift SHA-256, dan penulisan file atomik berurutan.",
+      "Subagen host paralel ngerjain modul vertikal yang bersih di Next.js 16, NestJS/Express, PostgreSQL, Prisma, dan Redis - dijaga klaim batch atomik, lock path tidak peka huruf besar-kecil, baseline drift SHA-256, dan penulisan file atomik berurutan.",
     tools: ["Next.js 16 / NestJS", "PostgreSQL + Prisma", "Lock case-insensitive", "Guard sinkron SHA-256"],
     command: "craftrig_claim_ready_batch && craftrig_check_file_sync --sha256",
     terminalTitle: "file-ownership.guard.ts",
@@ -124,7 +124,7 @@ export const AI_WORKFLOW_STAGES: AiWorkflowStage[] = [
     shortTitle: "QA zero-token",
     tagline: "Autopilot menjalankan pengecekan browser dan build deterministik sebelum subagen QA",
     description:
-      "Di state verify, Craftrig memprioritaskan verifikasi CLI dan Playwright tanpa token di 13 viewport (320px-1920px) untuk tema terang dan gelap - memeriksa axe-core WCAG 2.2 AA, kontras alpha-composited, polaritas, kebocoran WebGL, dan alur E2E - sebelum memunculkan 1 task perbaikan tertarget jika gagal.",
+      "Di state verify, Craftrig jalanin verifikasi CLI dan Playwright tanpa token dulu di 13 viewport (320px-1920px) untuk tema terang dan gelap - cek axe-core WCAG 2.2 AA, kontras alpha-composited, polaritas, kebocoran WebGL, dan alur E2E - sebelum memunculkan 1 task perbaikan tertarget kalau gagal.",
     tools: ["Verifikasi zero-token", "Playwright 13-VP", "axe-core + WebGL", "Loop perbaikan tertarget"],
     command: "localhost_inspect_responsive && localhost_audit_visual_a11y --themes dark,light",
     terminalTitle: "zero-token-qa.receipt.json",

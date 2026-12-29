@@ -35,7 +35,7 @@ export const HOME_COPY = {
       ticketRows: [
         { label: "Proyek dikirim", value: "21" },
         { label: "Tools Craftrig", value: "40" },
-        { label: "Tes lulus", value: "88/88" },
+        { label: "Tes lulus", value: "125/125" },
       ],
       screenLabel: "vickylabs / production systems",
       screenStatus: "ALL SYSTEMS VERIFIED",
@@ -43,7 +43,7 @@ export const HOME_COPY = {
     metrics: [
       { value: "21", label: "proyek dikirim" },
       { value: "40", label: "tools Craftrig MCP" },
-      { value: "88/88", label: "tes lulus" },
+      { value: "125/125", label: "tes lulus" },
     ],
   },
   story: {
@@ -55,7 +55,7 @@ export const HOME_COPY = {
       {
         eyebrow: "01 / MEMAHAMI MASALAH",
         title: "Kebutuhan dibuat bisa diuji.",
-        body: "Ide diterjemahkan menjadi tujuan, batasan, dan kriteria keberhasilan yang dapat dipahami sebelum kode ditulis.",
+        body: "Ide diterjemahkan jadi tujuan, batasan, dan kriteria keberhasilan yang bisa dipahami sebelum kode ditulis.",
         proof: "PRD dan acceptance criteria",
       },
       {
@@ -152,7 +152,7 @@ export const PROJECT_COPY: Record<string, {
     subtitle: "Governance untuk workflow coding agent",
     summary: "Rig MCP yang mengatur blueprint, dependency graph, file ownership, dan quality gate untuk delivery berbasis AI.",
     problem: "Bantuan coding agent butuh batas file, urutan kerja, dan bukti rilis agar tetap bisa diaudit.",
-    solution: "Craftrig mengubah kebutuhan menjadi DAG task, menerapkan file lock, lalu mengumpulkan evidence sebelum rilis.",
+    solution: "Craftrig mengubah kebutuhan jadi DAG task, menerapkan file lock, lalu mengumpulkan evidence sebelum rilis.",
     decisions: ["Task disusun berdasarkan dependency graph.", "File lock mencegah dua task menulis area yang sama.", "Playwright, Axe, dan test suite jadi bagian quality gate."],
   },
   "buildflow-erp": {
@@ -173,7 +173,7 @@ export const PROJECT_COPY: Record<string, {
     subtitle: "Pemantauan kesehatan lansia offline-first - HAKI terdaftar (HAKI / DJKI)",
     summary: "PWA layanan kesehatan komunitas dengan hak cipta nasional terdaftar (HAKI / DJKI) yang memungkinkan petugas lapangan mencatat biometrik lansia secara offline lewat QR ID pasien dengan klasifikasi risiko klinis otomatis.",
     problem: "Petugas kesehatan komunitas sering bekerja di lingkungan minim koneksi sambil menghitung risiko tekanan darah, glukosa, asam urat, dan kolesterol secara manual di kertas.",
-    solution: "Menghadirkan PWA offline-first Next.js + Dexie.js IndexedDB dengan pemindaian QR pasien dan dashboard tren klinis Recharts yang terhubung ke REST API Express.js + TypeScript + Prisma + PostgreSQL yang diperkuat.",
+    solution: "Menghadirkan PWA offline-first Next.js + Dexie.js IndexedDB dengan pemindaian QR pasien dan dashboard tren klinis Recharts yang nyambung ke REST API Express.js + TypeScript + Prisma + PostgreSQL yang dikeraskan.",
     decisions: ["Memperkuat backend dengan autentikasi JWT cookie httpOnly, RBAC Admin & Petugas Kesehatan, validasi skema Zod, dan rate limiting request.", "Mencakup endpoint API klinis dan autentikasi kritis dengan suite integration test Jest dan Supertest otomatis.", "Menerapkan persistensi lokal Dexie.js IndexedDB agar pemeriksaan tetap berjalan offline dan tersinkron dengan andal saat koneksi kembali."],
   },
   "destino-copytrade": {

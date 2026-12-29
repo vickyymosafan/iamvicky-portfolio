@@ -113,7 +113,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", gap: 36 }}>
-            <span style={{ color: "#C8F169", fontWeight: 700 }}>Craftrig MCP (40 Tools · 88/88)</span>
+            <span style={{ color: "#C8F169", fontWeight: 700 }}>Craftrig MCP (40 Tools · 125/125)</span>
             <span style={{ color: "#7DD3FC", fontWeight: 700 }}>BuildFlow ERP 12 Modul</span>
             <span style={{ color: "#FF8A72", fontWeight: 700 }}>NexaPip Marketplace</span>
           </div>

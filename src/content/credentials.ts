@@ -22,7 +22,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Gemini Vision & Multi-LLM",
       "Hybrid RAG (BM25 + wRRF)",
       "Kahn DAG & SHA-256 Locks",
-      "21 Portable Agent Skills",
+      "16 Portable Agent Skills",
     ],
   },
   {
