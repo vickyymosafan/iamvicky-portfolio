@@ -75,7 +75,23 @@ export const metadata: Metadata = {
     title: "Vicky Mosafan | Product Engineer & AI Systems",
     description:
       "Produk digital production-grade, sistem AI, dan workflow engineering yang bisa dicek, bukan cuma diklaim.",
+    url: "/",
+    siteName: "Vicky Mosafan",
+    locale: "id_ID",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vicky Mosafan | Product Engineer & AI Systems",
+    description:
+      "Produk digital production-grade, sistem AI, dan workflow engineering yang bisa dicek, bukan cuma diklaim.",
+  },
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
