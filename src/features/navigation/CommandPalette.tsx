@@ -120,7 +120,7 @@ export function CommandPalette({
         id: "sec-ai",
         group: "Bagian portofolio",
         label: "04 · Workflow AI",
-        hint: "Craftrig MCP",
+        hint: "Craftrig + MotionCraft",
         keywords: "ai workflow process claude antigravity prd craftrig dag",
         icon: ArrowRight,
         run: () => goTo("#workflow"),

@@ -46,8 +46,8 @@ export function CaseStudyModules({
           </p>
           <h2 className="study-h2">Modul yang benar-benar dikirim</h2>
           <p className="study-lede">
-            Ini bukan daftar fitur di slide. Setiap modul di bawah punya batas
-            tanggung jawab yang jelas dan kemampuan yang bisa ditelusuri kembali
+            Ini bukan daftar fitur di slide. Tiap modul di bawah punya batas
+            tanggung jawab yang jelas dan kemampuan yang bisa dilacak balik
             ke kode {shortTitle}.
           </p>
         </header>

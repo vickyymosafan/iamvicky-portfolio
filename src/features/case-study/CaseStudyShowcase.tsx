@@ -105,8 +105,8 @@ export function CaseStudyShowcase({
             <h2 className="study-h2">Lihat produk aslinya, bukan mockup</h2>
             <p className="study-lede">
               Semua tangkapan layar di bawah diambil dari aplikasi yang benar-benar
-              berjalan. Pilih layar untuk membaca konteksnya, lalu perbesar kalau
-              ingin memeriksa detail antarmuka lebih dekat.
+              jalan. Pilih layar buat baca konteksnya, lalu perbesar kalau mau
+              cek detail antarmuka lebih dekat.
             </p>
           </div>
           <span className="study-count-badge">

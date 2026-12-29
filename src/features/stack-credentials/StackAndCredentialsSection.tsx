@@ -50,7 +50,7 @@ export function StackAndCredentialsSection() {
             </div>
             <h2 className="font-heading text-3xl font-bold leading-[1.04] tracking-[-0.025em] text-foreground sm:text-5xl">
               Stack engineering,{" "}
-              <span className="text-primary">riset, dan bukti terverifikasi.</span>
+              <span className="text-primary">riset, dan bukti yang bisa dicek.</span>
             </h2>
             <p
               aria-label="Lead galeri"
@@ -59,8 +59,8 @@ export function StackAndCredentialsSection() {
               Setiap klaim di halaman ini bisa dilacak ke sumbernya.
             </p>
             <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Kompetensi teknis, publikasi, kekayaan intelektual, dan kredensial yang dapat
-              ditelusuri langsung ke sumber resminya.
+              Kompetensi teknis, publikasi, kekayaan intelektual, dan kredensial yang bisa
+              ditelusuri langsung ke sumber resminya - bukan sekadar daftar di slide.
             </p>
           </div>
 

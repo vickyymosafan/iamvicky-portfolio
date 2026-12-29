@@ -222,7 +222,7 @@ export const ARVEN_CASE_STUDY: CaseStudyRecord = {
       summary: "Showroom React Three Fiber 9 lazy-load dan engine styling mannequin rig dengan fallback Commerce-First yang terverifikasi.",
       capabilities: [
         "Mannequin rig berbasis slot yang memadukan garment Outerwear, Top, Bottom, dan Footwear",
-        "Tata kelola AssetStatus memastikan hanya model GLB yang lolos QA yang dirender live",
+        "AssetStatus dijaga ketat: cuma model GLB yang lolos QA yang dirender live",
         "Degradasi anggun ke poster editorial pilihan di GPU mobile yang terbatas",
       ],
     },

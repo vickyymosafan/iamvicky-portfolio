@@ -6,17 +6,17 @@ const PILLARS = [
   {
     number: "01",
     title: "Produk yang bisa dipakai",
-    body: "Dibangun dari masalah nyata, bukan sekadar tampilan: alur yang dipahami pengguna sebelum satu baris UI ditulis.",
+    body: "Mulai dari masalah nyata, bukan sekadar tampilan: alur dipahami pengguna dulu sebelum satu baris UI ditulis.",
   },
   {
     number: "02",
     title: "Sistem yang bisa diuji",
-    body: "Kontrak API, skema data, dan quality gate yang eksplisit sehingga setiap klaim bisa diverifikasi ulang.",
+    body: "Kontrak API, skema data, dan quality gate yang eksplisit - jadi tiap klaim bisa dicek ulang, bukan cuma dipercaya.",
   },
   {
     number: "03",
     title: "Keputusan yang bisa dijelaskan",
-    body: "Setiap pilihan teknis tercatat dengan alasannya, dari PRD dan ERD sampai keputusan rilis.",
+    body: "Tiap pilihan teknis dicatat plus alasannya, dari PRD dan ERD sampai keputusan rilis.",
   },
 ];
 

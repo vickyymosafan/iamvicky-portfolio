@@ -25,7 +25,7 @@ const CINEMATIC_QUERY =
   "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
 const LEAD_CHRONICLE =
-  "Lima fase karier yang saya jalani end-to-end: dari riset dan arsitektur sampai rilis produk yang dipakai pengguna nyata.";
+  "Lima fase karier yang saya lewati end-to-end: dari riset dan arsitektur sampai rilis produk yang dipakai pengguna nyata.";
 
 /**
  * MotionCraft Chapter 05 — "Career Monograph":

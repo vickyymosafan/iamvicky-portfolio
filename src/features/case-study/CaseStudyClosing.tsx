@@ -42,7 +42,7 @@ export function CaseStudyClosing({
             Itu cerita lengkap {study.shortTitle}: dari masalah yang memicu
             pembangunannya, UI asli yang dipakai, alur kerja, sampai aturan
             teknis yang menjaga hasilnya tetap konsisten. Kalau ada bagian yang
-            ingin kamu bedah lebih dalam, repo dan tautan proyeknya ada di bawah.
+            mau kamu bedah lebih dalam, repo dan tautan proyeknya ada di bawah.
           </p>
 
           <div className="study-closing-actions">

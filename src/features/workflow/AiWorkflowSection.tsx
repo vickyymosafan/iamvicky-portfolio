@@ -39,11 +39,11 @@ const STAGE_ICONS = [FileCode2, GitBranch, Layers, CheckCircle2, ShieldCheck] as
 /** One Indonesian narrative sentence per topology preset (stage-header story mode). */
 const TOPOLOGY_NARRATIVES: Record<TopologyId, string> = {
   craftrig:
-    "Blueprint yang sudah dilint dikompilasi menjadi DAG Kahn deterministik: setiap tahap punya skill, batas token, dan bukti yang bisa diaudit ulang.",
+    "Blueprint yang sudah dilint dikompilasi jadi DAG Kahn deterministik: tiap tahap punya skill, batas token, dan bukti yang bisa diaudit ulang. OpenCode pegang loop LLM, Craftrig pegang kontrolnya.",
   rag:
-    "pgvector dan BM25 digabung lewat wRRF dengan jalur cepat Redis, lalu loop Self-Critic menolak jawaban yang belum lolos bukti.",
+    "pgvector dan BM25 digabung lewat wRRF dengan jalur cepat Redis, lalu loop Self-Critic nolak jawaban yang belum lolos bukti.",
   outbox:
-    "Perubahan ledger dikirim lewat Outbox BullMQ dengan idempotensi, sehingga double-entry tetap konsisten sampai ke QA akhir.",
+    "Perubahan ledger dikirim lewat Outbox BullMQ dengan idempotensi, jadi double-entry tetap konsisten sampai QA akhir.",
 };
 
 interface TimelineMoment {
@@ -71,25 +71,25 @@ const TOPOLOGY_PRESETS: Record<
     edgeColor: string;
   }
 > = {
-  craftrig: {
-    label: "CRAFTRIG DAG",
-    subtitle: "Pipeline jalur kritis Kahn · 40 tools MCP · 88/88 tes",
-    packetColor: "#C8F169",
-    edgeColor: "rgba(200, 241, 105, 0.34)",
-  },
-  rag: {
-    label: "HYBRID RAG",
-    subtitle: "pgvector + BM25 wRRF + jalur cepat Redis 694ms + loop Self-Critic",
-    packetColor: "#7DD3FC",
-    edgeColor: "rgba(125, 211, 252, 0.34)",
-  },
-  outbox: {
-    label: "ERP OUTBOX",
-    subtitle: "NestJS CQRS → Redis 7 BullMQ Outbox → ledger double-entry dan QA",
-    packetColor: "#FF8A72",
-    edgeColor: "rgba(255, 138, 114, 0.34)",
-  },
-};
+    craftrig: {
+      label: "CRAFTRIG DAG",
+      subtitle: "Pipeline jalur kritis Kahn · 39 tools MCP · 125/125 tes",
+      packetColor: "#C8F169",
+      edgeColor: "rgba(200, 241, 105, 0.34)",
+    },
+    rag: {
+      label: "HYBRID RAG",
+      subtitle: "pgvector + BM25 wRRF + jalur cepat Redis 694ms + loop Self-Critic",
+      packetColor: "#7DD3FC",
+      edgeColor: "rgba(125, 211, 252, 0.34)",
+    },
+    outbox: {
+      label: "ERP OUTBOX",
+      subtitle: "NestJS CQRS -> Redis 7 BullMQ Outbox -> ledger double-entry dan QA",
+      packetColor: "#FF8A72",
+      edgeColor: "rgba(255, 138, 114, 0.34)",
+    },
+  };
 
 /**
  * MotionCraft Chapter 04 — "Workflow Observatory":
@@ -238,14 +238,15 @@ export function AiWorkflowSection() {
               <div className="wf-header-copy">
                 <p className="wf-kicker">
                   <Cpu aria-hidden="true" />
-                  <span>04 // WORKFLOW AI YANG DAPAT DIPERIKSA</span>
+                  <span>04 // WORKFLOW AI YANG BISA DICEK</span>
                 </p>
                 <h2 className="wf-title">
-                  Workflow AI <span>yang dapat diperiksa.</span>
+                  Workflow AI <span>yang bisa dicek, bukan cuma dipamerin.</span>
                 </h2>
                 <p className="wf-intro">
                   Lima tahap dalam satu alur yang bisa dibedah: blueprint, orkestrasi task,
                   implementasi modular, QA deterministik, sampai quality gate dan rilis.
+                  Craftrig mengorkestrasi dan memverifikasi, MotionCraft menentukan arah desain.
                 </p>
               </div>
 

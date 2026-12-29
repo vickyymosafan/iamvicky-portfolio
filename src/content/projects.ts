@@ -131,21 +131,21 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "MCP & Agentic",
     year: "2026",
     image: "/images/redesign/proj-mcp-craftrig.webp",
-    featuredTag: "MCP SDK v2 · 40 Tools · 88/88 Tes",
+    featuredTag: "MCP SDK v2 · 40 Tools · 125/125 Tes",
     summary:
-      "Open-source Strict TypeScript MCP server designed as a deterministic control, state, and verification layer—with zero hidden LLMs—keeping Antigravity, Claude Code, Cursor, VS Code Copilot, and Windsurf aligned via Kahn DAG autopilot, SHA-256 file locks, and zero-token Playwright QA.",
+      "Server MCP TypeScript Strict open-source yang jadi lapisan kontrol, state, dan verifikasi deterministik - tanpa LLM tersembunyi - menjaga OpenCode, Claude Code, Cursor, VS Code Copilot, dan Windsurf tetap selaras lewat autopilot DAG Kahn, file lock SHA-256, dan QA Playwright zero-token.",
     problem:
-      "Autonomous coding agents often drift off-specification, overwrite shared files across case-insensitive OS paths, trigger IDE save conflicts, or report UI checks as passed without inspecting a live browser.",
+      "Coding agent otonom sering melenceng dari spesifikasi, menimpa file bersama lintas path OS yang beda huruf besar-kecil, memicu konflik save IDE, atau melapor UI check lolos tanpa buka browser sungguhan.",
     solution:
-      "Built Craftrig MCP (Strict TypeScript, MCP SDK v2, Node >= 22.12, 40 tools, 21 portable Agent Skills, 88/88 passing tests) combining Blueprint Architect interviews, Kahn critical-path DAG autopilot, case-insensitive SHA-256 file locks, zero-token 13-viewport Playwright/axe/WebGL QA, and anti-gaming quality gates.",
+      "Bikin Craftrig MCP (TypeScript Strict, MCP SDK v2, Node >= 22.12, 40 tools, 16 portable Agent Skills, 125/125 tes lulus) yang gabungkan wawancara Blueprint Architect, autopilot DAG Kahn jalur kritis, file lock SHA-256 case-insensitive, QA zero-token 13 viewport Playwright/axe/WebGL, dan quality gate anti-gaming.",
     engineeringDecisions: [
-      "Deterministic control layer (no hidden LLMs, no vector/RRF RAG): rule-based SkillRouter, Kahn topological sort, and reverse DP compile blueprint phases into compact <= 2,500-token task packets.",
-      "Zero-conflict file I/O: per-path AsyncMutex serialized atomic writes, Windows EPERM/EBUSY retries, case-insensitive ownership locks, SHA-256 drift baselines, and mandatory fileSyncAudit stale-tab protection.",
-      "Zero-token deterministic QA runs first (13-viewport Playwright, dual-theme @axe-core/playwright, WebGL guard) before QA subagents; anti-gaming gates synthesize Conventional Commits 1.0.0 with noPush: true.",
+      "Lapisan kontrol deterministik (tanpa LLM tersembunyi, tanpa vector/RRF RAG): SkillRouter berbasis rule, Kahn topological sort, dan reverse DP mengompilasi fase blueprint jadi task packet ringkas <= 2.500 token.",
+      "File I/O tanpa konflik: tulisan atomik terserialisasi AsyncMutex per path, retry Windows EPERM/EBUSY, lock kepemilikan case-insensitive, baseline drift SHA-256, dan fileSyncAudit proteksi stale-tab yang wajib.",
+      "QA deterministik zero-token jalan dulu (Playwright 13 viewport, dual-theme @axe-core/playwright, WebGL guard) sebelum subagen QA; gate anti-gaming menyusun Conventional Commits 1.0.0 dengan noPush: true.",
     ],
     metrics: [
       { label: "Permukaan MCP", value: "40 Tools", detail: "SDK v2 · 6 grup tool" },
-      { label: "Suite Tes", value: "88/88", detail: "Strict TypeScript LULUS" },
+      { label: "Suite Tes", value: "125/125", detail: "Strict TypeScript LULUS" },
       { label: "Matriks QA", value: "13 VP", detail: "Playwright zero-token" },
     ],
     tech: ["TypeScript", "MCP SDK v2", "Playwright + Axe", "SQLite WAL", "Kahn DAG", "Node 22"],
@@ -162,8 +162,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
     ],
     architecture: [
-      { id: "agent", label: "5 MCP Hosts", sublabel: "Antigravity · Claude · Cursor", layer: "ai" },
-      { id: "dag", label: "Blueprint + Kahn DAG", sublabel: "40 Tools · 21 Skills", layer: "orchestration" },
+      { id: "agent", label: "6 MCP Hosts", sublabel: "OpenCode · Claude · Cursor", layer: "ai" },
+      { id: "dag", label: "Blueprint + Kahn DAG", sublabel: "39 Tools · 16 Skills", layer: "orchestration" },
       { id: "qa", label: "Zero-Token QA", sublabel: "13-VP · Axe · WebGL", layer: "client" },
       { id: "gate", label: "Anti-Gaming Gate", sublabel: "fileSyncAudit · noPush", layer: "data" },
     ],
@@ -404,7 +404,7 @@ export const ADDITIONAL_PROJECTS: AdditionalProject[] = [
     tags: ["MCP Server", "Three.js", "Playwright"],
     image: "/images/redesign/proj-mcp-craftrig.webp",
     focus:
-      "Server Model Context Protocol khusus yang menyediakan 20+ tools diagnostik WebGL dan scene 3D, termasuk audit tabrakan Box3, snapshot multi-sudut, dan visual pixel diffing.",
+      "Server Model Context Protocol khusus yang nyediain 20+ tools diagnostik WebGL dan scene 3D, termasuk audit tabrakan Box3, snapshot multi-sudut, dan visual pixel diffing.",
     href: "https://github.com/vickyymosafan/mcp_threejs-visual-qa",
     featured: true,
   },

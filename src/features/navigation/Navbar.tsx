@@ -123,6 +123,7 @@ export function Navbar() {
         <a
           href="#hero"
           onClick={(event) => handleNavClick(event, "hero")}
+          aria-label="Vicky Mosafan - kembali ke beranda"
           className="group inline-flex min-h-10 shrink-0 items-center gap-2.5 rounded-full pr-1 text-foreground"
         >
           <BrandLogo size={34} className="shrink-0 transition-transform duration-200 group-hover:rotate-6" />

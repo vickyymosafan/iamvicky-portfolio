@@ -40,7 +40,7 @@ export function CaseStudyArchitecture({
           <h2 className="study-h2">Arsitektur &amp; aturan yang dijaga</h2>
           <p className="study-lede">
             Tampilan boleh berubah, tapi fondasi ini yang bikin sistemnya tetap
-            bisa dipercaya. Diagram alurnya nyata, dan setiap aturan di bawah
+            bisa dipercaya. Diagram alurnya nyata, dan tiap aturan di bawah
             punya konsekuensi teknis yang jelas.
           </p>
         </SectionReveal>

@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://vickylabs.vercel.app"),
   title: "Vicky Mosafan | Product Engineer & AI Systems",
   description:
-    "Product Engineer yang membangun produk digital production-grade dengan fondasi full-stack dan workflow AI yang disiplin.",
+    "Product Engineer yang bangun produk digital production-grade: full-stack yang kuat, workflow AI yang disiplin - Craftrig untuk orkestrasi & verifikasi, MotionCraft untuk arah desain.",
   keywords: [
     "M. Vicky Mosafan",
     "Product Engineer",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vicky Mosafan | Product Engineer & AI Systems",
     description:
-      "Produk digital production-grade, sistem AI, dan workflow engineering yang dapat diperiksa.",
+      "Produk digital production-grade, sistem AI, dan workflow engineering yang bisa dicek, bukan cuma diklaim.",
     type: "website",
   },
 };

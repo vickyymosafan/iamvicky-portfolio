@@ -117,9 +117,8 @@ export function CaseStudyFlow({
               <p className="study-flow-current-actor">{activeStep?.actor}</p>
             </m.div>
             <p className="study-flow-hint">
-              Gulir untuk mengikuti urutan. Setiap langkah menunjukkan apa yang
-              dilakukan pengguna, apa yang dikerjakan sistem, dan jaminan yang
-              dijaga.
+              Gulir buat ikut urutannya. Tiap langkah nunjukin apa yang dilakukan
+              pengguna, apa yang dikerjakan sistem, dan jaminan yang dijaga.
             </p>
           </aside>
 
@@ -152,15 +151,15 @@ export function CaseStudyFlow({
 
                 <dl className="study-flow-details">
                   <div>
-                    <dt>Yang dilakukan pengguna</dt>
+                    <dt>Pengguna</dt>
                     <dd>{step.userAction}</dd>
                   </div>
                   <div>
-                    <dt>Yang dikerjakan sistem</dt>
+                    <dt>Sistem</dt>
                     <dd>{step.systemAction}</dd>
                   </div>
                   <div className="study-flow-guarantee">
-                    <dt>Jaminan teknis</dt>
+                    <dt>Jaminan</dt>
                     <dd>{step.guarantee}</dd>
                   </div>
                 </dl>

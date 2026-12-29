@@ -4,7 +4,7 @@ export const PROFILE = {
   roleTitle: "Full-Stack Developer & AI-Augmented Engineer",
   shortRole: "Full-Stack Developer",
   location: "Jember, Jawa Timur, Indonesia",
-  availability: "Terbuka untuk peran Full-Stack, Frontend & Backend · Remote / Hybrid / On-site",
+  availability: "Terbuka untuk peran Full-Stack, Frontend & Backend - Remote / Hybrid / On-site",
   email: "mvickymosafan@gmail.com",
   phone: "+62 851-7955-6798",
   phoneHref: "tel:+6285179556798",
@@ -13,15 +13,15 @@ export const PROFILE = {
   heroHeadlineMid: "AI-Assisted & MCP.",
   heroHeadlineAccent: "Reliable Production.",
   summary:
-    "Menulis kode lebih cepat dengan AI itu mudah; menjaganya tetap bersih, aman, dan andal di produksi adalah tantangan engineering yang sesungguhnya. Saya M. Vicky Mosafan, Full-Stack Developer yang memadukan Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, dan Redis—didukung Kotlin dan Rust—dengan workflow AI yang deterministik.",
+    "Nulis kode cepat pakai AI itu gampang; yang susah adalah menjaga kode tetap bersih, aman, dan andal di produksi. Saya M. Vicky Mosafan, Full-Stack Developer yang gabungin Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, dan Redis - plus Kotlin dan Rust - dengan AI workflow yang deterministik.",
   aboutEyebrow: "TENTANG SAYA",
   aboutHeadline: "Fondasi Software Klasik, Dipadukan dengan Craftrig MCP",
   aboutStory:
-    "Saya Full-Stack Developer yang berfokus pada Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, dan Redis—didukung Kotlin dan Rust—serta memadukan fondasi software klasik dengan workflow berbantuan AI. Setiap proyek dimulai dari PRD terstruktur, ERD relasional, dan batas modul yang bersih, bukan prompting buta.",
+    "Saya Full-Stack Developer yang fokus di Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, dan Redis - didukung Kotlin dan Rust - sambil gabungin fondasi software klasik dengan workflow berbantuan AI. Tiap proyek mulai dari PRD terstruktur, ERD relasional, dan batas modul yang bersih, bukan prompting buta.",
   aboutParagraphs: [
-    "Saya Full-Stack Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, Redis—didukung Kotlin dan Rust) yang memadukan fondasi software klasik dengan rekayasa berbantuan AI yang disiplin. Setiap build dimulai dari PRD terstruktur, ERD database ternormalisasi, dan batas modul yang eksplisit, bukan prompting ad-hoc.",
-    "Agar delivery berbantuan AI tetap andal sehari-hari, saya membuat Craftrig MCP—server MCP TypeScript open-source (40 tools, 21 Portable Agent Skills, 88/88 tes lulus) yang menyelaraskan coding agent seperti Claude Code, Google Antigravity, dan Cursor melalui rencana task berurutan dependensi, lock tulis file eksklusif, serta audit Playwright 13 viewport dan aksesibilitas otomatis.",
-    "Disiplin itu mendasari pekerjaan produksi dan riset di 21 proyek terkirim—dari ERP konstruksi 12 modul (BuildFlow) dan marketplace MT5 (NexaPip) hingga artikel Hybrid RAG yang ditinjau sejawat (SEJURNAL 2026: 91,67% Recall, 1,00 MRR, latensi Redis 26× lebih cepat), PWA Digital Posyandu offline-first dengan hak cipta terdaftar (HAKI / DJKI), dan 11 produk MetaTrader 5 dengan rating 5.0 / 5.0.",
+    "Saya Full-Stack Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, Redis - didukung Kotlin dan Rust) yang gabungin fondasi software klasik dengan rekayasa berbantuan AI yang disiplin. Tiap build mulai dari PRD terstruktur, ERD database ternormalisasi, dan batas modul yang eksplisit, bukan prompting ad-hoc.",
+    "Biar delivery berbantuan AI tetap andal tiap hari, saya bikin Craftrig MCP - server MCP TypeScript open-source (40 tools, 16 Portable Agent Skills, 125/125 tes lulus) yang menyelaraskan coding agent seperti OpenCode, Claude Code, Google Antigravity, dan Cursor lewat rencana task berurutan dependensi, file lock eksklusif, serta audit Playwright 13 viewport dan aksesibilitas otomatis.",
+    "Disiplin itu yang mendasari kerja produksi dan riset di 21 proyek terkirim - dari ERP konstruksi 12 modul (BuildFlow) dan marketplace MT5 (NexaPip) sampai artikel Hybrid RAG yang ditinjau sejawat (SEJURNAL 2026: 91,67% Recall, 1,00 MRR, latensi Redis 26x lebih cepat), PWA Digital Posyandu offline-first dengan hak cipta terdaftar (HAKI / DJKI), dan 11 produk MetaTrader 5 dengan rating 5.0 / 5.0.",
   ],
   aboutShortBio:
     "S1 Sistem Informasi, Universitas Muhammadiyah Jember (IPK 3.94/4.00). Penulis 2 artikel jurnal tinjauan sejawat, 1 hak cipta perangkat lunak terdaftar (HAKI / DJKI), 21 proyek dikirim, dan 22 kredensial terverifikasi.",
@@ -52,7 +52,7 @@ export const PROFILE = {
     {
       value: "3.94",
       label: "IPK / 4.00",
-      sub: "2 Artikel · 1 HAKI",
+      sub: "2 Artikel - 1 HAKI",
     },
   ],
   journeyHighlights: [
@@ -74,7 +74,7 @@ export const PROFILE = {
     "Playwright",
   ],
   educationSummary:
-    "S1 Sistem Informasi, Universitas Muhammadiyah Jember (IPK 3.94/4.00) · 2 Artikel Tinjauan Sejawat · 1 HAKI Terdaftar (HAKI / DJKI)",
+    "S1 Sistem Informasi, Universitas Muhammadiyah Jember (IPK 3.94/4.00) - 2 Artikel Tinjauan Sejawat - 1 HAKI Terdaftar (HAKI / DJKI)",
   metrics: {
     gpa: "3.94",
     gpaBadge: "GPA 3.94",
@@ -83,7 +83,7 @@ export const PROFILE = {
     publicationsCount: "2",
     craftrigToolsCount: "40",
     craftrigTestsScore: "88/88",
-    craftrigSummaryBadge: "40 Tools · 88/88 tests",
+    craftrigSummaryBadge: "40 Tools - 88/88 tests",
   },
   careerHighlights: [
     { value: "21", label: "Proyek terkirim", tone: "primary" },

@@ -166,7 +166,7 @@ export function ProjectCaseStudyDialog({
               {/* Key metrics */}
               <section aria-labelledby={`${titleId}-metrics`}>
                 <h3 id={`${titleId}-metrics`} className="case-kicker">
-                  Metrik sumber
+                  Angka kuncinya
                 </h3>
                 <ul className="case-metrics">
                   {project.metrics.map((metric) => (
@@ -265,7 +265,7 @@ export function ProjectCaseStudyDialog({
               {secondaryLinks.length > 0 ? (
                 <section aria-labelledby={`${titleId}-links`}>
                   <h3 id={`${titleId}-links`} className="case-kicker">
-                    Tautan proyek
+                    Link proyek
                   </h3>
                   <ul className="case-links">
                     {secondaryLinks.map((link) => (
