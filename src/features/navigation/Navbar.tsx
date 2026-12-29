@@ -12,7 +12,9 @@ import { BrandLogo } from "@/shared/ui/BrandLogo";
 import { usePortfolioInteractions } from "@/shared/providers/PortfolioInteractionsContext";
 
 export const SYSTEMS_NAV_ITEMS = [
+  { id: "story", index: "01", label: "Story" },
   { id: "projects", index: "02", label: HOME_COPY.navigation.work },
+  { id: "archive", index: "03", label: "Archive" },
   { id: "workflow", index: "04", label: HOME_COPY.navigation.process },
   { id: "experience", index: "05", label: HOME_COPY.navigation.experience },
   { id: "stack", index: "06", label: HOME_COPY.navigation.stack },
@@ -28,10 +30,10 @@ export const STORY_NAV_ITEMS = [
 
 export const STORY_SPY_MAP: readonly ScrollSpyEntry[] = [
   { id: "hero", navId: "hero" },
-  { id: "story", navId: "workflow" },
+  { id: "story", navId: "story" },
   { id: "projects", navId: "projects" },
-  { id: "archive", navId: "projects" },
   { id: "workflow", navId: "workflow" },
+  { id: "archive", navId: "archive" },
   { id: "experience", navId: "experience" },
   { id: "stack", navId: "stack" },
   { id: "about", navId: "about" },
