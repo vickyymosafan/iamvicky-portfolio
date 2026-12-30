@@ -89,8 +89,9 @@ Pixel-aligned studio portrait pair (3:2 studio plate + transparent foreground su
 
 | Z-Index | Layer | Role | Parallax Factor |
 | :--- | :--- | :--- | :--- |
-| 1 | `studio-plate-and-wordmark` | 3:2 photographic studio plate (top -73.125u overhang) behind full-width vertical-gradient SVG wordmark (z=3) | `0` |
-| 4 | `subject-cutout-and-props` | Pixel-aligned transparent portrait cutout (z=4) overlapping wordmark + hanging lanyard ID badge (z=5, pivot 288,0) + tilted Caveat Brush handwriting (z=6) | `0.2` |
+| 1 | `stage-plate-and-wordmark` | 16:9 Nano Banana 3 emerald cyclorama plate (`hero-3d-plate.webp`, right-anchored) behind full-width vertical-gradient SVG wordmark | `0` |
+| 2 | `bob-3d-monolith` | Bob-modeled glass laptop monolith (`hero-monolith.glb`, Meshopt) rendered live by Three.js on desktop; `hero-monolith-fallback.webp` render elsewhere | `0.15` |
+| 3 | `lanyard-id-badge` | Hanging lanyard ID badge (pivot 288,0) + tilted Caveat Brush handwriting | `0.2` |
 | 6 | `camera-dive-and-case-screen` | Blob-preloaded eased-playbackRate dive clip (z=6) -> centred laptop case plate (z=7) -> exact bezel .screen video player with glass sheen & shutter flash (z=8) | `1` |
 | 20 | `tactile-paper-ui` | Viewport-pinned white paper nav tags, dripping scroll hint, punched paper ticket card, case description + counter, and circular prev/next buttons | `0` |
 

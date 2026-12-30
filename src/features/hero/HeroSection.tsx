@@ -28,16 +28,20 @@ export const HERO_BEATS = {
  * Scroll-driven cinematic hero ("movie by scrolling"):
  * - 400svh scroll track on desktop (fine pointer, motion-safe) with a sticky
  *   100svh stage; GSAP scrubs a three-act sequence:
- *   01 studio film → 02 camera dive into the laptop screen portal (Nano Banana
- *   3 portal → interface-world plates, rotating lens iris ring closing in,
- *   glass UI tiles parallaxing past) → iris-wipe to 03 case stage.
+ *   01 studio film (Nano Banana 3 cyclorama plate + Bob-built 3D monolith
+ *   rendered live with Three.js) → 02 camera dive into the laptop screen
+ *   portal (Nano Banana 3 portal → interface-world plates, rotating lens iris
+ *   ring closing in, glass UI tiles parallaxing past) → iris-wipe to 03 case
+ *   stage.
  * - Motion signature: rotating lens/aperture rack-focus + multi-plane portal
  *   crossfade + scaling lens-barrel iris wipe. This differs from the Cara Kerja
  *   vertical dolly, Karya horizontal reel, Workflow orbital turntable, Archive
  *   exploded Z film gate and Experience folio page-turn.
  * - Framer Motion animates the living inner planes (lens ring rotation, portal
  *   breathing, tile float) only while the dive beat is active; GSAP scrubs the
- *   outer wrappers plus the iris wipe. No video, no WebGL, no Three.js.
+ *   outer wrappers plus the iris wipe. Three.js runs only for the Act 01
+ *   monolith and is dynamically imported on desktop fine-pointer motion-safe
+ *   devices; mobile / reduced motion gets the pre-rendered Bob fallback.
  * - Same layers stack in normal flow on mobile / reduced motion: static film
  *   hero + editorial copy, then the case stage as a regular block.
  */
@@ -219,7 +223,7 @@ export function HeroSection() {
       className="hero-movie"
     >
       <div className="hero-movie-stage">
-        <HeroFilmLayer />
+        <HeroFilmLayer paused={diveActive} />
         <HeroEditorial />
         <HeroDiveLayer active={diveActive} />
         <HeroCaseStage />

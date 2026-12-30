@@ -39,7 +39,7 @@ const DIVE_ASSETS = [
 ];
 
 describe("HeroSection cinematic scroll sequence", () => {
-  it("renders the three acts with a single h1 and the existing studio assets", () => {
+  it("renders the three acts with a single h1 and the new studio + 3D assets", () => {
     const { container } = render(<HeroSection />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
@@ -49,10 +49,40 @@ describe("HeroSection cinematic scroll sequence", () => {
     const sources = Array.from(container.querySelectorAll("img")).map(
       (img) => img.getAttribute("src") ?? ""
     );
-    expect(sources.some((src) => src.includes("studio-plate"))).toBe(true);
-    expect(sources.some((src) => src.includes("studio-cutout"))).toBe(true);
+    expect(sources.some((src) => src.includes("hero-3d-plate"))).toBe(true);
+    expect(sources.some((src) => src.includes("hero-monolith-fallback"))).toBe(true);
     expect(sources.some((src) => src.includes("case-plate"))).toBe(true);
     expect(sources.some((src) => src.includes("lanyard-badge"))).toBe(true);
+  });
+
+  it("keeps the 3D stage hidden from assistive tech and never renders the retired studio cutout", () => {
+    const { container } = render(<HeroSection />);
+    const stage = container.querySelector(".hero-3d-stage");
+    expect(stage?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector(".hero-3d-canvas")).toBeTruthy();
+    expect(
+      Array.from(container.querySelectorAll("img")).some((img) =>
+        (img.getAttribute("src") ?? "").includes("studio-cutout")
+      )
+    ).toBe(false);
+  });
+
+  it("ships the Bob model, its fallback render, and the Nano Banana 3 stage plate on disk", () => {
+    const assets = [
+      "hero-3d-plate.webp",
+      "hero-monolith-fallback.webp",
+    ];
+    for (const asset of assets) {
+      const fullPath = path.join(process.cwd(), "public", "assets", asset);
+      expect(fs.existsSync(fullPath), asset).toBe(true);
+      expect(fs.statSync(fullPath).size).toBeGreaterThan(10_000);
+    }
+    const modelPath = path.join(process.cwd(), "public", "assets", "models", "hero-monolith.glb");
+    expect(fs.existsSync(modelPath)).toBe(true);
+    expect(fs.statSync(modelPath).size).toBeGreaterThan(10_000);
+    const pipePath = path.join(process.cwd(), "public", "assets", "models", "hero-monolith.pipe");
+    expect(fs.existsSync(pipePath)).toBe(true);
+    expect(fs.existsSync(path.join(process.cwd(), "public", "assets", "hero-dive-scrub.mp4"))).toBe(false);
   });
 
   it("keeps the dive layer and iris wipe hidden from assistive tech and renders the Nano Banana 3 dive plates", () => {

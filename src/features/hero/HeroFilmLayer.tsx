@@ -1,19 +1,24 @@
 import Image from "next/image";
 import { HOME_COPY } from "@/content";
+import { Hero3DStage } from "./Hero3DStage";
 
 /**
- * Act 01 studio film: plate → wordmark → cutout → lanyard → grade → frame.
+ * Act 01 studio film: plate → wordmark → 3D monolith → lanyard → grade → frame.
  * On mobile it occupies the top of the hero; in the cinematic desktop stage
  * GSAP fades and scales this layer while the copy layer exits.
+ *
+ * The stage plate is a Nano Banana 3 emerald cyclorama (hero-3d-plate.webp);
+ * the subject is the live Bob-built 3D monolith (Hero3DStage, desktop only)
+ * with a pre-rendered Bob fallback for mobile and reduced motion.
  */
-export function HeroFilmLayer() {
+export function HeroFilmLayer({ paused = false }: { paused?: boolean }) {
   return (
     <div className="hero-cine-layer hero-film-layer relative z-0 h-[62svh] min-h-[430px] w-full overflow-hidden sm:h-[66svh] lg:h-full lg:min-h-0">
       <div className="hero-film-reveal absolute inset-0">
         <div className="hero-cine-plate absolute inset-y-0 right-0 w-full will-change-transform lg:right-[-7%] lg:w-[84%] xl:w-[80%]">
-          {/* Emerald studio plate */}
+          {/* Emerald cyclorama stage plate */}
           <Image
-            src="/assets/studio-plate.webp"
+            src="/assets/hero-3d-plate.webp"
             alt=""
             aria-hidden="true"
             fill
@@ -22,23 +27,16 @@ export function HeroFilmLayer() {
             priority
           />
 
-          {/* Giant wordmark behind the subject */}
+          {/* Giant wordmark behind the monolith */}
           <div className="hero-wordmark-reveal pointer-events-none absolute inset-x-0 bottom-[10%] z-[1] overflow-hidden">
             <span className="hero-wordmark block whitespace-nowrap text-center font-cinematic text-[clamp(5rem,22vw,15rem)] uppercase leading-[0.72] tracking-[-0.01em] text-foreground/[0.3] [mask-image:linear-gradient(to_bottom,transparent_2%,black_34%,black_100%)]">
               Mosafan
             </span>
           </div>
 
-          {/* Pixel-aligned transparent subject */}
+          {/* Bob-modeled 3D monolith (Three.js on desktop, Bob render fallback elsewhere) */}
           <div className="absolute inset-0 z-[2]">
-            <Image
-              src="/assets/studio-cutout.webp"
-              alt="Product Engineer memegang laptop di studio emerald"
-              fill
-              sizes="(min-width: 1024px) 84vw, 100vw"
-              className="object-cover object-center"
-              priority
-            />
+            <Hero3DStage paused={paused} />
           </div>
 
           {/* Hanging lanyard badge */}

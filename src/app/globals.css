@@ -4485,6 +4485,54 @@ dialog.native-modal.case-modal::backdrop {
   overflow-x: clip;
 }
 
+/* Act 01 live 3D monolith stage (Bob GLB via Three.js, static render fallback) */
+.hero-3d-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: clamp(0rem, 4vw, 4rem);
+}
+
+.hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: opacity;
+}
+
+.hero-3d-canvas.is-ready {
+  opacity: 1;
+}
+
+.hero-3d-fallback {
+  position: relative;
+  width: min(62%, 34rem);
+  height: auto;
+  object-fit: contain;
+  margin-right: clamp(0rem, 6vw, 5rem);
+  filter: drop-shadow(0 30px 60px rgba(2, 8, 6, 0.55));
+  transition: opacity 0.5s ease;
+}
+
+.hero-3d-fallback.is-hidden {
+  opacity: 0;
+}
+
+@media (max-width: 1023px) {
+  .hero-3d-stage {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .hero-3d-fallback {
+    width: min(74%, 22rem);
+    margin-right: 0;
+  }
+}
+
 /* Layers that only exist in the cinematic desktop sequence */
 .hero-dive-layer,
 .hero-iris-wipe,
