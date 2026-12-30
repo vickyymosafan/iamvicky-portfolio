@@ -1,11 +1,10 @@
-import { ArrowDown, ArrowRight, FileDown, MapPin } from "lucide-react";
+import { ArrowDown, FileDown, MapPin } from "lucide-react";
 import { HOME_COPY, PROFILE } from "@/content";
 import { RippleLink } from "@/shared/motion/ripple";
 import { HeroScrollCta } from "./HeroScrollCta";
 
 /**
  * Editorial copy block: sits over the film on desktop and below it on mobile.
- * In the cinematic sequence the whole shell exits as the camera dives.
  */
 export function HeroEditorial() {
   return (
@@ -97,20 +96,7 @@ export function HeroEditorial() {
           </div>
         </div>
 
-        {/* Bottom scroll rail */}
-        <div className="hero-rise hero-rise-delay-3 mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 font-mono text-[10px] tracking-[0.16em] text-muted sm:mt-10 lg:mt-0">
-          <span className="inline-flex items-center gap-2">
-            <span
-              className="hero-scroll-bead h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_10px_var(--primary)]"
-              aria-hidden="true"
-            />
-            {HOME_COPY.hero.scrollHint}
-          </span>
-          <HeroScrollCta target="#workflow" variant="ghost">
-            CARA KERJA
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </HeroScrollCta>
-        </div>
+        {/* Bottom scroll rail removed: the hero plays on its own, no scroll cue. */}
       </div>
     </div>
   );

@@ -8,13 +8,13 @@
 
 | No | Slot | Mode | Rasio | Target Save Path |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Hero 3D glass monolith (16:9 plate) | `stage-plate-16x9` | `16:9` (2K) | `public/assets/hero-3d-plate.webp` |
+| 1 | Hero 3D glass monolith (16:9 plate) | `stage-plate-16x9` | `16:9` (2K) | `public/assets/hero-nb3-plate.webp` |
 
 ---
 
 ## 1. Hero 3D glass monolith (16:9 plate) (`hero-3d-monolith`)
 
-- **Target Save Path:** `public/assets/hero-3d-plate.webp`
+- **Target Save Path:** `public/assets/hero-nb3-plate.webp`
 - **Gemini Web Hint:** Gemini Web -> Select Nano Banana 3 -> Aspect Ratio 16:9, 2K resolution (opaque atmospheric stage plate).
 - **Performance Tip:** Export as WebP (w=1920, q=85) to keep under 350KB for instant pre-decode via img.decode().
 
@@ -24,7 +24,7 @@
 [Nano Banana 3 | STAGE-PLATE-16X9 | 16:9 | 2K]
 Brand & Visual World: Vicky Mosafan styled in "Emerald Studio Zine" (editorial-hybrid mood).
 Subject: translucent emerald glass laptop monolith with orbiting lens-iris ring, emerald studio cyclorama, rim light, cinematic product photography.
-Purpose on Page: Nano Banana 3 background plate behind the Bob-rendered 3D laptop monolith in Act 01 hero..
+Purpose on Page: Nano Banana 3 emerald studio stage plate for Act 01 hero — the plate itself is the monolith centerpiece (no separate WebGL model)..
 Material & Surface Language: Matte studio cyclorama emerald, brushed anodized silver aluminum, heavy uncoated white ticket cardstock, clear vinyl lanyard sleeve..
 Lighting & Optics: Editorial fashion-studio green cyclorama lighting with crisp rim light on leather/metal surfaces and clean specular glass sheen across the laptop bezel.
 Color Harmony Tokens: Primary surface #0b2f20, primary accent #cfeee0, secondary accent #0d0f0e, rim highlight rgba(255, 255, 255, 0.28).

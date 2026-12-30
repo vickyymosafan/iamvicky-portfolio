@@ -1,1 +1,1 @@
-export { HeroSection, HERO_BEATS } from "./HeroSection";
+export { HeroSection } from "./HeroSection";

@@ -89,13 +89,12 @@ Pixel-aligned studio portrait pair (3:2 studio plate + transparent foreground su
 
 | Z-Index | Layer | Role | Parallax Factor |
 | :--- | :--- | :--- | :--- |
-| 1 | `stage-plate-and-wordmark` | 16:9 Nano Banana 3 emerald cyclorama plate (`hero-3d-plate.webp`, right-anchored) behind full-width vertical-gradient SVG wordmark | `0` |
-| 2 | `bob-3d-monolith` | Bob-modeled glass laptop monolith (`hero-monolith.glb`, Meshopt) rendered live by Three.js on desktop; `hero-monolith-fallback.webp` render elsewhere | `0.15` |
-| 3 | `lanyard-id-badge` | Hanging lanyard ID badge (pivot 288,0) + tilted Caveat Brush handwriting | `0.2` |
-| 6 | `camera-dive-and-case-screen` | Blob-preloaded eased-playbackRate dive clip (z=6) -> centred laptop case plate (z=7) -> exact bezel .screen video player with glass sheen & shutter flash (z=8) | `1` |
-| 20 | `tactile-paper-ui` | Viewport-pinned white paper nav tags, dripping scroll hint, punched paper ticket card, case description + counter, and circular prev/next buttons | `0` |
+| 1 | `stage-plate-and-wordmark` | 16:9 Nano Banana 3 emerald studio plate (`hero-nb3-plate.webp`, right-anchored): translucent glass laptop monolith with lens-iris ring, behind full-width vertical-gradient SVG wordmark | `0` |
+| 2 | `lanyard-id-badge` | Hanging lanyard ID badge (pivot 288,0) + tilted Caveat Brush handwriting | `0.2` |
+| 20 | `tactile-paper-ui` | Viewport-pinned editorial copy (status strip, headline, body, CTAs, metrics) over the static studio frame; no scroll cue, no HUD, no camera dive or case stage | `0` |
 
 ### 5.1 Theatrical Composition & Adaptive Chrome
+- Current implementation: film-still hero only — the camera dive, case stage, iris wipe, shutter flash, ticket and HUD are removed from `HeroSection`; `hero-nb3-plate.webp` + lanyard badge + editorial copy are the whole hero.
 - Layer `#top` Hero directly ON TOP of `#showcase` (`z-index: 20`) with identical hero object anchor so Slide 1 dissolves IN PLACE without page jump.
 - Split every slide headline into `<b class="w">` word wrappers and per-character `<span>` nodes so titles type cleanly left-to-right without mid-word breaks.
 - Animate vertical rises with the separate CSS `translate` property (`translate: 0 14px -> 0 0`), never `transform`, so `translateX(-50%)` centering stays untouched.
@@ -105,7 +104,7 @@ Pixel-aligned studio portrait pair (3:2 studio plate + transparent foreground su
 
 ## 6. Idle Motion & Ambient Physics
 
-- Continuous 3200ms gentle lanyard pendulum sway (-1.1deg <-> +1.1deg) with additive damped hover swing + 1600ms dripping scroll-hint bead; all suspended under prefers-reduced-motion.
+- Continuous 3200ms gentle lanyard pendulum sway (-1.1deg <-> +1.1deg) with additive damped hover swing; suspended under prefers-reduced-motion. No scroll-hint bead.
 - Clamp every `requestAnimationFrame` delta `dt <= 0.05s` and pause offscreen canvases via `IntersectionObserver`.
 
 ---

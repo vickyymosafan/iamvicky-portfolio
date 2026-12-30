@@ -22,7 +22,7 @@
     "assets": {
       "status": "done",
       "updatedAt": "2026-12-21T05:27:49.656Z",
-      "note": "Keempat asset Nano Banana dari Gemini Web tersedia, dioptimalkan ke WebP, dipakai di HeroSection, dan cocok dengan manifest: studio-plate.webp 23.9KB, studio-cutout.webp 26.9KB, case-plate.webp 18.2KB, lanyard-badge.webp 29.4KB. MotionCraft audit assets semuanya ok."
+      "note": "Hero film-still memakai satu plate Nano Banana 3 dari Gemini Web (hero-nb3-plate.webp) plus lanyard-badge.webp; plate dive, case-plate, dan model Bob sudah dihapus. MotionCraft audit assets ok."
     },
     "starter": {
       "status": "done",

@@ -381,18 +381,6 @@ body {
   }
 }
 
-@keyframes hero-scroll-bead {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0.45;
-  }
-  50% {
-    transform: translate3d(0, 6px, 0);
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .hero-film-reveal {
     animation: hero-film-reveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -429,10 +417,6 @@ body {
   .hero-lanyard-sway {
     transform-origin: 50% 0%;
     animation: hero-lanyard-sway 5.8s ease-in-out infinite;
-  }
-
-  .hero-scroll-bead {
-    animation: hero-scroll-bead 1.8s ease-in-out infinite;
   }
 }
 
@@ -4469,9 +4453,9 @@ dialog.native-modal.case-modal::backdrop {
 }
 
 /* ==========================================================================
-   Hero Movie: scroll-driven cinematic sequence (desktop, fine pointer,
-   motion-safe only). Layout mechanics live in CSS; GSAP drives the timeline.
-   Mobile / reduced-motion renders the same layers stacked in normal flow.
+   Hero Film Still: static studio frame + editorial copy.
+   Desktop (fine pointer, motion-safe) layers the copy over the film; mobile
+   stacks film → copy in normal flow. No scroll track, no camera dive, no HUD.
    ========================================================================== */
 .hero-movie {
   position: relative;
@@ -4483,148 +4467,6 @@ dialog.native-modal.case-modal::backdrop {
 .hero-movie-stage {
   position: relative;
   overflow-x: clip;
-}
-
-/* Act 01 live 3D monolith stage (Bob GLB via Three.js, static render fallback) */
-.hero-3d-stage {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: clamp(0rem, 4vw, 4rem);
-}
-
-.hero-3d-canvas {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  will-change: opacity;
-}
-
-.hero-3d-canvas.is-ready {
-  opacity: 1;
-}
-
-.hero-3d-fallback {
-  position: relative;
-  width: min(62%, 34rem);
-  height: auto;
-  object-fit: contain;
-  margin-right: clamp(0rem, 6vw, 5rem);
-  filter: drop-shadow(0 30px 60px rgba(2, 8, 6, 0.55));
-  transition: opacity 0.5s ease;
-}
-
-.hero-3d-fallback.is-hidden {
-  opacity: 0;
-}
-
-@media (max-width: 1023px) {
-  .hero-3d-stage {
-    justify-content: center;
-    padding-right: 0;
-  }
-
-  .hero-3d-fallback {
-    width: min(74%, 22rem);
-    margin-right: 0;
-  }
-}
-
-/* Layers that only exist in the cinematic desktop sequence */
-.hero-dive-layer,
-.hero-iris-wipe,
-.hero-hud {
-  display: none;
-}
-
-/* ---- Act 02 screen-portal dive (Nano Banana 3 plates) ---- */
-.hero-dive-portal,
-.hero-dive-inside {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.hero-dive-plane {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-dive-plane img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.hero-dive-inside {
-  opacity: 0;
-}
-
-.hero-dive-lens {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(96vmin, 76rem);
-  aspect-ratio: 1;
-  margin-left: calc(min(96vmin, 76rem) / -2);
-  margin-top: calc(min(96vmin, 76rem) / -2);
-  pointer-events: none;
-  transform-origin: 50% 50%;
-  transform: scale(2.05) rotate(-64deg);
-}
-
-.hero-dive-tiles {
-  position: absolute;
-  right: 2%;
-  bottom: 4%;
-  width: min(46vw, 40rem);
-  aspect-ratio: 4 / 3;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.hero-iris-wipe {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(120vmin, 96rem);
-  aspect-ratio: 1;
-  margin-left: calc(min(120vmin, 96rem) / -2);
-  margin-top: calc(min(120vmin, 96rem) / -2);
-  pointer-events: none;
-  opacity: 0;
-  transform-origin: 50% 50%;
-  z-index: 28;
-}
-
-.hero-iris-wipe img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Case stage in normal flow (mobile / reduced motion): exact-fit plate */
-.hero-case-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1600 / 1066;
-  overflow: hidden;
-}
-
-.hero-case-extras {
-  display: none;
-}
-
-.hero-case-mobile-copy {
-  display: block;
-}
-
-/* Stacked (non-cinematic) flow order: film → copy → case */
-.hero-movie-stage {
   display: flex;
   flex-direction: column;
 }
@@ -4635,31 +4477,13 @@ dialog.native-modal.case-modal::backdrop {
   height: auto;
 }
 
-.hero-case-layer {
-  position: relative;
-  z-index: 10;
-}
-
-.hero-fit-frame {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-fit-frame > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Cinematic gate: tall scroll track + pinned viewport + stacked layers */
+/* Desktop film still: copy overlays the plate */
 @media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero-movie {
-    height: 400svh;
+    height: 100svh;
   }
 
   .hero-movie-stage {
-    position: sticky;
-    top: 0;
     height: 100svh;
     overflow: hidden;
     overflow-x: clip;
@@ -4671,66 +4495,9 @@ dialog.native-modal.case-modal::backdrop {
     inset: 0;
   }
 
-  .hero-movie-stage .hero-case-layer {
-    z-index: 25;
-  }
-
-  /* Layers enter hidden and are revealed by the scrubbed timeline */
-  .hero-movie-stage .hero-dive-layer,
-  .hero-movie-stage .hero-case-layer,
-  .hero-movie-stage .hero-iris-wipe,
-  .hero-movie-stage .hero-hud {
-    display: block;
-  }
-
-  .hero-movie-stage .hero-dive-layer,
-  .hero-movie-stage .hero-case-layer {
-    opacity: 0;
-    pointer-events: none;
-  }
-
   .hero-movie-stage .hero-film-layer {
     will-change: opacity, transform;
-  }
-
-  .hero-movie-stage .hero-case-stage {
-    position: absolute;
-    inset: 0;
-    width: auto;
-    height: auto;
-    aspect-ratio: auto;
-  }
-
-  .hero-movie-stage .hero-case-layer {
-    position: absolute;
-    inset: 0;
-  }
-
-  .hero-movie-stage .hero-fit-frame {
-    inset: auto;
-    left: 50%;
-    top: 50%;
-    width: max(100%, calc(100svh * 1600 / 1066));
-    height: auto;
-    aspect-ratio: 1600 / 1066;
-    translate: -50% -50%;
-  }
-
-  .hero-movie-stage .hero-case-extras {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  .hero-movie-stage .hero-case-extras a,
-  .hero-movie-stage .hero-case-extras button {
-    pointer-events: auto;
-  }
-
-  .hero-movie-stage .hero-case-mobile-copy {
-    display: none;
+    z-index: 0;
   }
 
   .hero-movie-stage .hero-copy-layer {
@@ -4742,100 +4509,6 @@ dialog.native-modal.case-modal::backdrop {
   .hero-movie-stage .hero-copy-shell {
     height: 100%;
   }
-}
-
-.hero-case-screen {
-  position: absolute;
-  /* Measured from case-plate.webp (1600x1066): dark screen flood-fill bbox */
-  left: 25.56%;
-  top: 19.7%;
-  width: 48.82%;
-  height: 48.59%;
-  background: #020403;
-  overflow: hidden;
-  container-type: size;
-}
-
-.hero-case-sheen {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.45;
-  background: linear-gradient(
-    112deg,
-    transparent 36%,
-    rgba(247, 246, 239, 0.03) 46%,
-    rgba(247, 246, 239, 0.06) 50%,
-    rgba(247, 246, 239, 0.02) 54%,
-    transparent 64%
-  );
-}
-
-.hero-case-scanline {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(247, 246, 239, 0.035) 0px,
-    rgba(247, 246, 239, 0.035) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
-.hero-shutter {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  background: #f1eee5;
-  opacity: 0;
-}
-
-.hero-ticket {
-  position: relative;
-  background: var(--paper);
-  color: #12201b;
-  border-radius: 2px;
-}
-
-.hero-ticket::before,
-.hero-ticket::after {
-  content: "";
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: var(--bg);
-  top: -8px;
-}
-
-.hero-ticket::before {
-  left: -8px;
-}
-
-.hero-ticket::after {
-  right: -8px;
-}
-
-.hero-hud {
-  position: absolute;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-}
-
-.hero-hud-bar {
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  will-change: transform;
-}
-
-.hero-hud-timecode {
-  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================

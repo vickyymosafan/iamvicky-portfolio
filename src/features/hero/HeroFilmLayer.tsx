@@ -1,29 +1,29 @@
 import Image from "next/image";
 import { HOME_COPY } from "@/content";
-import { Hero3DStage } from "./Hero3DStage";
 
 /**
- * Act 01 studio film: plate → wordmark → 3D monolith → lanyard → grade → frame.
- * On mobile it occupies the top of the hero; in the cinematic desktop stage
- * GSAP fades and scales this layer while the copy layer exits.
+ * Act 01 studio film: plate → wordmark → lanyard → grade → frame.
+ * Static studio still on desktop (film behind the editorial copy); it sits
+ * above the copy on mobile in normal flow.
  *
- * The stage plate is a Nano Banana 3 emerald cyclorama (hero-3d-plate.webp);
- * the subject is the live Bob-built 3D monolith (Hero3DStage, desktop only)
- * with a pre-rendered Bob fallback for mobile and reduced motion.
+ * The stage plate is a single Gemini Web Nano Banana 3 render
+ * (hero-nb3-plate.webp): translucent emerald glass laptop monolith with an
+ * orbiting lens-iris ring on a dark emerald studio. No WebGL, no external
+ * model — the plate itself is the subject.
  */
-export function HeroFilmLayer({ paused = false }: { paused?: boolean }) {
+export function HeroFilmLayer() {
   return (
     <div className="hero-cine-layer hero-film-layer relative z-0 h-[62svh] min-h-[430px] w-full overflow-hidden sm:h-[66svh] lg:h-full lg:min-h-0">
       <div className="hero-film-reveal absolute inset-0">
         <div className="hero-cine-plate absolute inset-y-0 right-0 w-full will-change-transform lg:right-[-7%] lg:w-[84%] xl:w-[80%]">
-          {/* Emerald cyclorama stage plate */}
+          {/* Nano Banana 3 emerald studio plate */}
           <Image
-            src="/assets/hero-3d-plate.webp"
+            src="/assets/hero-nb3-plate.webp"
             alt=""
             aria-hidden="true"
             fill
             sizes="(min-width: 1024px) 84vw, 100vw"
-            className="object-cover object-center"
+            className="object-cover object-[62%_48%] lg:object-center"
             priority
           />
 
@@ -32,11 +32,6 @@ export function HeroFilmLayer({ paused = false }: { paused?: boolean }) {
             <span className="hero-wordmark block whitespace-nowrap text-center font-cinematic text-[clamp(5rem,22vw,15rem)] uppercase leading-[0.72] tracking-[-0.01em] text-foreground/[0.3] [mask-image:linear-gradient(to_bottom,transparent_2%,black_34%,black_100%)]">
               Mosafan
             </span>
-          </div>
-
-          {/* Bob-modeled 3D monolith (Three.js on desktop, Bob render fallback elsewhere) */}
-          <div className="absolute inset-0 z-[2]">
-            <Hero3DStage paused={paused} />
           </div>
 
           {/* Hanging lanyard badge */}
@@ -74,36 +69,36 @@ export function HeroFilmLayer({ paused = false }: { paused?: boolean }) {
         {/* Left ink scrim so the headline lives inside the photograph */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[4] hidden bg-[linear-gradient(90deg,#07110F_0%,rgba(7,17,15,0.96)_20%,rgba(7,17,15,0.62)_42%,rgba(7,17,15,0.12)_66%,transparent_100%)] lg:block"
+          className="hero-film-grade pointer-events-none absolute inset-0 z-[4] hidden bg-[linear-gradient(90deg,#07110F_0%,rgba(7,17,15,0.96)_20%,rgba(7,17,15,0.62)_42%,rgba(7,17,15,0.12)_66%,transparent_100%)] lg:block"
         />
 
         {/* Mobile top / bottom fades */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[4] h-[26%] bg-gradient-to-b from-background/85 via-background/25 to-transparent"
+          className="hero-film-grade pointer-events-none absolute inset-x-0 top-0 z-[4] h-[26%] bg-gradient-to-b from-background/85 via-background/25 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[26%] bg-gradient-to-b from-transparent via-background/45 to-background lg:h-[22%]"
+          className="hero-film-grade pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[26%] bg-gradient-to-b from-transparent via-background/45 to-background lg:h-[22%]"
         />
 
         {/* Lens vignette + emerald / sky grade + light beam */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[4] bg-[radial-gradient(120%_90%_at_60%_38%,transparent_36%,rgba(7,17,15,0.42)_74%,rgba(7,17,15,0.86)_100%)]"
+          className="hero-film-grade pointer-events-none absolute inset-0 z-[4] bg-[radial-gradient(120%_90%_at_60%_38%,transparent_36%,rgba(7,17,15,0.42)_74%,rgba(7,17,15,0.86)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(118deg,rgba(125,211,252,0.10)_0%,transparent_34%,rgba(200,241,105,0.10)_100%)]"
+          className="hero-film-grade pointer-events-none absolute inset-0 z-[4] bg-[linear-gradient(118deg,rgba(125,211,252,0.10)_0%,transparent_34%,rgba(200,241,105,0.10)_100%)]"
         />
         {/* Soft light shafts are pre-blurred gradients: no filter/blend pass. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-[18%] right-0 z-[4] h-[72%] w-[34%] origin-top-right rotate-[16deg] bg-[radial-gradient(ellipse_at_top,rgba(200,241,105,0.2),transparent_68%)] sm:right-[6%] sm:w-[40%]"
+          className="hero-film-grade pointer-events-none absolute -top-[18%] right-0 z-[4] h-[72%] w-[34%] origin-top-right rotate-[16deg] bg-[radial-gradient(ellipse_at_top,rgba(200,241,105,0.2),transparent_68%)] sm:right-[6%] sm:w-[40%]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[10%] top-[14%] z-[4] h-[50%] w-[42%] bg-[radial-gradient(circle,rgba(200,241,105,0.12),transparent_66%)]"
+          className="hero-film-grade pointer-events-none absolute right-[10%] top-[14%] z-[4] h-[50%] w-[42%] bg-[radial-gradient(circle,rgba(200,241,105,0.12),transparent_66%)]"
         />
 
         {/* Static 35mm grain removed: full-screen blend/noise layer cost more
