@@ -10,7 +10,7 @@ export const size = {
 export const contentType = "image/png";
 
 const PROOF = [
-  { label: "Craftrig MCP", value: "40 tools - 125/125", color: "#C8F169" },
+  { label: "Craftrig MCP", value: "39 tools - 125/125", color: "#C8F169" },
   { label: "MotionCraft", value: "design authority", color: "#7DD3FC" },
   { label: "Browser QA", value: "13 viewport", color: "#FF8A72" },
 ];

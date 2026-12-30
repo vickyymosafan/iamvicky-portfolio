@@ -58,13 +58,13 @@ export const AI_WORKFLOW_STAGES: AiWorkflowStage[] = [
     readableFlow: {
       input: "Blueprint multi-fase yang sudah dilint dengan REQ-ID dan cakupan domain target.",
       process: "Algoritma Kahn + reverse topological DP + SkillRouter rule/regex menetapkan 1 primarySkill Tier-1 per task.",
-      verified: "Loop autopilot menjalankan verify -> dispatch -> repair -> needs_human -> done dengan paket ringkas <= 2500 token.",
+      verified: "Loop autopilot menjalankan verify -> dispatch -> repair -> waiting -> needs_human -> done dengan paket ringkas <= 2500 token.",
     },
     consoleLines: [
       { kind: "comment", value: "# Kompilasi semua fase menjadi DAG Kahn (tanpa LLM tersembunyi, tanpa RAG vektor/RRF)" },
       { kind: "keyval", label: "mcp_server", value: "vickyymosafan/mcp-craftrig (MCP SDK v2 - 39 tools - 125/125 LULUS)" },
       { kind: "keyval", label: "routing", value: "SkillRouter rule/regex deterministik + EffortScaler (1 primarySkill)" },
-      { kind: "keyval", label: "hosts", value: "OpenCode - Claude Code - Cursor - VS Code Copilot - Windsurf" },
+      { kind: "keyval", label: "hosts", value: "OpenCode - Claude Code - Cursor - VS Code Copilot - Antigravity - Windsurf" },
       { kind: "pass", label: "AUTOPILOT", value: "loop craftrig_autopilot_next aktif - telemetri skill yang dilewati tercatat" },
     ],
     artifactLines: [
@@ -73,7 +73,7 @@ export const AI_WORKFLOW_STAGES: AiWorkflowStage[] = [
       '  "architecture": "deterministic_control_layer (zero_hidden_llm, zero_rag)",',
       '  "surface": "39 MCP Tools | 16 Portable Skills | 70 Modules | 125/125 PASS",',
       '  "scheduler": "kahn_topological_sort + reverse_dp_critical_path",',
-      '  "autopilot_states": ["verify", "dispatch", "repair", "needs_human", "done"],',
+      '  "autopilot_states": ["verify", "dispatch", "repair", "waiting", "needs_human", "done"],',
       '  "task_packet_uri": "craftrig://plans/{planId}/tasks/{taskId}/packet (<=2500 tok)"',
       "}",
     ],

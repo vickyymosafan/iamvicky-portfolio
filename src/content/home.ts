@@ -34,7 +34,7 @@ export const HOME_COPY = {
       ticketRole: "PRODUCT ENGINEER",
       ticketRows: [
         { label: "Proyek dikirim", value: "21" },
-        { label: "Tools Craftrig", value: "40" },
+        { label: "Tools Craftrig", value: "39" },
         { label: "Tes lulus", value: "125/125" },
       ],
       screenLabel: "vickylabs / production systems",
@@ -42,7 +42,7 @@ export const HOME_COPY = {
     },
     metrics: [
       { value: "21", label: "proyek dikirim" },
-      { value: "40", label: "tools Craftrig MCP" },
+      { value: "39", label: "tools Craftrig MCP" },
       { value: "125/125", label: "tes lulus" },
     ],
   },

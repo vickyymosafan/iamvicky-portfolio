@@ -8,11 +8,11 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
   shortTitle: "Craftrig MCP",
   subtitle: "vickyymosafan/mcp-craftrig · Rig multi-agent otonom, QA zero-token & proteksi sinkronisasi file",
   tagline:
-    "Server open-source TypeScript Strict berbasis MCP SDK v2 yang dirancang sebagai lapisan kontrol, state, dan verifikasi deterministik - tanpa LLM tersembunyi dan tanpa vector/RRF RAG - mengorkestrasi wawancara Blueprint Architect, autopilot DAG Kahn multi-fase, file lock SHA-256 case-insensitive, QA Playwright zero-token, dan quality gate anti-gaming di 6 MCP host.",
+    "Server open-source TypeScript Strict berbasis MCP SDK v2 yang dirancang sebagai lapisan kontrol, state, dan verifikasi deterministik - tanpa LLM tersembunyi dan tanpa vector/RRF RAG - mengorkestrasi wawancara Blueprint Architect, autopilot DAG Kahn multi-fase, file lock SHA-256 case-insensitive, QA Playwright zero-token, dan quality gate anti-gaming di 6 MCP host, sambil menyerahkan keputusan desain dan copy ke motioncraft-mcp lewat packet DELEGATE_MCP.",
   category: "Server MCP & Tata Kelola Agentic",
   year: "2026",
   role: "Pembuat & Insinyur Sistem Utama",
-  scopeBadge: "40 MCP Tools · 16 Skills · 125/125 Tests",
+  scopeBadge: "39 MCP Tools · 16 Skills · 125/125 Tests",
   heroImage: "/images/redesign/proj-mcp-craftrig.webp",
   repoUrl: "https://github.com/vickyymosafan/mcp-craftrig",
   repoLabel: "Lihat repositori Craftrig MCP",
@@ -22,9 +22,9 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
   },
   stats: [
     {
-      value: "40 Tools",
+      value: "39 Tools",
       label: "Permukaan MCP SDK v2",
-      detail: "6 grup tool · auto-enable <= 64 karakter",
+      detail: "6 grup tool · nama <= 50 karakter",
     },
     {
       value: "125 / 125",
@@ -38,8 +38,8 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
     },
     {
       value: "<= 2500 tok",
-      label: "Task Packet Ringkas",
-      detail: "node:sqlite WAL · Diet 50 MB · Brotli",
+      label: "Task Packet Adaptif",
+      detail: "fast 900 · standard 1500 · deep 2400",
     },
   ],
   storyIntro:
@@ -51,7 +51,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       title: "Lapisan Kontrol Deterministik — Tanpa LLM Tersembunyi, Tanpa Vector/RRF RAG",
       body: "Craftrig TIDAK menjalankan sesi LLM tersembunyi atau pipeline vector/RRF RAG. Ia bertindak sebagai lapisan kontrol, state, dan verifikasi yang deterministik: routing skill berbasis rule/regex, penjadwalan critical-path dengan algoritma Kahn + reverse topological DP, persistensi hemat lewat node:sqlite WAL, serta verifikasi browser via Playwright/axe-core/WebGL - sementara MCP host (OpenCode, Claude Code, Cursor, VS Code Copilot, Antigravity, atau Windsurf) yang memegang loop LLM dan spawning subagent native.",
       calloutLabel: "SDK v2 Host-Netral",
-      calloutValue: "Semua 40 tool cocok dengan ^[a-zA-Z0-9_-]{1,50}$ (<= 64 karakter dengan prefix) + 16 Agent Skills portabel.",
+      calloutValue: "Semua 39 nama tool cocok dengan ^[a-zA-Z0-9_-]{1,50}$ + 16 Agent Skills portabel; desain dan copy didelegasikan ke motioncraft-mcp.",
     },
     {
       index: "02",
@@ -59,7 +59,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       title: "DAG Kahn Multi-Fase, Lock Case-Insensitive & Baseline SHA-256",
       body: "Kalau blueprint belum ada, craftrig_start_blueprint_interview menjalankan WorkspaceRepoScanner untuk pre-fill framework, router, Tailwind, Three.js, motion, database, auth, dark mode, dan route yang sudah ada, lalu lanjut pertanyaan adaptif plus Blueprint Linter yang menulis spesifikasi REQ-001..N. craftrig_ingest_blueprint mengompilasi SEMUA fase menjadi DAG persisten lengkap dengan telemetri skill yang di-skip. Saat eksekusi, atomic-file-writer.ts (AsyncMutex per-path + Node 22 flush:true + retry Windows EPERM/EBUSY), file-ownership.ts yang case-insensitive (memblokir kolisi NTFS/APFS seperti Navbar.tsx vs navbar.tsx), dan file-fingerprinter.ts (craftrig_check_file_sync) menghabisi race condition overwrite.",
       calloutLabel: "Persistensi Hemat",
-      calloutValue: "node:sqlite WAL native (cache cap 512 KB, idle auto-close jadi 0 RAM) + task packet <= 2500 token.",
+      calloutValue: "node:sqlite WAL native (cache cap 512 KB, idle 30 detik auto-close jadi 0 RAM) + task packet adaptif per modelTier (<= 2500 token).",
     },
     {
       index: "03",
@@ -73,7 +73,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
   designSystem: {
     themeLabel: "Telemetri Deterministik & Multi-Host Developer Experience (DX)",
     philosophy:
-      "Dirancang untuk engineer manusia sekaligus agent MCP host: task packet ber-budget token <= 2500 token, receipt state-machine yang deterministik (verify -> dispatch -> repair -> needs_human -> done), dan diagnostik kegagalan serta stale-tab yang tidak mungkin salah baca.",
+      "Dirancang untuk engineer manusia sekaligus agent MCP host: task packet adaptif per modelTier (fast 900, standard 1500, deep 2400; hard cap 2500 token), receipt state-machine yang deterministik (verify -> dispatch -> repair -> waiting -> needs_human -> done), dan diagnostik kegagalan serta stale-tab yang tidak mungkin salah baca.",
     geometryRule: "Panel telemetri tajam ala terminal, chip tool/REQ-ID monospace, kartu status DAG & Autopilot berkode warna.",
     densityRule: "Payload tanpa bloat, dibatasi ke handoff yang benar-benar actionable + blob evidence SHA-256 di disk.",
     swatches: [
@@ -90,7 +90,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
         role: "Heading Arsitektur & Autopilot",
         family: "Space Grotesk",
         usage: "State autopilot, layer Clean Architecture, katalog kapabilitas",
-        sample: "Lapisan Kontrol Deterministik · 40 Tools · 125/125 PASS",
+        sample: "Lapisan Kontrol Deterministik · 39 Tools · 125/125 PASS",
       },
       {
         role: "Payload Tool MCP & Audit Sinkronisasi",
@@ -100,7 +100,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       },
     ],
     uxPrinciples: [
-      "Konteks Ber-Budget Token: craftrig://plans/{planId}/tasks/{taskId}/packet tetap <= 2500 token dengan handoff terstruktur.",
+      "Konteks Ber-Budget Token: craftrig://plans/{planId}/tasks/{taskId}/packet dibatasi per modelTier (fast 900, standard 1500, deep 2400; hard cap 2500) dengan handoff terstruktur.",
       "QA Zero-Token Dulu: Playwright 13-VP, axe-core, WebGL, dan pengecekan build berjalan deterministik sebelum spawn subagent QA.",
       "Proteksi Save Stale-Tab: fileSyncAudit otomatis mendeteksi file yang hilang, 0 byte, belum merge, atau drift, lalu memperingatkan jangan Overwrite di IDE.",
       "Aman secara Default: audit browser loopback-only, script package.json yang di-allowlist, dan Conventional Commits noPush: true.",
@@ -113,7 +113,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       title: "DAG Kahn Multi-Fase, Loop Kontrol Autopilot & File Lock Tanpa Konflik",
       routeBadge: "craftrig_autopilot_next · craftrig_claim_ready_batch",
       summary:
-        "Lihat bagaimana Craftrig mengompilasi blueprint multi-fase menjadi DAG critical-path Kahn dan memajukan state machine Autopilot (verify -> dispatch -> repair -> needs_human -> done) sambil menegakkan file lock case-insensitive, baseline SHA-256, dan tulisan atomik AsyncMutex di 6 MCP host.",
+        "Lihat bagaimana Craftrig mengompilasi blueprint multi-fase menjadi DAG critical-path Kahn dan memajukan state machine Autopilot (verify -> dispatch -> repair -> waiting -> needs_human -> done) sambil menegakkan file lock case-insensitive, baseline SHA-256, dan tulisan atomik AsyncMutex di 6 MCP host.",
       uxHighlights: [
         "Gambar ini memperlihatkan gelombang state Autopilot, role specialist yang aktif, primarySkill Tier-1, dan lock ownedPaths yang case-insensitive.",
         "Membuktikan tidak ada LLM tersembunyi dan tidak ada vector/RRF RAG—murni routing rule/regex dan reverse topological DP Kahn.",
@@ -141,7 +141,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       summary:
         "Menggabungkan pipeline adaptif Blueprint Architect (WorkspaceRepoScanner -> 2–4 pertanyaan/ronde -> Contradiction Linter -> REQ-001..N -> SkillRouter rule/regex + EffortScaler) dengan telemetri memori node:sqlite WAL native tanpa dependensi dan penyimpanan LRU 50 MB milik Craftrig.",
       uxHighlights: [
-        "Memetakan 70 modul kapabilitas, 19 agent role, 10 design reference, dan 16 Agent Skills portabel ke 1 primarySkill per task.",
+        "Memetakan 70 modul kapabilitas, 19 agent role, 10 engineering reference, dan 16 Agent Skills portabel ke 1 primarySkill per task.",
         "Melacak telemetri skill yang di-skip (telemetry.skillsSkipped) dan task packet subagent ringkas <= 2500 token.",
         "Menampilkan ceiling page-cache SQLite 512 KB, WAL terbatas, idle 30 detik auto-close ke 0 RAM, dan arsip Brotli .json.br.",
       ],
@@ -162,7 +162,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
   ],
   workflowTitle: "Alur Autopilot Blueprint & Arsitektur End-to-End",
   workflowSubtitle:
-    "6 tahap loop kontrol deterministik persis dari README Craftrig - mendukung Full-Project Blueprint Autopilot, Orkestrasi DAG Manual, dan Standalone Localhost Browser QA di 6 MCP host.",
+    "6 tahap loop kontrol deterministik persis dari README Craftrig - mendukung Full-Project Blueprint Autopilot, Orkestrasi DAG Manual lewat prompt principal-orchestrator-workflow, dan Standalone Localhost Browser QA di 6 MCP host.",
   workflowSteps: [
     {
       step: "01",
@@ -192,7 +192,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       title: "Dispatch Autopilot, Lock Case-Insensitive & Penulisan File Atomik",
       actor: "Subagent Host Paralel (craftrig_autopilot_next -> state: dispatch)",
       userAction:
-        "Subagent host meng-claim gelombang ready yang disjoint secara atomik lewat craftrig_claim_ready_batch dan membaca task packet <= 2500 token.",
+        "Subagent host meng-claim gelombang ready yang disjoint secara atomik lewat craftrig_claim_ready_batch dan membaca task packet adaptif sesuai modelTier task.",
       systemAction:
         "Mengambil lock kepemilikan file case-insensitive (memblokir kolisi NTFS/APFS) + baseline SHA-256/mtimeMs, memverifikasi craftrig_check_file_sync sebelum edit, menserialisasi tulisan disk via atomic-file-writer.ts (AsyncMutex + retry Windows EPERM/EBUSY), dan mencatat handoff terstruktur di craftrig_complete_task.",
       guarantee: "Subagent paralel di OS mana pun tidak pernah saling menimpa file atau menghapus edit disk eksternal.",
@@ -247,7 +247,7 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
       capabilities: [
         "craftrig_start_blueprint_interview (pre-fill WorkspaceRepoScanner) & craftrig_answer_blueprint_questions (Blueprint Linter + REQ-001..N)",
         "craftrig_ingest_blueprint mengompilasi semua fase dengan SkillRouter rule/regex, EffortScaler, dan telemetry.skillsSkipped",
-        "craftrig_autopilot_next (verify -> dispatch -> repair -> needs_human -> done) & craftrig_autopilot_resume (pemulihan crash lease/lock)",
+        "craftrig_autopilot_next (verify -> dispatch -> repair -> waiting -> needs_human -> done) & craftrig_autopilot_resume (pemulihan crash lease/lock)",
       ],
     },
     {
@@ -274,13 +274,13 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
     },
     {
       code: "CT-04",
-      name: "Penyimpanan Hemat & Katalog (5 Tool)",
+      name: "Penyimpanan Hemat & Katalog (4 Tool)",
       group: "Lock, Sinkronisasi & Penyimpanan (14 Tool)",
       summary: "Perawatan SQLite WAL Node 22 tanpa dependensi, diet evidence LRU 50 MB, arsip Brotli, dan katalog 70 modul / 16 skill.",
       capabilities: [
         "craftrig_archive_plan (Brotli .json.br + purge aktif + audit/commit) & craftrig_storage_maintenance (incremental vacuum + kuota LRU)",
         "craftrig_list_modules (70 modul kapabilitas engineering & governance) & craftrig_list_skills (16 Agent Skills portabel)",
-        "craftrig_ensure_dev_server (alias namespace craftrig_ untuk memulai atau memakai ulang dev server lokal yang di-allowlist secara idempoten)",
+        "Runtime dev server lokal ada di namespace localhost_ (bukan craftrig_) dan tetap di-allowlist ke script dev/start/preview",
       ],
     },
     {
@@ -307,30 +307,30 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
     },
     {
       code: "CT-07",
-      name: "7 Resource, 2 Template, 2 Prompt & 16 Portable Skills",
+      name: "9 Resource, 2 Template, 2 Prompt & 16 Portable Skills",
       group: "Resource, Prompt & Workflow",
       summary: "Permukaan konteks MCP read-only, packet ber-budget token, prompt autopilot bawaan, dan CLI sinkronisasi skill lintas host.",
       capabilities: [
         "9 Resource read-only: architecture, development-principles, modules (70), references (10), slop-evidence-rules, engineering-patterns, contract-schemas, runtime-config, agent-roles (19)",
-        "2 Template: craftrig://plans/{planId}/tasks/{taskId}/packet (<= 2500 token) & craftrig://skills/{skillId}; 2 Prompt: craftrig-autopilot & principal-orchestrator-workflow",
+        "2 Template: craftrig://plans/{planId}/tasks/{taskId}/packet (adaptif per modelTier, hard cap 2500 token) & craftrig://skills/{skillId}; 2 Prompt: craftrig-autopilot & principal-orchestrator-workflow",
         "16 Portable Skills di .agent/skills/ (Orchestration, Implementation, QA) disinkronkan via npm run skills:sync -- claude|cursor|agents",
       ],
     },
     {
       code: "CT-08",
-      name: "3 Workflow Operasional & 5 Layer Clean Architecture",
+      name: "Workflow Operasional & Clean Architecture Berlapis",
       group: "Resource, Prompt & Workflow",
-      summary: "Mendukung Full-Project Blueprint Autopilot, Orkestrasi DAG Manual, dan Standalone Localhost QA di atas Clean Architecture yang strict.",
+      summary: "Mendukung Full-Project Blueprint Autopilot, orkestrasi DAG single-request, dan Standalone Localhost QA di atas Clean Architecture yang strict.",
       capabilities: [
-        "3 Workflow: (1) Full-Project Blueprint Autopilot, (2) Orkestrasi DAG Manual Single-Request, (3) Standalone Localhost Browser QA & Save Loop",
+        "3 jalur pakai: (1) Full-Project Blueprint Autopilot lewat prompt craftrig-autopilot, (2) Orkestrasi DAG Manual Single-Request lewat prompt principal-orchestrator-workflow, (3) Standalone Localhost Browser QA & Save Loop lewat 9 tool localhost_",
         "Domain (src/domain/) & Application (src/application/): aturan murni DAG/lock/commit + AutopilotService, BlueprintArchitectService, SkillRouter",
-        "Infrastructure (src/infrastructure/) & Interfaces (src/interfaces/mcp/): SQLite WAL, atomic-file-writer.ts, pool Playwright, Zod v4 (40 tool)",
+        "Infrastructure (src/infrastructure/) & Interfaces (src/interfaces/mcp/): SQLite WAL, atomic-file-writer.ts, pool Playwright, Zod v4 (39 tool)",
       ],
     },
   ],
   architecture: [
-    { id: "cr-host", label: "6 MCP Hosts", sublabel: "OpenCode · Claude · Cursor · Copilot · Windsurf", layer: "ai" },
-    { id: "cr-dag", label: "Core Deterministik", sublabel: "40 Tools · Kahn DP · 16 Skills · Tanpa RAG", layer: "orchestration" },
+    { id: "cr-host", label: "6 MCP Hosts", sublabel: "OpenCode · Claude · Cursor · Copilot · Antigravity · Windsurf", layer: "ai" },
+    { id: "cr-dag", label: "Core Deterministik", sublabel: "39 Tools · Kahn DP · 16 Skills · Tanpa RAG", layer: "orchestration" },
     { id: "cr-qa", label: "Pool QA Zero-Token", sublabel: "13-VP · Axe Light/Dark · WebGL", layer: "client" },
     { id: "cr-db", label: "node:sqlite WAL + Sync", sublabel: "AsyncMutex · SHA-256 · 50 MB · Brotli", layer: "data" },
   ],
@@ -353,12 +353,12 @@ export const CRAFTRIG_CASE_STUDY: CaseStudyRecord = {
     {
       title: "Kebersihan MCP SDK v2 & Jejak Ringkas <= 50 MB",
       category: "Keamanan Resource & Host",
-      detail: "Semua 39 nama tool memenuhi ^[a-zA-Z0-9_-]{1,50}$ (<= 64 karakter dengan prefix), node:sqlite native auto-close setelah idle 30 detik ke 0 RAM, screenshot di-dedup via SHA-256 hanya saat gagal, dan plan diarsipkan ke .json.br.",
+      detail: "Semua 39 nama tool memenuhi ^[a-zA-Z0-9_-]{1,50}$, node:sqlite native auto-close setelah idle 30 detik ke 0 RAM, screenshot di-dedup via SHA-256 hanya saat gagal, dan plan diarsipkan ke .json.br.",
     },
   ],
   techStack: [
     "TypeScript (Strict)",
-    "MCP SDK v2 (40 Tools)",
+    "MCP SDK v2 (39 Tools)",
     "Node.js >= 22.12",
     "node:sqlite (WAL)",
     "Zod v4",

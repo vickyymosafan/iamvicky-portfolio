@@ -16,7 +16,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     description:
       "PRD terstruktur, tata kelola autopilot Craftrig MCP, pipeline hybrid RAG, file-sync locking, dan QA Playwright tanpa token.",
     items: [
-      "Craftrig MCP (40 Tools)",
+      "Craftrig MCP (39 Tools)",
       "Three.js Visual QA MCP",
       "Claude Code & Antigravity",
       "Gemini Vision & Multi-LLM",

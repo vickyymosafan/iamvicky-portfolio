@@ -20,7 +20,7 @@ export const PROFILE = {
     "Saya Full-Stack Developer yang fokus di Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, dan Redis - didukung Kotlin dan Rust - sambil gabungin fondasi software klasik dengan workflow berbantuan AI. Tiap proyek mulai dari PRD terstruktur, ERD relasional, dan batas modul yang bersih, bukan prompting buta.",
   aboutParagraphs: [
     "Saya Full-Stack Developer (Next.js, NestJS/Express, TypeScript, Prisma, PostgreSQL, Redis - didukung Kotlin dan Rust) yang gabungin fondasi software klasik dengan rekayasa berbantuan AI yang disiplin. Tiap build mulai dari PRD terstruktur, ERD database ternormalisasi, dan batas modul yang eksplisit, bukan prompting ad-hoc.",
-    "Biar delivery berbantuan AI tetap andal tiap hari, saya bikin Craftrig MCP - server MCP TypeScript open-source (40 tools, 16 Portable Agent Skills, 125/125 tes lulus) yang menyelaraskan coding agent seperti OpenCode, Claude Code, Cursor, VS Code Copilot, Google Antigravity, dan Windsurf lewat rencana task berurutan dependensi, file lock eksklusif, serta audit Playwright 13 viewport dan aksesibilitas otomatis.",
+    "Biar delivery berbantuan AI tetap andal tiap hari, saya bikin Craftrig MCP - server MCP TypeScript open-source (39 tools, 16 Portable Agent Skills, 125/125 tes lulus) yang menyelaraskan coding agent seperti OpenCode, Claude Code, Cursor, VS Code Copilot, Google Antigravity, dan Windsurf lewat rencana task berurutan dependensi, file lock eksklusif, serta audit Playwright 13 viewport dan aksesibilitas otomatis. Keputusan desain dan copy didelegasikan ke motioncraft-mcp lewat packet DELEGATE_MCP, bukan diproduksi Craftrig sendiri.",
     "Disiplin itu yang mendasari kerja produksi dan riset di 21 proyek terkirim - dari ERP konstruksi 12 modul (BuildFlow) dan marketplace MT5 (NexaPip) sampai artikel Hybrid RAG yang ditinjau sejawat (SEJURNAL 2026: 91,67% Recall, 1,00 MRR, latensi Redis 26x lebih cepat), PWA Digital Posyandu offline-first dengan hak cipta terdaftar (HAKI / DJKI), dan 11 produk MetaTrader 5 dengan rating 5.0 / 5.0.",
   ],
   aboutShortBio:
@@ -57,7 +57,7 @@ export const PROFILE = {
   ],
   journeyHighlights: [
     { value: "21", label: "Proyek terkirim" },
-    { value: "40", label: "Tools Craftrig MCP" },
+    { value: "39", label: "Tools Craftrig MCP" },
     { value: "125/125", label: "Tes Craftrig" },
   ],
   coreStackPills: [
@@ -81,9 +81,9 @@ export const PROFILE = {
     shippedSystemsCount: "21",
     certificationsCount: "22",
     publicationsCount: "2",
-    craftrigToolsCount: "40",
+    craftrigToolsCount: "39",
     craftrigTestsScore: "125/125",
-    craftrigSummaryBadge: "40 Tools - 125/125 tests",
+    craftrigSummaryBadge: "39 Tools - 125/125 tests",
   },
   careerHighlights: [
     { value: "21", label: "Proyek terkirim", tone: "primary" },

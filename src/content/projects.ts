@@ -131,20 +131,20 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: "MCP & Agentic",
     year: "2026",
     image: "/images/redesign/proj-mcp-craftrig.webp",
-    featuredTag: "MCP SDK v2 · 40 Tools · 125/125 Tes",
+    featuredTag: "MCP SDK v2 · 39 Tools · 125/125 Tes",
     summary:
-      "Server MCP TypeScript Strict open-source yang jadi lapisan kontrol, state, dan verifikasi deterministik - tanpa LLM tersembunyi - menjaga OpenCode, Claude Code, Cursor, VS Code Copilot, dan Windsurf tetap selaras lewat autopilot DAG Kahn, file lock SHA-256, dan QA Playwright zero-token.",
+      "Server MCP TypeScript Strict open-source yang jadi lapisan kontrol, state, dan verifikasi deterministik - tanpa LLM tersembunyi - menjaga OpenCode, Claude Code, Cursor, VS Code Copilot, Antigravity, dan Windsurf tetap selaras lewat autopilot DAG Kahn, file lock SHA-256, dan QA Playwright zero-token, sementara keputusan desain didelegasikan ke motioncraft-mcp.",
     problem:
       "Coding agent otonom sering melenceng dari spesifikasi, menimpa file bersama lintas path OS yang beda huruf besar-kecil, memicu konflik save IDE, atau melapor UI check lolos tanpa buka browser sungguhan.",
     solution:
-      "Bikin Craftrig MCP (TypeScript Strict, MCP SDK v2, Node >= 22.12, 40 tools, 16 portable Agent Skills, 125/125 tes lulus) yang gabungkan wawancara Blueprint Architect, autopilot DAG Kahn jalur kritis, file lock SHA-256 case-insensitive, QA zero-token 13 viewport Playwright/axe/WebGL, dan quality gate anti-gaming.",
+      "Bikin Craftrig MCP (TypeScript Strict, MCP SDK v2, Node >= 22.12, 39 tools, 16 portable Agent Skills, 125/125 tes lulus) yang gabungkan wawancara Blueprint Architect, autopilot DAG Kahn jalur kritis, file lock SHA-256 case-insensitive, QA zero-token 13 viewport Playwright/axe/WebGL, dan quality gate anti-gaming.",
     engineeringDecisions: [
       "Lapisan kontrol deterministik (tanpa LLM tersembunyi, tanpa vector/RRF RAG): SkillRouter berbasis rule, Kahn topological sort, dan reverse DP mengompilasi fase blueprint jadi task packet ringkas <= 2.500 token.",
       "File I/O tanpa konflik: tulisan atomik terserialisasi AsyncMutex per path, retry Windows EPERM/EBUSY, lock kepemilikan case-insensitive, baseline drift SHA-256, dan fileSyncAudit proteksi stale-tab yang wajib.",
       "QA deterministik zero-token jalan dulu (Playwright 13 viewport, dual-theme @axe-core/playwright, WebGL guard) sebelum subagen QA; gate anti-gaming menyusun Conventional Commits 1.0.0 dengan noPush: true.",
     ],
     metrics: [
-      { label: "Permukaan MCP", value: "40 Tools", detail: "SDK v2 · 6 grup tool" },
+      { label: "Permukaan MCP", value: "39 Tools", detail: "SDK v2 · 6 grup tool" },
       { label: "Suite Tes", value: "125/125", detail: "Strict TypeScript LULUS" },
       { label: "Matriks QA", value: "13 VP", detail: "Playwright zero-token" },
     ],
