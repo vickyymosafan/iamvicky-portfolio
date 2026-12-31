@@ -1,7 +1,17 @@
 /**
- * Every public image the landing page and case studies can show.
- * The preloader fetches all of them before the curtain lifts so no section
- * below the fold ever waits on a network request.
+ * Assets needed to paint the gate + hero (first screen). Only these block the
+ * loader; everything else is warmed in the background once the gate lifts.
+ */
+export const CRITICAL_ASSETS = [
+  "/assets/preloader-portal-plate.webp",
+  "/assets/preloader-threshold-plate.webp",
+  "/assets/hero-nb3-plate.webp",
+  "/assets/lanyard-badge.webp",
+] as const;
+
+/**
+ * Every public image the landing page and case studies can show. The preloader
+ * warms them after the gate so no section below the fold waits on the network.
  */
 export const PRELOAD_ASSETS = [
   "/assets/archive-gate.webp",
@@ -20,6 +30,7 @@ export const PRELOAD_ASSETS = [
   "/assets/img/background.webp",
   "/assets/lanyard-badge.webp",
   "/assets/preloader-portal-plate.webp",
+  "/assets/preloader-threshold-plate.webp",
   "/assets/wf-01-blueprint.webp",
   "/assets/wf-02-orchestration.webp",
   "/assets/wf-03-implementation.webp",

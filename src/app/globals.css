@@ -4483,9 +4483,8 @@ dialog.native-modal.case-modal::backdrop {
   inset: 0;
   z-index: 2;
   overflow: hidden;
-  clip-path: circle(150% at 50% 46%);
-  will-change: clip-path;
   background: transparent;
+  will-change: transform, opacity;
 }
 
 .preloader-plate {
@@ -4500,6 +4499,38 @@ dialog.native-modal.case-modal::backdrop {
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+/* Threshold plate: the camera passing through the portal energy */
+.preloader-threshold {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.preloader-threshold img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Radial burst flare that blooms as the camera enters the chamber */
+.preloader-threshold-flare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(214, 255, 190, 0.85) 0%,
+    rgba(200, 241, 105, 0.35) 16%,
+    rgba(125, 211, 252, 0.14) 34%,
+    transparent 60%
+  );
+  mix-blend-mode: screen;
 }
 
 /* Volumetric god rays streaming from the top-left key light */

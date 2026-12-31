@@ -5,28 +5,29 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
-import { PRELOAD_ASSETS } from "./preload-manifest";
+import { CRITICAL_ASSETS, PRELOAD_ASSETS } from "./preload-manifest";
 import { PreloaderAtmosphere } from "./PreloaderAtmosphere";
 
 gsap.registerPlugin(useGSAP);
 
 type Phase = "loading" | "ready" | "entering" | "done";
 
-const MAX_WAIT_MS = 9000;
+const MAX_WAIT_MS = 4500;
 
 /**
  * Cinematic entry gate in front of the hero (scroll-mask-portal-reveal):
- * 1. `loading` — every public image is fetched + decoded and fonts are ready,
- *    scroll is locked, a portal plate (Nano Banana 3) holds the stage with a
- *    live progress HUD and weather/dust particles. The hero sits behind the
- *    overlay, already fully decoded.
- * 2. `ready` — progress hits 100%, HUD flips to "SIAP · GULIR UNTUK MASUK".
- * 3. `entering` — the wheel / touch / keyboard is captured and feeds a GSAP
- *    timeline: the camera pushes through the portal (plate zoom + blur, radial
- *    clip-path mask collapses to the portal centre) and the hero is revealed
- *    underneath. No page scroll happens, so nothing shifts.
- * 4. `done` — the overlay unmounts, the input listeners detach, and normal
- *    page scrolling resumes exactly where the hero starts.
+ * 1. `loading` — only the critical first-screen assets (portal plate,
+ *    threshold plate, hero plate, lanyard) + fonts block the gate, so it opens
+ *    in well under a second. A portal plate (Nano Banana 3) holds the stage
+ *    with a live progress HUD and weather/dust particles. The hero sits behind
+ *    the overlay, already decoded.
+ * 2. `ready` — the gate opens; the remaining public images are warmed in the
+ *    background while the visitor is already scrolling.
+ * 3. `entering` — wheel / touch / keys feed a GSAP timeline: the portal plate
+ *    pushes in, the camera passes through the threshold plate (radial burst),
+ *    then a smooth radial clip-path aperture opens to the hero underneath.
+ * 4. `done` — the overlay unmounts, input listeners detach, normal scrolling
+ *    resumes and every section is already cached.
  */
 export function PreloaderGate() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -38,7 +39,6 @@ export function PreloaderGate() {
   const phaseRef = useRef<Phase>("loading");
   const revealRef = useRef(0); // 0..1 virtual scroll progress through the portal
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
-  const lockRef = useRef<number | null>(null);
   const audioRef = useRef<{
     ctx: AudioContext;
     gain: GainNode;
@@ -62,16 +62,24 @@ export function PreloaderGate() {
     };
   }, [phase]);
 
-  // ---- 1. Preload every image + fonts before unlocking -------------------
+  // Keep Lenis stopped for the whole gate lifetime (loading → entering) and
+  // release it only once the overlay is gone. Re-arming the pause on an
+  // interval covers the first frames before Lenis has mounted.
+  useEffect(() => {
+    if (phase === "done") {
+      resumeScroll();
+      return;
+    }
+    const lock = window.setInterval(() => pauseScroll(), 120);
+    pauseScroll();
+    return () => window.clearInterval(lock);
+  }, [phase, pauseScroll, resumeScroll]);
+
+  // ---- 1. Preload only the critical first-screen assets ------------------
   useEffect(() => {
     let cancelled = false;
-    const total = PRELOAD_ASSETS.length;
+    const total = CRITICAL_ASSETS.length;
     let loaded = 0;
-
-    // Lenis mounts after child effects run, so keep pausing until the gate is
-    // ready (the first call may land before lenisRef is populated).
-    lockRef.current = window.setInterval(() => pauseScroll(), 120);
-    pauseScroll();
 
     const bump = () => {
       if (cancelled) return;
@@ -104,31 +112,37 @@ export function PreloaderGate() {
       });
 
     const fonts = document.fonts?.ready ?? Promise.resolve();
-    const all = Promise.all([Promise.all(PRELOAD_ASSETS.map(loadOne)), fonts]);
+    const all = Promise.all([Promise.all(CRITICAL_ASSETS.map(loadOne)), fonts]);
     const timeout = new Promise<void>((resolve) => {
       window.setTimeout(resolve, MAX_WAIT_MS);
     });
 
     Promise.race([all, timeout]).then(() => {
       if (cancelled) return;
-      if (lockRef.current) {
-        window.clearInterval(lockRef.current);
-        lockRef.current = null;
-      }
       setProgress(100);
       setLoadedCount(total);
       setPhase("ready");
+
+      // Warm every remaining image in the background (idle, no blocking).
+      const warm = () => {
+        for (const src of PRELOAD_ASSETS) {
+          if ((CRITICAL_ASSETS as readonly string[]).includes(src)) continue;
+          const img = new window.Image();
+          img.decoding = "async";
+          img.src = src;
+        }
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(warm);
+      } else {
+        window.setTimeout(warm, 300);
+      }
     });
 
     return () => {
       cancelled = true;
-      if (lockRef.current) {
-        window.clearInterval(lockRef.current);
-        lockRef.current = null;
-      }
-      resumeScroll();
     };
-  }, [pauseScroll, resumeScroll]);
+  }, []);
 
   // ---- 2. Build the portal-push timeline once the assets are in ----------
   useGSAP(
@@ -136,43 +150,62 @@ export function PreloaderGate() {
       if (phase !== "ready") return;
       const q = gsap.utils.selector(sectionRef);
       const plate = q(".preloader-plate")[0];
+      const threshold = q(".preloader-threshold")[0];
+      const flare = q(".preloader-threshold-flare")[0];
       const aperture = q(".preloader-aperture")[0];
       const veil = q(".preloader-veil")[0];
       const hud = q(".preloader-hud")[0];
+      const hero = document.getElementById("hero");
       if (!plate) return;
 
       const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
 
-      // Idle breathing before the first scroll input.
-      tl.to(plate, { scale: 1.05, duration: 0.16, ease: "power1.out" }, 0);
+      // The hero underneath starts slightly pushed in and settles to 1 as the
+      // gate opens, so the camera motion continues into the hero frame.
+      if (hero) {
+        tl.fromTo(hero, { scale: 1.07 }, { scale: 1, duration: 0.62, ease: "power2.out" }, 0.38);
+      }
 
-      // Camera pushes through the portal: the plate zooms in and blurs while
-      // the aperture mask collapses to the portal centre, revealing the hero.
+      // Phase A — camera pushes into the portal glass: plate zooms in, blurs
+      // slightly and hands over to the threshold plate (inside the aperture).
+      tl.to(plate, { scale: 1.08, duration: 0.16, ease: "power1.out" }, 0);
       tl.to(
         plate,
         {
-          scale: 2.4,
+          scale: 2.6,
           yPercent: -1.5,
-          filter: "blur(7px) brightness(1.14)",
-          duration: 0.86,
-          ease: "power1.in",
+          filter: "blur(6px) brightness(1.18)",
+          duration: 0.34,
+          ease: "power2.in",
         },
-        0.1
+        0.14
       );
-      tl.to(plate, { autoAlpha: 0, duration: 0.22 }, 0.84);
+      tl.to(plate, { autoAlpha: 0, duration: 0.14, ease: "power1.out" }, 0.42);
 
-      if (aperture) {
+      // Phase B — threshold plate: the camera is inside the energy chamber.
+      if (threshold) {
         tl.fromTo(
-          aperture,
-          { clipPath: "circle(150% at 50% 46%)" },
-          { clipPath: "circle(0% at 50% 46%)", duration: 1, ease: "power1.inOut" },
-          0.04
+          threshold,
+          { autoAlpha: 0, scale: 1.14 },
+          { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power1.out" },
+          0.42
+        );
+        tl.to(
+          threshold,
+          { scale: 1.55, duration: 0.4, ease: "power2.in" },
+          0.62
         );
       }
-      // Dark backdrop fades away so the hero underneath shows through the
-      // shrinking aperture instead of a black hole.
-      if (veil) tl.to(veil, { autoAlpha: 0, duration: 0.5, ease: "power1.inOut" }, 0.28);
-      if (hud) tl.to(hud, { autoAlpha: 0, y: -18, duration: 0.24 }, 0.72);
+      if (flare) {
+        tl.fromTo(flare, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, 0.56);
+        tl.to(flare, { autoAlpha: 0, duration: 0.22 }, 0.8);
+      }
+
+      // Phase C — the whole portal (aperture + veil) dissolves outward as the
+      // hero settles into place underneath: no black hole, no hard cut.
+      if (aperture) tl.to(aperture, { autoAlpha: 0, duration: 0.3, ease: "power2.out" }, 0.72);
+      if (veil) tl.to(veil, { autoAlpha: 0, duration: 0.44, ease: "power2.out" }, 0.52);
+      if (hud) tl.to(hud, { autoAlpha: 0, y: -18, duration: 0.22, ease: "power1.out" }, 0.42);
 
       timelineRef.current = tl;
       tl.progress(revealRef.current);
@@ -204,7 +237,7 @@ export function PreloaderGate() {
       };
     }
 
-    const STEP = 0.0016; // progress per wheel pixel
+    const STEP = 0.0022; // progress per wheel pixel — a short flick opens the gate
     const apply = () => {
       const p = Math.max(0, Math.min(1, revealRef.current));
       revealRef.current = p;
@@ -223,7 +256,7 @@ export function PreloaderGate() {
       window.setTimeout(() => {
         setPhase("done");
         resumeScroll();
-      }, 650);
+      }, 520);
     };
 
     const onWheel = (event: WheelEvent) => {
@@ -249,7 +282,7 @@ export function PreloaderGate() {
       if (["ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) {
         event.preventDefault();
         if (finished) return;
-        revealRef.current += 0.18;
+        revealRef.current += 0.22;
         apply();
       }
     };
@@ -349,6 +382,10 @@ export function PreloaderGate() {
       aria-busy={phase === "loading"}
     >
       <div className="preloader-stage">
+        {/* Dark backdrop behind the aperture: fades out as the portal opens so
+            the hero underneath is revealed through the aperture */}
+        <div className="preloader-veil" aria-hidden="true" />
+
         {/* Portal plate: Nano Banana 3 render, camera pushes through it */}
         <div className="preloader-aperture">
           <div className="preloader-plate">
@@ -367,6 +404,20 @@ export function PreloaderGate() {
             <div className="preloader-dof" aria-hidden="true" />
             <div className="preloader-grade" aria-hidden="true" />
           </div>
+
+          {/* Threshold plate: the camera passing through the portal energy */}
+          <div className="preloader-threshold">
+            <Image
+              src="/assets/preloader-threshold-plate.webp"
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+              priority
+            />
+            <div className="preloader-threshold-flare" aria-hidden="true" />
+          </div>
         </div>
 
         {/* Weather: dust motes + light rain streaks */}
@@ -374,10 +425,6 @@ export function PreloaderGate() {
 
         {/* Film grain */}
         <div className="preloader-grain" aria-hidden="true" />
-
-        {/* Dark backdrop behind the aperture: fades out as the portal opens so
-            the hero underneath is revealed through the shrinking aperture */}
-        <div className="preloader-veil" aria-hidden="true" />
 
         {/* HUD: identity, progress rail, status, sound toggle */}
         <div className="preloader-hud">
@@ -418,7 +465,7 @@ export function PreloaderGate() {
           <div className="preloader-hud-bottom">
             <span>{String(progress).padStart(3, "0")}%</span>
             <span>
-              {String(loadedCount).padStart(2, "0")} / {PRELOAD_ASSETS.length} ASET
+              {String(loadedCount).padStart(2, "0")} / {CRITICAL_ASSETS.length} ASET
             </span>
           </div>
         </div>

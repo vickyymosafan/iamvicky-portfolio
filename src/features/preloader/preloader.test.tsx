@@ -13,7 +13,7 @@ vi.mock("@/shared/providers/SmoothScrollProvider", () => ({
 }));
 
 import { PreloaderGate } from "@/features/preloader/PreloaderGate";
-import { PRELOAD_ASSETS } from "@/features/preloader/preload-manifest";
+import { CRITICAL_ASSETS, PRELOAD_ASSETS } from "@/features/preloader/preload-manifest";
 
 afterEach(() => {
   cleanup();
@@ -28,6 +28,8 @@ describe("PreloaderGate", () => {
       (img) => img.getAttribute("src") ?? ""
     );
     expect(sources.some((src) => src.includes("preloader-portal-plate"))).toBe(true);
+    expect(sources.some((src) => src.includes("preloader-threshold-plate"))).toBe(true);
+    expect(container.querySelector(".preloader-threshold")).toBeTruthy();
     expect(container.querySelector(".preloader-atmosphere")).toBeTruthy();
     expect(container.querySelector(".preloader-veil")).toBeTruthy();
     expect(screen.getByRole("progressbar")).toBeTruthy();
@@ -35,10 +37,20 @@ describe("PreloaderGate", () => {
     expect(screen.getByRole("button", { name: /SUARA/ })).toBeTruthy();
   });
 
-  it("ships the portal plate on disk and lists every preload asset", () => {
+  it("ships the portal + threshold plates on disk and lists every preload asset", () => {
     const platePath = path.join(process.cwd(), "public", "assets", "preloader-portal-plate.webp");
     expect(fs.existsSync(platePath)).toBe(true);
     expect(fs.statSync(platePath).size).toBeGreaterThan(20_000);
+
+    const thresholdPath = path.join(process.cwd(), "public", "assets", "preloader-threshold-plate.webp");
+    expect(fs.existsSync(thresholdPath)).toBe(true);
+    expect(fs.statSync(thresholdPath).size).toBeGreaterThan(20_000);
+
+    // Only the first-screen assets may block the loader; the rest warm after.
+    expect(CRITICAL_ASSETS.length).toBeLessThanOrEqual(6);
+    expect(CRITICAL_ASSETS).toContain("/assets/preloader-portal-plate.webp");
+    expect(CRITICAL_ASSETS).toContain("/assets/preloader-threshold-plate.webp");
+    expect(CRITICAL_ASSETS).toContain("/assets/hero-nb3-plate.webp");
 
     expect(PRELOAD_ASSETS.length).toBeGreaterThan(20);
     expect(PRELOAD_ASSETS).toContain("/assets/preloader-portal-plate.webp");
