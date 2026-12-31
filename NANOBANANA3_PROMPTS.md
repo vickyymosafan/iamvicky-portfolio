@@ -8,13 +8,34 @@
 
 | No | Slot | Mode | Rasio | Target Save Path |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Hero 3D glass monolith (16:9 plate) | `stage-plate-16x9` | `16:9` (2K) | `public/assets/hero-nb3-plate.webp` |
+| 1 | Preloader portal stage (16:9) | `portal-hero-panorama` | `16:9` (2K) | `public/assets/preloader-portal-plate.png` |
+| 2 | Hero realistic glass monolith plate (16:9) | `stage-plate-16x9` | `16:9` (2K) | `public/assets/hero-portal-plate.png` |
 
 ---
 
-## 1. Hero 3D glass monolith (16:9 plate) (`hero-3d-monolith`)
+## 1. Preloader portal stage (16:9) (`preloader-portal`)
 
-- **Target Save Path:** `public/assets/hero-nb3-plate.webp`
+- **Target Save Path:** `public/assets/preloader-portal-plate.png`
+- **Gemini Web Hint:** Gemini Web -> Select Nano Banana 3 -> Aspect Ratio 16:9, 2K resolution (serene golden-hour architectural panorama).
+- **Performance Tip:** Export as WebP (w=1600, q=85, <=340KB) so clip-path aperture expansion runs locked at 60fps.
+
+### Prompt Siap Copy-Paste ke Gemini Web (Nano Banana 3)
+
+```text
+[Nano Banana 3 | PORTAL-HERO-PANORAMA | 16:9 | 2K]
+Brand & Visual World: Vicky Mosafan styled in "Emerald Studio Zine" (editorial-hybrid mood).
+Subject: tall glowing emerald glass portal aperture standing in a dark wet studio floor, volumetric god rays, drifting dust particles, shallow depth of field, reflections on wet floor, cinematic emerald grade.
+Purpose on Page: Full-screen preloader visual before the hero: a glowing emerald portal aperture in a dark studio with volumetric light and drifting particles..
+Material & Surface Language: Matte studio cyclorama emerald, brushed anodized silver aluminum, heavy uncoated white ticket cardstock, clear vinyl lanyard sleeve..
+Lighting & Optics: Editorial fashion-studio green cyclorama lighting with crisp rim light on leather/metal surfaces and clean specular glass sheen across the laptop bezel.
+Color Harmony Tokens: Primary surface #0b2f20, primary accent #cfeee0, secondary accent #0d0f0e, rim highlight rgba(255, 255, 255, 0.28).
+Output Requirement: Full-bleed 16:9 golden-hour architectural or destination panorama composed cleanly around a central horizon focal point so it looks magnetic both framed inside a 26%-inset arched keyhole aperture and expanded to 100% full-viewport cinema. Zero text, zero UI overlays. Additional direction: Photorealistic cinematic product photography, PBR materials, subsurface glass, brushed anodized aluminum, soft area-light shadows, wet floor reflections, volumetric god rays, drifting dust and fine rain particles, shallow depth of field, ACES filmic colour grade, emerald #07110F/#0b2f20 studio palette with lime #c8f169 and sky #7dd3fc accents, no text, no logos..
+Strict Negative Constraints: no generic purple-blue AI slop gradients; no visible grid lines, borders, labels, text captions, or dividers on cutout sheets; no stock vector clip-art look, watermarks, UI chrome, or cropped edges; no muddy low-contrast shadows when transparent cutout is requested.
+```
+
+## 2. Hero realistic glass monolith plate (16:9) (`hero-realistic-monolith`)
+
+- **Target Save Path:** `public/assets/hero-portal-plate.png`
 - **Gemini Web Hint:** Gemini Web -> Select Nano Banana 3 -> Aspect Ratio 16:9, 2K resolution (opaque atmospheric stage plate).
 - **Performance Tip:** Export as WebP (w=1920, q=85) to keep under 350KB for instant pre-decode via img.decode().
 
@@ -23,12 +44,12 @@
 ```text
 [Nano Banana 3 | STAGE-PLATE-16X9 | 16:9 | 2K]
 Brand & Visual World: Vicky Mosafan styled in "Emerald Studio Zine" (editorial-hybrid mood).
-Subject: translucent emerald glass laptop monolith with orbiting lens-iris ring, emerald studio cyclorama, rim light, cinematic product photography.
-Purpose on Page: Nano Banana 3 emerald studio stage plate for Act 01 hero — the plate itself is the monolith centerpiece (no separate WebGL model)..
+Subject: photorealistic translucent emerald glass laptop monolith with orbiting brushed-aluminum lens iris ring on a dark wet emerald studio floor, soft area light shadows, crisp reflections, volumetric light rays, floating dust particles, shallow depth of field, ACES cinematic grade.
+Purpose on Page: Hero stage plate: realistic translucent emerald glass laptop monolith with orbiting lens-iris ring, soft shadows, reflections, volumetric light, dust particles, shallow depth of field..
 Material & Surface Language: Matte studio cyclorama emerald, brushed anodized silver aluminum, heavy uncoated white ticket cardstock, clear vinyl lanyard sleeve..
 Lighting & Optics: Editorial fashion-studio green cyclorama lighting with crisp rim light on leather/metal surfaces and clean specular glass sheen across the laptop bezel.
 Color Harmony Tokens: Primary surface #0b2f20, primary accent #cfeee0, secondary accent #0d0f0e, rim highlight rgba(255, 255, 255, 0.28).
-Output Requirement: Full-bleed 16:9 widescreen theatrical backdrop plate (2688x1520 / 2K 16:9). Reserve the bottom 15% as a clean, level architectural timber/stone counter surface, and keep the central horizon calm and unobstructed so a separately layered hero object and editorial typography sit cleanly over it. Additional direction: hero 3D centerpiece only: a single translucent emerald-glass laptop monolith floating with an orbiting lens-iris ring and stacked UI tiles, matching #07110F / #C8F169 / #7DD3FC / #FF8A72, no text, no logos.
+Output Requirement: Full-bleed 16:9 widescreen theatrical backdrop plate (2688x1520 / 2K 16:9). Reserve the bottom 15% as a clean, level architectural timber/stone counter surface, and keep the central horizon calm and unobstructed so a separately layered hero object and editorial typography sit cleanly over it. Additional direction: Photorealistic cinematic product photography, PBR materials, subsurface glass, brushed anodized aluminum, soft area-light shadows, wet floor reflections, volumetric god rays, drifting dust and fine rain particles, shallow depth of field, ACES filmic colour grade, emerald #07110F/#0b2f20 studio palette with lime #c8f169 and sky #7dd3fc accents, no text, no logos..
 Strict Negative Constraints: no generic purple-blue AI slop gradients; no visible grid lines, borders, labels, text captions, or dividers on cutout sheets; no stock vector clip-art look, watermarks, UI chrome, or cropped edges; no muddy low-contrast shadows when transparent cutout is requested.
 ```
 

@@ -8,6 +8,7 @@ import { StoryCinematic } from "@/features/story";
 import { ProjectArchiveSection, WorkSection } from "@/features/work";
 import { AiWorkflowSection } from "@/features/workflow";
 import { AboutSection } from "@/features/about/AboutSection";
+import { PreloaderGate } from "@/features/preloader";
 import { ScrollProgressBar } from "@/shared/motion/scroll-progress-bar";
 
 /**
@@ -23,6 +24,7 @@ export default function Home() {
         <Navbar />
 
         <main id="main-content" className="relative z-10">
+          <PreloaderGate />
           <HeroSection />
           <StoryCinematic />
           <WorkSection />

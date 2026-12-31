@@ -4,19 +4,38 @@
   "workflow": "gemini-web-manual-save",
   "brandName": "Vicky Mosafan",
   "presetId": "emerald-studio-zine",
-  "generatedAt": "2026-12-30T06:35:43.664Z",
+  "generatedAt": "2026-12-31T04:02:29.402Z",
   "maxAssetBytes": 512000,
   "assets": [
     {
-      "slotId": "hero-3d-monolith",
-      "label": "Hero 3D glass monolith (16:9 plate)",
+      "slotId": "preloader-portal",
+      "label": "Preloader portal stage (16:9)",
+      "model": "gemini-nano-banana-3",
+      "task": "portal-hero-panorama",
+      "background": "OPAQUE",
+      "aspectRatio": "16:9",
+      "recommendedSize": "2K",
+      "savePath": "public/assets/preloader-portal-plate.png",
+      "geminiWebPrompt": "[Nano Banana 3 | PORTAL-HERO-PANORAMA | 16:9 | 2K]\nBrand & Visual World: Vicky Mosafan styled in \"Emerald Studio Zine\" (editorial-hybrid mood).\nSubject: tall glowing emerald glass portal aperture standing in a dark wet studio floor, volumetric god rays, drifting dust particles, shallow depth of field, reflections on wet floor, cinematic emerald grade.\nPurpose on Page: Full-screen preloader visual before the hero: a glowing emerald portal aperture in a dark studio with volumetric light and drifting particles..\nMaterial & Surface Language: Matte studio cyclorama emerald, brushed anodized silver aluminum, heavy uncoated white ticket cardstock, clear vinyl lanyard sleeve..\nLighting & Optics: Editorial fashion-studio green cyclorama lighting with crisp rim light on leather/metal surfaces and clean specular glass sheen across the laptop bezel.\nColor Harmony Tokens: Primary surface #0b2f20, primary accent #cfeee0, secondary accent #0d0f0e, rim highlight rgba(255, 255, 255, 0.28).\nOutput Requirement: Full-bleed 16:9 golden-hour architectural or destination panorama composed cleanly around a central horizon focal point so it looks magnetic both framed inside a 26%-inset arched keyhole aperture and expanded to 100% full-viewport cinema. Zero text, zero UI overlays. Additional direction: Photorealistic cinematic product photography, PBR materials, subsurface glass, brushed anodized aluminum, soft area-light shadows, wet floor reflections, volumetric god rays, drifting dust and fine rain particles, shallow depth of field, ACES filmic colour grade, emerald #07110F/#0b2f20 studio palette with lime #c8f169 and sky #7dd3fc accents, no text, no logos..\nStrict Negative Constraints: no generic purple-blue AI slop gradients; no visible grid lines, borders, labels, text captions, or dividers on cutout sheets; no stock vector clip-art look, watermarks, UI chrome, or cropped edges; no muddy low-contrast shadows when transparent cutout is requested.",
+      "geminiWebSettingsHint": "Gemini Web -> Select Nano Banana 3 -> Aspect Ratio 16:9, 2K resolution (serene golden-hour architectural panorama).",
+      "negativeConstraints": [
+        "no generic purple-blue AI slop gradients",
+        "no visible grid lines, borders, labels, text captions, or dividers on cutout sheets",
+        "no stock vector clip-art look, watermarks, UI chrome, or cropped edges",
+        "no muddy low-contrast shadows when transparent cutout is requested"
+      ],
+      "postSaveOptimizationTip": "Export as WebP (w=1600, q=85, <=340KB) so clip-path aperture expansion runs locked at 60fps."
+    },
+    {
+      "slotId": "hero-realistic-monolith",
+      "label": "Hero realistic glass monolith plate (16:9)",
       "model": "gemini-nano-banana-3",
       "task": "stage-plate-16x9",
       "background": "OPAQUE",
       "aspectRatio": "16:9",
       "recommendedSize": "2K",
-      "savePath": "public/assets/hero-nb3-plate.webp",
-      "geminiWebPrompt": "[Nano Banana 3 | STAGE-PLATE-16X9 | 16:9 | 2K]\nBrand & Visual World: Vicky Mosafan styled in \"Emerald Studio Zine\" (editorial-hybrid mood).\nSubject: translucent emerald glass laptop monolith with orbiting lens-iris ring, emerald studio cyclorama, rim light, cinematic product photography.\nPurpose on Page: Nano Banana 3 emerald studio stage plate for Act 01 hero — the plate itself is the monolith centerpiece (no separate WebGL model)..\nMaterial & Surface Language: Matte studio cyclorama emerald, brushed anodized silver aluminum, heavy uncoated white ticket cardstock, clear vinyl lanyard sleeve..\nLighting & Optics: Editorial fashion-studio green cyclorama lighting with crisp rim light on leather/metal surfaces and clean specular glass sheen across the laptop bezel.\nColor Harmony Tokens: Primary surface #0b2f20, primary accent #cfeee0, secondary accent #0d0f0e, rim highlight rgba(255, 255, 255, 0.28).\nOutput Requirement: Full-bleed 16:9 widescreen theatrical backdrop plate (2688x1520 / 2K 16:9). Reserve the bottom 15% as a clean, level architectural timber/stone counter surface, and keep the central horizon calm and unobstructed so a separately layered hero object and editorial typography sit cleanly over it. Additional direction: hero 3D centerpiece only: a single translucent emerald-glass laptop monolith floating with an orbiting lens-iris ring and stacked UI tiles, matching #07110F / #C8F169 / #7DD3FC / #FF8A72, no text, no logos.\nStrict Negative Constraints: no generic purple-blue AI slop gradients; no visible grid lines, borders, labels, text captions, or dividers on cutout sheets; no stock vector clip-art look, watermarks, UI chrome, or cropped edges; no muddy low-contrast shadows when transparent cutout is requested.",
+      "savePath": "public/assets/hero-portal-plate.png",
+      "geminiWebPrompt": "[Nano Banana 3 | STAGE-PLATE-16X9 | 16:9 | 2K]\nBrand & Visual World: Vicky Mosafan styled in \"Emerald Studio Zine\" (editorial-hybrid mood).\nSubject: photorealistic translucent emerald glass laptop monolith with orbiting brushed-aluminum lens iris ring on a dark wet emerald studio floor, soft area light shadows, crisp reflections, volumetric light rays, floating dust particles, shallow depth of field, ACES cinematic grade.\nPurpose on Page: Hero stage plate: realistic translucent emerald glass laptop monolith with orbiting lens-iris ring, soft shadows, reflections, volumetric light, dust particles, shallow depth of field..\nMaterial & Surface Language: Matte studio cyclorama emerald, brushed anodized silver aluminum, heavy uncoated white ticket cardstock, clear vinyl lanyard sleeve..\nLighting & Optics: Editorial fashion-studio green cyclorama lighting with crisp rim light on leather/metal surfaces and clean specular glass sheen across the laptop bezel.\nColor Harmony Tokens: Primary surface #0b2f20, primary accent #cfeee0, secondary accent #0d0f0e, rim highlight rgba(255, 255, 255, 0.28).\nOutput Requirement: Full-bleed 16:9 widescreen theatrical backdrop plate (2688x1520 / 2K 16:9). Reserve the bottom 15% as a clean, level architectural timber/stone counter surface, and keep the central horizon calm and unobstructed so a separately layered hero object and editorial typography sit cleanly over it. Additional direction: Photorealistic cinematic product photography, PBR materials, subsurface glass, brushed anodized aluminum, soft area-light shadows, wet floor reflections, volumetric god rays, drifting dust and fine rain particles, shallow depth of field, ACES filmic colour grade, emerald #07110F/#0b2f20 studio palette with lime #c8f169 and sky #7dd3fc accents, no text, no logos..\nStrict Negative Constraints: no generic purple-blue AI slop gradients; no visible grid lines, borders, labels, text captions, or dividers on cutout sheets; no stock vector clip-art look, watermarks, UI chrome, or cropped edges; no muddy low-contrast shadows when transparent cutout is requested.",
       "geminiWebSettingsHint": "Gemini Web -> Select Nano Banana 3 -> Aspect Ratio 16:9, 2K resolution (opaque atmospheric stage plate).",
       "negativeConstraints": [
         "no generic purple-blue AI slop gradients",

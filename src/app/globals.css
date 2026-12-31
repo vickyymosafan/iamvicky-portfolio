@@ -4453,6 +4453,245 @@ dialog.native-modal.case-modal::backdrop {
 }
 
 /* ==========================================================================
+   Preloader Portal Gate: scroll-mask-portal-reveal in front of the hero.
+   Stage pins while the camera pushes through the portal aperture; scroll
+   progress scrubs the plate zoom, radial clip-path mask and veil lift.
+   Mobile / reduced motion skips the scroll track and fades the gate out.
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.preloader-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  overflow-x: clip;
+  isolation: isolate;
+  background: transparent;
+}
+
+.preloader-aperture {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  clip-path: circle(150% at 50% 46%);
+  will-change: clip-path;
+  background: transparent;
+}
+
+.preloader-plate {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 46%;
+  will-change: transform, filter, opacity;
+}
+
+.preloader-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Volumetric god rays streaming from the top-left key light */
+.preloader-volumetric {
+  position: absolute;
+  inset: -10% -10% auto -10%;
+  height: 90%;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 208deg at 32% 0%,
+      transparent 0deg,
+      rgba(200, 241, 105, 0.16) 6deg,
+      transparent 12deg,
+      rgba(125, 211, 252, 0.12) 19deg,
+      transparent 26deg,
+      rgba(200, 241, 105, 0.1) 34deg,
+      transparent 44deg
+    );
+  filter: blur(26px);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* Depth of field: dark edges pull focus to the portal centre */
+.preloader-dof {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(78% 64% at 50% 46%, transparent 42%, rgba(2, 8, 6, 0.55) 78%, rgba(2, 8, 6, 0.94) 100%),
+    linear-gradient(90deg, rgba(2, 8, 6, 0.72) 0%, transparent 34%, transparent 68%, rgba(2, 8, 6, 0.6) 100%);
+}
+
+/* Cinematic emerald grade + slight cool lift in the shadows */
+.preloader-grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 17, 15, 0.32) 0%, rgba(11, 47, 32, 0.16) 46%, rgba(7, 17, 15, 0.5) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Weather + dust particles */
+.preloader-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.preloader-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.preloader-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #020604;
+}
+
+.preloader-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  pointer-events: none;
+}
+
+.preloader-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.preloader-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 246, 239, 0.86);
+}
+
+.preloader-mark-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 12px var(--primary);
+}
+
+.preloader-sound {
+  pointer-events: auto;
+  border: 1px solid rgba(200, 241, 105, 0.35);
+  border-radius: 9999px;
+  background: rgba(7, 17, 15, 0.55);
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.preloader-sound:hover {
+  background: rgba(200, 241, 105, 0.14);
+  border-color: rgba(200, 241, 105, 0.6);
+}
+
+.preloader-hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.preloader-status {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247, 246, 239, 0.9);
+  text-shadow: 0 1px 14px rgba(2, 8, 6, 0.9);
+}
+
+.preloader-rail {
+  position: relative;
+  width: min(18rem, 62vw);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(247, 246, 239, 0.16);
+}
+
+.preloader-rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #7dd3fc 0%, #c8f169 100%);
+  box-shadow: 0 0 14px rgba(200, 241, 105, 0.55);
+  transition: transform 0.25s ease-out;
+}
+
+.preloader-hud-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  color: rgba(174, 189, 181, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion / mobile: the gate still fades out, no wheel capture */
+@media (prefers-reduced-motion: reduce), (max-width: 1023px) {
+  .preloader {
+    height: 100svh;
+  }
+}
+
+/* The floating navbar waits until the gate is gone */
+body.preloader-active header.fixed {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+/* ==========================================================================
    Hero Film Still: static studio frame + editorial copy.
    Desktop (fine pointer, motion-safe) layers the copy over the film; mobile
    stacks film → copy in normal flow. No scroll track, no camera dive, no HUD.
