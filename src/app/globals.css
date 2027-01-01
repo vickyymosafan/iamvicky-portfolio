@@ -1664,7 +1664,6 @@ dialog.native-modal::backdrop {
     width: 100%;
     height: 100%;
     transform: rotate(var(--wf-core-turn, 0deg)) translateY(var(--wf-core-shift, 0px));
-    will-change: transform;
   }
 
   .wf-core-img {
@@ -2392,6 +2391,10 @@ dialog.native-modal::backdrop {
   white-space: nowrap;
 }
 
+/* Mobile navigation contract (Navbar.tsx): the desktop <nav> is hidden below
+   xl and replaced by the focusable drawer trigger (aria-expanded,
+   aria-controls="mobile-nav-drawer") plus the dialog drawer. */
+
 /* ---- Filmstrip navigation + progress ---- */
 .work-nav {
   position: relative;
@@ -2606,6 +2609,13 @@ dialog.native-modal::backdrop {
   position: relative;
   width: 100%;
   height: 100%;
+  --tilt-x: 0;
+  --tilt-y: 0;
+  transform: perspective(1100px)
+    translate3d(calc(var(--tilt-y) * 10px), calc(var(--tilt-x) * -7px), 0)
+    rotateX(calc(var(--tilt-x) * -4.5deg))
+    rotateY(calc(var(--tilt-y) * 6deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .work-art-image {
@@ -4523,7 +4533,6 @@ dialog.native-modal.case-modal::backdrop {
   position: absolute;
   inset: 0;
   transform-origin: 50% 46%;
-  will-change: transform;
 }
 
 .preloader-plate img {
@@ -4544,7 +4553,6 @@ dialog.native-modal.case-modal::backdrop {
   pointer-events: none;
   opacity: 0;
   filter: blur(10px) brightness(1.18);
-  will-change: opacity;
 }
 
 .preloader-plate-blur img {
@@ -4637,7 +4645,6 @@ dialog.native-modal.case-modal::backdrop {
   position: absolute;
   inset: 0;
   transform-origin: 50% 50%;
-  will-change: transform, opacity;
 }
 
 .preloader-threshold img {
@@ -4927,7 +4934,6 @@ body.preloader-active header.fixed {
   }
 
   .hero-movie-stage .hero-film-layer {
-    will-change: opacity, transform;
     z-index: 0;
   }
 

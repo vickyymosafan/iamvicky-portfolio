@@ -11,7 +11,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import * as m from "framer-motion/m";
-import { AnimatePresence, type MotionProps, type Variants } from "framer-motion";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -59,7 +58,7 @@ function useWorkCinematicGate() {
   );
 }
 
-const COPY_CONTAINER: Variants = {
+const COPY_CONTAINER = {
   hidden: {},
   show: {
     transition: {
@@ -67,16 +66,16 @@ const COPY_CONTAINER: Variants = {
       delayChildren: 0.08,
     },
   },
-};
+} as const;
 
-const COPY_ITEM: Variants = {
+const COPY_ITEM = {
   hidden: { opacity: 0, y: 22 },
   show: {
     opacity: 1,
     y: 0,
     transition: { duration: 0.55, ease: ARCHITECTURAL_EASE },
   },
-};
+} as const;
 
 interface WorkCinemaProps {
   projects: readonly FeaturedProject[];
@@ -267,18 +266,15 @@ export function WorkCinema({ projects, onInspectProject }: WorkCinemaProps) {
               <p className="work-hud">
                 {`REEL ${String(safeIndex + 1).padStart(2, "0")} / ${totalLabel} — ${activeMeta.shortName}`}
               </p>
-              <AnimatePresence mode="wait" initial={false}>
-                <m.span
-                  key={activeProject.id}
-                  className="work-reel-stamp"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
-                >
-                  {`FRAME ${String(safeIndex + 1).padStart(2, "0")} — ${activeMeta.displayTitle}`}
-                </m.span>
-              </AnimatePresence>
+              <m.span
+                key={activeProject.id}
+                className="work-reel-stamp"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+              >
+                {`FRAME ${String(safeIndex + 1).padStart(2, "0")} — ${activeMeta.displayTitle}`}
+              </m.span>
             </div>
           </header>
 
@@ -340,7 +336,7 @@ export function WorkCinema({ projects, onInspectProject }: WorkCinemaProps) {
                 const isLocal = project.access === "local-exploration";
                 const active = index === safeIndex;
                 const frameLabel = meta.eyebrow;
-                const copyMotion: MotionProps = isCinematic
+                const copyMotion = isCinematic
                   ? { initial: false, animate: active ? "show" : "hidden" }
                   : {
                       initial: "hidden",

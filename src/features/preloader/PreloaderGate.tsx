@@ -2,12 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import * as m from "framer-motion/m";
 import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
 import { PRELOAD_ASSETS } from "./preload-manifest";
 import { PreloaderAtmosphere } from "./PreloaderAtmosphere";
 import { PreloaderPortalScene } from "./PreloaderPortalScene";
 import { PreloaderThresholdScene } from "./PreloaderThresholdScene";
+
+gsap.registerPlugin(useGSAP);
 
 type Phase = "loading" | "settling" | "playing" | "done";
 
@@ -150,82 +153,85 @@ export function PreloaderGate() {
   }, [phase]);
 
   // ---- 1. Preload EVERY public asset before the gate opens ---------------
-  useEffect(() => {
-    let cancelled = false;
-    const total = PRELOAD_ASSETS.length;
-    let loaded = 0;
-    let failed = 0;
-    const display = progressRef.current;
+  useGSAP(
+    () => {
+      let cancelled = false;
+      const total = PRELOAD_ASSETS.length;
+      let loaded = 0;
+      let failed = 0;
+      const display = progressRef.current;
 
-    const pushProgress = (immediate = false) => {
-      if (cancelled) return;
-      const target = total > 0 ? Math.min(1, loaded / total) : 1;
-      gsap.to(display, {
-        value: target,
-        duration: immediate ? 0 : PROGRESS_SMOOTH_S,
-        ease: "power1.out",
-        overwrite: true,
-        onUpdate: () => {
-          if (cancelled) return;
-          setProgress(display.value);
-        },
-      });
-      setLoadedCount(loaded);
-      setFailedCount(failed);
-    };
+      const pushProgress = (immediate = false) => {
+        if (cancelled) return;
+        const target = total > 0 ? Math.min(1, loaded / total) : 1;
+        gsap.to(display, {
+          value: target,
+          duration: immediate ? 0 : PROGRESS_SMOOTH_S,
+          ease: "power1.out",
+          overwrite: true,
+          onUpdate: () => {
+            if (cancelled) return;
+            setProgress(display.value);
+          },
+        });
+        setLoadedCount(loaded);
+        setFailedCount(failed);
+      };
 
-    const loadOne = (src: string) =>
-      new Promise<void>((resolve) => {
-        if (cancelled) {
-          resolve();
-          return;
-        }
-        const img = new window.Image();
-        img.decoding = "async";
-        let finished = false;
-
-        const done = (ok: boolean) => {
-          if (finished) return;
-          finished = true;
-          if (ok) loaded += 1;
-          else failed += 1;
-          pushProgress();
-          resolve();
-        };
-
-        // Decode when the browser can, so the first frame is never blank —
-        // a decode rejection still counts the image as handled.
-        img.onload = () => {
-          if (typeof img.decode === "function") {
-            img.decode().then(() => done(true)).catch(() => done(true));
-          } else {
-            done(true);
+      const loadOne = (src: string) =>
+        new Promise<void>((resolve) => {
+          if (cancelled) {
+            resolve();
+            return;
           }
-        };
-        // A missing/broken asset must never block the gate.
-        img.onerror = () => done(false);
-        img.src = src;
+          const img = new window.Image();
+          img.decoding = "async";
+          let finished = false;
+
+          const done = (ok: boolean) => {
+            if (finished) return;
+            finished = true;
+            if (ok) loaded += 1;
+            else failed += 1;
+            pushProgress();
+            resolve();
+          };
+
+          // Decode when the browser can, so the first frame is never blank —
+          // a decode rejection still counts the image as handled.
+          img.onload = () => {
+            if (typeof img.decode === "function") {
+              img.decode().then(() => done(true)).catch(() => done(true));
+            } else {
+              done(true);
+            }
+          };
+          // A missing/broken asset must never block the gate.
+          img.onerror = () => done(false);
+          img.src = src;
+        });
+
+      const fonts = document.fonts?.ready ?? Promise.resolve();
+      const all = Promise.all([Promise.all(PRELOAD_ASSETS.map(loadOne)), fonts]).then(
+        () => true
+      );
+      const timeout = new Promise<boolean>((resolve) => {
+        window.setTimeout(() => resolve(false), MAX_WAIT_MS);
       });
 
-    const fonts = document.fonts?.ready ?? Promise.resolve();
-    const all = Promise.all([Promise.all(PRELOAD_ASSETS.map(loadOne)), fonts]).then(
-      () => true
-    );
-    const timeout = new Promise<boolean>((resolve) => {
-      window.setTimeout(() => resolve(false), MAX_WAIT_MS);
-    });
+      Promise.race([all, timeout]).then(() => {
+        if (cancelled) return;
+        setLoadedCount(loaded);
+        setFailedCount(failed);
+        setPhase("settling");
+      });
 
-    Promise.race([all, timeout]).then(() => {
-      if (cancelled) return;
-      setLoadedCount(loaded);
-      setFailedCount(failed);
-      setPhase("settling");
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+      return () => {
+        cancelled = true;
+      };
+    },
+    { scope: sectionRef }
+  );
 
   // ---- 2. Hand-off: release Lenis, announce, unmount the overlay ---------
   const triggerHandoff = useCallback(() => {
@@ -377,114 +383,120 @@ export function PreloaderGate() {
   }, [triggerHandoff]);
 
   // ---- 4. Settling beat: bar snaps to 100%, hold, then auto-play ---------
-  useEffect(() => {
-    if (phase !== "settling" || startedRef.current) return;
-    startedRef.current = true;
+  useGSAP(
+    () => {
+      if (phase !== "settling" || startedRef.current) return;
+      startedRef.current = true;
 
-    const display = progressRef.current;
-    const snap = () => {
-      gsap.to(display, {
-        value: 1,
-        duration: SETTLE_SNAP_S,
-        ease: "power2.out",
-        overwrite: true,
-        onUpdate: () => setProgress(display.value),
-      });
-    };
-
-    // Reduced motion: the assets still gate the page, then the gate simply
-    // fades out and the hero keeps its CSS reveal.
-    if (!motionAllowed()) {
-      snap();
-      const gate = sectionRef.current;
-      const fade = gate
-        ? gsap.to(gate, {
-            autoAlpha: 0,
-            duration: 0.45,
-            ease: "power2.out",
-            onComplete: triggerHandoff,
-          })
-        : null;
-      const fallback = fade ? null : gsap.delayedCall(0, triggerHandoff);
-      return () => {
-        fade?.kill();
-        fallback?.kill();
+      const display = progressRef.current;
+      const snap = () => {
+        gsap.to(display, {
+          value: 1,
+          duration: SETTLE_SNAP_S,
+          ease: "power2.out",
+          overwrite: true,
+          onUpdate: () => setProgress(display.value),
+        });
       };
-    }
 
-    timelineRef.current = buildShot();
-    snap();
+      // Reduced motion: the assets still gate the page, then the gate simply
+      // fades out and the hero keeps its CSS reveal.
+      if (!motionAllowed()) {
+        snap();
+        const gate = sectionRef.current;
+        const fade = gate
+          ? gsap.to(gate, {
+              autoAlpha: 0,
+              duration: 0.45,
+              ease: "power2.out",
+              onComplete: triggerHandoff,
+            })
+          : null;
+        const fallback = fade ? null : gsap.delayedCall(0, triggerHandoff);
+        return () => {
+          fade?.kill();
+          fallback?.kill();
+        };
+      }
 
-    const beat = gsap.delayedCall(SETTLE_BEAT_S, () => setPhase("playing"));
-    return () => {
-      beat.kill();
-    };
-  }, [phase, buildShot, triggerHandoff]);
+      timelineRef.current = buildShot();
+      snap();
+
+      const beat = gsap.delayedCall(SETTLE_BEAT_S, () => setPhase("playing"));
+      return () => {
+        beat.kill();
+      };
+    },
+    { scope: sectionRef, dependencies: [phase, buildShot, triggerHandoff] }
+  );
 
   // ---- 5. Playing: real-time shot, skip keys, tab visibility -------------
-  useEffect(() => {
-    if (phase !== "playing") return;
-    const tl = timelineRef.current;
-    if (!tl) {
-      const id = window.setTimeout(triggerHandoff, 0);
-      return () => window.clearTimeout(id);
-    }
+  useGSAP(
+    () => {
+      if (phase !== "playing") return;
+      const tl = timelineRef.current;
+      if (!tl) {
+        const id = window.setTimeout(triggerHandoff, 0);
+        return () => window.clearTimeout(id);
+      }
 
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" && event.key !== " " && event.key !== "Spacebar") return;
-      const target = event.target as HTMLElement | null;
-      const tag = target?.tagName?.toLowerCase() ?? "";
-      if (tag === "button" || tag === "input" || tag === "textarea") return;
-      if (target?.isContentEditable) return;
-      if (event.key !== "Escape") event.preventDefault();
-      if (skippedRef.current) return;
-      skippedRef.current = true;
-      // Fast-forward instead of cutting: the shot still completes.
-      tl.timeScale(SKIP_TIME_SCALE);
-    };
+      const onKey = (event: KeyboardEvent) => {
+        if (event.key !== "Escape" && event.key !== " " && event.key !== "Spacebar") return;
+        const target = event.target as HTMLElement | null;
+        const tag = target?.tagName?.toLowerCase() ?? "";
+        if (tag === "button" || tag === "input" || tag === "textarea") return;
+        if (target?.isContentEditable) return;
+        if (event.key !== "Escape") event.preventDefault();
+        if (skippedRef.current) return;
+        skippedRef.current = true;
+        // Fast-forward instead of cutting: the shot still completes.
+        tl.timeScale(SKIP_TIME_SCALE);
+      };
 
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden" || document.hidden) {
+      const onVisibility = () => {
+        if (document.visibilityState === "hidden" || document.hidden) {
+          tl.pause();
+        } else {
+          tl.resume();
+        }
+      };
+
+      // Optional sound: pitch the portal hum along the shot, no per-frame ticker.
+      const audio = audioRef.current;
+      let audioTween: gsap.core.Tween | null = null;
+      if (audio) {
+        const proxy = { ramp: 0 };
+        audioTween = gsap.to(proxy, {
+          ramp: 1,
+          duration: SHOT_S,
+          ease: "power2.in",
+          onUpdate: () => {
+            const now = audio.ctx.currentTime;
+            audio.osc.frequency.setTargetAtTime(58 + proxy.ramp * 240, now, 0.08);
+            audio.filter.frequency.setTargetAtTime(420 + proxy.ramp * 3200, now, 0.1);
+            audio.gain.gain.setTargetAtTime(0.035 + proxy.ramp * 0.07, now, 0.12);
+          },
+        });
+      }
+
+      window.addEventListener("keydown", onKey);
+      document.addEventListener("visibilitychange", onVisibility);
+
+      // Never start the shot in a background tab: wait for the tab to return.
+      if (document.hidden || document.visibilityState === "hidden") {
         tl.pause();
       } else {
-        tl.resume();
+        tl.play();
       }
-    };
 
-    // Optional sound: pitch the portal hum along the shot, no per-frame ticker.
-    const audio = audioRef.current;
-    let audioTween: gsap.core.Tween | null = null;
-    if (audio) {
-      const proxy = { ramp: 0 };
-      audioTween = gsap.to(proxy, {
-        ramp: 1,
-        duration: SHOT_S,
-        ease: "power2.in",
-        onUpdate: () => {
-          const now = audio.ctx.currentTime;
-          audio.osc.frequency.setTargetAtTime(58 + proxy.ramp * 240, now, 0.08);
-          audio.filter.frequency.setTargetAtTime(420 + proxy.ramp * 3200, now, 0.1);
-          audio.gain.gain.setTargetAtTime(0.035 + proxy.ramp * 0.07, now, 0.12);
-        },
-      });
-    }
-
-    window.addEventListener("keydown", onKey);
-    document.addEventListener("visibilitychange", onVisibility);
-
-    // Never start the shot in a background tab: wait for the tab to return.
-    if (document.hidden || document.visibilityState === "hidden") {
-      tl.pause();
-    } else {
-      tl.play();
-    }
-
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.removeEventListener("visibilitychange", onVisibility);
-      audioTween?.kill();
-    };
-  }, [phase, triggerHandoff]);
+      return () => {
+        window.removeEventListener("keydown", onKey);
+        document.removeEventListener("visibilitychange", onVisibility);
+        audioTween?.kill();
+      };
+    },
+    { scope: sectionRef, dependencies: [phase, triggerHandoff] }
+  );
 
   // ---- 6. Done: drop the completed timeline ------------------------------
   useEffect(() => {
@@ -533,39 +545,42 @@ export function PreloaderGate() {
   }, []);
 
   // ---- 8. Unmount: kill the shot, release the scroll lock, stop audio ----
-  useEffect(() => {
-    return () => {
-      timelineRef.current?.kill();
-      timelineRef.current = null;
+  useGSAP(
+    () => {
+      return () => {
+        timelineRef.current?.kill();
+        timelineRef.current = null;
 
-      // Unmounted mid-shot: hand the hero its own styles back.
-      if (!handoffFiredRef.current && typeof document !== "undefined") {
-        const hero = document.getElementById("hero");
-        if (hero) {
-          const staged = [
-            hero.querySelector(".hero-plate"),
-            hero.querySelector(".hero-wordmark"),
-            hero.querySelector(".hero-editorial"),
-            ...Array.from(hero.querySelectorAll(".hero-rise")),
-          ].filter((node): node is Element => Boolean(node));
-          if (staged.length) gsap.set(staged, { clearProps: "all" });
+        // Unmounted mid-shot: hand the hero its own styles back.
+        if (!handoffFiredRef.current && typeof document !== "undefined") {
+          const hero = document.getElementById("hero");
+          if (hero) {
+            const staged = [
+              hero.querySelector(".hero-plate"),
+              hero.querySelector(".hero-wordmark"),
+              hero.querySelector(".hero-editorial"),
+              ...Array.from(hero.querySelectorAll(".hero-rise")),
+            ].filter((node): node is Element => Boolean(node));
+            if (staged.length) gsap.set(staged, { clearProps: "all" });
+          }
         }
-      }
 
-      scrollRef.current.resumeScroll();
+        scrollRef.current.resumeScroll();
 
-      const audio = audioRef.current;
-      if (audio) {
-        try {
-          audio.osc.stop();
-          void audio.ctx.close();
-        } catch {
-          /* noop */
+        const audio = audioRef.current;
+        if (audio) {
+          try {
+            audio.osc.stop();
+            void audio.ctx.close();
+          } catch {
+            /* noop */
+          }
+          audioRef.current = null;
         }
-        audioRef.current = null;
-      }
-    };
-  }, []);
+      };
+    },
+    { scope: sectionRef }
+  );
 
   const percent = Math.round(progress * 100);
   const statusLabel =

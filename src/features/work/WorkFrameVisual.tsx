@@ -1,15 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import * as m from "framer-motion/m";
-import {
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { ARCHITECTURAL_EASE } from "@/shared/motion/tokens";
+import { ARCHITECTURAL_EASE, useIsReducedMotionHydrated } from "@/shared/motion/tokens";
 
 interface WorkFrameVisualProps {
   artwork: string;
@@ -36,28 +30,26 @@ export function WorkFrameVisual({
   eager = false,
 }: WorkFrameVisualProps) {
   const [failed, setFailed] = useState(false);
-  const reduced = useReducedMotion();
-
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const springX = useSpring(pointerX, { stiffness: 140, damping: 24, mass: 0.6 });
-  const springY = useSpring(pointerY, { stiffness: 140, damping: 24, mass: 0.6 });
-  const rotateX = useTransform(springX, [-1, 1], [4.5, -4.5]);
-  const rotateY = useTransform(springY, [-1, 1], [-6, 6]);
-  const translateX = useTransform(springY, [-1, 1], [-10, 10]);
-  const translateY = useTransform(springX, [-1, 1], [-7, 7]);
+  const reduced = useIsReducedMotionHydrated();
+  const tiltRef = useRef<HTMLDivElement>(null);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (reduced || event.pointerType === "touch") return;
+    const node = tiltRef.current;
+    if (!node) return;
     const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    pointerX.set(((event.clientY - rect.top) / rect.height) * 2 - 1);
-    pointerY.set(((event.clientX - rect.left) / rect.width) * 2 - 1);
+    const x = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    const y = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    node.style.setProperty("--tilt-x", x.toFixed(3));
+    node.style.setProperty("--tilt-y", y.toFixed(3));
   };
 
   const resetTilt = () => {
-    pointerX.set(0);
-    pointerY.set(0);
+    const node = tiltRef.current;
+    if (!node) return;
+    node.style.setProperty("--tilt-x", "0");
+    node.style.setProperty("--tilt-y", "0");
   };
 
   const showFallback = failed || !artwork;
@@ -81,14 +73,8 @@ export function WorkFrameVisual({
         transition={{ duration: 0.72, ease: ARCHITECTURAL_EASE }}
       >
         <m.div
+          ref={tiltRef}
           className="work-visual-tilt"
-          style={{
-            x: translateX,
-            y: translateY,
-            rotateX,
-            rotateY,
-            transformPerspective: 1100,
-          }}
           onPointerMove={handlePointerMove}
           onPointerLeave={resetTilt}
         >
