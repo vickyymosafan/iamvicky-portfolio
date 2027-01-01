@@ -55,5 +55,14 @@ Strict Negative Constraints: no generic purple-blue AI slop gradients; no visibl
 
 ---
 
+---
+
+## 3. Workflow stage 03 — design & motion diorama (`wf-06-design`)
+
+- **Target Save Path:** `public/assets/wf-06-design.webp` (1152x864, WebP, <= 500KB)
+- **Gemini Web Hint:** Gemini Web -> `/u/1` (Plus) -> Nano Banana 3 -> minta eksplisit rasio 4:3 landscape, latar putih seamless (selaras dengan `wf-01..05`).
+- **Prompt inti:** studio 3D product render diorama design-and-motion: chassis dark teal-green `#0b1f1a`-`#12261f`, panel akrilik transparan berisi wireframe UI abstrak tanpa teks, pita motion-path dan kurva easing lime `#c8f169`, beam sky `#7dd3fc`, partikel cahaya naik, ring konsentris transparan, clamp krem `#e8e6da`; kamera 3/4 dari atas, objek ~65% frame, margin luas, studio lighting lembut, negative: teks, logo, UI chrome, latar gelap.
+- **Catatan:** hasil Gemini (JPEG 2304x1728) di-resize ke 1152x864 lalu dikonversi ke WebP q86 sebelum disimpan.
+
 ## Setelah Semua File Disimpan
 Jalankan tool MCP `audit_motion_performance` pada folder proyek untuk memverifikasi seluruh file sudah lengkap dan berada di bawah batas ukuran `500KB` agar website tetap 60fps tanpa lag.

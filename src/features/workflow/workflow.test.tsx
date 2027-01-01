@@ -48,7 +48,7 @@ beforeEach(() => {
   });
 });
 
-const PRESET_LABELS = ["CRAFTRIG DAG", "HYBRID RAG", "ERP OUTBOX"] as const;
+const PRESET_LABELS = ["AGENT STACK", "HYBRID RAG", "ERP OUTBOX"] as const;
 
 function selectPreset(label: (typeof PRESET_LABELS)[number]) {
   fireEvent.click(screen.getByRole("button", { name: label }));
@@ -131,7 +131,7 @@ describe("preset narratives (kontrak: paragraf aria-label Narasi preset)", () =>
   it("swaps the narrative when switching between presets", () => {
     render(<AiWorkflowSection />);
 
-    selectPreset("CRAFTRIG DAG");
+    selectPreset("AGENT STACK");
     const craftrig = screen.getByRole("note", { name: /narasi preset/i }).textContent;
 
     selectPreset("HYBRID RAG");
@@ -150,9 +150,9 @@ describe("preset narratives (kontrak: paragraf aria-label Narasi preset)", () =>
 });
 
 describe("workflow diorama artwork (Nano Banana 3)", () => {
-  it("keeps five stage assets plus one core lens on disk", () => {
+  it("keeps six stage assets plus one core lens on disk", () => {
     const visuals = [...Object.values(WORKFLOW_VISUALS), WORKFLOW_CORE_VISUAL];
-    expect(visuals).toHaveLength(6);
+    expect(visuals).toHaveLength(7);
 
     for (const visual of visuals) {
       const fullPath = path.join(process.cwd(), "public", visual.src.replace(/^\//, ""));

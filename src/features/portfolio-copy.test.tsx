@@ -47,7 +47,7 @@ beforeEach(() => {
 describe("localized portfolio supporting sections", () => {
   it("renders the workflow as Indonesian product delivery stages", () => {
     render(<AiWorkflowSection />);
-    expect(screen.getAllByText("Blueprint dan kebutuhan").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Riset, spec, dan rencana").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Quality gate dan rilis").length).toBeGreaterThan(0);
     expect(screen.queryByText("Blueprint Architect Interview & Linter")).toBeNull();
   });

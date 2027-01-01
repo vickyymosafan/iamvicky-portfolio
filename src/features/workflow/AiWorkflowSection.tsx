@@ -6,12 +6,15 @@ import {
   CheckCircle2,
   Cpu,
   FileCode2,
+  FileText,
   GitBranch,
-  Layers,
+  Network,
+  Palette,
   Pause,
   Play,
   ShieldCheck,
   Terminal,
+  Users,
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -28,18 +31,18 @@ import {
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-type TopologyId = "craftrig" | "rag" | "outbox";
+type TopologyId = "stack" | "rag" | "outbox";
 type InspectorMode = "timeline" | "console" | "artifact";
 
 const CINEMATIC_QUERY =
   "(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 
-const STAGE_ICONS = [FileCode2, GitBranch, Layers, CheckCircle2, ShieldCheck] as const;
+const STAGE_ICONS = [FileText, Network, Palette, Users, CheckCircle2, ShieldCheck] as const;
 
 /** One Indonesian narrative sentence per topology preset (stage-header story mode). */
 const TOPOLOGY_NARRATIVES: Record<TopologyId, string> = {
-  craftrig:
-    "Blueprint yang sudah dilint dikompilasi jadi DAG Kahn deterministik: tiap tahap punya skill, batas token, dan bukti yang bisa diaudit ulang. OpenCode pegang loop LLM, Craftrig pegang kontrolnya.",
+  stack:
+    "Satu orchestrator fullstack pegang MCP, skill, dan browser: spec dikunci dulu, Craftrig menyusun DAG task, MotionCraft memutuskan desain, subagent mengerjakan potongan kecil lewat relay, lalu Chrome agent dan browse-plus mengumpulkan bukti sebelum quality gate.",
   rag:
     "pgvector dan BM25 digabung lewat wRRF dengan jalur cepat Redis, lalu loop Self-Critic nolak jawaban yang belum lolos bukti.",
   outbox:
@@ -71,9 +74,9 @@ const TOPOLOGY_PRESETS: Record<
     edgeColor: string;
   }
 > = {
-    craftrig: {
-      label: "CRAFTRIG DAG",
-      subtitle: "Pipeline jalur kritis Kahn · 39 tools MCP · 125/125 tes",
+    stack: {
+      label: "AGENT STACK",
+      subtitle: "Orchestrator fullstack · Craftrig 39 tools · MotionCraft · browse + browse-plus 24 tools",
       packetColor: "#C8F169",
       edgeColor: "rgba(200, 241, 105, 0.34)",
     },
@@ -94,18 +97,18 @@ const TOPOLOGY_PRESETS: Record<
 /**
  * MotionCraft Chapter 04 — "Workflow Observatory":
  * - Desktop (fine pointer, motion-safe): a tall scroll track pins a 100svh
- *   stage. GSAP ScrollTrigger scrubs a 3D orbital turntable of five stage
+ *   stage. GSAP ScrollTrigger scrubs a 3D orbital turntable of six stage
  *   dioramas around a central AI lens; the active stage feeds the glass
  *   inspector. This is a rotation/orbit motion, distinct from the hero's
  *   camera dive, Cara Kerja's vertical dolly, and Karya's horizontal reel.
- * - Mobile / tablet / coarse pointer / reduced motion: the same five stages
+ * - Mobile / tablet / coarse pointer / reduced motion: the same six stages
  *   render as a normal-flow active diorama with the timeline + inspector, no
  *   pinning, no 3D rotation.
  * - Nano Banana 3 artwork is generated via MotionCraft's Gemini Web prompt
  *   pack (see workflow-assets.ts). Pause/Play stops ambient loops for WCAG 2.2.2.
  */
 export function AiWorkflowSection() {
-  const [topology, setTopology] = useState<TopologyId>("craftrig");
+  const [topology, setTopology] = useState<TopologyId>("stack");
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [inspectorTab, setInspectorTab] = useState<InspectorMode>("timeline");
   const [paused, setPaused] = useState(false);
@@ -132,7 +135,8 @@ export function AiWorkflowSection() {
         if (!track || !ring || !core) return;
 
         const count = AI_WORKFLOW_STAGES.length;
-        const maxRotation = (count - 1) * 72;
+        const panelAngle = 360 / count;
+        const maxRotation = (count - 1) * panelAngle;
 
         const applyProgress = (raw: number) => {
           const p = Math.min(1, Math.max(0, raw));
@@ -217,6 +221,7 @@ export function AiWorkflowSection() {
         {
           "--wf-accent": activePreset.packetColor,
           "--wf-accent-soft": activePreset.edgeColor,
+          "--wf-panel-angle": `${(360 / AI_WORKFLOW_STAGES.length).toFixed(2)}deg`,
           "--wf-step-progress": stepProgress.toFixed(4),
         } as React.CSSProperties
       }
@@ -244,9 +249,11 @@ export function AiWorkflowSection() {
                   Workflow AI <span>yang bisa dicek, bukan cuma dipamerin.</span>
                 </h2>
                 <p className="wf-intro">
-                  Lima tahap dalam satu alur yang bisa dibedah: blueprint, orkestrasi task,
-                  implementasi modular, QA deterministik, sampai quality gate dan rilis.
-                  Craftrig mengorkestrasi dan memverifikasi, MotionCraft menentukan arah desain.
+                  Enam tahap dalam satu alur yang bisa dibedah: spec dan rencana yang terkunci,
+                  blueprint Craftrig jadi DAG autopilot, keputusan desain lewat MotionCraft,
+                  gelombang subagent paralel dengan relay MCP, QA browser lewat Chrome agent dan
+                  browse-plus, sampai quality gate dan rilis. Orchestrator fullstack pegang MCP
+                  dan browser; subagent tidak pernah mengarang hasil tool.
                 </p>
               </div>
 
