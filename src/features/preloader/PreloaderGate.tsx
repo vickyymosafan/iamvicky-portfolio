@@ -1,12 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import * as m from "framer-motion/m";
+import { AnimatePresence } from "framer-motion";
 import { useSmoothScroll } from "@/shared/providers/SmoothScrollProvider";
 import { CRITICAL_ASSETS, PRELOAD_ASSETS } from "./preload-manifest";
 import { PreloaderAtmosphere } from "./PreloaderAtmosphere";
+import { PreloaderPortalScene } from "./PreloaderPortalScene";
+import { PreloaderThresholdScene } from "./PreloaderThresholdScene";
 
 gsap.registerPlugin(useGSAP);
 
@@ -15,19 +18,21 @@ type Phase = "loading" | "ready" | "entering" | "done";
 const MAX_WAIT_MS = 4500;
 
 /**
- * Cinematic entry gate in front of the hero (scroll-mask-portal-reveal):
- * 1. `loading` — only the critical first-screen assets (portal plate,
- *    threshold plate, hero plate, lanyard) + fonts block the gate, so it opens
- *    in well under a second. A portal plate (Nano Banana 3) holds the stage
- *    with a live progress HUD and weather/dust particles. The hero sits behind
- *    the overlay, already decoded.
- * 2. `ready` — the gate opens; the remaining public images are warmed in the
- *    background while the visitor is already scrolling.
- * 3. `entering` — wheel / touch / keys feed a GSAP timeline: the portal plate
- *    pushes in, the camera passes through the threshold plate (radial burst),
- *    then a smooth radial clip-path aperture opens to the hero underneath.
- * 4. `done` — the overlay unmounts, input listeners detach, normal scrolling
- *    resumes and every section is already cached.
+ * Cinematic entry gate in front of the hero (scroll-mask-portal-reveal).
+ *
+ * Division of motion (MotionCraft):
+ * - GSAP scrubs the outer camera push: portal plate zoom/blur, threshold
+ *   hand-off, veil lift, and the hero settling from scale 1.07 → 1.
+ * - Framer Motion owns the living inner planes (portal breathing, shaft
+ *   drift, light sweep, energy ring, bloom flare) plus the HUD entrance /
+ *   exit via AnimatePresence.
+ *
+ * Lifecycle:
+ * 1. `loading` — only the critical first-screen assets + fonts block the gate;
+ *    the remaining public images are warmed in the background.
+ * 2. `ready` — gate opens; wheel / touch / keys drive the reveal.
+ * 3. `entering` — portal push → threshold burst → veil lift into the hero.
+ * 4. `done` — overlay unmounts, scroll unlocks, sections are already cached.
  */
 export function PreloaderGate() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -62,9 +67,9 @@ export function PreloaderGate() {
     };
   }, [phase]);
 
-  // Keep Lenis stopped for the whole gate lifetime (loading → entering) and
-  // release it only once the overlay is gone. Re-arming the pause on an
-  // interval covers the first frames before Lenis has mounted.
+  // Keep Lenis stopped for the whole gate lifetime and release it only once
+  // the overlay is gone. Re-arming the pause on an interval covers the first
+  // frames before Lenis has mounted.
   useEffect(() => {
     if (phase === "done") {
       resumeScroll();
@@ -190,19 +195,15 @@ export function PreloaderGate() {
           { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power1.out" },
           0.42
         );
-        tl.to(
-          threshold,
-          { scale: 1.55, duration: 0.4, ease: "power2.in" },
-          0.62
-        );
+        tl.to(threshold, { scale: 1.55, duration: 0.4, ease: "power2.in" }, 0.62);
       }
       if (flare) {
         tl.fromTo(flare, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, 0.56);
         tl.to(flare, { autoAlpha: 0, duration: 0.22 }, 0.8);
       }
 
-      // Phase C — the whole portal (aperture + veil) dissolves outward as the
-      // hero settles into place underneath: no black hole, no hard cut.
+      // Phase C — the whole portal dissolves outward as the hero settles into
+      // place underneath: no black hole, no hard cut.
       if (aperture) tl.to(aperture, { autoAlpha: 0, duration: 0.3, ease: "power2.out" }, 0.72);
       if (veil) tl.to(veil, { autoAlpha: 0, duration: 0.44, ease: "power2.out" }, 0.52);
       if (hud) tl.to(hud, { autoAlpha: 0, y: -18, duration: 0.22, ease: "power1.out" }, 0.42);
@@ -364,8 +365,6 @@ export function PreloaderGate() {
     };
   }, []);
 
-  if (phase === "done") return null;
-
   const statusLabel =
     phase === "loading"
       ? "MEMUAT ASET"
@@ -374,102 +373,101 @@ export function PreloaderGate() {
         : "MASUK KE STUDIO";
 
   return (
-    <section
-      ref={sectionRef}
-      className="preloader"
-      data-phase={phase}
-      aria-label="Memuat portofolio"
-      aria-busy={phase === "loading"}
-    >
-      <div className="preloader-stage">
-        {/* Dark backdrop behind the aperture: fades out as the portal opens so
-            the hero underneath is revealed through the aperture */}
-        <div className="preloader-veil" aria-hidden="true" />
+    <AnimatePresence>
+      {phase !== "done" ? (
+        <m.section
+          key="preloader-gate"
+          ref={sectionRef}
+          className="preloader"
+          data-phase={phase}
+          aria-label="Memuat portofolio"
+          aria-busy={phase === "loading"}
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+        >
+          <div className="preloader-stage">
+            {/* Dark backdrop behind the aperture: fades out as the portal opens */}
+            <div className="preloader-veil" aria-hidden="true" />
 
-        {/* Portal plate: Nano Banana 3 render, camera pushes through it */}
-        <div className="preloader-aperture">
-          <div className="preloader-plate">
-            <Image
-              src="/assets/preloader-portal-plate.webp"
-              alt=""
-              aria-hidden="true"
-              fill
-              sizes="100vw"
-              className="object-cover object-center"
-              priority
-            />
-            {/* Volumetric light shafts baked as a soft overlay */}
-            <div className="preloader-volumetric" aria-hidden="true" />
-            {/* Depth-of-field vignette + cinematic emerald grade */}
-            <div className="preloader-dof" aria-hidden="true" />
-            <div className="preloader-grade" aria-hidden="true" />
-          </div>
-
-          {/* Threshold plate: the camera passing through the portal energy */}
-          <div className="preloader-threshold">
-            <Image
-              src="/assets/preloader-threshold-plate.webp"
-              alt=""
-              aria-hidden="true"
-              fill
-              sizes="100vw"
-              className="object-cover object-center"
-              priority
-            />
-            <div className="preloader-threshold-flare" aria-hidden="true" />
-          </div>
-        </div>
-
-        {/* Weather: dust motes + light rain streaks */}
-        <PreloaderAtmosphere progress={0} active={phase !== "loading"} />
-
-        {/* Film grain */}
-        <div className="preloader-grain" aria-hidden="true" />
-
-        {/* HUD: identity, progress rail, status, sound toggle */}
-        <div className="preloader-hud">
-          <div className="preloader-hud-top">
-            <span className="preloader-mark">
-              <span className="preloader-mark-dot" aria-hidden="true" />
-              VICKY MOSAFAN · STUDIO
-            </span>
-            <button
-              type="button"
-              className="preloader-sound"
-              onClick={toggleSound}
-              aria-pressed={soundOn}
-            >
-              {soundOn ? "SUARA ON" : "SUARA OFF"}
-            </button>
-          </div>
-
-          <div className="preloader-hud-center">
-            <p className="preloader-status" role="status" aria-live="polite">
-              {statusLabel}
-            </p>
-            <div
-              className="preloader-rail"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progress}
-              aria-label="Progres muat aset"
-            >
-              <span
-                className="preloader-rail-fill"
-                style={{ transform: `scaleX(${progress / 100})` }}
-              />
+            {/* Portal + threshold plates: GSAP scrubs the camera, Framer Motion
+                animates the living inner planes. */}
+            <div className="preloader-aperture">
+              <PreloaderPortalScene />
+              <PreloaderThresholdScene active={phase === "entering"} />
             </div>
-          </div>
 
-          <div className="preloader-hud-bottom">
-            <span>{String(progress).padStart(3, "0")}%</span>
-            <span>
-              {String(loadedCount).padStart(2, "0")} / {CRITICAL_ASSETS.length} ASET
-            </span>
+            {/* Weather: dust motes + light rain streaks */}
+            <PreloaderAtmosphere progress={0} active={phase !== "loading"} />
+
+            {/* Film grain */}
+            <div className="preloader-grain" aria-hidden="true" />
+
+            {/* HUD: identity, progress rail, status, sound toggle */}
+            <m.div
+              className="preloader-hud"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+            >
+              <m.div
+                className="preloader-hud-top"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <span className="preloader-mark">
+                  <m.span
+                    className="preloader-mark-dot"
+                    aria-hidden="true"
+                    animate={{ opacity: [1, 0.35, 1], scale: [1, 0.82, 1] }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                  VICKY MOSAFAN · STUDIO
+                </span>
+                <button
+                  type="button"
+                  className="preloader-sound"
+                  onClick={toggleSound}
+                  aria-pressed={soundOn}
+                >
+                  {soundOn ? "SUARA ON" : "SUARA OFF"}
+                </button>
+              </m.div>
+
+              <div className="preloader-hud-center">
+                <p className="preloader-status" role="status" aria-live="polite">
+                  {statusLabel}
+                </p>
+                <div
+                  className="preloader-rail"
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={progress}
+                  aria-label="Progres muat aset"
+                >
+                  <m.span
+                    className="preloader-rail-fill"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: progress / 100 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                    style={{ transformOrigin: "0% 50%" }}
+                  />
+                </div>
+              </div>
+
+              <div className="preloader-hud-bottom">
+                <span>{String(progress).padStart(3, "0")}%</span>
+                <span>
+                  {String(loadedCount).padStart(2, "0")} / {CRITICAL_ASSETS.length} ASET
+                </span>
+              </div>
+            </m.div>
           </div>
-        </div>
-      </div>
-    </section>
+        </m.section>
+      ) : null}
+    </AnimatePresence>
   );
 }
