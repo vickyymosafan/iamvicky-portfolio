@@ -1,2 +1,2 @@
 export { PreloaderGate } from "./PreloaderGate";
-export { PRELOAD_ASSETS, CRITICAL_ASSETS } from "./preload-manifest";
+export { PRELOAD_ASSETS } from "./preload-manifest";

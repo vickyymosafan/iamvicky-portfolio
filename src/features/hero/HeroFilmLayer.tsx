@@ -6,8 +6,8 @@ import { HOME_COPY } from "@/content";
  * Static studio still on desktop (film behind the editorial copy); it sits
  * above the copy on mobile in normal flow.
  *
- * The stage plate is a single Gemini Web Nano Banana 3 render
- * (hero-nb3-plate.webp): translucent emerald glass laptop monolith with an
+ * The stage plate is a single wide render (hero-stage-parallax-wide.webp):
+ * translucent emerald glass laptop monolith with an
  * orbiting lens-iris ring on a dark emerald studio. No WebGL, no external
  * model — the plate itself is the subject.
  */
@@ -15,10 +15,10 @@ export function HeroFilmLayer() {
   return (
     <div className="hero-cine-layer hero-film-layer relative z-0 h-[62svh] min-h-[430px] w-full overflow-hidden sm:h-[66svh] lg:h-full lg:min-h-0">
       <div className="hero-film-reveal absolute inset-0">
-        <div className="hero-cine-plate absolute inset-y-0 right-0 w-full will-change-transform lg:right-[-7%] lg:w-[84%] xl:w-[80%]">
-          {/* Nano Banana 3 emerald studio plate */}
+        <div className="hero-cine-plate hero-plate absolute inset-y-0 right-0 w-full will-change-transform lg:right-[-7%] lg:w-[84%] xl:w-[80%]">
+          {/* Wide parallax studio plate */}
           <Image
-            src="/assets/hero-nb3-plate.webp"
+            src="/assets/hero-stage-parallax-wide.webp"
             alt=""
             aria-hidden="true"
             fill

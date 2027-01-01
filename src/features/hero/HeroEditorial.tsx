@@ -8,7 +8,7 @@ import { HeroScrollCta } from "./HeroScrollCta";
  */
 export function HeroEditorial() {
   return (
-    <div className="hero-cine-layer hero-copy-layer relative z-20 w-full">
+    <div className="hero-cine-layer hero-copy-layer hero-editorial relative z-20 w-full">
       <div className="hero-copy-shell mx-auto flex w-full max-w-[90rem] flex-col px-5 pb-10 pt-8 sm:px-8 lg:px-10 lg:pb-7 lg:pt-28">
         {/* Studio status strip */}
         <div className="hero-rise flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-primary sm:text-[11px]">

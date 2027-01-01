@@ -31,7 +31,7 @@ export function PreloaderThresholdScene({ active }: PreloaderThresholdSceneProps
         transition={{ duration: 0.7, ease: ARCHITECTURAL_EASE }}
       >
         <Image
-          src="/assets/preloader-threshold-plate.webp"
+          src="/assets/threshold-chamber-deep.webp"
           alt=""
           aria-hidden="true"
           fill
@@ -53,17 +53,23 @@ export function PreloaderThresholdScene({ active }: PreloaderThresholdSceneProps
         }
       />
 
-      {/* Bloom flare that pulses as the camera enters the chamber */}
-      <m.div
-        className="preloader-threshold-flare"
-        aria-hidden="true"
-        animate={living ? { opacity: [0.55, 0.95, 0.6], scale: [1, 1.08, 1] } : { opacity: 0.7, scale: 1 }}
-        transition={
-          living
-            ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
-            : { duration: 0.4 }
-        }
-      />
+      {/*
+        Anamorphic flare burst. GSAP owns opacity (0 → 0.92 peak → 0) and
+        scaleX (0.85 → 1.45) from the gate timeline; the layer itself blends
+        in screen mode over the chamber plate. No per-frame filter/blend
+        animation.
+      */}
+      <div className="preloader-threshold-flare" aria-hidden="true">
+        <Image
+          src="/assets/portal-anamorphic-flare.webp"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          priority
+          className="object-cover object-center"
+        />
+      </div>
 
       {/* Speed lines that streak outward from the centre */}
       <m.div

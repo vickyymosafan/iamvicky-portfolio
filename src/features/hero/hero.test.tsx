@@ -3,8 +3,33 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+// GSAP's matchMedia reads window.matchMedia during render; jsdom has none.
+vi.hoisted(() => {
+  if (typeof window !== "undefined" && !window.matchMedia) {
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+  }
+});
+
 vi.mock("@/shared/providers/SmoothScrollProvider", () => ({
-  useSmoothScroll: () => ({ scrollTo: vi.fn(), pauseScroll: vi.fn(), resumeScroll: vi.fn() }),
+  useSmoothScroll: () => ({
+    scrollTo: vi.fn(),
+    pauseScroll: vi.fn(),
+    resumeScroll: vi.fn(),
+    resizeScroll: vi.fn(),
+    getLenis: () => null,
+  }),
 }));
 
 import { HeroSection } from "@/features/hero/HeroSection";
@@ -33,9 +58,12 @@ describe("HeroSection film-still hero", () => {
     const sources = Array.from(container.querySelectorAll("img")).map(
       (img) => img.getAttribute("src") ?? ""
     );
-    expect(sources.some((src) => src.includes("hero-nb3-plate"))).toBe(true);
+    expect(sources.some((src) => src.includes("hero-stage-parallax-wide"))).toBe(true);
     expect(sources.some((src) => src.includes("lanyard-badge"))).toBe(true);
     expect(sources.some((src) => src.includes("studio-cutout"))).toBe(false);
+    expect(container.querySelector(".hero-plate")).toBeTruthy();
+    expect(container.querySelector(".hero-wordmark")).toBeTruthy();
+    expect(container.querySelector(".hero-editorial")).toBeTruthy();
   });
 
   it("drops the dive layer, case stage, iris wipe, shutter and HUD", () => {
@@ -53,8 +81,8 @@ describe("HeroSection film-still hero", () => {
     expect(container.textContent).not.toContain("Gulir untuk menjelajahi");
   });
 
-  it("keeps the Nano Banana 3 plate on disk and removes the dive, case and Bob assets", () => {
-    const platePath = path.join(process.cwd(), "public", "assets", "hero-nb3-plate.webp");
+  it("keeps the wide parallax plate on disk and removes the dive, case and Bob assets", () => {
+    const platePath = path.join(process.cwd(), "public", "assets", "hero-stage-parallax-wide.webp");
     expect(fs.existsSync(platePath)).toBe(true);
     expect(fs.statSync(platePath).size).toBeGreaterThan(10_000);
 

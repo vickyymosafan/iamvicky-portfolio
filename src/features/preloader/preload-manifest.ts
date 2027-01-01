@@ -1,17 +1,7 @@
 /**
- * Assets needed to paint the gate + hero (first screen). Only these block the
- * loader; everything else is warmed in the background once the gate lifts.
- */
-export const CRITICAL_ASSETS = [
-  "/assets/preloader-portal-plate.webp",
-  "/assets/preloader-threshold-plate.webp",
-  "/assets/hero-nb3-plate.webp",
-  "/assets/lanyard-badge.webp",
-] as const;
-
-/**
- * Every public image the landing page and case studies can show. The preloader
- * warms them after the gate so no section below the fold waits on the network.
+ * Every public image the landing page and case studies can show. The gate
+ * preloads ALL of them (plus document.fonts) before the movie shot plays; a
+ * missing file never blocks the gate (onerror still counts as handled).
  */
 export const PRELOAD_ASSETS = [
   "/assets/archive-gate.webp",
@@ -30,7 +20,9 @@ export const PRELOAD_ASSETS = [
   "/assets/img/background.webp",
   "/assets/lanyard-badge.webp",
   "/assets/preloader-portal-plate.webp",
-  "/assets/preloader-threshold-plate.webp",
+  "/assets/threshold-chamber-deep.webp",
+  "/assets/portal-anamorphic-flare.webp",
+  "/assets/hero-stage-parallax-wide.webp",
   "/assets/wf-01-blueprint.webp",
   "/assets/wf-02-orchestration.webp",
   "/assets/wf-03-implementation.webp",

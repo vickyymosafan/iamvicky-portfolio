@@ -25,6 +25,24 @@ export function PreloaderPortalScene() {
 
   return (
     <div className="preloader-plate">
+      {/*
+        Static-filter bloom duplicate of the portal plate. It lives INSIDE
+        .preloader-plate so it inherits the GSAP camera zoom for free; only its
+        opacity is scrubbed (0 → 1 while the plate dives into the glass).
+        The blur itself never animates — compositor-safe.
+      */}
+      <div className="preloader-plate-blur" aria-hidden="true">
+        <Image
+          src="/assets/preloader-portal-plate.webp"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          priority
+          className="object-cover object-center"
+        />
+      </div>
+
       {/* Portal plate */}
       <m.div
         className="preloader-plate-plane"

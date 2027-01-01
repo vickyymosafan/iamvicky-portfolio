@@ -420,6 +420,31 @@ body {
   }
 }
 
+/*
+ * Preloader hand-off: on motion-safe viewports (mobile included) the gate's
+ * GSAP timeline owns the hero entrance, so the CSS reveals stand down while
+ * the gate is up AND stay down for the rest of the session (`hero-gate-done`,
+ * added at the hand-off). Reduced motion never gets these rules and keeps its
+ * normal CSS reveal.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  body.preloader-active .hero-film-reveal,
+  body.preloader-active .hero-wordmark-reveal,
+  body.preloader-active .hero-lanyard-drop,
+  body.preloader-active .hero-frame-draw,
+  body.preloader-active .hero-rise {
+    animation: none;
+  }
+
+  html.hero-gate-done .hero-film-reveal,
+  html.hero-gate-done .hero-wordmark-reveal,
+  html.hero-gate-done .hero-lanyard-drop,
+  html.hero-gate-done .hero-frame-draw,
+  html.hero-gate-done .hero-rise {
+    animation: none;
+  }
+}
+
 /* Accessible focus outlines */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -4508,8 +4533,34 @@ dialog.native-modal.case-modal::backdrop {
   object-position: center;
 }
 
-/* Framer-Motion entrance halo + slow orbit ring around the portal */
-.preloader-portal-halo {
+/*
+ * Static blurred bloom duplicate of the portal plate. It lives inside
+ * .preloader-plate so the GSAP camera zoom is inherited for free; the gate
+ * timeline only scrubs its opacity. The filter itself never animates.
+ */
+.preloader-plate-blur {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(10px) brightness(1.18);
+  will-change: opacity;
+}
+
+.preloader-plate-blur img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Slow-device escape hatch: drop the bloom layer + dust canvas. */
+.preloader-lowperf .preloader-plate-blur,
+.preloader-lowperf .preloader-atmosphere {
+  display: none;
+}
+
+/* Framer-Motion entrance halo + slow orbit ring around the portal */.preloader-portal-halo {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -4612,19 +4663,20 @@ dialog.native-modal.case-modal::backdrop {
   mix-blend-mode: screen;
 }
 
-/* Radial burst flare that blooms as the camera enters the chamber */
+/* Anamorphic flare burst (image plate, screen-blended over the chamber).
+   Opacity + scaleX are scrubbed by the gate timeline; nothing filters here. */
 .preloader-threshold-flare {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(214, 255, 190, 0.85) 0%,
-    rgba(200, 241, 105, 0.35) 16%,
-    rgba(125, 211, 252, 0.14) 34%,
-    transparent 60%
-  );
   mix-blend-mode: screen;
+}
+
+.preloader-threshold-flare img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* Speed lines that streak outward from the centre */

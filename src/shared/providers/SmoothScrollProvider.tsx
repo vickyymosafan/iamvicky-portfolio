@@ -11,6 +11,7 @@ import React, {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
+import type Lenis from "lenis";
 import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
 import "lenis/dist/lenis.css";
 
@@ -21,6 +22,8 @@ interface SmoothScrollContextValue {
   pauseScroll: () => void;
   resumeScroll: () => void;
   resizeScroll: () => void;
+  /** Direct Lenis handle for one-off momentum work (preloader hand-off). */
+  getLenis: () => Lenis | null;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
@@ -28,6 +31,7 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   pauseScroll: () => {},
   resumeScroll: () => {},
   resizeScroll: () => {},
+  getLenis: () => null,
 });
 
 function ScrollTriggerSync() {
@@ -93,9 +97,11 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     ScrollTrigger.refresh();
   }, []);
 
+  const getLenis = useCallback((): Lenis | null => lenisRef.current?.lenis ?? null, []);
+
   const value = useMemo(
-    () => ({ scrollTo, pauseScroll, resumeScroll, resizeScroll }),
-    [scrollTo, pauseScroll, resumeScroll, resizeScroll]
+    () => ({ scrollTo, pauseScroll, resumeScroll, resizeScroll, getLenis }),
+    [scrollTo, pauseScroll, resumeScroll, resizeScroll, getLenis]
   );
 
   return (
