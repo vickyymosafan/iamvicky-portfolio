@@ -206,7 +206,7 @@ export function AiWorkflowSection() {
   const activePreset = useMemo(() => TOPOLOGY_PRESETS[topology], [topology]);
   const localizedStageTitle = HOME_COPY.workflow.stages[selectedIdx] ?? activeStage.title;
   const evidenceMoments = useMemo(() => buildEvidenceMoments(activeStage), [activeStage]);
-  const activeVisual = WORKFLOW_VISUALS[activeStage.id] ?? WORKFLOW_VISUALS.prd;
+  const activeVisual = WORKFLOW_VISUALS[activeStage.id] ?? WORKFLOW_CORE_VISUAL;
   const stageTotal = String(AI_WORKFLOW_STAGES.length).padStart(2, "0");
   const stepProgress = selectedIdx / Math.max(1, AI_WORKFLOW_STAGES.length - 1);
 
@@ -324,7 +324,7 @@ export function AiWorkflowSection() {
                 <div className="wf-ring-viewport">
                   <div ref={ringRef} className="wf-ring">
                     {AI_WORKFLOW_STAGES.map((stage, idx) => {
-                      const visual = WORKFLOW_VISUALS[stage.id] ?? WORKFLOW_VISUALS.prd;
+                      const visual = WORKFLOW_VISUALS[stage.id] ?? WORKFLOW_CORE_VISUAL;
                       const Icon = STAGE_ICONS[idx] ?? FileCode2;
                       return (
                         <div
